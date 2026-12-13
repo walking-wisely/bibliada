@@ -100,9 +100,10 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
             in: CGSize(width: Self.contentWidth, height: .greatestFiniteMagnitude)
         )
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        popover.contentViewController?.view.window?.makeKey()
     }
 
-    private func openSettings() {
+    func openSettings() {
         popover.performClose(nil)
         settingsWindowController.show()
     }
@@ -154,7 +155,6 @@ private struct MenuBarContentView: View {
             Button(language.t(.quit)) {
                 NSApplication.shared.terminate(nil)
             }
-            .keyboardShortcut("q", modifiers: [.command])
         }
         .padding(14)
         .frame(width: 288)

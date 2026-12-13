@@ -14,5 +14,9 @@ dist/
 *.xcuserstate
 xcuserdata/
 
+# Scratch git worktrees used by parallel agent runs; the branches they hold
+# are real, the checkouts under here are disposable.
+.claude/worktrees/
+
 # macOS
 .DS_Store

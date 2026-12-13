@@ -123,6 +123,9 @@ enum Loc: String {
     case lockedHint
     case showReferenceToggle
     case perWidgetReferenceHint
+    case launchAtLogin
+    case launchAtLoginApprovalHint
+    case launchAtLoginFailedHint
     case translationsSectionHeader
     case translationsFooter
     case widgetsNotSharedWarning
@@ -233,6 +236,15 @@ enum Loc: String {
         .lockedHint: [
             .en: "The card stays where it is and clicks pass through it, so it can't be moved or resized by accident. That also means right-clicking it does nothing — unlock it here or from the menu bar. Size and position can still be changed under Size & Position.",
             .uk: "Картка залишається на місці, а кліки проходять крізь неї, тож її не можна випадково перемістити чи змінити розмір. Це також означає, що клацання правою кнопкою на ній нічого не робить — розблокуйте її тут або в меню в рядку меню. Розмір і позицію все ще можна змінити в розділі «Розмір і позиція».",
+        ],
+        .launchAtLogin: [.en: "Launch Bibliada at login", .uk: "Запускати Bibliada під час входу"],
+        .launchAtLoginApprovalHint: [
+            .en: "macOS needs your approval. Enable Bibliada under System Settings → General → Login Items.",
+            .uk: "macOS потребує вашого підтвердження. Увімкніть Bibliada в Системні налаштування → Загальні → Елементи входу.",
+        ],
+        .launchAtLoginFailedHint: [
+            .en: "Couldn't change the login item: %@",
+            .uk: "Не вдалося змінити елемент входу: %@",
         ],
         .showReferenceToggle: [.en: "Show verse reference on the desktop card", .uk: "Показувати посилання на вірш на картці робочого столу"],
         .perWidgetReferenceHint: [

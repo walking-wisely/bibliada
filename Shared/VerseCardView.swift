@@ -97,6 +97,24 @@ struct VerseCardView: View {
     .frame(width: 150, height: 150)
 }
 
+/// Worst case for `docs/publishing/CHECKLIST.md`'s §4 truncation risk: the
+/// longest verse text across the whole curated reference pool
+/// (`Shared/Resources/curated-references.json`), in the translation that
+/// renders it longest — Joshua 24:15 KJV, 277 characters — at the smallest
+/// widget size. If this doesn't fully render, `minimumScaleFactor(0.5)`
+/// isn't enough and a real verse could visibly get cut off in production.
+#Preview("Widget Small — worst-case length") {
+    VerseCardView(
+        verse: Verse(
+            reference: "Joshua 24:15",
+            text: "And if it seem evil unto you to serve the LORD, choose you this day whom ye will serve; whether the gods which your fathers served that were on the other side of the flood, or the gods of the Amorites, in whose land ye dwell: but as for me and my house, we will serve the LORD.",
+            translation: "KJV"
+        ),
+        settings: .default
+    )
+    .frame(width: 150, height: 150)
+}
+
 #Preview("Widget Medium — 340x160") {
     VerseCardView(
         verse: Verse(

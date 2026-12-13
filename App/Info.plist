@@ -29,7 +29,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Verse text: World English Bible (public domain), via bible-api.com.</string>
+	<string>© 2026 Ivan Dutov. Verse text: World English Bible, King James Version, and the Kulish–Puluj–Nechuy-Levytsky Ukrainian Bible (1871/1903) — all public domain.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>

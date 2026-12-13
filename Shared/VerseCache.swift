@@ -12,8 +12,26 @@ struct CachedVerse: Codable, Sendable {
 /// app and the widget extension can read the same "current verse".
 enum VerseCache {
     private static let key = "cachedVerse"
+    private static let probeKey = "verseCacheDomainProbe"
+
+    /// Mirrors `SettingsStore.isUsable`: `UserDefaults(suiteName:)` returns a
+    /// usable-looking object even when the App Group domain is denied, and
+    /// writes to it are silently dropped. A round trip is the only honest
+    /// test, so it's still needed here even though `defaults` is computed
+    /// fresh on every access rather than cached at init like `SettingsStore`.
+    private static func isUsable(_ defaults: UserDefaults) -> Bool {
+        let token = "verseCacheProbe"
+        defaults.set(token, forKey: probeKey)
+        let readBack = defaults.string(forKey: probeKey)
+        defaults.removeObject(forKey: probeKey)
+        return readBack == token
+    }
+
     private static var defaults: UserDefaults {
-        UserDefaults(suiteName: AppGroup.suiteName) ?? .standard
+        if let shared = UserDefaults(suiteName: AppGroup.suiteName), isUsable(shared) {
+            return shared
+        }
+        return .standard
     }
 
     static func load() -> CachedVerse? {

@@ -1243,6 +1243,8 @@ private struct GeneralSettingsTab: View {
     /// way. See `handleLanguageChange`.
     @State private var suggestedTranslation: TranslationMeta?
 
+    @State private var launchAtLogin = LaunchAtLogin()
+
     private var language: AppLanguage { settings.language }
 
     var body: some View {
@@ -1258,6 +1260,23 @@ private struct GeneralSettingsTab: View {
                 }
             } header: {
                 Text(language.t(.interfaceLanguageSectionHeader))
+            }
+
+            Section {
+                Toggle(language.t(.launchAtLogin), isOn: Binding(
+                    get: { launchAtLogin.isEnabled },
+                    set: { launchAtLogin.setEnabled($0) }
+                ))
+                if launchAtLogin.needsApproval {
+                    Text(language.t(.launchAtLoginApprovalHint))
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
+                if let error = launchAtLogin.lastError {
+                    Text(language.t(.launchAtLoginFailedHint, error))
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
             }
 
             Section {
@@ -1303,6 +1322,21 @@ private struct GeneralSettingsTab: View {
             }
         }
         .formStyle(.grouped)
+        .safeAreaInset(edge: .bottom) {
+            HStack {
+                Spacer()
+                Button(language.t(.quit), role: .destructive) {
+                    NSApplication.shared.terminate(nil)
+                }
+                .controlSize(.small)
+                .tint(.red)
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(.bar)
+            .overlay(alignment: .top) { Divider() }
+        }
+        .onAppear { launchAtLogin.refresh() }
         .confirmationDialog(
             language.t(.switchTranslationTitle),
             isPresented: Binding(
