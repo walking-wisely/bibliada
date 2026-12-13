@@ -4,7 +4,8 @@ One folder per product flow, with one subfolder per OS that realizes it: its ste
 failure modes, threats, data handling and assumptions. Written and re-verified with the
 `flow-docs` skill.
 
-No flow is documented yet.
+Eight flows are traced, with draft invariants. None has been analysed for failure modes,
+security threats, data handling or assumptions yet.
 
 ## The flows
 
