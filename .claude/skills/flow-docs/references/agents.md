@@ -19,19 +19,19 @@ Every brief ends with:
 > Write findings under the step, leave every Verdict `undecided`, and fill every cell of
 > `<flow>/grid/<NN-phase>.failure.toml`. Edit only those two files.
 
+## UX
+
+> Review `<flow>` with `.claude/skills/ux-review/`, against `docs/principles.md`. Read the phase
+> files, the code in `covers` and `format.md`. Write `<flow>/ux.md` and fill every cell of every
+> `<flow>/grid/*.ux.toml`, one column per tenet. You read only: the scenarios are run later, so
+> list them at the end of your report with what each should show.
+
 ## Security
 
 > Do a STRIDE pass over every step and hop of `<flow>`, in order, against the attackers in
 > `<product README>`. Read the phase files, `hops.md`, `states.md`, the code in `covers`,
 > `format.md`, `questions.md` and the platform checklist for each piece of code. Write
 > `<flow>/security.md` and fill every cell of every `<flow>/grid/*.security.toml`.
-
-## Privacy
-
-> List every piece of data `<flow>` creates, copies, stores or sends, step by step, including
-> logs, error messages, temporary files and crash reports, in `<flow>/data.md`. Read the phase
-> files, the code in `covers`, `format.md` and `docs/compatibility.md`. Follow each value
-> to where it ends up, including defaults of libraries and of whatever launches the process.
 
 ## Assumptions
 
@@ -40,17 +40,6 @@ Every brief ends with:
 > backward chain for each invariant. Check what you can with read-only commands and name the
 > environment you checked on, using `docs/flows/environment.md`, creating it if absent. Follow `format.md`, including where
 > the chains go.
-
-## Breaker
-
-Give it the invariants, the attackers and the code directories. Not the step list, the grids, the
-question lists or any finding.
-
-> You are `<attacker>` on `<device>`. For each invariant below, find a way to make it false while
-> nothing reports a problem. You may do anything that attacker can do, including waiting for
-> restarts and combining small weaknesses. For each invariant, report either the route
-> (what you need, what you do in order, which invariant breaks) or "could not break it" with
-> every route you tried and what stopped each.
 
 ## Verifier
 

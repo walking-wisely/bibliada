@@ -42,13 +42,8 @@ A floor, not a limit. A finding no question asks for is still a finding.
 
 ## Attackers
 
-- Whoever made a pool file or a text the person imports.
-- Another program on the device, run by the same user.
-- Whoever can tamper with a shipped artifact: verse data, build, release, dependency.
-- A stale or foreign state left by another version or another Mac.
-
-An administrator or root user, a compromised macOS and physical access are out of scope. The app
-has no network entitlement, so a network attacker applies only to the release flow.
+Those in `docs/principles.md`. A route that needs an attacker it puts out of scope is not a
+finding.
 
 ## Platform checklists
 

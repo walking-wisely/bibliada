@@ -1,11 +1,11 @@
 # Runtime flows
 
 One folder per product flow, with one subfolder per OS that realizes it: its steps, states, hops,
-failure modes, threats, data handling and assumptions. Written and re-verified with the
+failure modes, UX findings, threats and assumptions. Written and re-verified with the
 `flow-docs` skill.
 
 Eight flows are traced, with draft invariants. None has been analysed for failure modes,
-security threats, data handling or assumptions yet.
+UX problems, security threats or assumptions yet.
 
 ## The flows
 
