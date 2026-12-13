@@ -47,6 +47,13 @@ makes no connection); the person deliberately damaging their own pools.
 | Report the outcome                    | SwiftUI alert in the tab, or a modal `NSAlert` for Finder opens       |
 | Export a pool                         | Export… menu, `NSSavePanel`, `.bibliadapool` JSON or `.txt`           |
 
+## Decided, not yet built
+
+- A file or clipboard text over 5 MB is refused with a message. A small file with a huge
+  number of rules is tested too, since validation runs on the main thread and the size limit
+  alone may not prevent a freeze.
+- A launch by opening a pool file finishes starting before it imports.
+
 ## Open questions
 
 - Neither entitlements file has `com.apple.security.files.user-selected.read-write` (or
@@ -60,8 +67,6 @@ makes no connection); the person deliberately damaging their own pools.
 - Export… with no pool selected exports the curated pool. Intended?
 - An imported pool is not made active or selected for display; on a Finder open it is not
   even selected in the list. Intended?
-- No size limit on a file or the clipboard, and validation runs on the main thread. Is a
-  freeze on a huge input acceptable?
 - Importing the same file twice adds two pools with the same name. Intended?
 - `App/Bibliada-AppStore.entitlements`, named by the release workflow, does not exist in the
   repo. Which entitlements does the shipped build carry?
