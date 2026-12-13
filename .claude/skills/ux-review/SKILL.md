@@ -27,7 +27,8 @@ piece is checked once, under the first flow that shows it.
 4. Run the scenarios in a disposable macOS VM (`worktree-sup` skill, tart). A claim becomes
    `observed` only after you saw it happen. Never change accessibility or login settings on the
    owner's machine.
-5. List what a person must judge by ear or eye for the owner's listen-through.
+5. Check VoiceOver as [references/voiceover.md](references/voiceover.md) says, and judge screenshots
+   for what only shows on screen.
 
 ## Output
 

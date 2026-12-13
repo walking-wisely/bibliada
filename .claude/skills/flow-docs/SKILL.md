@@ -90,7 +90,7 @@ python -m tools.plan.flowdoc queue
 
 Present the queue ranked, one line each. Only the owner sets `fix`, `accept` (with a Reason) or
 `later`. A finding that breaks tenet 1 or 2 or a WCAG A or AA criterion is `fix`: it cannot be
-accepted or left for later. List what the owner must check by ear or eye with VoiceOver on.
+accepted or left for later.
 
 ## Phase 6: close
 

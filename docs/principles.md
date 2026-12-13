@@ -74,6 +74,10 @@ Not met today: the teal theme's white text is 3.65:1 at one end.
 ## Checking
 
 UX is reviewed flow by flow. A shared piece, such as the verse card, is checked once, under the
-first flow that shows it. Scenarios run in a disposable macOS VM, including what the app exposes
-to VoiceOver. The owner does one listen-through per flow with VoiceOver on, since labels
-existing says nothing about whether they sound sensible.
+first flow that shows it. Scenarios run in a disposable macOS VM, with no step left to the owner.
+
+VoiceOver is checked two ways, since labels existing says nothing about what is heard:
+
+- **What it says:** the text of each phrase, read from VoiceOver by AppleScript.
+- **How it sounds:** its audio, recorded in the VM and transcribed on this Mac, in both
+  languages. No audio leaves the machine.
