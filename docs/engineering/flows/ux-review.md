@@ -5,12 +5,16 @@ this page.
 
 ## Purpose
 
-The owner decides what to fix in one app flow before work moves to the next.
+The owner sees that every item was gone through for one app flow, and what changed, before work
+moves to the next.
 
 ## Owner's requirements
 
 - UX first; security and compliance are a floor.
 - Reviewed by flow.
+- Coverage and traceability come first: every item of every pillar is shown to have been gone
+  through, whatever the result.
+- The owner reviews a diff and an HTML page with screenshots before and after each fix.
 - No step left to the owner's eyes or ears.
 - It is visible when the review fails.
 
@@ -24,6 +28,27 @@ The owner decides what to fix in one app flow before work moves to the next.
 | VoiceOver | running app | phrases, transcript | nobody | scripting off returns nothing, read as nothing wrong; transcriber tidies the words |
 | Verify | serious findings | confirmed or refuted | a second agent | it leans towards the finding it was handed; passes are never checked |
 | Verdicts | queue | fix, accept, later | owner | too long to read, approved unread |
+
+## Coverage
+
+Proposed, not built. A script writes one row per item and surface from fixed lists, so a reviewer
+cannot drop an item:
+
+| Pillar | Items | Checked |
+| ------ | ----- | ------- |
+| Tenets | all 6 | at each step |
+| WCAG 2.2 A and AA | all criteria, not a selection | on each surface |
+| Nielsen heuristics | all 10 | once per flow |
+
+Each row ends as `pass`, a finding or `n/a` with a reason, and names its evidence. A criterion
+that cannot apply anywhere in the app is answered once. An empty row fails the check.
+
+## Report
+
+One HTML page per flow, written by a script: the coverage table with each row linked to its
+evidence, and each finding with its screenshot before and after the fix, from the same scenario.
+
+A filled table shows that every row was answered, not that the answer is right.
 
 ## Proposed restrictions
 
@@ -62,4 +87,5 @@ than one defect or reports more than one on the clean screen.
 
 ## Trials
 
-None.
+None. The first builds the table and the report for the popover alone, to see whether the row
+count is workable and the page is what the owner wants to review.
