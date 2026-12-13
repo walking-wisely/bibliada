@@ -18,4 +18,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return isCommandQ ? nil : event
         }
     }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        PoolImportExport.handleOpen(urls: urls, store: VersePoolStore.shared, settings: SettingsStore.shared)
+    }
 }
