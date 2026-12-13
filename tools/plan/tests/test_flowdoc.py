@@ -32,7 +32,7 @@ HOPS = """# Hops
 """
 
 
-DATA = "# Data\n\n| Data | Stored |\n|---|---|\n| settings | disk |\n"
+UX = "# UX\n\n## Findings\n\n## Suggestions\n"
 
 ASSUMPTIONS = """# Assumptions
 
@@ -82,7 +82,7 @@ class FlowCase(unittest.TestCase):
         self.write("docs/flows/web/macos/01-start.md", PHASE)
         self.write("docs/flows/web/macos/hops.md", HOPS)
         self.write("docs/flows/web/macos/states.md", "# States\n")
-        self.write("docs/flows/web/macos/data.md", DATA)
+        self.write("docs/flows/web/macos/ux.md", UX)
         self.write("docs/flows/web/macos/assumptions.md", ASSUMPTIONS)
         self.write("docs/flows/web/macos/security.md", security_finding())
 
@@ -334,11 +334,6 @@ class NothingSkippedTest(FlowCase):
         self.write("docs/flows/web/macos/assumptions.md", "# Assumptions\n")
         self.assert_problem("assumptions.md", "no assumptions")
 
-    def test_data_without_a_table(self):
-        self.fill()
-        self.write("docs/flows/web/macos/data.md", "# Data\n")
-        self.assert_problem("data.md", "table")
-
     def test_misnamed_phase_file(self):
         self.fill()
         self.write("docs/flows/web/macos/3-teardown.md", "## Forgotten\n")
@@ -377,8 +372,8 @@ class SharedPageTest(FlowCase):
 class CheckPagesTest(FlowCase):
     def test_missing_page(self):
         self.fill()
-        (self.flow / "data.md").unlink()
-        self.assert_problem("data.md")
+        (self.flow / "ux.md").unlink()
+        self.assert_problem("ux.md")
 
     def test_invariants_may_come_from_the_parent(self):
         self.fill()
@@ -438,17 +433,27 @@ class CheckFindingTest(FlowCase):
         self.assert_problem("Overwrites a good snapshot", "twice")
 
 
-class PrivacyFindingTest(FlowCase):
-    def test_reaches_the_queue_and_needs_its_fields(self):
+class UxFindingTest(FlowCase):
+    def finding(self, breaks):
         self.fill()
         self.write(
-            "docs/flows/web/macos/data.md",
-            "# Data\n\n## Findings\n\n### Names reach a log\n\n"
-            "- Step: Write snapshot\n- Handling: not handled\n- Evidence: code-read\n"
-            "- Verdict: undecided\n",
+            "docs/flows/web/macos/ux.md",
+            "# UX\n\n## Findings\n\n### Reopening shows nothing\n\n"
+            f"- Step: Write snapshot\n- Breaks: {breaks}\n- Handling: not handled\n"
+            "- Evidence: code-read\n- Verdict: undecided\n",
         )
-        self.assert_problem("Names reach a log", "Detection")
-        self.assertIn("docs/flows/web/macos/data.md: Names reach a log", flowdoc.queue(self.root))
+        self.set_cell("01-start.ux.toml", "mac-like", '"Reopening shows nothing"')
+
+    def test_reaches_the_queue_and_needs_its_fields(self):
+        self.finding("tenet 6")
+        self.assert_problem("Reopening shows nothing", "Observe")
+        self.assertIn(
+            "docs/flows/web/macos/ux.md: Reopening shows nothing", flowdoc.queue(self.root)
+        )
+
+    def test_must_name_a_tenet_or_criterion(self):
+        self.finding("feels crowded")
+        self.assert_problem("Reopening shows nothing", "tenet N")
 
 
 class CheckAssumptionTest(FlowCase):

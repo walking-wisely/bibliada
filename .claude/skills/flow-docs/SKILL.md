@@ -2,8 +2,8 @@
 name: flow-docs
 description: >
   Document an existing runtime flow of Bibliada step by step: trace its steps, states and
-  hops, fix its invariants with the owner, then find failure modes, security threats, data
-  handling and assumptions with independent subagents, verify them and queue verdicts for the
+  hops, fix its invariants with the owner, then find failure modes, UX and accessibility
+  problems, security threats and assumptions with independent subagents, verify them and queue verdicts for the
   owner. Use when asked to "document the flow", "write the flow docs", "analyse this flow",
   "what can go wrong in this path", "map the failure modes", or to extend or re-verify anything
   under docs/flows/. For code that already exists.
@@ -43,7 +43,7 @@ not read.
 
 ## Phase 2: frame, then stop for the owner
 
-Draft in the product flow's `README.md`:
+Read `docs/principles.md`. Draft in the product flow's `README.md`:
 
 - **Invariants:** three to seven sentences that must always be true, about outcomes the person
   can see or state the machine keeps. Not about functions.
@@ -65,24 +65,18 @@ Spawn these together, none forked from you, none shown another's output:
 | Agent | One per | Writes |
 |---|---|---|
 | Walker | phase file | findings under steps, `grid/NN-*.failure.toml` |
+| UX | flow | `ux.md`, every `grid/*.ux.toml` |
 | Security | flow | `security.md`, every `grid/*.security.toml` |
-| Privacy | flow | `data.md` |
 | Assumptions | flow | `assumptions.md` |
-| Breaker | flow | a report to you, no files |
 
-Walkers for different phases own different files. The breaker does not get the step list, the
-grids or the question lists, because the route it should find may be one they leave out. Do not
-pass any agent your own suspicions.
+Walkers for different phases own different files. Do not pass any agent your own suspicions.
 
-## Phase 4: merge and verify
+## Phase 4: observe and verify
 
-Merge duplicates. Add each breaker route to `security.md` under `## Findings`, naming the invariant
-it breaks, and put its name in the security cell of its step. Then a
-fresh verifier gets the serious findings and a sample of `n/a` cells and tries to refute them.
-Rank by what breaks for the person using the device.
-
-A breaker route that passes through a cell marked `n/a`, or through no step at all, means the
-step list or a question list is incomplete. Fix that too.
+Merge duplicates. Run the UX scenarios and the serious findings in a disposable macOS VM, as the
+`ux-review` skill says, and change `code-read` or `untested` to `observed` only for what you saw.
+Then a fresh verifier gets the serious findings and a sample of `n/a` cells and tries to refute
+them. Rank by what breaks for the person, in tenet order.
 
 ```
 python -m tools.plan.flowdoc check
@@ -95,7 +89,8 @@ python -m tools.plan.flowdoc queue
 ```
 
 Present the queue ranked, one line each. Only the owner sets `fix`, `accept` (with a Reason) or
-`later`. Do not recommend `accept` for a guard that fails open silently without saying that it does.
+`later`. A finding that breaks tenet 1 or 2 or a WCAG A or AA criterion is `fix`: it cannot be
+accepted or left for later. List what the owner must check by ear or eye with VoiceOver on.
 
 ## Phase 6: close
 
