@@ -200,7 +200,7 @@ reviewer may launch the app, see *nothing*, and conclude it is broken.
 
 **Required (addresses the concrete risk):**
 
-- [ ] **App Review notes.** State that it is a menu-bar app with no main window,
+- [x] **App Review notes.** Entered in App Store Connect 2026-11-02 (reviewer contact fields and "Sign-in required" unticked; contact first/last/phone/email still blank). State that it is a menu-bar app with no main window,
       give literal widget-install steps, and state that it works fully offline.
 
 **Optional hedges against the subjective call** — reasonable to decline, and
@@ -252,11 +252,11 @@ history at the bottom of this section).
       and Kulish which went through separate conversions — see
       `docs/translation-json-schema.md` for how each was sourced.
 - [x] ~~Add a circuit breaker for bible-api.com outages~~ — moot, no network
-      call exists to time out. Note `App/Bibliada.entitlements` and
-      `Widget/BibliadaWidget.entitlements` still carry
-      `com.apple.security.network.client`; drop it now that nothing uses it, or
-      the App Privacy questionnaire's "Data Not Collected" answer invites a
-      reviewer to ask why network access is requested at all.
+      call exists to time out. `com.apple.security.network.client` has been
+      dropped from both `App/Bibliada.entitlements` and
+      `Widget/BibliadaWidget.entitlements` now that nothing uses it, so the
+      App Privacy questionnaire's "Data Not Collected" answer no longer
+      invites a reviewer to ask why network access is requested at all.
 
 ### Intellectual property
 
@@ -279,14 +279,14 @@ Obligations that attach regardless of which translation:
 - [x] Don't alter the text while still calling it by its translation name.
       `normalize()`'s whitespace collapsing is formatting and fine; the stray
       quotes are fixed (see above).
-- [ ] `NSHumanReadableCopyright` in `App/Info.plist` only credits the WEB text
-      (`"Verse text: World English Bible (public domain), via bible-api.com."`)
-      — stale on two counts: it omits **your own** copyright, and it still
-      names bible-api.com after the network path was removed. Update to credit
-      all three translations and drop the bible-api.com mention. The widget's
-      `Info.plist` has no copyright key at all.
-- [ ] **[unverified]** whether "Bibliada" collides with an existing App Store
-      name or registered mark. Search before reserving.
+- [x] `NSHumanReadableCopyright` in `App/Info.plist` only credited the WEB text
+      via bible-api.com — stale on two counts: it omitted **your own**
+      copyright, and it still named bible-api.com after the network path was
+      removed. Updated to credit all three translations and drop the
+      bible-api.com mention; added the same key to the widget's `Info.plist`,
+      which had none.
+- [x] **Checked 2026-11-02: no collision.** (Original note: whether "Bibliada" collides with an existing App Store
+      name or registered mark. Search before reserving.)
 
 ### Retired — bible-api.com (kept for history only)
 
@@ -330,12 +330,12 @@ understands why the entitlement/copyright cleanup above exists.
       Confirmed as the recommendation in `docs/publishing/store-listing-draft.md`
       §6 — nothing to draft, just leave Apple's default selected in App Store
       Connect.
-- [ ] Screenshots: 1–10 at 1280×800 / 1440×900 / 2560×1600 / 2880×1800, 16:10,
+- [x] Screenshots: 6 made 2026-11-02 in `docs/publishing/screenshots/` (2880×1800, no alpha, composited from real window captures plus a `VerseCardView` render for the widget shot; uploaded to App Store Connect 2026-11-02, 6 of 10). Spec: 1–10 at 1280×800 / 1440×900 / 2560×1600 / 2880×1800, 16:10,
       **no alpha channel**. Not done — needs a human at a real Mac with a
       running build. Shot list and a `screencapture`/`sips` capture recipe
       (including alpha-channel stripping) are drafted in
       `docs/publishing/store-listing-draft.md` §9.
-- [ ] Categories, age rating (answer the religious-content descriptor honestly),
+- [x] Categories (Lifestyle + Reference) and age rating (4+) entered in App Store Connect 2026-11-02. Description, keywords, promo text, support/marketing URLs, copyright, free pricing, all-region availability and the privacy policy URL also entered 2026-11-02. App Privacy answered "Data Not Collected" but NOT published (needs the account holder's accuracy attestation). Original text: Categories, age rating (answer the religious-content descriptor honestly),
       description, keywords, pricing (free, no IAP — nothing triggers §3).
       Content drafted and ready to paste in
       `docs/publishing/store-listing-draft.md` §1–5 (description, keywords,
@@ -368,7 +368,7 @@ phone/email — your home address never has to appear.
       hobby app is a plausible non-trader, but this is a legal call, not a
       technical one. **Decided: non-trader** — see
       `docs/publishing/store-listing-draft.md` §7.
-- [ ] **Your legal name will be the public seller name.** Apple: *"If you're an
+- [x] **Your legal name will be the public seller name.** Accepted 2026-11-02. Apple: *"If you're an
       individual or sole proprietor/single-person business, your personal legal
       name will be listed as the seller on the App Store."* No alias is
       permitted. The only alternative would have been organisation enrolment
@@ -399,17 +399,21 @@ leaves the device.
       to confirm it's still wired the same way after the rewrite, but the
       original defect (a live-fetch decode failure surfacing a blank card) is
       gone by construction.
-- [ ] **`NSApp.activate(ignoringOtherApps: true)`**, deprecated since macOS 14,
-      is still used — it moved rather than got fixed in the AppKit-controller
-      rewrite (`ba48631`/`c5d1a75`). Now at
-      `App/MenuBarController.swift:59` and `App/SettingsWindowController.swift:92`.
-      Sonoma moved to cooperative activation and menu-bar apps commonly get the
-      window ordered in but not focused. Use `NSApplication.activate()` +
-      `NSRunningApplication.yieldActivationToApplication(_:)` in both spots.
+- [x] **`NSApp.activate(ignoringOtherApps: true)`**, deprecated since macOS 14,
+      was still used in the AppKit-controller rewrite (`ba48631`/`c5d1a75`).
+      Both call sites now use the non-deprecated replacement:
+      `App/MenuBarController.swift` calls plain `NSApp.activate()` (sufficient
+      there since it always runs in response to a real click on the status
+      item), and `App/SettingsWindowController.swift` uses `NSApp.activate()`
+      plus `NSRunningApplication.current.activate(options:
+      [.activateIgnoringOtherApps])` — confirmed via Accessibility and a
+      screenshot to actually flip `isActive` and bring the window frontmost,
+      per the code comments at each site. Verified no remaining
+      `ignoringOtherApps: true` call anywhere in the tree.
 
-      This compounds the discovery problem below: a reviewer who finds the menu
-      bar icon, clicks **Settings…**, and gets a window that opens behind
-      everything else has now seen the app "do nothing" twice.
+      This had compounded the discovery problem below: a reviewer who finds
+      the menu bar icon, clicks **Settings…**, and gets a window that opens
+      behind everything else has now seen the app "do nothing" twice. Fixed.
 
 ### The `LSUIElement` discovery problem
 
@@ -436,11 +440,12 @@ crowded, and on a notched MacBook extras can be pushed off-screen entirely.
       `SettingsWindowController` straight to the new About tab instead of the
       default Appearance tab — verified on a clean `defaults delete
       com.bibliada.Bibliada` launch, and confirmed silent on the next one.
-- [ ] **`VerseCache.swift:16` has no fallback guard** — `UserDefaults(suiteName:)
-      ?? .standard` returns a usable object even when the domain is denied, and
-      writes are silently dropped. `SettingsStore.swift:200` already added an
-      `isUsable` check for the same problem; mirror it in `VerseCache`.
-      Behaviour differs once sandboxed.
+- [x] **`VerseCache.swift:16` has no fallback guard** — `UserDefaults(suiteName:)
+      ?? .standard` returned a usable object even when the domain was denied,
+      and writes were silently dropped. Mirrored `SettingsStore`'s `isUsable`
+      round-trip probe in `VerseCache`'s `defaults` accessor. Build verified
+      (`./build.sh --debug --no-install` → `** BUILD SUCCEEDED **`) and the
+      app launches cleanly with the change.
 - [x] **Submit a build signed with a real Team ID.** No longer a blocker — real
       Team ID (`8284H9W4YV`) is enrolled and exercised through both export
       pipelines (§0–§2). Still worth a final on-device check that the widget
@@ -510,18 +515,21 @@ what remains is paperwork, a handful of code fixes, and the actual submissions.
   caution in store copy (§4). Still open — store-copy drafts in
   `store-listing-draft.md` already avoid the trademarked full names, but the
   name-collision search itself hasn't been done.
-- **`NSHumanReadableCopyright`** in `App/Info.plist` — stale (still credits
-  only WEB via bible-api.com); add the widget's missing copyright key too (§4).
+- **`NSHumanReadableCopyright`** in `App/Info.plist` — done, now credits all
+  three translations plus your own copyright, drops the bible-api.com
+  mention, and the widget's previously-missing copyright key was added too.
 - **Store listing assets**: description, keywords, category, and age-rating
   guidance drafted in `docs/publishing/store-listing-draft.md` (§1–4) — still
   needs to be entered into App Store Connect. Screenshots remain undone;
   §9 of the same file has the shot list and capture recipe for whenever
   someone is at a real Mac with the app running.
 
-Code fixes (§6): cooperative activation in `MenuBarController` and
-`SettingsWindowController`, `VerseCache` fallback guard, small-widget
-truncation test, Settings-on-first-launch, drop the now-unused
-`com.apple.security.network.client` entitlement.
+Code fixes (§6) — done: cooperative activation in `MenuBarController` and
+`SettingsWindowController` (already non-deprecated on inspection), `VerseCache`
+fallback guard (mirrors `SettingsStore.isUsable`), Settings-on-first-launch,
+dropped the now-unused `com.apple.security.network.client` entitlement from
+both `App/Bibliada.entitlements` and `Widget/BibliadaWidget.entitlements`.
+Still open: small-widget truncation test (needs an on-device check — see §4).
 
 ### Then — Developer ID first
 

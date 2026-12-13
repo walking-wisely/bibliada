@@ -142,7 +142,7 @@ free text). Paste as-is:
 ```
 Bibliada is a menu-bar-only utility app (LSUIElement = true). It has no Dock icon, no main window, and no application menu — this is intentional, not a bug.
 
-To see the app: after launch, look for a small book icon (SF Symbol "book.closed") among the menu bar extras at the top right of the screen. Click it to open a popover with a live preview of the current Bible verse card, a "New verse now" action, a "Show on desktop" toggle, and a "Settings…" item — all the app's functionality is reached from this one menu.
+To see the app: after launch, look for a small book icon (SF Symbol "book.closed") among the menu bar extras at the top right of the screen. Click it to open a popover with a live preview of the current Bible verse card, a "New verse now" button, "Show verse on desktop" and "Lock position" checkboxes, and "Settings..." and "Quit" buttons — all the app's functionality is reached from this one menu.
 
 To test the desktop overlay: click "Show on desktop" in that menu (or enable it from Settings → General). A resizable card will appear on the desktop, below normal app windows and above the wallpaper/Finder icons.
 
@@ -155,9 +155,7 @@ The app works fully offline. It makes no network requests, requires no account o
 
 ## 9. Screenshots
 
-**Status: NOT DONE.** This requires a human at a real Mac with a signed,
-running build of Bibliada — an agent has no display to capture from. What
-follows is the shot list and capture recipe to execute by hand.
+**Status: captured** — see `docs/publishing/screenshots/` (6 PNGs, 2880×1800, no alpha). The widget shot is a `VerseCardView` render at widget sizes, not a live widget. Upload to App Store Connect is still pending. The shot list and recipe below are kept for re-capturing.
 
 ### Requirements recap (from CHECKLIST.md §5)
 

@@ -96,6 +96,7 @@ so typing `0` into Minutes while Hours is `0` snaps to 1 minute.
 
 | Control | Bound to |
 |---|---|
+| Launch Bibliada at login | `SMAppService.mainApp` (not stored in settings) |
 | Show verse on desktop | `overlayEnabled` |
 | Click-through | `clickThrough` |
 | Show verse reference | `showReference` |
@@ -103,6 +104,11 @@ so typing `0` into Minutes while Hours is `0` snaps to 1 minute.
 Turning on click-through reveals an inline warning that the overlay can no longer be dragged
 or resized. A second warning appears when `SettingsStore.isShared` is `false` (App Group
 unavailable) — though see the known issue about that flag in `widget.md`.
+
+The launch-at-login toggle reads and writes the system's login-item registration rather than
+an `AppSettings` field, so it stays correct if the user changes it in System Settings. It is
+re-read each time the tab appears. If macOS reports `requiresApproval`, the tab shows a hint
+pointing to System Settings → General → Login Items.
 
 ## Input UX rules
 
