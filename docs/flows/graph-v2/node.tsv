@@ -5,6 +5,28 @@ actor:other_process	actor	Widget extension	Reads the shared settings and verse o
 actor:person	actor	Person	The owner of the Mac and the app (user lens)	0	
 actor:stale_state	actor	Foreign or stale state	Preferences left by an older or newer build, an unsigned build, or another Mac via migration	0	
 actor:time	actor	Time	Clock changes, sleep and wake, a refresh interval passing (time lens)	0	
+party:app_group	party	macOS App Group access	Grants or refuses the shared App Group store when the app probes it at start	0	
+party:dock	party	macOS Dock	Shows the app's icon while one of its own windows is open	0	
+party:launchd	party	launchd and LaunchServices	Starts the app process when the person opens it or a .bibliadapool file, or at login from the login item; delivers the reopen event	0	
+party:login_item_service	party	macOS login item service	Registers or removes the app as a login item and reports its status (SMAppService.mainApp)	0	
+party:menu_bar	party	macOS menu bar	Holds the status item the person finds the app by and quits it from	0	
+party:network	party	Anything off the device	Every destination outside this Mac; starting must never reach it (no network entitlement)	0	draft-default: added as the subject of inv:start.offline; no step is meant to touch it
+party:screen_layout	party	Window server screen layout	The screens attached now, on which the desktop card must be kept	0	
+party:system_settings_login_items	party	System Settings, Login Items	Where the person approves or removes the login item; the planned button opens it	0	draft-default: not planned: the person can change Login Items there today; only the app opening it is planned (step:login.open_login_items)
+party:widgetkit	party	macOS widget service	Takes the app's request to reload the widget's timeline	0	
+resource:curated_verses	resource	Curated verse list	The verses a first verse is picked from at random when no verse is cached	0	shipped in the app bundle and read-only: chosen by the author, there must be a verse to show with no network and no stored data
+resource:translations	resource	Bible translations	The text of each translation the app offers, so a verse can be shown in the chosen one	0	draft-default: shipped in the app bundle and read-only, since the app has no network to fetch text (gap:2a.21)
+state:first_launch_flag	state	First-launch flag	Whether the app has run before; kept in the app's own preferences, apart from settings	0	
+state:login_item	state	Login item as macOS keeps it	Whether macOS will start Bibliada at the next login: enabled, needs approval or not registered	0	
+state:pools_app	state	Verse pools in the app's own copy	The person's verse pools and which one is active, in the app's own preferences when the App Group is not granted	0	
+state:pools_group	state	Verse pools in the App Group	The person's verse pools and which one is active, in the shared store	0	
+state:settings_app	state	Settings in the app's own copy	The same settings kept in the app's own preferences when the App Group is not granted; the widget cannot see them	0	draft-default: a second node because the widget reads only the group copy (end ok_on_app_copy); whether the two copies sync is gap:2a.16
+state:settings_group	state	Settings in the App Group	The person's settings (translation, refresh interval, card on and its place, and the rest) in the shared store the widget also sees	0	
+state:shuffle_bag_app	state	Shuffle bag in the app's own copy	The same shuffle bag in the app's own preferences when the App Group is not granted	0	
+state:shuffle_bag_group	state	Shuffle bag in the App Group	Which verses of the active pool were already drawn, so a draw does not repeat one until all were shown; shared store	0	
+state:unreadable_backup	state	Unreadable data set aside	Stored data the app could not read, kept untouched, and the fact that Settings must say so	1	draft-default: decided item 'left untouched in a backup ... and Settings says so'; backup and notice taken as one node (gap:2a.17)
+state:verse_cache_app	state	Verse cache in the app's own copy	The last verse drawn and when, in the app's own preferences when the App Group is not granted	0	draft-default: draw time folded in, as for the group copy (gap:2a.18)
+state:verse_cache_group	state	Verse cache in the App Group	The last verse drawn, in the shared store the widget shows from; the time it was drawn is taken to be part of it	0	draft-default: the draw time the decided keep-the-cached-verse rule needs is folded into this node (gap:2a.18)
 step:login.choose	step	Launch at login chosen	The person turns launch at login on or off with the Settings toggle, or turns it on with the first-launch window's button	0	draft-default: the first-launch button is planned (as:welcome_login_button); the toggle exists
 step:login.open_login_items	step	Login Items opened	On the person's click, open System Settings at Login Items	1	draft-default: decided item 'an Open Login Items... button sits beside the toggle', modelled as a planned step
 step:login.read_status	step	Login item status read	Ask macOS what it will do at the next login: enabled, needs approval, not registered	0	

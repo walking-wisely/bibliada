@@ -77,6 +77,63 @@ which none of these flows covers (gap 15).
 Three steps have only `none` rows, so the owner is asked which invariant covers them:
 `step:reopen.request`, `step:quit.terminate`, `step:window.close`.
 
+## Pass 2a
+
+The state, party and resource inventory, written from `../app-start/README.md`, the pass 1 rows,
+`../../compatibility.md` (which the intent links for the upgrade promise) and questions (a) and (b) of
+`../graph/pass2-questions.md`. No code was read. No `intends` rows: those are pass 2b.
+
+New files: `state_home.tsv` (11), `state_value.tsv` (45), `invariant_ref.tsv` (21), `outside_use.tsv`
+(10). Appended: 22 nodes, 1 assumption (`as:widget_sees_group_only`, draft-default), 7 gaps.
+
+| Kind | Nodes |
+|---|---|
+| state (11, 1 planned) | `settings_group`, `settings_app`, `pools_group`, `pools_app`, `verse_cache_group`, `verse_cache_app`, `shuffle_bag_group`, `shuffle_bag_app`, `first_launch_flag`, `login_item`, `unreadable_backup` (planned) |
+| party (9) | `launchd`, `login_item_service`, `system_settings_login_items`, `app_group`, `widgetkit`, `menu_bar`, `dock`, `screen_layout`, `network` |
+| resource (2) | `curated_verses`, `translations` |
+
+Settings, pools, verse cache and shuffle bag are each two nodes, one in the App Group and one in the
+app's own copy, because the widget reads only the group copy (end `ok_on_app_copy`) and the two copies
+can differ (gap 16). The first-launch flag is one node: it is always in the app's own preferences. The
+widget stays `actor:other_process` as the reader in `outside_use`; `party:widgetkit` is the macOS
+service the reload request goes to, so there is no second widget node.
+
+Draft-default guesses (marked in `node.reason`, `state_value.descr` or `outside_use.reason`):
+
+| Guess | Where |
+|---|---|
+| Each item has a group node and an app-copy node | the 8 `_group` and `_app` states |
+| The draw time of the cached verse is part of the verse cache, not its own state | `verse_cache_*` (gap 18) |
+| The card's place is part of settings | `settings_*` (gap 22) |
+| The backup and the "Settings says so" notice are one planned node, stored where is not decided | `state:unreadable_backup` (gap 17) |
+| The person, or a newer build, reads the backup | `outside_use` |
+| Translation text is shipped in the bundle | `resource:translations` (gap 21) |
+| `party:network` exists as the subject of the offline invariant; no step should touch it | `inv:start.offline` |
+| System Settings Login Items is not planned; only the app opening it is | `party:system_settings_login_items` |
+| A shuffle bag can be readable yet belong to another pool | `state_value` `other` |
+| Owners: the person for settings and pools (their flows are outside these five), `fresh_verse` for cache and bag, `write_flag` for the flag, macOS for the login item | `state_home.tsv` |
+
+Not added: a node for the launch-time menu language (gap 19); `provides` rows for widget writes
+(gap 20); the shuffle bag as a `keeps_settings` subject (gap 08 asks); `registry_fact` rows, as no
+`intends` text exists yet to map.
+
+New gaps, all kind `other` (the gate's `close-gaps` set them to `needs_owner`):
+
+| Id | Subject | Question |
+|---|---|---|
+| 16 | `state:settings_app` | Which copy wins when the group is granted or refused again, and is either copied into the other? |
+| 17 | `state:unreadable_backup` | Where and how many backups, does the notice read the backup or a marker, when is it cleared? |
+| 18 | `state:verse_cache_group` | Is the cached verse's draw time stored with it, apart, or only in memory? |
+| 19 | `step:start.menus` | Is the launch-time language a setting, macOS's per-app language, or the system language? |
+| 20 | `actor:other_process` | Which states does the widget write? |
+| 21 | `resource:curated_verses` | Is the curated list also a pool; is every offered translation shipped? |
+| 22 | `state:settings_group` | Is the card's place kept in settings or elsewhere? |
+
+Gate after pass 2a: `unreferenced_invariant` 6 to 0, `unhomed_state` 0, `wrong_kind` 0. `uncovered_ref`
+went from 0 to 168 because no step has effect edges until pass 2b writes `intends`; the offline
+invariant's `party:network` rows are expected to stay and need an owner waiver or a role change, as
+`model.md` describes for a prohibition.
+
 ## Checks run
 
 Loaded into SQLite with `PRAGMA foreign_keys=ON` and the spec's `facts.sql`, `.import --skip 1` in

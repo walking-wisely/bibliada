@@ -18,3 +18,4 @@ as:sandboxed	fact	system		The app is sandboxed and reaches shared storage only t
 as:start_visible	target	flow	flow:app_start	A verse is visible within 2 seconds of launch, with no question asked	max 2 s			0	owner
 as:unreadable_backed_up	target	flow	flow:app_start	Stored data the app cannot read is left untouched in a backup, the app runs on defaults, and Settings says so	unbounded			1	draft-default
 as:welcome_login_button	target	flow	flow:app_start	The first-launch window has an 'Open Bibliada at login' button that turns it on directly; it is off until clicked and the person is not prompted again	unbounded			1	draft-default
+as:widget_sees_group_only	fact	system		The widget reads only the App Group store; it cannot see the app's own copy			reads,writes	0	draft-default

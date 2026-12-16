@@ -1,0 +1,22 @@
+invariant	node	reason
+inv:app.findable	party:dock	a Dock icon may appear only while one of the app's own windows is open
+inv:app.findable	party:menu_bar	the person must always find the app and quit it from its status item there
+inv:login.opt_in	party:login_item_service	the app registers, removes and reads the login item only through it
+inv:login.opt_in	party:system_settings_login_items	approval and removal by the person happen there and change what the toggle must show
+inv:login.opt_in	state:login_item	what macOS will do at the next login; must stay off until the person turns it on, and the toggle must match it
+inv:start.keeps_settings	state:pools_app	pools the person made, app copy; starting must not change them
+inv:start.keeps_settings	state:pools_group	pools the person made; starting must not change them
+inv:start.keeps_settings	state:settings_app	the app's own copy of what the person set; starting must not change it
+inv:start.keeps_settings	state:settings_group	what the person set, including the card's place; starting must not change it
+inv:start.keeps_settings	state:unreadable_backup	stored data the app cannot read must be kept there, not overwritten
+inv:start.offline	party:network	starting must never send anything to it
+inv:start.verse_shown	party:app_group	probing the group is where macOS might ask the person a question at start (gap:2a.07)
+inv:start.verse_shown	party:menu_bar	the popover with the verse hangs from the status item
+inv:start.verse_shown	party:screen_layout	the card must be on a screen that is attached now
+inv:start.verse_shown	resource:curated_verses	the first verse when no verse is cached
+inv:start.verse_shown	resource:translations	the verse must be in the chosen translation, with no network
+inv:start.verse_shown	state:settings_app	the same, when the app runs on its own copy
+inv:start.verse_shown	state:settings_group	holds the chosen translation and whether the card is on
+inv:start.verse_shown	state:verse_cache_app	the same, when the app runs on its own copy
+inv:start.verse_shown	state:verse_cache_group	the verse shown at launch comes from the cache when one is kept
+inv:start.welcome_once	state:first_launch_flag	decides first run against later runs
