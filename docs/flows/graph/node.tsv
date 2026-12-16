@@ -1,0 +1,25 @@
+id	kind	name	purpose
+step:start.process	step	Process starts	The app process comes up, by hand or at login
+step:start.settings	step	Settings are opened	Open the person's stored settings, shared with the widget, or the app's own copy as fallback
+step:start.menus	step	Menus and quit key	Build the main menu in the launch-time language and set the quit key
+step:start.first_verse	step	First verse shown	Show the cached verse, else a random curated one
+step:start.fresh_verse	step	Fresh verse drawn	Draw a verse from the active pool and ask the widget to reload
+step:start.schedule	step	Refresh schedule starts	Start the refresh interval and the wake catch-up
+step:start.card	step	Desktop card shown	If enabled, show the card at its stored place, kept on a screen
+step:start.menubar	step	Menu bar item shown	Show the status item; the popover opens on either click
+step:start.welcome	step	First launch welcomed	On the first run only, open Settings on About
+step:login.toggle	step	Launch at login chosen	The person turns launch at login on or off
+step:login.register	step	Login item registered	Ask macOS to register or remove the login item
+state:settings	state	Settings	The person's settings, pools and card place
+state:verse_cache	state	Verse cache	The last verse shown
+state:shuffle_bag	state	Shuffle bag	Which verses of the active pool were already drawn
+state:first_launch_flag	state	First-launch flag	Whether the app ever ran before
+state:login_item	state	Login item	Whether macOS will start the app at login
+party:launchd	party	launchd	Starts the app by hand-open or at login
+party:widget	party	Widget	Reads the shared verse and settings
+party:login_service	party	macOS login-item service	Registers the app to start at login
+actor:person	actor	Person	The owner of the Mac and the app
+actor:os	actor	macOS	Starts, suspends, wakes and signs the app
+actor:other_process	actor	Another process of the same user	Can rewrite the app's preferences between launches
+actor:time	actor	Time	Clock changes, sleep and wake, long idle
+actor:stale_state	actor	Foreign or stale state	Preferences left by another build or another Mac

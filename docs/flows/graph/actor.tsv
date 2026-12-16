@@ -1,0 +1,6 @@
+id	starts	reentrant	lens	can	cannot	goals
+actor:person	explicit action	0	1	open, quit, change settings, turn login on or off		
+actor:os	system event	0	1	start at login, suspend, wake, deny storage		
+actor:other_process	independent process	0	1	rewrite the app's and group's preferences between launches	run code inside the app	tamper
+actor:time	clock	0	1	sleep, wake, jump the clock		
+actor:stale_state	none	0	1	present the app with preferences from another build or Mac		

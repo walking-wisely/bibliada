@@ -1,0 +1,9 @@
+flow	id	node	cond	descr
+flow:app_start	first_launch_ok	step:start.welcome		Running, verse shown, welcome window open
+flow:app_start	later_launch_ok	step:start.menubar	not the first launch	Running, verse shown, no window opened
+flow:app_start	ok_on_defaults	step:start.settings	stored settings cannot be read	Running on defaults; the stored data is kept and Settings says so (decided, not built)
+flow:app_start	ok_on_app_copy	step:start.settings	shared storage not granted	Running on the app's own copy; the widget will not see the settings
+flow:login_opt_in	enabled	step:login.register	macOS accepts	Will start at next login
+flow:login_opt_in	disabled	step:login.register	person turned it off	Will not start at next login
+flow:login_opt_in	needs_approval	step:login.register	macOS asks the person to approve	Toggle shows off and points to Login Items (decided, not built)
+flow:login_opt_in	failed	step:login.register	registration fails	Toggle shows off and says it failed

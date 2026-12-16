@@ -1,0 +1,7 @@
+id	level	subject	statement	class	bound
+inv:start.verse_shown	flow	flow:app_start	After any launch a verse in the person's chosen translation is in the popover and, when the card is on, on the desktop, with no network and no question asked	safety	
+inv:start.keeps_settings	flow	flow:app_start	Starting never changes what the person set, and stored data the app cannot read is kept, not overwritten	safety	
+inv:start.welcome_once	flow	flow:app_start	The first run ever shows a window that says what Bibliada is; later launches open no window of their own accord	safety	
+inv:login.opt_in	flow	flow:login_opt_in	The app starts at login only after the person turned that on, and the toggle shows what macOS will do at the next login	safety	
+inv:start.findable	flow	flow:app_start	While the app runs, the person can find it in the menu bar and quit it from there; a Dock icon appears only while one of its own windows is open	safety	
+inv:start.offline	flow	flow:app_start	Starting sends nothing off the device	safety	

@@ -1,0 +1,6 @@
+id	kind	scope	subject	statement	bound	holds_up_to	applies_to	planned	origin
+as:no_network	fact	system		The app has no network entitlement and starts no request			network	0	draft
+as:sandboxed	fact	system		The app is sandboxed and reaches shared storage only through the App Group			reads,writes	0	draft
+as:group_may_be_denied	fact	system		Shared storage may be unavailable: unsigned build, missing entitlement or a denied group			reads,writes	0	draft
+as:start_visible	target	flow	flow:app_start	A verse is visible soon after launch, with no question asked	unbounded			0	draft
+as:login_consent	fact	system		Store review requires consent before the app starts at login			registers	0	draft

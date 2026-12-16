@@ -1,0 +1,3 @@
+id	name	trigger
+flow:app_start	The app starts	The person opens Bibliada, or macOS opens it at login
+flow:login_opt_in	Launch at login is chosen	The person turns launch at login on or off

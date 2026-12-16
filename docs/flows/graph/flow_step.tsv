@@ -1,0 +1,12 @@
+flow	pos	node
+flow:app_start	1	step:start.process
+flow:app_start	2	step:start.settings
+flow:app_start	3	step:start.menus
+flow:app_start	4	step:start.first_verse
+flow:app_start	5	step:start.fresh_verse
+flow:app_start	6	step:start.schedule
+flow:app_start	7	step:start.card
+flow:app_start	8	step:start.menubar
+flow:app_start	9	step:start.welcome
+flow:login_opt_in	1	step:login.toggle
+flow:login_opt_in	2	step:login.register
