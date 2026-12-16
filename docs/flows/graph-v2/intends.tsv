@@ -1,0 +1,81 @@
+node	kind	target	source
+step:login.choose	input	login choice	
+step:login.choose	output	login choice	
+step:login.open_login_items	calls	party:system_settings_login_items	
+step:login.open_login_items	takes_input	actor:person	
+step:login.read_status	calls	party:login_item_service	
+step:login.read_status	output	login status	
+step:login.read_status	reads	state:login_item	
+step:login.register	calls	party:login_item_service	
+step:login.register	input	login choice	
+step:login.register	output	register error	
+step:login.show_result	input	login status	
+step:login.show_result	input	register error	
+step:login.show_result	shows	login toggle	
+step:login.show_result	shows	Open Login Items button	
+step:quit.choose	takes_input	party:menu_bar	
+step:quit.terminate	shows	party:menu_bar	
+step:reopen.open_settings	shows	Settings window	
+step:reopen.open_settings	shows	party:dock	
+step:reopen.request	observes	reopen event	party:launchd
+step:start.card	input	settings	
+step:start.card	input	verse	
+step:start.card	reads	party:screen_layout	
+step:start.card	shows	desktop card	
+step:start.first_launch_check	reads	state:first_launch_flag	
+step:start.first_verse	input	chosen store	
+step:start.first_verse	input	settings	
+step:start.first_verse	output	cached verse	
+step:start.first_verse	output	verse	
+step:start.first_verse	reads	resource:curated_verses	
+step:start.first_verse	reads	resource:translations	
+step:start.first_verse	reads	state:verse_cache_app	
+step:start.first_verse	reads	state:verse_cache_group	
+step:start.fresh_verse	input	chosen store	
+step:start.fresh_verse	input	settings	
+step:start.fresh_verse	output	cached verse	
+step:start.fresh_verse	output	verse	
+step:start.fresh_verse	reads	resource:translations	
+step:start.fresh_verse	reads	state:pools_app	
+step:start.fresh_verse	reads	state:pools_group	
+step:start.fresh_verse	reads	state:shuffle_bag_app	
+step:start.fresh_verse	reads	state:shuffle_bag_group	
+step:start.fresh_verse	writes	state:shuffle_bag_app	
+step:start.fresh_verse	writes	state:shuffle_bag_group	
+step:start.fresh_verse	writes	state:verse_cache_app	
+step:start.fresh_verse	writes	state:verse_cache_group	
+step:start.menubar	input	verse	
+step:start.menubar	shows	party:menu_bar	
+step:start.menubar	takes_input	actor:person	
+step:start.menus	registers	party:menu_bar	
+step:start.pool_handoff	input	opened pool file	
+step:start.pool_handoff	output	pool file for import	
+step:start.process	input	opened pool file	
+step:start.process	output	opened pool file	
+step:start.process	shows	party:dock	
+step:start.refresh_due	input	cached verse	
+step:start.refresh_due	input	settings	
+step:start.refresh_due	time	actor:time	
+step:start.schedule	input	cached verse	
+step:start.schedule	input	settings	
+step:start.schedule	observes	wake	actor:time
+step:start.schedule	time	actor:time	
+step:start.settings	calls	party:app_group	
+step:start.settings	output	chosen store	
+step:start.settings	output	settings	
+step:start.settings	output	unreadable stored settings	
+step:start.settings	reads	state:settings_app	
+step:start.settings	reads	state:settings_group	
+step:start.settings_backup	input	unreadable stored settings	
+step:start.settings_backup	output	settings	
+step:start.settings_backup	writes	state:unreadable_backup	
+step:start.welcome	shows	Settings window on About	
+step:start.welcome	shows	party:dock	
+step:start.welcome	time	actor:time	
+step:start.widget_reload	calls	party:widgetkit	
+step:start.write_flag	writes	state:first_launch_flag	
+step:window.close	input	front own window	
+step:window.close	shows	front own window closed	
+step:window.close_request	output	front own window	
+step:window.close_request	takes_input	actor:person	
+step:window.dock_hidden	shows	party:dock	

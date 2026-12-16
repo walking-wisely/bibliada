@@ -140,3 +140,109 @@ Loaded into SQLite with `PRAGMA foreign_keys=ON` and the spec's `facts.sql`, `.i
 tab mode: no CHECK or FK errors, `unplaced` and `unmade` empty, every step in one flow, every end on a
 step of its flow and reachable from the first step, every step either continues in its walk or carries
 an end, no `none` row without a reason.
+
+## Pass 2b
+
+Node contracts in `intends.tsv` (80 rows), written from the step names and purposes, the control
+edges, the invariants and the pass 2a inventory. No code was read. Every effect row names a node from
+`node.tsv`; `shows` rows that name something with no node (a window, the toggle) keep a plain label
+and give no edge. Ten gap rows were appended (`gap:2b.01` to `gap:2b.10`).
+
+### Rows per step
+
+| Step | Rows | Effects |
+|---|---|---|
+| `start.process` | 3 | trigger input `opened pool file`, passes it on; shows no Dock icon |
+| `start.settings` | 6 | probes `party:app_group`; reads both settings stores; outputs `settings`, `chosen store`, `unreadable stored settings` |
+| `start.settings_backup` (planned) | 3 | takes the unreadable settings; writes `state:unreadable_backup`; outputs default `settings` |
+| `start.menus` | 1 | registers the main menu with `party:menu_bar` |
+| `start.first_verse` | 8 | reads both verse caches, `curated_verses`, `translations`; outputs `verse`, `cached verse` |
+| `start.refresh_due` (planned) | 3 | inputs `cached verse`, `settings`; reads the clock |
+| `start.fresh_verse` | 13 | reads both pools, reads and writes both shuffle bags, writes both verse caches, reads `translations`; outputs `verse`, `cached verse` |
+| `start.widget_reload` | 1 | calls `party:widgetkit` |
+| `start.schedule` | 4 | inputs `cached verse`, `settings`; timer and wake |
+| `start.card` | 4 | inputs `settings`, `verse`; reads `party:screen_layout`; shows the card |
+| `start.menubar` | 3 | input `verse`; shows the status item; takes the person's click |
+| `start.pool_handoff` (planned) | 2 | input `opened pool file`; outputs it to the pool import flow |
+| `start.first_launch_check` | 1 | reads the flag |
+| `start.welcome` | 3 | 0.3 s delay; shows Settings on About and the Dock icon |
+| `start.write_flag` | 1 | writes the flag |
+| `login.choose` | 2 | trigger input `login choice`, passes it on |
+| `login.register` | 3 | input `login choice`; calls the login item service; outputs `register error` |
+| `login.read_status` | 3 | calls the service; reads `state:login_item`; outputs `login status` |
+| `login.show_result` | 4 | inputs `login status`, `register error`; shows the toggle and the button |
+| `login.open_login_items` (planned) | 2 | takes the click; calls `party:system_settings_login_items` |
+| `quit.choose` | 1 | takes Quit from `party:menu_bar` |
+| `quit.terminate` | 1 | the status item goes away |
+| `reopen.request` | 1 | observes the reopen event from `party:launchd` |
+| `reopen.open_settings` (planned) | 2 | shows Settings and the Dock icon |
+| `window.close_request` | 2 | takes the close; outputs `front own window` |
+| `window.close` | 2 | input `front own window`; the window closes |
+| `window.last_check` | 0 | a decision on the app's open windows, which is not a node |
+| `window.dock_hidden` | 1 | the Dock icon goes away |
+
+Settings and the verse travel as inputs: one step reads each store and later steps take what it
+outputs, so each fact has one source. When a step reads "the group copy or the app copy", both nodes
+are listed; which one is used is the `chosen store` input, which the rows cannot express as a branch.
+
+### Trigger inputs that need an owner waiver
+
+| Check | Subject | Why |
+|---|---|---|
+| `unproduced_input` | `flow:app_start\|step:start.process\|opened pool file` | the file arrives with the launch from LaunchServices; no step produces it |
+| `unproduced_input` | `flow:login_opt_in\|step:login.choose\|login choice` | the person's on or off comes with the trigger |
+
+### Gate
+
+| Check | Before 2b | After 2b |
+|---|---|---|
+| `uncovered_ref` | 168 | 138 |
+| `unproduced_input` | 0 | 2 |
+| `free_target`, `unread_state`, `unwritten_state`, `unplaced`, `unreferenced_invariant`, `unhomed_state` | 0 | 0 |
+| `gap` (open or `needs_owner`) | 22 | 32 |
+| total open | 190 | 172 |
+
+The 138 `uncovered_ref` rows stay open: no row could close them without stating an effect the step's
+purpose does not have. By invariant, with the gap that asks the owner:
+
+| Invariant | Rows | Reason | Gap |
+|---|---|---|---|
+| `inv:start.verse_shown` | 78 | steps that take settings and the verse as inputs, and steps that preserve it by not delaying or asking | `2b.04`, `2b.05` |
+| `inv:start.keeps_settings` | 25 | kept by not writing; a prohibition | `2b.02` |
+| `inv:app.findable` | 13 | must not hide the status item or add a Dock icon; a prohibition | `2b.06` |
+| `inv:login.opt_in` | 11 | choice and status pass as inputs; register changes the item through the service | `2b.07`, `2b.08` |
+| `inv:start.offline` | 9 | no step may touch `party:network` | `2b.01` |
+| `inv:start.welcome_once` | 2 | welcome runs on the check's branch; settings_backup opens no window | `2b.09` |
+
+### New gaps
+
+| Id | Subject | Question |
+|---|---|---|
+| 2b.01 | `inv:start.offline` | Waive the nine network rows or change the roles |
+| 2b.02 | `inv:start.keeps_settings` | Waive the 25 not-writing rows, or which step should read a store again |
+| 2b.03 | `step:start.settings_backup` | Only settings has a branch to the backup; who sets aside an unreadable pool, cache or bag? |
+| 2b.04 | `inv:start.verse_shown` | Should `uncovered_ref` accept an input an earlier read produced, or waive? |
+| 2b.05 | `inv:start.verse_shown` | Waive the steps that preserve by not delaying or asking, or narrow the refs |
+| 2b.06 | `inv:app.findable` | Waive the steps that must not hide the item or add a Dock icon |
+| 2b.07 | `inv:login.opt_in` | Waive or narrow the login refs |
+| 2b.08 | `step:login.register` | Should asking a party to change a state be a `writes` on it? |
+| 2b.09 | `inv:start.welcome_once` | Waive, or make welcome's role `preserves` |
+| 2b.10 | `step:start.schedule` | Add a party for sleep and wake notifications, or keep `actor:time` |
+
+### Guesses and rows that may be padding
+
+| Row | Doubt |
+|---|---|
+| `start.process shows party:dock` | The purpose says "without a Dock icon"; with an `LSUIElement` key the step may make no call at all |
+| `start.menus registers party:menu_bar` | The main menu is taken to live in the macOS menu bar party, next to the status item |
+| `start.first_verse` and `start.fresh_verse` `reads resource:translations` | Assumes verse text comes from the shipped translations (gap:2a.21) |
+| `start.menubar takes_input actor:person` | The click comes later; kept because "either click opens the popover" is the step's purpose |
+| `start.welcome time actor:time` | The 0.3 s delay is in the purpose; little for pass 3 to ask |
+| `quit.choose takes_input party:menu_bar` | Also covers the `inv:app.findable` ref; kept because the step is defined as taking Quit there |
+| `quit.terminate shows party:menu_bar` | No check needs it; the purpose says the status item goes away |
+| `login.read_status` both `calls` the service and `reads state:login_item`, while `login.register` only calls it | The read is the step's own data; the write belongs to the service (gap 2b.08) |
+| `start.schedule observes wake` from `actor:time` | No party node for the notification (gap 2b.10) |
+| `start.first_verse` has no `shows party:menu_bar` | It fills the popover before the status item exists; `start.menubar` shows it |
+| `start.menus` has no input for the launch-time language | Not known where it comes from (gap:2a.19) |
+
+The page was rendered with `flowgraph page` to a scratch file; it is not committed.
