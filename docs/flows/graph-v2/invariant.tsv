@@ -1,0 +1,7 @@
+id	level	subject	statement	class	bound
+inv:app.findable	system		While the app runs, the person can always find it in the menu bar and quit it from there; a Dock icon appears only while one of its own windows is open	safety	
+inv:login.opt_in	flow	flow:login_opt_in	Bibliada starts at login only after the person has turned that on, from the first-launch window or from Settings, and the toggle shows what macOS will do at the next login	safety	
+inv:start.keeps_settings	flow	flow:app_start	Starting never changes what the person set: settings, pools and the card's place stay as they were left, and stored data the app cannot read is kept, not overwritten	safety	
+inv:start.offline	flow	flow:app_start	Starting sends nothing off the device	safety	
+inv:start.verse_shown	flow	flow:app_start	After any launch, by hand or at login, a verse in the person's chosen translation is in the menu bar popover and, when the card is on, on the desktop, with no network and no question asked	safety	
+inv:start.welcome_once	flow	flow:app_start	The first time the app ever runs, the person sees a window that says what Bibliada is; later launches open no window of their own accord	safety	

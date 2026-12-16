@@ -1,0 +1,16 @@
+id	pass	kind	subject	text	status
+gap:2a.01	2a	other	flow:app_start	The approved ends ok_on_defaults and ok_on_app_copy sit on steps the walk passes through, and either can combine with first_launch_ok or later_launch_ok. Keep them as they are, or replace them with combined ends on the last steps?	needs_owner
+gap:2a.02	2a	other	step:start.write_flag	If storing the first-launch flag fails, the welcome window may open again on later launches (end welcome_may_repeat, a draft default). Is that acceptable under invariant 3, or a failure to handle?	needs_owner
+gap:2a.03	2a	vague_purpose	step:start.write_flag	Is the flag written before or after the welcome window opens? The walk puts it after; the ends at write_flag depend on it.	needs_owner
+gap:2a.04	2a	vague_purpose	step:start.schedule	Under the decided keep-the-cached-verse rule, does the next refresh come when the cached verse's interval runs out, or a full interval after launch as today?	needs_owner
+gap:2a.05	2a	other	step:start.fresh_verse	No branch covers a draw that cannot produce a verse (empty or unreadable pool, missing translation). What does the start do then?	needs_owner
+gap:2a.06	2a	other	step:start.refresh_due	Invariant 1 asks for the chosen translation. Is a cached verse in a translation that is no longer chosen treated as due for refresh?	needs_owner
+gap:2a.07	2a	other	inv:start.verse_shown	'No question asked': macOS may show an App Group or data-access prompt at start. Which step owns keeping it away, or is it accepted?	needs_owner
+gap:2a.08	2a	other	step:start.fresh_verse	Is the shuffle bag something the person set (invariant 2)? If the stored bag cannot be read, may the draw overwrite it?	needs_owner
+gap:2a.09	2a	vague_purpose	step:start.pool_handoff	Where in the start does the hand-over sit: before or after the first-launch window? The walk puts it before the first-launch check.	needs_owner
+gap:2a.10	2a	uncovered_invariant	inv:login.opt_in	Its scope is flow:login_opt_in, so step:start.welcome, which offers the login button, is outside it. Should it be system level?	needs_owner
+gap:2a.11	2a	other	step:login.show_result	If the person changes Login Items in System Settings while the app runs, or returns from Login Items, no step reads the status again, so the toggle can go stale (invariant 4).	needs_owner
+gap:2a.12	2a	vague_purpose	step:quit.choose	Where does Quit sit in the menu bar item: a button in the popover, or a menu on the status item? Does it exist today?	needs_owner
+gap:2a.13	2a	other	flow:quit	The quit flow has one end. Can a quit from the menu bar be refused or delayed (an import in progress, a sheet open)?	needs_owner
+gap:2a.14	2a	other	step:window.close_request	Is the desktop card one of the app's own windows? It decides whether Command-Q closes it and whether it brings a Dock icon (invariant 5).	needs_owner
+gap:2a.15	2a	other	as:menu_language_live	The decided item 'the main menu changes language at once' belongs to a language change while the app runs, which none of these flows covers.	needs_owner

@@ -1,0 +1,20 @@
+id	kind	scope	subject	statement	bound	holds_up_to	applies_to	planned	origin
+as:cmdq_closes_window	target	flow	flow:window_close	Command-Q closes the front window and leaves the app running	unbounded			1	draft-default
+as:env_cpu	fact	system		The Mac has no CPU contention: other work leaves the app at least one free core			any	0	owner
+as:env_resources	fact	system		Memory, disk and the shared storage have enough room and answer promptly			any	0	owner
+as:flag_apart	commitment	system		The first-launch flag is stored apart from settings, so a reset or reinstall can show About again or skip it (Accepted)				0	pass0
+as:group_may_be_denied	fact	system		Shared storage may be unavailable: unsigned build, missing entitlement or a denied group; the app then uses its own copy			reads,writes	0	pass0
+as:keep_cached_verse	target	flow	flow:app_start	A launch keeps the cached verse until its refresh interval has passed	max 1 refresh interval since the cached verse was drawn			1	draft-default
+as:login_approval_shown	target	flow	flow:login_opt_in	When macOS reports that the login item requires approval, the toggle shows off and an 'Open Login Items...' button sits beside it	unbounded			1	draft-default
+as:login_consent	fact	system		App Review Guideline 2.4.5(iii) requires consent before the app starts at login; a button the person clicks is consent			registers	0	pass0
+as:menu_language_live	target	system		The main menu changes language at once	unbounded			1	draft-default
+as:no_network	fact	system		The app has no network entitlement and starts no request			calls	0	pass0
+as:pool_file_launch	fact	system		Opening a .bibliadapool file can launch the app, and the file may be crafted			takes_input	0	pass0
+as:pool_launch_starts_first	target	flow	flow:app_start	A launch by opening a pool file finishes starting before it imports	unbounded			1	draft-default
+as:prefs_foreign	fact	system		Stored preferences may come from an older or newer build, an unsigned build, or another Mac via migration			reads	0	pass0
+as:prefs_rewritten	fact	system		Another process of the same user can rewrite the app's and the App Group's preferences between launches			reads	0	pass0
+as:reopen_opens_settings	target	flow	flow:reopen	Opening the app while it runs opens Settings	unbounded			1	draft-default
+as:sandboxed	fact	system		The app is sandboxed and reaches shared storage only through the App Group			reads,writes	0	pass0
+as:start_visible	target	flow	flow:app_start	A verse is visible within 2 seconds of launch, with no question asked	max 2 s			0	owner
+as:unreadable_backed_up	target	flow	flow:app_start	Stored data the app cannot read is left untouched in a backup, the app runs on defaults, and Settings says so	unbounded			1	draft-default
+as:welcome_login_button	target	flow	flow:app_start	The first-launch window has an 'Open Bibliada at login' button that turns it on directly; it is off until clicked and the person is not prompted again	unbounded			1	draft-default

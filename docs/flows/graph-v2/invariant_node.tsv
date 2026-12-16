@@ -1,0 +1,94 @@
+invariant	node	role	reason
+inv:app.findable	step:login.choose	none	the control is in a window already open; no change to the menu bar item or the Dock
+inv:app.findable	step:login.open_login_items	none	opens another app's window; Bibliada's menu bar item and Dock icon do not change
+inv:app.findable	step:login.read_status	none	reads a status; no UI
+inv:app.findable	step:login.register	none	registers a login item; no change to the menu bar item or the Dock
+inv:app.findable	step:login.show_result	none	changes the toggle only
+inv:app.findable	step:quit.choose	establishes	
+inv:app.findable	step:quit.terminate	none	the app stops running; the invariant holds only while it runs
+inv:app.findable	step:reopen.open_settings	preserves	
+inv:app.findable	step:reopen.request	none	receives the event; shows nothing
+inv:app.findable	step:start.card	preserves	
+inv:app.findable	step:start.first_launch_check	none	a decision; no UI
+inv:app.findable	step:start.first_verse	none	fills the popover; no change to the menu bar item or the Dock
+inv:app.findable	step:start.fresh_verse	none	no change to the menu bar item or the Dock
+inv:app.findable	step:start.menubar	establishes	
+inv:app.findable	step:start.menus	preserves	
+inv:app.findable	step:start.pool_handoff	none	hands a file over; no change to the menu bar item or the Dock
+inv:app.findable	step:start.process	preserves	
+inv:app.findable	step:start.refresh_due	none	a decision; no UI
+inv:app.findable	step:start.schedule	none	no change to the menu bar item or the Dock
+inv:app.findable	step:start.settings	none	no change to the menu bar item or the Dock
+inv:app.findable	step:start.settings_backup	none	opens no window and shows no icon
+inv:app.findable	step:start.welcome	preserves	
+inv:app.findable	step:start.widget_reload	none	no change to the menu bar item or the Dock
+inv:app.findable	step:start.write_flag	none	writes a flag; no UI
+inv:app.findable	step:window.close	none	the Dock icon is decided by the next step
+inv:app.findable	step:window.close_request	preserves	
+inv:app.findable	step:window.dock_hidden	establishes	
+inv:app.findable	step:window.last_check	preserves	
+inv:login.opt_in	step:login.choose	establishes	
+inv:login.opt_in	step:login.open_login_items	preserves	
+inv:login.opt_in	step:login.read_status	establishes	
+inv:login.opt_in	step:login.register	preserves	
+inv:login.opt_in	step:login.show_result	establishes	
+inv:start.keeps_settings	step:start.card	preserves	
+inv:start.keeps_settings	step:start.first_launch_check	none	reads the flag; writes nothing
+inv:start.keeps_settings	step:start.first_verse	none	reads the verse cache; writes nothing the person set
+inv:start.keeps_settings	step:start.fresh_verse	preserves	
+inv:start.keeps_settings	step:start.menubar	none	shows the status item; writes nothing
+inv:start.keeps_settings	step:start.menus	none	writes nothing
+inv:start.keeps_settings	step:start.pool_handoff	preserves	
+inv:start.keeps_settings	step:start.process	none	writes nothing
+inv:start.keeps_settings	step:start.refresh_due	none	a decision; writes nothing
+inv:start.keeps_settings	step:start.schedule	none	starts a timer; writes nothing
+inv:start.keeps_settings	step:start.settings	preserves	
+inv:start.keeps_settings	step:start.settings_backup	establishes	
+inv:start.keeps_settings	step:start.welcome	none	opens a window; writes nothing the person set
+inv:start.keeps_settings	step:start.widget_reload	none	asks the widget to reload; writes nothing
+inv:start.keeps_settings	step:start.write_flag	preserves	
+inv:start.offline	step:start.card	none	draws a window on this Mac
+inv:start.offline	step:start.first_launch_check	preserves	
+inv:start.offline	step:start.first_verse	preserves	
+inv:start.offline	step:start.fresh_verse	preserves	
+inv:start.offline	step:start.menubar	none	draws a status item on this Mac
+inv:start.offline	step:start.menus	none	builds menus inside the process
+inv:start.offline	step:start.pool_handoff	preserves	
+inv:start.offline	step:start.process	none	comes up; sends nothing itself
+inv:start.offline	step:start.refresh_due	none	a decision inside the process
+inv:start.offline	step:start.schedule	preserves	
+inv:start.offline	step:start.settings	preserves	
+inv:start.offline	step:start.settings_backup	preserves	
+inv:start.offline	step:start.welcome	none	opens a window on this Mac
+inv:start.offline	step:start.widget_reload	preserves	
+inv:start.offline	step:start.write_flag	preserves	
+inv:start.verse_shown	step:start.card	establishes	
+inv:start.verse_shown	step:start.first_launch_check	none	reads a flag; shows nothing and asks nothing
+inv:start.verse_shown	step:start.first_verse	establishes	
+inv:start.verse_shown	step:start.fresh_verse	preserves	
+inv:start.verse_shown	step:start.menubar	establishes	
+inv:start.verse_shown	step:start.menus	none	builds menus only; puts no verse anywhere and asks nothing
+inv:start.verse_shown	step:start.pool_handoff	preserves	
+inv:start.verse_shown	step:start.process	preserves	
+inv:start.verse_shown	step:start.refresh_due	preserves	
+inv:start.verse_shown	step:start.schedule	none	starts a timer; later refreshes belong to the verse-change flow
+inv:start.verse_shown	step:start.settings	preserves	
+inv:start.verse_shown	step:start.settings_backup	preserves	
+inv:start.verse_shown	step:start.welcome	preserves	
+inv:start.verse_shown	step:start.widget_reload	none	changes the widget, which is neither the popover nor the card
+inv:start.verse_shown	step:start.write_flag	none	writes a flag; shows nothing and asks nothing
+inv:start.welcome_once	step:start.card	none	shows the card only when the person turned it on, so not of its own accord
+inv:start.welcome_once	step:start.first_launch_check	establishes	
+inv:start.welcome_once	step:start.first_verse	none	opens no window
+inv:start.welcome_once	step:start.fresh_verse	none	opens no window
+inv:start.welcome_once	step:start.menubar	none	shows the status item, not a window
+inv:start.welcome_once	step:start.menus	none	opens no window
+inv:start.welcome_once	step:start.pool_handoff	none	the person asked by opening the file; any import window belongs to the pool import flow
+inv:start.welcome_once	step:start.process	none	opens no window
+inv:start.welcome_once	step:start.refresh_due	none	opens no window
+inv:start.welcome_once	step:start.schedule	none	opens no window
+inv:start.welcome_once	step:start.settings	none	opens no window
+inv:start.welcome_once	step:start.settings_backup	preserves	
+inv:start.welcome_once	step:start.welcome	establishes	
+inv:start.welcome_once	step:start.widget_reload	none	opens no window of the app
+inv:start.welcome_once	step:start.write_flag	establishes	

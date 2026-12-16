@@ -1,0 +1,6 @@
+id	name	trigger
+flow:app_start	The app starts	The person opens Bibliada or a .bibliadapool file while it is not running, or macOS opens it at login
+flow:login_opt_in	Launch at login is chosen	The person turns launch at login on or off in Settings, or clicks 'Open Bibliada at login' in the first-launch window
+flow:quit	The person quits from the menu bar	The person chooses Quit from the menu bar item; macOS also quits the app at log out, restart or shutdown
+flow:reopen	The app is opened while it runs	The person opens Bibliada again while it is already running
+flow:window_close	A window of the app is closed	The person closes one of the app's own windows with the close button or Command-W, or presses Command-Q (planned)
