@@ -1,0 +1,64 @@
+node	kind	target	source
+step:start.process	input	app launch	
+step:start.process	observes	app launch	party:launchd
+step:start.process	output	running app process	
+step:start.process	output	no Dock icon while no window is open	
+step:start.settings	input	running app process	
+step:start.settings	reads	state:settings	
+step:start.settings	output	settings in memory	
+step:start.settings	output	stored settings unreadable notice	
+step:start.menus	input	settings in memory	
+step:start.menus	reads	launch-time language	
+step:start.menus	output	main menu	
+step:start.menus	registers	quit key	
+step:start.first_verse	input	settings in memory	
+step:start.first_verse	reads	state:verse_cache	
+step:start.first_verse	reads	state:settings	
+step:start.first_verse	reads	curated verses	
+step:start.first_verse	output	verse on screen	
+step:start.first_verse	shows	verse in popover	
+step:start.fresh_verse	input	settings in memory	
+step:start.fresh_verse	reads	state:settings	
+step:start.fresh_verse	reads	state:shuffle_bag	
+step:start.fresh_verse	reads	active pool verses	
+step:start.fresh_verse	writes	state:shuffle_bag	
+step:start.fresh_verse	writes	state:verse_cache	
+step:start.fresh_verse	calls	party:widget	
+step:start.fresh_verse	output	drawn verse	
+step:start.fresh_verse	shows	verse in popover	
+step:start.schedule	input	settings in memory	
+step:start.schedule	reads	state:settings	
+step:start.schedule	time	refresh interval	
+step:start.schedule	registers	wake	
+step:start.schedule	observes	wake	actor:os
+step:start.schedule	reads	last refresh time	
+step:start.schedule	output	running refresh timer	
+step:start.card	input	drawn verse	
+step:start.card	reads	state:settings	
+step:start.card	reads	screen layout	
+step:start.card	shows	desktop card	
+step:start.card	output	card on a visible screen	
+step:start.menubar	input	verse on screen	
+step:start.menubar	reads	state:first_launch_flag	
+step:start.menubar	shows	status item	
+step:start.menubar	takes_input	status item click	
+step:start.menubar	shows	popover	
+step:start.menubar	shows	quit control	
+step:start.menubar	output	first launch or not	
+step:start.welcome	input	first launch	
+step:start.welcome	shows	Settings window on About	
+step:start.welcome	shows	Dock icon	
+step:start.welcome	shows	launch at login toggle	
+step:start.welcome	writes	state:first_launch_flag	
+step:login.toggle	input	desired login state	
+step:login.toggle	takes_input	launch at login toggle	
+step:login.toggle	reads	state:login_item	
+step:login.toggle	shows	launch at login toggle	
+step:login.toggle	output	register or remove request	
+step:login.register	input	register or remove request	
+step:login.register	calls	party:login_service	
+step:login.register	writes	state:login_item	
+step:login.register	reads	state:login_item	
+step:login.register	shows	launch at login toggle	
+step:login.register	shows	login outcome message	
+step:login.register	output	enabled, disabled, needs approval or failed	
