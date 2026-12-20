@@ -6,10 +6,13 @@ import SwiftUI
 /// `docs/verse-pool-customization.md`.
 struct VersesSettingsTab: View {
     @Binding var settings: AppSettings
-    private var store = VersePoolStore.shared
+    private let store: VersePoolStore
+    private let settingsStore: SettingsStore
 
-    init(settings: Binding<AppSettings>) {
+    init(settings: Binding<AppSettings>, store: VersePoolStore, settingsStore: SettingsStore) {
         _settings = settings
+        self.store = store
+        self.settingsStore = settingsStore
     }
 
     /// The row highlighted in the list — independent of which pool is
@@ -46,7 +49,7 @@ struct VersesSettingsTab: View {
                     }
                     .disabled(selectedPoolID == nil || isBuiltIn(selectedPoolID))
                     Spacer()
-                    Self.interchangeControls(store: store, selection: $selectedPoolID)
+                    Self.interchangeControls(store: store, settingsStore: settingsStore, selection: $selectedPoolID)
                     Button(language.t(PoolLoc.editPoolEllipsis), action: editSelected)
                         .disabled(selectedPoolID == nil)
                 }
@@ -152,7 +155,9 @@ struct VersesSettingsTab: View {
     /// validation reporting they present belong with the format code, not
     /// with the pool list.
     @ViewBuilder
-    static func interchangeControls(store: VersePoolStore, selection: Binding<UUID?>) -> some View {
-        PoolImportExport.interchangeControls(store: store, selection: selection)
+    static func interchangeControls(
+        store: VersePoolStore, settingsStore: SettingsStore, selection: Binding<UUID?>
+    ) -> some View {
+        PoolImportExport.interchangeControls(store: store, settingsStore: settingsStore, selection: selection)
     }
 }

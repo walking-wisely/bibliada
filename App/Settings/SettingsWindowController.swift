@@ -35,8 +35,14 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     /// instead of trusting whatever `sender.minSize` reads at drag time.
     private static let minWindowSize = NSSize(width: 300, height: 500)
 
-    convenience init(initialTab: SettingsTab = .appearance) {
-        let hostingController = NSHostingController(rootView: SettingsView(initialTab: initialTab))
+    private let settingsStore: SettingsStore
+
+    init(settingsStore: SettingsStore, poolStore: VersePoolStore, initialTab: SettingsTab = .appearance) {
+        let hostingController = NSHostingController(rootView: SettingsView(
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            initialTab: initialTab
+        ))
         // Default sizing options resize the window to match SwiftUI's
         // intrinsic content size on every layout pass, which fights a user
         // drag on the resize edge. `SettingsView`'s own `.frame` already
@@ -44,7 +50,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         // to size itself from those and from the user's own drags instead.
         hostingController.sizingOptions = []
         let window = NSWindow(contentViewController: hostingController)
-        window.title = SettingsStore.shared.settings.language.t(.settingsWindowTitle)
+        window.title = settingsStore.settings.language.t(.settingsWindowTitle)
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         // Set for whatever native behavior (e.g. double-clicking the zoom
         // button) still consults them, even though the actual floor is
@@ -71,8 +77,14 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
             window.center()
         }
         window.setFrameAutosaveName(Self.frameAutosaveName)
-        self.init(window: window)
+        self.settingsStore = settingsStore
+        super.init(window: window)
         window.delegate = self
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not supported")
     }
 
     /// The actual floor on a user's resize drag — see `minWindowSize` for why
@@ -85,7 +97,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     func show() {
-        window?.title = SettingsStore.shared.settings.language.t(.settingsWindowTitle)
+        window?.title = settingsStore.settings.language.t(.settingsWindowTitle)
         // Menu-bar-only (`LSUIElement`) apps run with activation policy
         // `.accessory`, and Sonoma+'s cooperative activation model routinely
         // *declines* an `.accessory` app's request to become frontmost. Fixed

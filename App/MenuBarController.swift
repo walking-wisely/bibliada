@@ -33,7 +33,11 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
             poolStore: poolStore,
             openSettings: {}
         ))
-        settingsWindowController = SettingsWindowController(initialTab: isFirstLaunch ? .about : .appearance)
+        settingsWindowController = SettingsWindowController(
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            initialTab: isFirstLaunch ? .about : .appearance
+        )
         super.init()
 
         if let button = statusItem.button {

@@ -4,15 +4,12 @@ struct InterchangeControls: View {
     let store: VersePoolStore
     @Binding var selection: UUID?
 
-    private var settingsStore = SettingsStore.shared
+    private let settingsStore: SettingsStore
     @State private var alert: PoolIOAlert?
 
-    /// Explicit, since the private `settingsStore`/`alert` properties above
-    /// would otherwise make Swift's synthesized memberwise initializer
-    /// private too — and `PoolImportExport.interchangeControls` needs to call
-    /// this one.
-    init(store: VersePoolStore, selection: Binding<UUID?>) {
+    init(store: VersePoolStore, settingsStore: SettingsStore, selection: Binding<UUID?>) {
         self.store = store
+        self.settingsStore = settingsStore
         self._selection = selection
     }
 

@@ -11,8 +11,10 @@ import SwiftUI
 @MainActor
 enum PoolImportExport {
     @ViewBuilder
-    static func interchangeControls(store: VersePoolStore, selection: Binding<UUID?>) -> some View {
-        InterchangeControls(store: store, selection: selection)
+    static func interchangeControls(
+        store: VersePoolStore, settingsStore: SettingsStore, selection: Binding<UUID?>
+    ) -> some View {
+        InterchangeControls(store: store, settingsStore: settingsStore, selection: selection)
     }
 
     // MARK: - Double-click / "Open With" entry point
