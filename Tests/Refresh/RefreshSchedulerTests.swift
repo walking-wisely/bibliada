@@ -134,20 +134,39 @@ struct RefreshSchedulerTests {
         #expect(await eventually { h.clock.pending == [h.timer] })
     }
 
-    @Test func aWakeBeforeAFullIntervalHasPassedOnlyArmsFromNow() async {
+    @Test func aWakeBeforeAFullIntervalHasPassedArmsForWhenTheLastFetchFallsDue() async {
         let h = SchedulerHarness()
         h.scheduler.arm()
         #expect(await eventually { h.clock.pending.count == 1 })
-        let before = h.clock.pendingIDs(of: h.timer)
 
-        h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval - 1)
+        h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval - 100)
         h.postWake()
-        #expect(await eventually {
-            let after = h.clock.pendingIDs(of: h.timer)
-            return after.count == 1 && after != before
-        })
+        #expect(await eventually { h.clock.pending == [.seconds(100)] })
         await settle()
         #expect(h.catchUps == 0)
         #expect(h.scheduledRefreshes == 0)
+    }
+
+    @Test func aWakeWithTheClockSetBackNeitherCatchesUpNorArmsBeyondOneInterval() async {
+        let h = SchedulerHarness()
+        h.clock.now = h.lastFetchDate.addingTimeInterval(-h.interval * 3)
+        h.postWake()
+        #expect(await eventually { h.clock.pending == [h.timer] })
+        await settle()
+        #expect(h.catchUps == 0)
+        #expect(h.scheduledRefreshes == 0)
+    }
+
+    @Test func aWakeExactlyOneIntervalAfterTheLastFetchCatchesUp() async {
+        let h = SchedulerHarness()
+        h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval - 1)
+        h.postWake()
+        #expect(await eventually { h.clock.pending.count == 1 })
+        await settle()
+        #expect(h.catchUps == 0)
+
+        h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval)
+        h.postWake()
+        #expect(await eventually { h.catchUps == 1 })
     }
 }

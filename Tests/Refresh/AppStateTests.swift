@@ -21,6 +21,14 @@ final class RefreshHarness {
     let cache: VerseCache
     /// The provider the state fetches from.
     let provider: VerseProvider
+    /// Fetches running now.
+    private(set) var fetchesInFlight = 0
+    /// Most fetches that ever ran at once.
+    private(set) var mostFetchesInFlight = 0
+    /// When true, the next fetch draws its verse, then waits for `releaseFetch()` before returning it.
+    var holdsNextFetch = false
+    /// The held fetch; nil when none is waiting.
+    private var heldFetch: CheckedContinuation<Void, Never>?
 
     /// Stores over an empty suite with the overlay off; `seed` runs before the state is built.
     init(seed: (RefreshHarness) -> Void = { _ in }) {
@@ -63,13 +71,12 @@ final class RefreshHarness {
 
     /// Builds the state over the harness's stores and seams.
     private func makeState() -> AppState {
-        let provider = provider
         let clock = clock
         return AppState(
             settings: { [settingsStore] in settingsStore.settings },
             cachedVerse: { [cache] in cache.load() },
             bundledVerse: { VerseProvider.bundledRandom(enabledTranslations: $0) },
-            nextVerse: { await provider.nextVerse(enabledTranslations: $0) },
+            nextVerse: { [unowned self] in await self.fetch($0) },
             now: { clock.now },
             sleep: { try await clock.sleep($0) },
             notificationCenter: center,
@@ -77,6 +84,31 @@ final class RefreshHarness {
             makeOverlayController: { _ in preconditionFailure("the overlay stays off in these tests") }
         )
     }
+
+    /// Draws from the provider, counting fetches in flight and holding the draw when `holdsNextFetch` is set.
+    private func fetch(_ translations: [String]) async -> Verse {
+        fetchesInFlight += 1
+        mostFetchesInFlight = max(mostFetchesInFlight, fetchesInFlight)
+        defer { fetchesInFlight -= 1 }
+        let verse = await provider.nextVerse(enabledTranslations: translations)
+        if holdsNextFetch {
+            holdsNextFetch = false
+            await withCheckedContinuation { heldFetch = $0 }
+        }
+        return verse
+    }
+
+    /// Whether a fetch has drawn its verse and is being held.
+    var isFetchHeld: Bool { heldFetch != nil }
+
+    /// Lets a held fetch return its verse.
+    func releaseFetch() {
+        heldFetch?.resume()
+        heldFetch = nil
+    }
+
+    /// Refresh interval in seconds.
+    var interval: TimeInterval { settingsStore.settings.refreshInterval }
 
     /// Duration of one refresh interval as the timer sleeps it.
     var timer: Duration { .seconds(settingsStore.settings.refreshInterval) }
@@ -127,7 +159,7 @@ struct AppStateTests {
         #expect(h.state.lastFetchDate == .distantPast)
     }
 
-    @Test func startFetchesAVerseAndArmsTheSchedule() async {
+    @Test func startWithoutACacheFetchesAVerseAndArmsTheSchedule() async {
         let h = RefreshHarness()
         defer { h.drop() }
 
@@ -189,19 +221,17 @@ struct AppStateTests {
         #expect(h.state.verse == h.cache.load()?.verse)
     }
 
-    @Test func aWakeBeforeAFullIntervalKeepsTheVerse() async {
+    @Test func aWakeBeforeAFullIntervalKeepsTheVerseAndArmsForWhenItFallsDue() async {
         let h = RefreshHarness()
         defer { h.drop() }
         #expect(await h.startAndWaitForFirstRefresh())
         #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
-        let armed = h.clock.pendingIDs(of: h.timer)
         let shown = h.state.verse
 
-        h.clock.now = h.clock.now.addingTimeInterval(h.settingsStore.settings.refreshInterval - 1)
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval - 100)
         h.postWake()
         #expect(await eventually {
-            let now = h.clock.pendingIDs(of: h.timer)
-            return now.count == 1 && now != armed
+            h.clock.pendingIDs(of: .seconds(100)).count == 1 && h.clock.pendingIDs(of: h.timer).isEmpty
         })
         await settle()
 
@@ -236,5 +266,190 @@ struct AppStateTests {
         #expect(await eventually {
             h.clock.pendingIDs(of: h.timer).count == 1 && h.clock.pendingIDs(of: old).isEmpty
         })
+    }
+
+    @Test func startKeepsACachedVerseThatIsNotDueAndRefreshesWhenItFallsDue() async {
+        let savedAt = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
+        let h = RefreshHarness { h in
+            h.clock.now = savedAt
+            h.cache.save(verse)
+        }
+        defer { h.drop() }
+        h.clock.now = savedAt.addingTimeInterval(600)
+        let remainder = Duration.seconds(h.interval - 600)
+
+        h.state.start()
+        #expect(await eventually { h.clock.pendingIDs(of: remainder).count == 1 })
+        await settle()
+        #expect(h.reloads.kinds.isEmpty)
+        #expect(h.state.verse == verse)
+        #expect(h.state.lastFetchDate == savedAt)
+
+        h.clock.now = savedAt.addingTimeInterval(h.interval)
+        h.clock.fire(remainder)
+        #expect(await eventually { h.reloads.kinds.count == 1 })
+        #expect(h.state.lastFetchDate == h.clock.now)
+        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+    }
+
+    @Test func startFetchesWhenTheCachedVerseIsAFullIntervalOld() async {
+        let savedAt = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
+        let h = RefreshHarness { h in
+            h.clock.now = savedAt
+            h.cache.save(verse)
+        }
+        defer { h.drop() }
+        h.clock.now = savedAt.addingTimeInterval(h.interval)
+
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(h.state.lastFetchDate == h.clock.now)
+        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        #expect(h.clock.pending.allSatisfy { $0 <= h.timer })
+    }
+
+    @Test func startWithACachedVerseDatedInTheFutureKeepsItAndArmsNoMoreThanOneInterval() async {
+        let savedAt = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
+        let h = RefreshHarness { h in
+            h.clock.now = savedAt
+            h.cache.save(verse)
+        }
+        defer { h.drop() }
+        h.clock.now = savedAt.addingTimeInterval(-h.interval * 3)
+
+        h.state.start()
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        await settle()
+        #expect(h.clock.pending.allSatisfy { $0 <= h.timer })
+        #expect(h.reloads.kinds.isEmpty)
+        #expect(h.state.verse == verse)
+        #expect(h.state.lastFetchDate == savedAt)
+    }
+
+    @Test func aWakeWithTheClockSetBackKeepsTheVerseAndArmsNoMoreThanOneInterval() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        let armed = h.clock.pendingIDs(of: h.timer)
+        let shown = h.state.verse
+
+        h.clock.now = h.clock.now.addingTimeInterval(-h.interval * 3)
+        h.postWake()
+        #expect(await eventually {
+            let now = h.clock.pendingIDs(of: h.timer)
+            return now.count == 1 && now != armed
+        })
+        await settle()
+        #expect(h.clock.pending.allSatisfy { $0 <= h.timer })
+        #expect(h.reloads.kinds.count == 1)
+        #expect(h.state.verse == shown)
+    }
+
+    @Test func aScheduledFetchInFlightWhenTheScheduleIsReArmedIsStillApplied() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        h.holdsNextFetch = true
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval)
+        h.clock.fire(h.timer)
+        #expect(await eventually { h.isFetchHeld })
+        let drawn = h.cache.load()?.verse
+
+        h.settingsStore.settings.refreshMinutes += 5
+        h.poll()
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        h.releaseFetch()
+
+        #expect(await eventually { h.reloads.kinds.count == 2 })
+        await settle()
+        #expect(h.reloads.kinds.count == 2)
+        #expect(h.state.verse == drawn)
+        #expect(h.state.lastFetchDate == h.clock.now)
+    }
+
+    @Test func aWakeDuringAScheduledFetchWaitsForItAndKeepsItsVerse() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        h.holdsNextFetch = true
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval)
+        h.clock.fire(h.timer)
+        #expect(await eventually { h.isFetchHeld })
+
+        h.postWake()
+        await settle()
+        h.releaseFetch()
+
+        #expect(await eventually { h.reloads.kinds.count == 3 })
+        await settle()
+        #expect(h.reloads.kinds.count == 3)
+        #expect(h.mostFetchesInFlight == 1)
+        #expect(h.state.verse == h.cache.load()?.verse)
+    }
+
+    @Test func aNewTranslationDuringAScheduledFetchWaitsForItThenShowsAVerseInIt() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        h.holdsNextFetch = true
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval)
+        h.clock.fire(h.timer)
+        #expect(await eventually { h.isFetchHeld })
+
+        h.settingsStore.settings.translationID = "KJV"
+        h.poll()
+        await settle()
+        h.releaseFetch()
+
+        #expect(await eventually { h.reloads.kinds.count == 3 })
+        await settle()
+        #expect(h.reloads.kinds.count == 3)
+        #expect(h.mostFetchesInFlight == 1)
+        #expect(h.state.verse.translation == "KJV")
+    }
+
+    @Test func aManualRefreshDuringAScheduledFetchWaitsForItAndBothAreApplied() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        h.holdsNextFetch = true
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval)
+        h.clock.fire(h.timer)
+        #expect(await eventually { h.isFetchHeld })
+
+        h.state.refreshNow()
+        await settle()
+        h.releaseFetch()
+
+        #expect(await eventually { h.reloads.kinds.count == 3 })
+        await settle()
+        #expect(h.reloads.kinds.count == 3)
+        #expect(h.mostFetchesInFlight == 1)
+        #expect(h.state.verse == h.cache.load()?.verse)
+    }
+
+    @Test func aSettingsChangeOtherThanTheTranslationDoesNotReloadTheWidget() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        let old = h.timer
+        #expect(await eventually { h.clock.pendingIDs(of: old).count == 1 })
+
+        h.settingsStore.settings.showReference.toggle()
+        h.settingsStore.settings.refreshMinutes += 5
+        h.poll()
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        await settle()
+
+        #expect(h.reloads.kinds.count == 1)
     }
 }

@@ -6,11 +6,18 @@ import Observation
 /// widget. Lives for the lifetime of the process.
 ///
 /// It shows the cached verse from init, or a bundled verse in the selected translation when
-/// nothing is cached. `start()` fetches a verse and arms the schedule. A refresh that completes
-/// shows the verse it fetched, stamps `lastFetchDate` from `now` and asks the widget to reload
-/// exactly once; a manual refresh replaced by a newer one shows nothing and does not reload.
-/// When polled settings change, a new frequency re-arms the schedule and a new translation
-/// fetches a verse at once.
+/// nothing is cached. `start()` fetches a verse only when one is due, that is when nothing is
+/// cached or the cached verse is at least one refresh interval old; otherwise it keeps the
+/// cached verse and the next refresh comes one interval after the cached verse's date. A date
+/// later than now counts as not due, and the schedule never lies more than one interval ahead,
+/// so a clock set back never shows another verse or brings a refresh sooner.
+///
+/// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it.
+/// A fetch that has begun is applied even when the schedule is re-armed meanwhile: it shows the
+/// verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to the overlay and asks
+/// the widget to reload exactly once. A manual refresh replaced by a newer one shows nothing and
+/// does not reload. When polled settings change, a new frequency re-arms the schedule and a new
+/// translation fetches a verse; no other change reloads the widget.
 @MainActor
 @Observable
 final class AppState {
@@ -90,7 +97,7 @@ final class AppState {
         _ = refreshScheduler
     }
 
-    /// Call once at launch: fetches a verse, arms the schedule, shows the overlay and starts polling settings.
+    /// Call once at launch: fetches a verse if one is due, arms the schedule, shows the overlay and starts polling settings.
     func start() {
         refreshNow()
         refreshScheduler.arm()
