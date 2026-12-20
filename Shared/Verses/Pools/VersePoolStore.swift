@@ -23,8 +23,8 @@ import Observation
 /// list would be written back with other ids, so it is kept like data a newer version wrote: in the
 /// backup when the first change is saved, and from then on `keepsUnreadablePools` says so.
 ///
-/// The storage keys and the JSON under `versePools.v1`
-/// are read by released versions and must not change; see `docs/compatibility.md`.
+/// The storage keys and the JSON under `versePools.v1` are read by released versions and must not
+/// change; see `docs/compatibility.md`.
 @MainActor
 @Observable
 final class VersePoolStore {
@@ -35,8 +35,8 @@ final class VersePoolStore {
     private static let poolsKey = "versePools.v1"
 
     /// Defaults key holding, unchanged, the last value under `poolsKey` that could not be read or
-    /// would be written back without some of its data; it is set just before that value is
-    /// overwritten and never removed.
+    /// would be written back without some of its data or with other ids; it is set just before that
+    /// value is overwritten and never removed.
     private static let unreadableKey = "versePoolsUnreadable"
 
     /// The defaults pools are read from and written to.
@@ -128,7 +128,8 @@ final class VersePoolStore {
     /// Writes the user pools as JSON, first copying a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
-        if let stored = defaults.object(forKey: Self.poolsKey), !StoredJSON.survivesRewrite(stored, as: [VersePool].self) {
+        if let stored = defaults.object(forKey: Self.poolsKey),
+           !StoredJSON.survivesRewrite(stored, as: [VersePool].self) || Self.decode(stored)?.renamed == true {
             defaults.set(stored, forKey: Self.unreadableKey)
             keepsUnreadablePools = true
         }
@@ -144,12 +145,45 @@ final class VersePoolStore {
         return (decoded?.pools ?? [], leftOutNow || keptBefore)
     }
 
-    /// Decodes a stored list pool by pool, or `nil` if it is not a JSON list.
-    private static func decode(_ stored: Any) -> (pools: [VersePool], leftOut: Bool)? {
+    /// Decodes a stored list pool by pool, or `nil` if it is not a JSON list; `renamed` is whether a
+    /// pool got a new id because an earlier one had its id.
+    private static func decode(_ stored: Any) -> (pools: [VersePool], leftOut: Bool, renamed: Bool)? {
         guard let data = stored as? Data,
               let slots = try? JSONDecoder().decode([StoredPoolSlot].self, from: data) else { return nil }
-        let pools = slots.compactMap(\.pool)
-        return (pools, pools.count < slots.count)
+        let loaded = slots.compactMap(\.pool)
+        let pools = givingEachItsOwnID(loaded)
+        return (pools, loaded.count < slots.count, pools != loaded)
+    }
+
+    /// `pools` with each pool whose id an earlier pool or the curated pool has given a new id
+    /// that depends only on `pools`.
+    private static func givingEachItsOwnID(_ pools: [VersePool]) -> [VersePool] {
+        var taken = Set(pools.map(\.id)).union([VersePool.curatedID])
+        var seen: Set<UUID> = [VersePool.curatedID]
+        return pools.map { pool in
+            guard !seen.insert(pool.id).inserted else { return pool }
+            var salt: UInt64 = 0
+            var id: UUID
+            repeat {
+                salt += 1
+                id = derivedID(from: pool.id, salt: salt)
+            } while taken.contains(id)
+            taken.insert(id)
+            return VersePool(id: id, name: pool.name, rules: pool.rules, isBuiltIn: pool.isBuiltIn)
+        }
+    }
+
+    /// A version 4 UUID hashed from `id` and `salt` with FNV-1a, the same in every process.
+    private static func derivedID(from id: UUID, salt: UInt64) -> UUID {
+        let source = withUnsafeBytes(of: id.uuid) { Array($0) } + withUnsafeBytes(of: salt.littleEndian) { Array($0) }
+        var bytes: [UInt8] = []
+        for basis: UInt64 in [0xCBF2_9CE4_8422_2325, 0x8422_2325_CBF2_9CE4] {
+            let hash = source.reduce(basis) { ($0 ^ UInt64($1)) &* 0x0000_0100_0000_01B3 }
+            bytes += withUnsafeBytes(of: hash.littleEndian) { Array($0) }
+        }
+        bytes[6] = bytes[6] & 0x0F | 0x40
+        bytes[8] = bytes[8] & 0x3F | 0x80
+        return UUID(uuid: bytes.withUnsafeBytes { $0.loadUnaligned(as: uuid_t.self) })
     }
 }
 
