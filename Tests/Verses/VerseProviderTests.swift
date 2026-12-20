@@ -126,4 +126,28 @@ struct VerseProviderTests {
 
         #expect(VerseProviderFixtures.verses(keys, in: "WEB").contains(verse))
     }
+
+    @Test(arguments: seeds)
+    func aTranslationThatIsNotBundledFallsBackToTheDefaultTranslation(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = VerseProviderFixtures.commonKeys
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let drawn = await VerseProviderFixtures.draws(keys.count, from: provider, translations: ["UKRK"])
+
+        #expect(Set(drawn) == VerseProviderFixtures.verses(keys, in: BundledTranslations.defaultID))
+    }
+
+    @Test(arguments: 0..<40 as Range<UInt64>)
+    func aTranslationThatIsNotBundledIsIgnoredBesideOneThatIs(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = VerseProviderFixtures.commonKeys
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let drawn = await VerseProviderFixtures.draws(keys.count, from: provider, translations: ["UKRK", "KULISH"])
+
+        #expect(Set(drawn) == VerseProviderFixtures.verses(keys, in: "KULISH"))
+    }
 }
