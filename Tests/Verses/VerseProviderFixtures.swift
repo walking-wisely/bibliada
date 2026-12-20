@@ -22,6 +22,8 @@ enum VerseProviderFixtures {
     static let commonKeys = ["GEN.1.1", "PSA.23.1", "ISA.40.31", "ROM.8.28", "PHP.4.13", "PRO.3.5"]
     /// Keys WEB has and Kulish lacks.
     static let missingFromKulish = ["GEN.3.24", "GEN.6.22"]
+    /// More keys WEB has and Kulish lacks than a draw could ever retry past.
+    static let manyMissingFromKulish = missingFromKulish + ["JOB.41.27", "JOB.41.28", "JOB.41.29", "JOB.41.30", "DAN.4.35", "DAN.4.36", "DAN.4.37"]
     /// Bytes no stored value decodes from.
     static let garbage = Data([0xFF, 0xFE, 0x00, 0x42, 0x9C])
 
