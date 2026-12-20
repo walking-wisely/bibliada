@@ -452,4 +452,42 @@ struct AppStateTests {
 
         #expect(h.reloads.kinds.count == 1)
     }
+
+    @Test func aWakeDuringAManualRefreshKeepsTheManualVerse() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        h.holdsNextFetch = true
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval)
+        h.state.refreshNow()
+        #expect(await eventually { h.isFetchHeld })
+
+        h.postWake()
+        await settle()
+        h.releaseFetch()
+
+        #expect(await eventually { h.reloads.kinds.count == 3 })
+        await settle()
+        #expect(h.reloads.kinds.count == 3)
+        #expect(h.mostFetchesInFlight == 1)
+    }
+
+    @Test func aNewTranslationDuringAManualRefreshKeepsTheManualVerse() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        h.holdsNextFetch = true
+        h.state.refreshNow()
+        #expect(await eventually { h.isFetchHeld })
+
+        h.settingsStore.settings.translationID = "KJV"
+        h.poll()
+        await settle()
+        h.releaseFetch()
+
+        #expect(await eventually { h.reloads.kinds.count == 3 })
+        await settle()
+        #expect(h.reloads.kinds.count == 3)
+        #expect(h.state.verse.translation == "KJV")
+    }
 }
