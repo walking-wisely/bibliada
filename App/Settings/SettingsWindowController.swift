@@ -37,10 +37,16 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     private let settingsStore: SettingsStore
 
-    init(settingsStore: SettingsStore, poolStore: VersePoolStore, initialTab: SettingsTab = .appearance) {
+    init(
+        settingsStore: SettingsStore,
+        poolStore: VersePoolStore,
+        search: @escaping PoolSearchModel.Search,
+        initialTab: SettingsTab = .appearance
+    ) {
         let hostingController = NSHostingController(rootView: SettingsView(
             settingsStore: settingsStore,
             poolStore: poolStore,
+            search: search,
             initialTab: initialTab
         ))
         // Default sizing options resize the window to match SwiftUI's

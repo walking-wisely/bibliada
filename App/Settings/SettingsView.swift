@@ -7,6 +7,7 @@ import SwiftUI
 struct SettingsView: View {
     private let settingsStore: SettingsStore
     private let poolStore: VersePoolStore
+    private let search: PoolSearchModel.Search
 
     @State private var selectedTab: SettingsTab
 
@@ -14,9 +15,15 @@ struct SettingsView: View {
     /// passes `.about` instead the very first time the app ever launches, so a
     /// user who's never seen the app before lands somewhere that explains what
     /// it is rather than on an empty-feeling settings tab.
-    init(settingsStore: SettingsStore, poolStore: VersePoolStore, initialTab: SettingsTab = .appearance) {
+    init(
+        settingsStore: SettingsStore,
+        poolStore: VersePoolStore,
+        search: @escaping PoolSearchModel.Search,
+        initialTab: SettingsTab = .appearance
+    ) {
         self.settingsStore = settingsStore
         self.poolStore = poolStore
+        self.search = search
         _selectedTab = State(initialValue: initialTab)
     }
 
@@ -45,7 +52,7 @@ struct SettingsView: View {
         switch selectedTab {
         case .appearance: AppearanceSettingsTab(settings: settingsBinding)
         case .sizePosition: SizePositionSettingsTab(settings: settingsBinding)
-        case .verses: VersesSettingsTab(settings: settingsBinding, store: poolStore, settingsStore: settingsStore)
+        case .verses: VersesSettingsTab(settings: settingsBinding, store: poolStore, settingsStore: settingsStore, search: search)
         case .verseChanges: UpdatesSettingsTab(settings: settingsBinding)
         case .general: GeneralSettingsTab(settings: settingsBinding, settingsStore: settingsStore)
         case .about: AboutSettingsTab(language: language)

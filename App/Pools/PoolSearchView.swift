@@ -11,8 +11,20 @@ struct PoolSearchView: View {
     let language: AppLanguage
     let onAdd: ([VerseRange], _ isExclusion: Bool) -> Void
 
-    @State private var model = PoolSearchModel()
+    @State private var model: PoolSearchModel
     @State private var isExclusion = false
+
+    init(
+        translationID: String,
+        language: AppLanguage,
+        search: @escaping PoolSearchModel.Search,
+        onAdd: @escaping ([VerseRange], _ isExclusion: Bool) -> Void
+    ) {
+        self.translationID = translationID
+        self.language = language
+        self.onAdd = onAdd
+        _model = State(initialValue: PoolSearchModel(search: search))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {

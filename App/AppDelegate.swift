@@ -39,7 +39,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menuBarController = MenuBarController(
             appState: appState,
             settingsStore: settingsStore,
-            poolStore: VersePoolStore.shared
+            poolStore: VersePoolStore.shared,
+            search: { await VerseSearch.shared.search($0, translationID: $1) }
         )
         quitShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             let isCommandQ = event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command

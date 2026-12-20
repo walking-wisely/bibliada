@@ -9,6 +9,7 @@ struct PoolEditorView: View {
     @Binding var pool: VersePool
     let translationID: String
     let language: AppLanguage
+    let search: PoolSearchModel.Search
 
     @State private var omnibarText: String = ""
     @State private var omnibarExcludes: Bool = false
@@ -29,7 +30,7 @@ struct PoolEditorView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     omnibarSection
-                    Self.discoverySection(pool: $pool, translationID: translationID, language: language)
+                    Self.discoverySection(pool: $pool, translationID: translationID, language: language, search: search)
                     ruleSection
                 }
                 .padding(16)
@@ -175,9 +176,10 @@ struct PoolEditorView: View {
     static func discoverySection(
         pool: Binding<VersePool>,
         translationID: String,
-        language: AppLanguage
+        language: AppLanguage,
+        search: @escaping PoolSearchModel.Search
     ) -> some View {
-        PoolDiscoverySection(pool: pool, translationID: translationID, language: language)
+        PoolDiscoverySection(pool: pool, translationID: translationID, language: language, search: search)
     }
 
     /// Called by the browser and search surfaces to add what the user

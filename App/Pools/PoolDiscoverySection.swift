@@ -16,6 +16,7 @@ struct PoolDiscoverySection: View {
     @Binding var pool: VersePool
     let translationID: String
     let language: AppLanguage
+    let search: PoolSearchModel.Search
 
     private enum Surface: Hashable {
         case browse
@@ -44,7 +45,7 @@ struct PoolDiscoverySection: View {
                 case .browse:
                     PoolBrowserView(translationID: translationID, language: language, onAdd: add)
                 case .search:
-                    PoolSearchView(translationID: translationID, language: language, onAdd: add)
+                    PoolSearchView(translationID: translationID, language: language, search: search, onAdd: add)
                 }
             }
         }

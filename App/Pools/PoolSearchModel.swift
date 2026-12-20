@@ -6,11 +6,18 @@ import Observation
 @MainActor
 @Observable
 final class PoolSearchModel {
+    typealias Search = (_ query: String, _ translationID: String) async -> [VerseSearch.Hit]
+
     var query = ""
     private(set) var hits: [VerseSearch.Hit] = []
     private(set) var checked: Set<VerseReference> = []
     private(set) var isSearching = false
     @ObservationIgnored private var searchTask: Task<Void, Never>?
+    @ObservationIgnored private let search: Search
+
+    init(search: @escaping Search) {
+        self.search = search
+    }
 
     var hasQuery: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -42,7 +49,7 @@ final class PoolSearchModel {
         searchTask = Task {
             try? await Task.sleep(for: .milliseconds(200))
             guard !Task.isCancelled else { return }
-            let results = await VerseSearch.shared.search(trimmed, translationID: translationID)
+            let results = await search(trimmed, translationID)
             guard !Task.isCancelled else { return }
             hits = results
             isSearching = false

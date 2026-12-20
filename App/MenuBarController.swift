@@ -23,7 +23,12 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     /// relaunch never shows it again.
     private static let hasLaunchedBeforeKey = "hasLaunchedBefore"
 
-    init(appState: AppState, settingsStore: SettingsStore, poolStore: VersePoolStore) {
+    init(
+        appState: AppState,
+        settingsStore: SettingsStore,
+        poolStore: VersePoolStore,
+        search: @escaping PoolSearchModel.Search
+    ) {
         let isFirstLaunch = !UserDefaults.standard.bool(forKey: Self.hasLaunchedBeforeKey)
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         popover = NSPopover()
@@ -36,6 +41,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         settingsWindowController = SettingsWindowController(
             settingsStore: settingsStore,
             poolStore: poolStore,
+            search: search,
             initialTab: isFirstLaunch ? .about : .appearance
         )
         super.init()

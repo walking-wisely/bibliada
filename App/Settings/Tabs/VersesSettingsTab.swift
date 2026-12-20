@@ -8,11 +8,18 @@ struct VersesSettingsTab: View {
     @Binding var settings: AppSettings
     private let store: VersePoolStore
     private let settingsStore: SettingsStore
+    private let search: PoolSearchModel.Search
 
-    init(settings: Binding<AppSettings>, store: VersePoolStore, settingsStore: SettingsStore) {
+    init(
+        settings: Binding<AppSettings>,
+        store: VersePoolStore,
+        settingsStore: SettingsStore,
+        search: @escaping PoolSearchModel.Search
+    ) {
         _settings = settings
         self.store = store
         self.settingsStore = settingsStore
+        self.search = search
     }
 
     /// The row highlighted in the list — independent of which pool is
@@ -143,7 +150,7 @@ struct VersesSettingsTab: View {
     private func editSelected() {
         guard let id = selectedPoolID else { return }
         let controller = PoolEditorWindowController(
-            poolID: id, store: store, translationID: settings.translationID, language: language
+            poolID: id, store: store, translationID: settings.translationID, language: language, search: search
         )
         openEditors.append(controller)
         controller.show()
