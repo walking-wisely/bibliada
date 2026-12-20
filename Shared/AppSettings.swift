@@ -1,6 +1,5 @@
 import Foundation
 import CoreGraphics
-import SwiftUI
 
 /// How often the overlay/widget should refresh to a new verse.
 enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
@@ -65,15 +64,6 @@ enum FontChoice: Codable, Hashable, Sendable {
             case .standard: return "System Sans"
             case .rounded: return "System Rounded"
             case .monospaced: return "System Mono"
-            }
-        }
-
-        var swiftUIDesign: Font.Design {
-            switch self {
-            case .serif: return .serif
-            case .standard: return .default
-            case .rounded: return .rounded
-            case .monospaced: return .monospaced
             }
         }
     }
