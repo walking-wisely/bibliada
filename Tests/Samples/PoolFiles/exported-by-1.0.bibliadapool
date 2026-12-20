@@ -1,0 +1,22 @@
+{
+  "name" : "Morning readings",
+  "createdWith" : "Bibliada 1.0",
+  "rules" : [
+    {
+      "range" : "PSA.23"
+    },
+    {
+      "range" : "ROM.8.28-39"
+    },
+    {
+      "range" : "PSA.137",
+      "exclude" : true
+    },
+    {
+      "range" : "JHN.3.16"
+    },
+    {
+      "range" : "GEN"
+    }
+  ]
+}

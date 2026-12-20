@@ -1,7 +1,9 @@
 import Foundation
 
-/// What import validation reports: how many verses a pool selects and which of them the target
-/// translation lacks, so the person learns about gaps instead of losing verses silently.
+/// What import validation reports: how many verses a pool selects in the canon and which of them the
+/// target translation lacks, so the person learns about gaps instead of losing verses silently.
+/// A verse a translation lacks still counts toward `verseCount`; only a pool that selects no canon
+/// verse at all `resolvesToNothing`. Rules that select nothing in the canon are not listed.
 struct PoolValidationReport: Hashable, Sendable {
     /// The translation the rules were checked against.
     let translationID: String

@@ -1,8 +1,9 @@
 import Foundation
 
 /// Plain-text pool interchange: one reference per line, parsed by `ReferenceParser`. Reading
-/// tolerates blank lines, bullets and stray whitespace, and reports every bad line instead of
-/// dropping it.
+/// tolerates blank lines, bullets and stray whitespace, keeps references in input order with
+/// duplicates, and reports every bad fragment with its 1-based line instead of dropping it.
+/// `write` followed by `read` gives back the same ranges for any bundled translation.
 enum PoolTextFormat {
     /// A fragment that did not parse, with its 1-based line number.
     struct LineFailure: Hashable, Sendable {
