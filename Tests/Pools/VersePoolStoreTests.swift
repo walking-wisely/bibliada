@@ -245,6 +245,33 @@ struct VersePoolStoreTests {
         #expect(VersePoolStore(defaults: suite.defaults).pools.isEmpty)
     }
 
+    @Test(arguments: PoolBlob.unreadable)
+    func aStoreOverUnreadablePoolsSaysSoUntilTheyAreMovedToTheBackupAndAfter(_ blob: PoolBlob) throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        try blob.seed(in: suite)
+
+        let store = VersePoolStore(defaults: suite.defaults)
+        #expect(store.keepsUnreadablePools)
+        store.add(Self.pool("New", "PSA.23"))
+        let other = VersePoolStore(defaults: suite.defaults)
+        store.reload()
+
+        #expect(store.keepsUnreadablePools)
+        #expect(other.keepsUnreadablePools)
+    }
+
+    @Test(arguments: [PoolBlob.absent, PoolBlob.released])
+    func aStoreOverNothingOrReadablePoolsDoesNotReportUnreadableOnes(_ blob: PoolBlob) throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        try blob.seed(in: suite)
+        let store = VersePoolStore(defaults: suite.defaults)
+        store.add(Self.pool("New", "PSA.23"))
+        store.reload()
+        #expect(!store.keepsUnreadablePools)
+    }
+
     /// A pool with one rule, for tests that only need distinguishable pools.
     static func pool(_ name: String, _ key: String) -> VersePool {
         VersePool(name: name, rules: [PoolRule(range: VerseRange(key: key)!)])
@@ -306,8 +333,8 @@ enum PoolBlob: CaseIterable, Sendable {
         case .newerShape:
             return try JSONSerialization.data(withJSONObject: ["version": 2, "pools": [[String: Any]]()]) as NSData
         case .oneBadPool:
-            let good: [String: Any] = ["id": UUID().uuidString, "name": "Good", "rules": [["range": "PSA.23"]], "isBuiltIn": false]
-            let bad: [String: Any] = ["id": UUID().uuidString, "name": "Bad", "rules": [["range": "PSA.0"]], "isBuiltIn": false]
+            let good: [String: Any] = ["id": "11111111-1111-4111-8111-111111111111", "name": "Good", "rules": [["range": "PSA.23"]], "isBuiltIn": false]
+            let bad: [String: Any] = ["id": "22222222-2222-4222-8222-222222222222", "name": "Bad", "rules": [["range": "PSA.0"]], "isBuiltIn": false]
             return try JSONSerialization.data(withJSONObject: [good, bad]) as NSData
         case .notData:
             return "versePools" as NSString

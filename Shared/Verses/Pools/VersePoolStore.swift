@@ -3,7 +3,13 @@ import Observation
 
 /// Owns the user's verse pools and saves every change to the shared App Group defaults, so the
 /// widget draws from the same pools as the app. The curated pool is never stored; it is rebuilt
-/// and listed first. The `versePools.v1` key and its JSON are read by released versions.
+/// and listed first.
+///
+/// `pools` is what is stored, or empty when nothing readable is stored. Reading, at init and in
+/// `reload()`, never writes. Stored pools it cannot read, corrupt or written by a newer version,
+/// are never lost: they are kept unchanged in a backup when the first change is saved, and
+/// `keepsUnreadablePools` says so. The storage keys and the JSON under `versePools.v1` are read
+/// by released versions and must not change; see `docs/compatibility.md`.
 @MainActor
 @Observable
 final class VersePoolStore {
@@ -13,13 +19,27 @@ final class VersePoolStore {
     /// Defaults key of the user pools' JSON array; released versions read it, so it must not change.
     private static let poolsKey = "versePools.v1"
 
+    /// Defaults key holding, unchanged, the last value under `poolsKey` that could not be read; it is
+    /// set just before that value is overwritten and never removed.
+    private static let unreadableKey = "versePoolsUnreadable"
+
     /// The defaults pools are read from and written to.
     private let defaults: UserDefaults
+
+    /// Whether stored pools that could not be read are being kept: found under `poolsKey` at the
+    /// last read, or already moved to `unreadableKey`. When it was found at a read, `pools` started
+    /// empty. Main actor only.
+    private(set) var keepsUnreadablePools: Bool
+
+    /// Set while `reload()` assigns `pools`, so a read does not write.
+    @ObservationIgnored private var isReading = false
 
     /// The user's pools in order, without the curated one; every change is written to `defaults`
     /// at once. Main actor.
     var pools: [VersePool] {
-        didSet { persist() }
+        didSet {
+            if !isReading { persist() }
+        }
     }
 
     /// The curated pool followed by the user's pools.
@@ -30,15 +50,21 @@ final class VersePoolStore {
         self.init(defaults: SharedDefaults.versePools.resolve().defaults)
     }
 
-    /// Loads pools from `defaults`, or none if nothing readable is stored.
+    /// Loads pools from `defaults`, or none if nothing readable is stored; writes nothing.
     init(defaults: UserDefaults) {
         self.defaults = defaults
-        pools = Self.read(from: defaults) ?? []
+        let loaded = Self.read(from: defaults)
+        pools = loaded.pools
+        keepsUnreadablePools = loaded.keepsUnreadable
     }
 
-    /// Re-reads stored pools, picking up changes the other process made.
+    /// Re-reads stored pools, picking up changes the other process made; writes nothing.
     func reload() {
-        pools = Self.read(from: defaults) ?? []
+        let loaded = Self.read(from: defaults)
+        isReading = true
+        pools = loaded.pools
+        isReading = false
+        keepsUnreadablePools = loaded.keepsUnreadable
     }
 
     /// The pool with `id`, including the curated one.
@@ -84,15 +110,28 @@ final class VersePoolStore {
         pools[index].rules.append(rule)
     }
 
-    /// Writes the user pools as JSON.
+    /// Writes the user pools as JSON, first moving an unreadable stored value to `unreadableKey`.
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
+        if let stored = defaults.object(forKey: Self.poolsKey), Self.decode(stored) == nil {
+            defaults.set(stored, forKey: Self.unreadableKey)
+            keepsUnreadablePools = true
+        }
         defaults.set(data, forKey: Self.poolsKey)
     }
 
-    /// Reads stored pools, or `nil` if none or unreadable.
-    private static func read(from defaults: UserDefaults) -> [VersePool]? {
-        guard let data = defaults.data(forKey: poolsKey) else { return nil }
+    /// Reads stored pools, or none if nothing or nothing readable is stored, and whether unreadable ones are kept.
+    private static func read(from defaults: UserDefaults) -> (pools: [VersePool], keepsUnreadable: Bool) {
+        let stored = defaults.object(forKey: poolsKey)
+        let pools = stored.flatMap(decode)
+        let unreadableNow = stored != nil && pools == nil
+        let keptBefore = defaults.object(forKey: unreadableKey) != nil
+        return (pools ?? [], unreadableNow || keptBefore)
+    }
+
+    /// Decodes a stored value, or `nil` if it is not a readable pool list.
+    private static func decode(_ stored: Any) -> [VersePool]? {
+        guard let data = stored as? Data else { return nil }
         return try? JSONDecoder().decode([VersePool].self, from: data)
     }
 }
