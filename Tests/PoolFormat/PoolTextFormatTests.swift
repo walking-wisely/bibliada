@@ -30,6 +30,13 @@ struct PoolTextFormatTests {
         }
     }
 
+    @Test func aBadFragmentKeepsItsOneBasedLineWhenTheTextUsesWindowsLineEndings() throws {
+        let text = ["Ps 23", "", "Blurble 3:1", "Jn 3:16", "Rom 99:1"].joined(separator: "\r\n")
+        #expect(PoolTextFormat.read(text).failures.map(\.line) == [3, 5])
+        let sample = PoolTextFormat.read(try PoolSamples.text("plain-text-by-hand-crlf", "txt"))
+        #expect(sample.failures.map(\.line) == [4])
+    }
+
     @Test func eachFailureCarriesTheReasonTheParserGaveForThatFragment() {
         let result = PoolTextFormat.read("Blurble 3:1\nRom 99:1")
         #expect(result.failures.map(\.reason) == [
