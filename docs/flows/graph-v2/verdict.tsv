@@ -1113,7 +1113,7 @@ failure	fl:G.less.writes:step:start.settings_backup	claimed	handled	inferred	fre
 failure	fl:G.less.writes:step:start.write_flag	claimed	open	inferred	fresh	runner	
 failure	fl:G.more.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
 failure	fl:G.more.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
-failure	fl:G.more.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.reads:step:start.settings	claimed	handled	inferred	fresh	runner	
 failure	fl:G.more.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
 failure	fl:G.more.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
 failure	fl:G.more.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
@@ -1157,7 +1157,7 @@ failure	fl:G.other_than.reads:step:start.card	claimed	open	inferred	fresh	runner
 failure	fl:G.other_than.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
-failure	fl:G.other_than.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.menubar	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.settings	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.registers:step:start.menus	claimed	open	inferred	fresh	runner	
