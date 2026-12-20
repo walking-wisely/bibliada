@@ -13,7 +13,17 @@ import Observation
 /// out are never lost: the stored list is kept unchanged in a backup when the first change is
 /// saved, and `keepsUnreadablePools` says so. Stored pools it can read but would write back without
 /// some of their keys or values, such as keys a newer version added to a pool or a rule, are kept
-/// the same way before the first change replaces them. The storage keys and the JSON under `versePools.v1`
+/// the same way before the first change replaces them.
+///
+/// Every pool in `allPools` has its own id, so `pool(id:)`, `update(_:)` and `delete(id:)` reach each
+/// one. When stored pools share an id, all of them load: the first keeps the id, so a selection naming
+/// it still finds that pool, and each later one gets a new id, its name and rules kept. A stored pool
+/// with the curated pool's id counts as a later one. The new id is worked out from the stored list, so
+/// every read and every store over the same list gives the same one until a change is saved. Such a
+/// list would be written back with other ids, so it is kept like data a newer version wrote: in the
+/// backup when the first change is saved, and from then on `keepsUnreadablePools` says so.
+///
+/// The storage keys and the JSON under `versePools.v1`
 /// are read by released versions and must not change; see `docs/compatibility.md`.
 @MainActor
 @Observable

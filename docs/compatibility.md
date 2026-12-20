@@ -26,7 +26,8 @@ Migrations already in the code for pre-release data stay.
   understand newer data, but must not destroy it.
 - Things the person made, the verse pools, are read one by one: one that cannot be read is
   left out and the others load, and the whole stored value goes to the backup before the next
-  change. Derived state, the verse cache and the shuffle bag, is read whole: if any of it cannot
+  change. Pools that share an id all load, and each after the first gets a new id; the stored
+  list goes to the same backup before the next change. Derived state, the verse cache and the shuffle bag, is read whole: if any of it cannot
   be read, all of it is replaced, after the same backup, with no partial recovery.
 - The widget writes the same stores, so the same rules bind it.
 
