@@ -9,11 +9,9 @@ import SwiftUI
 @MainActor
 final class OverlayWindowController {
     private let settingsStore: SettingsStore
-    private let poolStore: VersePoolStore
     private let currentVerse: () -> Verse
-    private let refreshNow: () -> Void
     private let panel: OverlayPanel
-    private let hostingView: NSHostingView<OverlayCardView>
+    private let card: OverlayCardRenderer
     private let frameTracker: OverlayFrameTracker
     private let visibility: OverlayVisibility
     private var missionControlObserver: MissionControlObserver?
@@ -26,24 +24,20 @@ final class OverlayWindowController {
         refreshNow: @escaping () -> Void
     ) {
         self.settingsStore = settingsStore
-        self.poolStore = poolStore
         self.currentVerse = currentVerse
-        self.refreshNow = refreshNow
 
         let settings = settingsStore.settings
         let verse = currentVerse()
 
         let initialFrame = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: nil)
 
-        let card = OverlayCardView(
+        card = OverlayCardRenderer(
             verse: verse,
             settings: settings,
             settingsStore: settingsStore,
             poolStore: poolStore,
             refreshNow: refreshNow
         )
-        let hosting = NSHostingView(rootView: card)
-        hostingView = hosting
 
         // `.borderless` + `.resizable`: no titlebar chrome to fight the card's own
         // rounded corners, but the resizable style mask is what lets AppKit install
@@ -62,7 +56,7 @@ final class OverlayWindowController {
         visibility = OverlayVisibility(panel: newPanel)
 
         panel.configureAsDesktopOverlay()
-        panel.contentView = hostingView
+        panel.contentView = card.hostingView
         panel.setFrame(initialFrame, display: false)
         panel.delegate = frameTracker
         panel.overlayController = self
@@ -95,7 +89,7 @@ final class OverlayWindowController {
     /// user is dragging or live-resizing it: pushing a stored frame in on a
     /// timer would snap the window out from under the cursor mid-drag.
     func applySettingsChange(_ settings: AppSettings, applyFrame: Bool) {
-        hostingView.rootView = makeCard(verse: currentVerse(), settings: settings)
+        card.render(verse: currentVerse(), settings: settings)
         panel.applyPositionLock(settings.positionLocked)
 
         guard applyFrame, !panel.isUserInteracting, !panel.inLiveResize else { return }
@@ -105,17 +99,7 @@ final class OverlayWindowController {
 
     /// Refreshes the card's verse without touching frame/appearance.
     func applyVerseChange(_ verse: Verse) {
-        hostingView.rootView = makeCard(verse: verse, settings: settingsStore.settings)
-    }
-
-    private func makeCard(verse: Verse, settings: AppSettings) -> OverlayCardView {
-        OverlayCardView(
-            verse: verse,
-            settings: settings,
-            settingsStore: settingsStore,
-            poolStore: poolStore,
-            refreshNow: refreshNow
-        )
+        card.render(verse: verse, settings: settingsStore.settings)
     }
 
     func persistFrameNow() {
