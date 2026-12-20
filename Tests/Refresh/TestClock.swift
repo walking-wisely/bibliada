@@ -104,6 +104,36 @@ final class ReloadRecorder {
     }
 }
 
+/// Records what an `OverlayHost` asks of the overlay, standing in for the window. Main-actor only.
+@MainActor
+final class OverlayRecorder: OverlayPresenting {
+    /// One request to the overlay.
+    enum Event: Equatable {
+        /// The overlay was shown.
+        case show
+        /// The overlay was hidden.
+        case hide
+        /// A verse was handed over.
+        case verse(Verse)
+        /// Settings were handed over, with whether the frame is applied.
+        case settings(AppSettings, applyFrame: Bool)
+    }
+
+    /// Requests so far, in order.
+    private(set) var events: [Event] = []
+
+    /// Records `.show`.
+    func show() { events.append(.show) }
+    /// Records `.hide`.
+    func hide() { events.append(.hide) }
+    /// Records `.settings`.
+    func applySettingsChange(_ settings: AppSettings, applyFrame: Bool) {
+        events.append(.settings(settings, applyFrame: applyFrame))
+    }
+    /// Records `.verse`.
+    func applyVerseChange(_ verse: Verse) { events.append(.verse(verse)) }
+}
+
 /// Waits, yielding, until `condition` holds or about two seconds pass; returns whether it held.
 @MainActor
 func eventually(_ condition: () -> Bool) async -> Bool {

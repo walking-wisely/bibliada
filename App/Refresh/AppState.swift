@@ -18,6 +18,10 @@ import Observation
 /// the widget to reload exactly once. A manual refresh replaced by a newer one shows nothing and
 /// does not reload. When polled settings change, a new frequency re-arms the schedule and a new
 /// translation fetches a verse; no other change reloads the widget.
+///
+/// The overlay is built on its first enable and shown or hidden as `overlayEnabled` says, at
+/// `start()` and whenever that setting changes. Each polled settings change is handed to it,
+/// with the saved frame applied only when the frame changed.
 @MainActor
 @Observable
 final class AppState {
@@ -42,7 +46,7 @@ final class AppState {
     /// Reloads the widget's timelines after each refresh.
     @ObservationIgnored private let widgetReloader: WidgetReloader
     /// Builds the overlay window for this state; run on the first enable.
-    @ObservationIgnored private let makeOverlayController: (AppState) -> OverlayWindowController
+    @ObservationIgnored private let makeOverlayController: (AppState) -> any OverlayPresenting
 
     /// Scheduled refreshes; created in init so wake notifications are observed from launch.
     @ObservationIgnored private lazy var refreshScheduler = RefreshScheduler(
@@ -77,7 +81,7 @@ final class AppState {
         sleep: @escaping (Duration) async throws -> Void,
         notificationCenter: NotificationCenter,
         widgetReloader: WidgetReloader,
-        makeOverlayController: @escaping (AppState) -> OverlayWindowController
+        makeOverlayController: @escaping (AppState) -> any OverlayPresenting
     ) {
         self.settings = settings
         self.nextVerse = nextVerse

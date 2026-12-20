@@ -2,9 +2,9 @@ import AppKit
 import Testing
 
 /// An `AppState` over real settings, pool, cache and shuffle-bag stores in one throwaway suite,
-/// with a real `VerseProvider`, a test clock, a private notification center and a recorded
-/// widget reloader. The overlay is off, so no window is built. Main-actor only; call `drop()`
-/// when the test ends.
+/// with a real `VerseProvider`, a test clock, a private notification center, a recorded
+/// widget reloader and a recorded overlay. The overlay is off unless a test turns it on.
+/// Main-actor only; call `drop()` when the test ends.
 @MainActor
 final class RefreshHarness {
     /// Storage behind every store.
@@ -15,6 +15,10 @@ final class RefreshHarness {
     let center = NotificationCenter()
     /// Reload requests sent to the widget.
     let reloads = ReloadRecorder()
+    /// Requests sent to the overlay.
+    let overlay = OverlayRecorder()
+    /// Overlays the state has built.
+    private(set) var overlayBuilds = 0
     /// Settings the state polls.
     let settingsStore: SettingsStore
     /// A view of the verse cache the provider writes and the state starts from.
@@ -81,7 +85,10 @@ final class RefreshHarness {
             sleep: { try await clock.sleep($0) },
             notificationCenter: center,
             widgetReloader: reloads.reloader,
-            makeOverlayController: { _ in preconditionFailure("the overlay stays off in these tests") }
+            makeOverlayController: { [unowned self] _ in
+                self.overlayBuilds += 1
+                return self.overlay
+            }
         )
     }
 
@@ -489,5 +496,71 @@ struct AppStateTests {
         await settle()
         #expect(h.reloads.kinds.count == 3)
         #expect(h.state.verse.translation == "KJV")
+    }
+
+    @Test func startShowsTheOverlayWhenItIsOnAndHandsItEachRefreshedVerse() async {
+        let h = RefreshHarness { $0.settingsStore.settings.overlayEnabled = true }
+        defer { h.drop() }
+
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(h.overlayBuilds == 1)
+        #expect(h.overlay.events == [.show, .verse(h.state.verse)])
+
+        h.state.refreshNow()
+        #expect(await eventually { h.reloads.kinds.count == 2 })
+        #expect(h.overlay.events.last == .verse(h.state.verse))
+    }
+
+    @Test func noOverlayIsBuiltWhileItIsOff() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+
+        #expect(await h.startAndWaitForFirstRefresh())
+        h.settingsStore.settings.showReference.toggle()
+        h.poll()
+        await settle()
+
+        #expect(h.overlayBuilds == 0)
+    }
+
+    @Test func turningTheOverlayOffAndOnHidesAndShowsTheSameOverlay() async {
+        let h = RefreshHarness { $0.settingsStore.settings.overlayEnabled = true }
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+
+        h.settingsStore.settings.overlayEnabled = false
+        h.poll()
+        #expect(await eventually { h.overlay.events.contains(.hide) })
+        h.settingsStore.settings.overlayEnabled = true
+        h.poll()
+        #expect(await eventually { h.overlay.events.filter { $0 == .show }.count == 2 })
+        #expect(h.overlayBuilds == 1)
+    }
+
+    @Test func turningTheOverlayOnAfterLaunchBuildsAndShowsIt() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+
+        h.settingsStore.settings.overlayEnabled = true
+        h.poll()
+        #expect(await eventually { h.overlay.events.contains(.show) })
+        #expect(h.overlayBuilds == 1)
+    }
+
+    @Test func eachSettingsChangeReachesTheOverlayWithTheFrameOnlyWhenTheFrameChanged() async {
+        let h = RefreshHarness { $0.settingsStore.settings.overlayEnabled = true }
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+
+        h.settingsStore.settings.showReference.toggle()
+        h.poll()
+        let styled = h.settingsStore.settings
+        #expect(await eventually { h.overlay.events.last == .settings(styled, applyFrame: false) })
+
+        h.settingsStore.settings.overlayFrame.origin.x += 10
+        h.poll()
+        let moved = h.settingsStore.settings
+        #expect(await eventually { h.overlay.events.last == .settings(moved, applyFrame: true) })
     }
 }
