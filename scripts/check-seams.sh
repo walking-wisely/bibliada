@@ -47,6 +47,7 @@ hits=$(find App Widget Shared -name '*.swift' -print0 | xargs -0 awk '
 [ -n "$hits" ] && fail "SharedDefaults.resolve() runs its blocking probe inside a main-actor initializer" "$hits"
 
 scripts/check-layers.py || status=1
+scripts/check-failures.py || status=1
 
 [ $status -eq 0 ] && echo "seam checks passed"
 exit $status

@@ -953,8 +953,8 @@ failure	fl:A.reads:step:start.card	claimed	open	inferred	fresh	runner
 failure	fl:A.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
 failure	fl:A.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
 failure	fl:A.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
-failure	fl:A.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
-failure	fl:A.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.menubar	claimed	handled	inferred	fresh	runner	
+failure	fl:A.reads:step:start.settings	claimed	handled	inferred	fresh	runner	
 failure	fl:A.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:quit.choose	claimed	open	inferred	fresh	runner	
@@ -967,7 +967,7 @@ failure	fl:A.takes_input:step:window.close_request	claimed	open	inferred	fresh	r
 failure	fl:A.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
 failure	fl:A.time:step:start.schedule	claimed	open	inferred	fresh	runner	
 failure	fl:A.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
-failure	fl:A.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:A.writes:step:start.settings_backup	claimed	handled	inferred	fresh	runner	
 failure	fl:A.writes:step:start.write_flag	claimed	open	inferred	fresh	runner	
 failure	fl:C.applied_long:step:login.read_status	claimed	open	inferred	fresh	runner	
 failure	fl:C.applied_long:step:start.process	claimed	open	inferred	fresh	runner	

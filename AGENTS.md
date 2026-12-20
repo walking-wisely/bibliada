@@ -58,8 +58,10 @@ method, nothing else except a short note on something tricky.
 
 Two kinds of promise stay apart. The product promise (invariants, flows, rulings) lives in `docs/flows/`.
 The code promise (what one piece does end to end) lives in the type's `///`, its property docs and
-`docs/compatibility.md`. Tests pin only the code promise, are named as one sentence of it, and never
-name a graph id. Load `bibliada-unit-tests` before testing one type and `bibliada-integration-tests`
+`docs/compatibility.md`. Tests pin only the code promise and are named as one sentence of it.
+The graph points at tests, never the reverse: a failure in `docs/flows/graph-v2/failure.tsv` that a test
+handles has that test as `path#function` in `handled_by` and status `handled` in `verdict.tsv`;
+`scripts/check-failures.py` fails when the two disagree. Load `bibliada-unit-tests` before testing one type and `bibliada-integration-tests`
 before testing several real parts together.
 
 ## Building and checking
