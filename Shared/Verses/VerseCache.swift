@@ -17,7 +17,8 @@ struct CachedVerse: Codable, Sendable {
 /// was saved; it never judges whether that verse is stale or in the chosen translation, which is
 /// the caller's call. It returns `nil` when nothing is stored or the stored value cannot be read.
 /// Loading never changes what is stored. A stored value it cannot read, corrupt or written by a
-/// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it.
+/// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it,
+/// and `keepsUnreadableVerse` says so from then on, as it does for one still under the cache key.
 /// The storage key and the `CachedVerse` shape are read by released versions and must not change;
 /// stored data rules are in `docs/compatibility.md`.
 struct VerseCache {
@@ -52,6 +53,14 @@ struct VerseCache {
     /// Caches `verse` in the shared defaults.
     static func save(_ verse: Verse) {
         VerseCache().save(verse)
+    }
+
+    /// Whether a stored value is being kept that this version could not read: under the cache key
+    /// now, or already moved to the backup key. Reading it writes nothing.
+    var keepsUnreadableVerse: Bool {
+        let defaults = resolveDefaults()
+        let stored = defaults.object(forKey: Self.key)
+        return (stored != nil && Self.decode(stored) == nil) || defaults.object(forKey: Self.unreadableKey) != nil
     }
 
     /// Decodes the cached verse, or `nil` if none is stored or it is unreadable.
