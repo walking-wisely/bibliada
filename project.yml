@@ -95,6 +95,8 @@ targets:
     deploymentTarget: "15.0"
     sources:
       - path: Shared
+      - path: App/Refresh
+      - path: App/Overlay
       - path: Tests
     settings:
       base:

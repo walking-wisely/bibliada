@@ -1,8 +1,11 @@
 import AppKit
 
-/// Drives scheduled refreshes with a re-armed sleep task. macOS suspends
-/// timers across sleep, so on wake it also checks the elapsed time and catches
-/// up at once if a refresh is overdue.
+/// Drives scheduled refreshes with a re-armed sleep task. One refresh interval after
+/// `arm()` it runs one scheduled refresh, then arms itself again. Arming replaces the
+/// previous schedule: a replaced timer neither refreshes nor arms again, so at most one
+/// timer is live. macOS suspends timers across sleep, so on each wake notification from
+/// the injected center it catches up at once when a refresh is due, that is when a full
+/// interval has passed since the last fetch, then arms from now.
 @MainActor
 final class RefreshScheduler: NSObject {
     /// Refresh interval in seconds, read on each arm and wake.
@@ -22,6 +25,7 @@ final class RefreshScheduler: NSObject {
     /// Separate from the manual-refresh task so "New verse now" never cancels the schedule.
     private var timerTask: Task<Void, Never>?
 
+    /// Observes wake notifications on `notificationCenter` from now on; nothing is armed until `arm()`.
     init(
         refreshInterval: @escaping () -> TimeInterval,
         lastFetchDate: @escaping () -> Date,
