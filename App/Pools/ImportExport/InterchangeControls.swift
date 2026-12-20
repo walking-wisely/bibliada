@@ -1,4 +1,3 @@
-import AppKit
 import SwiftUI
 
 struct InterchangeControls: View {
@@ -18,7 +17,6 @@ struct InterchangeControls: View {
     }
 
     private var language: AppLanguage { settingsStore.settings.language }
-    private var translationID: String { settingsStore.settings.translationID }
 
     /// The pool `Export…` acts on: the one selected in the Verses tab list,
     /// falling back to curated so the button is never simply inert. Matches
@@ -63,54 +61,23 @@ struct InterchangeControls: View {
 
     // MARK: - Import
 
+    private var interchange: PoolInterchange {
+        .live(store: store, settings: settingsStore)
+    }
+
     private func importFromFile() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = PoolImportExport.importableTypes
-        panel.allowsMultipleSelection = false
-        panel.canChooseDirectories = false
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-
-        // NSOpenPanel hands back a security-scoped URL already authorized
-        // for this access, no separate entitlement needed — but the
-        // start/stop pair is still required to actually use it inside the
-        // sandbox.
-        let accessing = url.startAccessingSecurityScopedResource()
-        defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-
-        guard let data = try? Data(contentsOf: url) else {
-            alert = PoolIOAlert(title: language.t(PoolIOLoc.importFailedTitle), message: language.t(PoolIOLoc.errorUnreadable))
-            return
-        }
-
-        let suggestedName = url.deletingPathExtension().lastPathComponent
-        let outcome: PoolImportOutcome
-        if url.pathExtension.lowercased() == "bibliadapool" {
-            outcome = PoolImportExport.importDocument(
-                data: data, fallbackName: suggestedName, store: store, translationID: translationID, language: language
-            )
-        } else {
-            let text = String(data: data, encoding: .utf8) ?? ""
-            outcome = PoolImportExport.importPlainText(
-                text,
-                defaultName: suggestedName.isEmpty ? language.t(PoolIOLoc.importedPoolDefaultName) : suggestedName,
-                store: store, translationID: translationID, language: language
-            )
-        }
-        apply(outcome)
+        guard let url = PoolIOPanels.chooseImportFile() else { return }
+        apply(interchange.importFile(at: url))
     }
 
     private func importFromClipboard() {
-        let text = NSPasteboard.general.string(forType: .string) ?? ""
-        let outcome = PoolImportExport.importPlainText(
-            text, defaultName: language.t(PoolIOLoc.pastedPoolDefaultName),
-            store: store, translationID: translationID, language: language
-        )
+        let text = PoolIOPanels.clipboardText()
+        let outcome = interchange.importPlainText(text, defaultName: language.t(PoolIOLoc.pastedPoolDefaultName))
         apply(outcome)
     }
 
     /// Shows the outcome's alert and, on success, selects the newly imported
-    /// pool in the Verses tab list — the one bit of UI state this file's
-    /// static import logic can't reach on its own.
+    /// pool in the Verses tab list.
     private func apply(_ outcome: PoolImportOutcome) {
         alert = outcome.alert
         if let importedPoolID = outcome.importedPoolID {
@@ -120,33 +87,8 @@ struct InterchangeControls: View {
 
     // MARK: - Export
 
-    private enum ExportFormat {
-        case bibliadaPoolDocument
-        case plainText
-    }
-
-    private func exportPool(_ pool: VersePool, as format: ExportFormat) {
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = pool.name
-        switch format {
-        case .bibliadaPoolDocument:
-            panel.allowedContentTypes = [.bibliadaPool]
-            panel.nameFieldStringValue += ".bibliadapool"
-        case .plainText:
-            panel.allowedContentTypes = [.plainText]
-            panel.nameFieldStringValue += ".txt"
-        }
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-
-        let data: Data?
-        switch format {
-        case .bibliadaPoolDocument:
-            data = try? PoolDocument(pool: pool).encoded()
-        case .plainText:
-            let ranges = VersePoolResolver.resolve(rules: pool.rules).map(VerseRange.init)
-            data = PoolTextFormat.write(ranges, translationID: translationID).data(using: .utf8)
-        }
-        guard let data else { return }
-        try? data.write(to: url, options: .atomic)
+    private func exportPool(_ pool: VersePool, as format: PoolExportFormat) {
+        guard let url = PoolIOPanels.chooseExportDestination(for: pool, as: format) else { return }
+        interchange.export(pool, as: format, to: url)
     }
 }
