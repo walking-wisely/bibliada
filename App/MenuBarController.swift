@@ -18,13 +18,14 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     /// measures the height that results from it.
     private static let contentWidth: CGFloat = 288
 
-    /// Set once the very first time the app ever launches — checked and
-    /// flipped in `init` below, ahead of the on-launch Settings prompt, so a
-    /// relaunch never shows it again.
-    private static let hasLaunchedBeforeKey = "hasLaunchedBefore"
-
-    init(appState: AppState, settingsStore: SettingsStore, poolStore: VersePoolStore) {
-        let isFirstLaunch = !UserDefaults.standard.bool(forKey: Self.hasLaunchedBeforeKey)
+    init(
+        appState: AppState,
+        settingsStore: SettingsStore,
+        poolStore: VersePoolStore,
+        search: @escaping PoolSearchModel.Search,
+        firstLaunchFlag: FirstLaunchFlag
+    ) {
+        let isFirstLaunch = firstLaunchFlag.isFirstLaunch
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         popover = NSPopover()
         hostingController = NSHostingController(rootView: MenuBarContentView(
@@ -33,7 +34,12 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
             poolStore: poolStore,
             openSettings: {}
         ))
-        settingsWindowController = SettingsWindowController(initialTab: isFirstLaunch ? .about : .appearance)
+        settingsWindowController = SettingsWindowController(
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            search: search,
+            initialTab: isFirstLaunch ? .about : .appearance
+        )
         super.init()
 
         if let button = statusItem.button {
@@ -76,7 +82,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         // still creates the window either way, just left behind every other
         // app on screen with no way to tell it happened.
         if isFirstLaunch {
-            UserDefaults.standard.set(true, forKey: Self.hasLaunchedBeforeKey)
+            firstLaunchFlag.markLaunched()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.openSettings() }
         }
     }

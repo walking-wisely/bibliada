@@ -21,13 +21,19 @@ final class PoolEditorWindowController: NSWindowController {
     private static let defaultSize = NSSize(width: 900, height: 560)
     private static let minSize = NSSize(width: 640, height: 420)
 
-    convenience init(poolID: UUID, store: VersePoolStore, translationID: String, language: AppLanguage) {
+    convenience init(
+        poolID: UUID,
+        store: VersePoolStore,
+        translationID: String,
+        language: AppLanguage,
+        search: @escaping PoolSearchModel.Search
+    ) {
         let binding = Binding<VersePool>(
             get: { store.pool(id: poolID) ?? .curated },
             set: { store.update($0) }
         )
         let hostingController = NSHostingController(
-            rootView: PoolEditorView(pool: binding, translationID: translationID, language: language)
+            rootView: PoolEditorView(pool: binding, translationID: translationID, language: language, search: search)
         )
         // Same reasoning as `SettingsWindowController`: default sizing
         // options resize the window to match SwiftUI's intrinsic content size

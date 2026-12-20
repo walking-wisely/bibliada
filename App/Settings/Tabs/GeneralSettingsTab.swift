@@ -3,7 +3,7 @@ import SwiftUI
 
 struct GeneralSettingsTab: View {
     @Binding var settings: AppSettings
-    var settingsStore = SettingsStore.shared
+    let settingsStore: SettingsStore
 
     /// Set right after the user changes `settings.language`, when a bundled
     /// translation exists in that language and the current translation isn't
