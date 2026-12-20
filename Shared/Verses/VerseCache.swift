@@ -10,18 +10,29 @@ struct CachedVerse: Codable, Sendable {
     let fetchedAt: Date
 }
 
-/// Stores the last shown verse in the shared App Group defaults, or standard defaults when the
-/// group is unavailable, so the app and the widget see the same current verse. The storage key
-/// is read by released versions and must not change.
+/// Keeps the current verse, the one last saved, in the shared App Group defaults, or standard
+/// defaults when the group is unusable, so the app and the widget see the same verse.
+///
+/// `load()` returns the verse last saved with the time its save stamped, in whatever translation it
+/// was saved; it never judges whether that verse is stale or in the chosen translation, which is
+/// the caller's call. It returns `nil` when nothing is stored or the stored value cannot be read.
+/// Loading never changes what is stored. A stored value it cannot read, corrupt or written by a
+/// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it.
+/// The storage key and the `CachedVerse` shape are read by released versions and must not change;
+/// stored data rules are in `docs/compatibility.md`.
 struct VerseCache {
     /// Defaults key of the cached verse JSON; released versions read it, so it must not change.
     private static let key = "cachedVerse"
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
+    /// set just before that value is overwritten and never removed.
+    private static let unreadableKey = "verseCacheUnreadable"
 
     /// Returns the defaults to use; called on every load and save.
     private let resolveDefaults: () -> UserDefaults
     /// Clock that stamps `fetchedAt`; `Date.init` unless injected.
     private let now: () -> Date
 
+    /// Uses `defaults` for every load and save.
     init(defaults: UserDefaults, now: @escaping () -> Date = Date.init) {
         resolveDefaults = { defaults }
         self.now = now
@@ -45,14 +56,23 @@ struct VerseCache {
 
     /// Decodes the cached verse, or `nil` if none is stored or it is unreadable.
     func load() -> CachedVerse? {
-        guard let data = resolveDefaults().data(forKey: Self.key) else { return nil }
-        return try? JSONDecoder().decode(CachedVerse.self, from: data)
+        Self.decode(resolveDefaults().object(forKey: Self.key))
     }
 
-    /// Stores `verse` with the current time.
+    /// Stores `verse` with the current time, first moving an unreadable stored value to `unreadableKey`.
     func save(_ verse: Verse) {
         let cached = CachedVerse(verse: verse, fetchedAt: now())
         guard let data = try? JSONEncoder().encode(cached) else { return }
-        resolveDefaults().set(data, forKey: Self.key)
+        let defaults = resolveDefaults()
+        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+            defaults.set(stored, forKey: Self.unreadableKey)
+        }
+        defaults.set(data, forKey: Self.key)
+    }
+
+    /// Decodes a stored value, or `nil` if it is absent or not a readable `CachedVerse`.
+    private static func decode(_ stored: Any?) -> CachedVerse? {
+        guard let data = stored as? Data else { return nil }
+        return try? JSONDecoder().decode(CachedVerse.self, from: data)
     }
 }
