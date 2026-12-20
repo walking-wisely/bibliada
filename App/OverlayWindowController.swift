@@ -7,21 +7,16 @@ import SwiftUI
 /// rectangular sizes and drag-resizing, unlike the real WidgetKit widget which
 /// is limited to fixed system sizes.
 @MainActor
-final class OverlayWindowController: NSObject, NSWindowDelegate {
+final class OverlayWindowController {
     private let settingsStore: SettingsStore
     private let poolStore: VersePoolStore
     private let currentVerse: () -> Verse
     private let refreshNow: () -> Void
     private let panel: OverlayPanel
     private let hostingView: NSHostingView<OverlayCardView>
-    private let frameSaver: OverlayFrameSaver
+    private let frameTracker: OverlayFrameTracker
     private let visibility: OverlayVisibility
     private var missionControlObserver: MissionControlObserver?
-
-    /// True only while a settings-driven frame is being pushed into the panel, so
-    /// the resulting move/resize notifications aren't mistaken for the user
-    /// moving the window. See `applySettingsChange`.
-    private var isApplyingStoredFrame = false
 
     init(
         settingsStore: SettingsStore,
@@ -60,15 +55,16 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
             defer: false
         )
         panel = newPanel
-        frameSaver = OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame })
+        frameTracker = OverlayFrameTracker(
+            panel: newPanel,
+            frameSaver: OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame })
+        )
         visibility = OverlayVisibility(panel: newPanel)
-
-        super.init()
 
         panel.configureAsDesktopOverlay()
         panel.contentView = hostingView
         panel.setFrame(initialFrame, display: false)
-        panel.delegate = self
+        panel.delegate = frameTracker
         panel.overlayController = self
 
         missionControlObserver = MissionControlObserver(
@@ -104,23 +100,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
 
         guard applyFrame, !panel.isUserInteracting, !panel.inLiveResize else { return }
         let stored = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: panel.screen)
-        if panel.frame != stored {
-            // Applying a stored frame makes the panel post move/resize
-            // notifications, and persisting those would write the frame we were
-            // just handed straight back into settings. Harmless when settings
-            // change one at a time; actively wrong when they arrive in a stream,
-            // as they do while dragging the widget-grid picker: the debounced
-            // save would fire after the drag ended, carrying whichever
-            // intermediate frame the panel had reached, and overwrite the final
-            // one. Anything pending is stale by definition once a newer stored
-            // frame arrives, so it's dropped too.
-            isApplyingStoredFrame = true
-            frameSaver.cancelPendingSave()
-            panel.setFrame(stored, display: true)
-            DispatchQueue.main.async { [weak self] in
-                self?.isApplyingStoredFrame = false
-            }
-        }
+        frameTracker.applyStoredFrame(stored)
     }
 
     /// Refreshes the card's verse without touching frame/appearance.
@@ -138,33 +118,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         )
     }
 
-    /// Writes the panel's current frame straight into settings, cancelling any
-    /// pending debounced save. Called on drag/resize end.
     func persistFrameNow() {
-        frameSaver.saveNow()
-    }
-
-    // MARK: - NSWindowDelegate
-
-    func windowDidMove(_ notification: Notification) {
-        guard !isApplyingStoredFrame else { return }
-        frameSaver.scheduleSave()
-    }
-
-    func windowDidResize(_ notification: Notification) {
-        guard !isApplyingStoredFrame else { return }
-        frameSaver.scheduleSave()
-    }
-
-    func windowDidEndLiveResize(_ notification: Notification) {
-        persistFrameNow()
-    }
-
-    func windowDidChangeScreen(_ notification: Notification) {
-        let clamped = OverlayScreen.clampedFrame(panel.frame, forFrameOf: panel.screen)
-        if clamped != panel.frame {
-            panel.setFrame(clamped, display: true)
-            frameSaver.scheduleSave()
-        }
+        frameTracker.persistFrameNow()
     }
 }
