@@ -1,10 +1,7 @@
 import SwiftUI
 
-/// An editable integer field with stepper arrows alongside it.
-///
-/// Same commit-on-Return-or-blur contract as `InlineNumericField` (see the note
-/// there on why per-keystroke writes are unusable), with the arrows writing
-/// through immediately since a click is already a deliberate, complete edit.
+/// A labeled integer field with stepper arrows. Commits typed text on Return
+/// or loss of focus, like `InlineNumericField`; the arrows write at once.
 struct IntField: View {
     let label: String
     let range: ClosedRange<Int>
@@ -12,12 +9,13 @@ struct IntField: View {
     @Binding var value: Int
 
     @State private var text: String = ""
-    /// See `InlineNumericField.displayedText` — same job, same reason.
     @State private var displayedText: String = ""
     @FocusState private var isFocused: Bool
 
+    /// Whether the user has typed text that is not yet committed.
     private var hasPendingEdit: Bool { text != displayedText }
 
+    /// The value on screen, including uncommitted typed text.
     private var shownValue: Int {
         guard hasPendingEdit, let parsed = NumericInput.parseInt(text) else { return value }
         return parsed
@@ -38,14 +36,9 @@ struct IntField: View {
                     }
                     .onAppear { display(value) }
                     .onChange(of: value) { _, newValue in
-                        // Reflect arrow clicks and any clamping the owner applied,
-                        // but never overwrite an in-progress edit.
                         if !hasPendingEdit { display(newValue) }
                     }
 
-                // Arrows step from what's displayed, including typed-but-not-yet
-                // committed text, for the reasons spelled out on
-                // `InlineNumericField.stepper`.
                 Stepper(
                     "",
                     onIncrement: shownValue < range.upperBound ? { write(shownValue + step) } : nil,
@@ -56,6 +49,7 @@ struct IntField: View {
         }
     }
 
+    /// Writes pending typed text, or restores the live value if there is none or it does not parse.
     private func commit() {
         guard hasPendingEdit else {
             display(value)
@@ -68,13 +62,14 @@ struct IntField: View {
         write(parsed)
     }
 
+    /// Clamps and publishes `newValue`, then shows the stored result.
     private func write(_ newValue: Int) {
         value = NumericInput.clamp(newValue, to: range)
-        // `value`'s owner may clamp further (e.g. forcing a non-zero total), so
-        // re-read rather than echoing what we just wrote.
+        // The owner may clamp further, so re-read rather than echo.
         display(value)
     }
 
+    /// Shows `newValue` and marks it as not pending.
     private func display(_ newValue: Int) {
         text = String(newValue)
         displayedText = text

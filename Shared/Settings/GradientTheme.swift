@@ -1,7 +1,6 @@
 import Foundation
 
-/// A simple, Codable, Sendable RGBA color value, independent of `Color`'s
-/// non-Codable storage. Used so themes can be persisted to `UserDefaults`.
+/// An sRGB color with components in 0...1, Codable so themes can be stored in settings.
 struct RGBAColor: Codable, Hashable, Sendable {
     var red: Double
     var green: Double
@@ -16,12 +15,12 @@ struct RGBAColor: Codable, Hashable, Sendable {
     }
 }
 
-/// A two-stop linear gradient theme with a companion text color, persisted as part of
-/// `AppSettings` and rendered by `VerseCardView`.
+/// A two-stop linear gradient with its text color, stored in settings and drawn by
+/// `VerseCardView`. `angle` is in degrees, 0 meaning top to bottom, turning clockwise. Preset
+/// names are stored in widget configurations, so renaming one resets those widgets to the app theme.
 struct GradientTheme: Codable, Hashable, Sendable {
     var startColor: RGBAColor
     var endColor: RGBAColor
-    /// Degrees, 0 = top→bottom, clockwise.
     var angle: Double
     var textColor: RGBAColor
 
@@ -103,6 +102,7 @@ struct GradientTheme: Codable, Hashable, Sendable {
     static let `default`: GradientTheme = presets[0].theme
 }
 
+/// A named built-in theme offered in the pickers.
 struct ThemePreset: Identifiable, Hashable, Sendable {
     var id: String { name }
     let name: String

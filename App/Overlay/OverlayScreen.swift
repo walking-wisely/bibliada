@@ -1,11 +1,10 @@
 import AppKit
 
+/// Fits overlay frames onto a real screen, so a frame stored for a display that
+/// is gone or rearranged still lands somewhere visible.
 @MainActor
 enum OverlayScreen {
-    /// Clamps `frame` to lie within the visible frame of the nearest screen,
-    /// handling the case where the stored frame is off-screen entirely (e.g.
-    /// an external display was disconnected since last launch) or the display
-    /// configuration otherwise changed.
+    /// Clamps `frame` into the visible area of the given screen, or the best other screen.
     static func clampedFrame(_ frame: CGRect, forFrameOf screen: NSScreen?) -> CGRect {
         let targetScreen = screen
             ?? NSScreen.screens.first { $0.frame.intersects(frame) }

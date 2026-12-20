@@ -1,34 +1,25 @@
 import AppKit
 import SwiftUI
 
+/// The Size & Position settings tab: a widget-grid picker and exact width,
+/// height and position fields for the overlay card. Size limits come from the
+/// usable area of the display the card is on, matching what the panel clamps
+/// to, and are re-read when displays change.
 struct SizePositionSettingsTab: View {
     @Binding var settings: AppSettings
 
-    /// Matches the overlay panel's own minimum, so a value accepted here can't
-    /// be silently overridden by the window's clamping.
+    // Must match the overlay panel's minimum, or accepted values get clamped.
     private static let minSide: Double = 150
 
-    /// Used only if there's somehow no display to measure. Any real answer comes
-    /// from `largestScreenSize()`.
+    // Used only when there is no display to measure.
     private static let fallbackMaxSide: Double = 6000
 
     private static let positionRange: ClosedRange<Double> = -20000...20000
 
-    /// Bumped when the display arrangement changes. Nothing reads it — mutating
-    /// state is what re-runs the body, which re-reads the screens below.
+    // Never read: bumping it re-runs `body`, which re-reads the screens.
     @State private var screenChangeTick = 0
 
-    /// The display the card is on, chosen the same way
-    /// `OverlayScreen.clampedFrame` chooses it.
-    ///
-    /// Everything screen-derived on this tab hangs off this one answer, because
-    /// the two that used to disagree with it were both wrong in practice. The
-    /// size fields took their maximum from the *largest* attached display while
-    /// the panel clamps to the card's own, so on a laptop beside a big external
-    /// monitor a width the field accepted was silently snapped down — the exact
-    /// drift the field's limits existed to prevent. And the grid picker was built
-    /// from the *main* display, so with the card on a secondary screen its cells
-    /// described slots that were nowhere near where the card would land.
+    /// The display the card is on, chosen as `OverlayScreen.clampedFrame` chooses it.
     private var cardScreen: NSScreen? {
         let frame = settings.overlayFrame
         return NSScreen.screens.first { $0.frame.intersects(frame) }
@@ -36,18 +27,20 @@ struct SizePositionSettingsTab: View {
             ?? NSScreen.screens.first
     }
 
-    /// The usable area of that display — menu bar and Dock excluded, matching
-    /// what the panel clamps against, so what's typed here is what's kept.
+    /// The card display's area outside the menu bar and Dock.
     private var maxCardSize: CGSize {
         cardScreen?.visibleFrame.size ?? CGSize(width: Self.fallbackMaxSide, height: Self.fallbackMaxSide)
     }
 
+    /// The widget grid of the card's display.
     private var grid: WidgetGrid? { WidgetGrid(screen: cardScreen) }
 
+    /// Accepted widths, from the panel minimum to the display width.
     private var widthRange: ClosedRange<Double> {
         Self.minSide...max(Self.minSide, maxCardSize.width)
     }
 
+    /// Accepted heights, from the panel minimum to the display height.
     private var heightRange: ClosedRange<Double> {
         Self.minSide...max(Self.minSide, maxCardSize.height)
     }
@@ -107,9 +100,6 @@ struct SizePositionSettingsTab: View {
                         set: { settings.overlayFrame.origin.x = $0 }
                     ),
                     range: Self.positionRange,
-                    // Unlike size, these limits are just a sanity clamp rather
-                    // than anything the screen dictates — printing "-20000–20000"
-                    // next to a two-digit position would be noise.
                     showsBounds: false
                 )
                 NumericSettingRow(
@@ -137,9 +127,6 @@ struct SizePositionSettingsTab: View {
 
         }
         .formStyle(.grouped)
-        // Plugging in or unplugging a display changes what the card can fit
-        // inside and where the widget slots fall, so the screen-derived limits
-        // are re-read instead of going stale while the window stays open.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
             screenChangeTick += 1
         }

@@ -1,9 +1,8 @@
 import SwiftUI
 
-/// The Verses settings tab: the list of pools (the built-in curated pool
-/// first, a checkmark on whichever one selection currently draws from), and
-/// the door into the standalone pool editor. See
-/// `docs/verse-pool-customization.md`.
+/// The Verses settings tab: lists the pools with the active one checked,
+/// creates, duplicates and deletes them, and opens the pool editor. Holds the
+/// editor window controllers it opens so they stay alive.
 struct VersesSettingsTab: View {
     @Binding var settings: AppSettings
     private let store: VersePoolStore
@@ -22,18 +21,10 @@ struct VersesSettingsTab: View {
         self.search = search
     }
 
-    /// The row highlighted in the list — independent of which pool is
-    /// *active* (that's `settings.activePoolID`, shown with a checkmark).
-    /// Selecting a row is what "Edit…", "Duplicate" and "Delete" act on.
+    // The highlighted row that Edit, Duplicate and Delete act on; not the active pool.
     @State private var selectedPoolID: UUID?
     @State private var pendingDeleteID: UUID?
-    /// Kept alive for as long as the tab is, so a window doesn't lose its
-    /// only strong reference and close itself out from under the user.
-    /// Windows are never pruned back out of this array on close — Settings is
-    /// a lightweight singleton view, and holding on to a handful of stray
-    /// controllers for windows the user has since closed by hand is a
-    /// non-issue; wiring an `NSWindowDelegate` just to prune them isn't worth
-    /// it here.
+    // The only strong references to open editor windows; never pruned on close.
     @State private var openEditors: [PoolEditorWindowController] = []
 
     private var language: AppLanguage { settings.language }
@@ -90,13 +81,11 @@ struct VersesSettingsTab: View {
         }
     }
 
+    /// A pool row with its activate button, name and verse count.
     private func row(for pool: VersePool) -> some View {
         HStack(spacing: 10) {
             Button {
-                // Selection always goes through `activePoolID`, never a raw
-                // write elsewhere — this *is* that write. `nil` for the
-                // built-in pool matches `AppSettings.activePoolID`'s own
-                // documented contract (nil means curated).
+                // `nil` means the curated pool.
                 settings.activePoolID = pool.isBuiltIn ? nil : pool.id
             } label: {
                 Image(systemName: isActive(pool) ? "checkmark.circle.fill" : "circle")
@@ -116,37 +105,40 @@ struct VersesSettingsTab: View {
         .tag(pool.id)
     }
 
+    /// Whether `pool` is the one verse selection draws from.
     private func isActive(_ pool: VersePool) -> Bool {
         store.activePool(settings: settings).id == pool.id
     }
 
+    /// Whether `id` names the built-in curated pool.
     private func isBuiltIn(_ id: UUID?) -> Bool {
         guard let id else { return false }
         return store.pool(id: id)?.isBuiltIn ?? false
     }
 
+    /// Adds an empty pool and selects it.
     private func createPool() {
         let pool = VersePool(name: language.t(PoolLoc.newPoolDefaultName), rules: [])
         store.add(pool)
         selectedPoolID = pool.id
     }
 
+    /// Copies the selected pool and selects the copy.
     private func duplicateSelected() {
         guard let id = selectedPoolID, let pool = store.pool(id: id) else { return }
         let copy = store.duplicate(pool)
         selectedPoolID = copy.id
     }
 
+    /// Deletes a user pool, falling back to curated if it was active.
     private func deletePool(id: UUID) {
         guard !isBuiltIn(id) else { return }
         store.delete(id: id)
-        // A deleted active pool degrades to curated, the same fallback
-        // `VersePoolStore.activePool(settings:)` already applies elsewhere —
-        // this just keeps the stored id from pointing at nothing.
         if settings.activePoolID == id { settings.activePoolID = nil }
         if selectedPoolID == id { selectedPoolID = nil }
     }
 
+    /// Opens the selected pool in its own editor window.
     private func editSelected() {
         guard let id = selectedPoolID else { return }
         let controller = PoolEditorWindowController(
@@ -156,11 +148,7 @@ struct VersesSettingsTab: View {
         controller.show()
     }
 
-    /// The Import…/Export… buttons, filled in at integration. Shipped as
-    /// `EmptyView()` while the tracks were building in parallel; the real
-    /// implementation lives in `PoolImportExport` because the panels and the
-    /// validation reporting they present belong with the format code, not
-    /// with the pool list.
+    /// The Import and Export buttons, provided by `PoolImportExport`.
     @ViewBuilder
     static func interchangeControls(
         store: VersePoolStore, settingsStore: SettingsStore, selection: Binding<UUID?>

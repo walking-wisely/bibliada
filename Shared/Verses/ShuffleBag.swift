@@ -1,39 +1,21 @@
 import Foundation
 
-/// Persisted shuffle-bag state: the fingerprint it was built for, and the
-/// verse keys not yet drawn since the last reshuffle. `draw()` pops from the
-/// end, so the array is stored in reverse draw order.
+/// Stored shuffle-bag state: the fingerprint it was built for and the verse keys not yet drawn,
+/// in reverse draw order. Its JSON is shared between app and widget and read by released versions.
 struct ShuffleBagState: Codable, Sendable, Equatable {
     let fingerprint: String
     var remaining: [String]
 }
 
-/// Exhaust-before-reshuffle verse selection.
-///
-/// `VerseProvider` used to pick a verse uniformly at random from the active
-/// pool, avoiding only the immediately-previous reference. That's adequate at
-/// curated-pool scale (178 references) and visibly broken once a pool is
-/// small — nothing stops the RNG from showing a 15-verse pool's #3 again two
-/// draws after it last appeared. Dealing every reference once in a random
-/// order before reshuffling guarantees no repeat until the whole pool has
-/// been seen, which is the actual expectation for a hand-picked pool.
-///
-/// State is persisted in the App Group next to `VerseCache` and
-/// `VersePoolStore`, so the app and the widget extension draw from *one* bag
-/// rather than each exhausting its own — otherwise the menu bar and a widget
-/// showing the same pool would visibly disagree about what "hasn't come up
-/// yet" means.
+/// Exhaust-before-reshuffle verse selection: every reference in a pool is dealt once, in random
+/// order, before any repeats. The state lives in the App Group so the app and the widget draw
+/// from one bag.
 enum ShuffleBag {
-    // Persistence lives in ShuffleBag+Storage.swift so this file compiles into
-    // `scripts/smoke/run.sh`'s throwaway CLI without `UserDefaults`/`AppGroup`.
+    // Kept free of storage so `scripts/smoke/run.sh` can compile it without the App Group.
 
-    /// Identifies "this exact pool selection": the pool's id, so switching
-    /// pools resets the bag, plus a hash of what the pool currently resolves
-    /// to, so editing a pool's rules resets the bag even though its id
-    /// didn't change. A `Hasher` isn't used here — its seed is randomized per
-    /// process, and this fingerprint is compared *across* processes (app vs.
-    /// widget extension) via persisted state, so it has to be stable.
+    /// FNV-1a over the pool id and resolved keys, so switching or editing a pool resets the bag.
     static func fingerprint(pool: VersePool, resolved: [VerseReference]) -> String {
+        // Not `Hasher`: its seed differs per process and the app and widget compare this value.
         var hash: UInt64 = 1469598103934665603 // FNV-1a offset basis
         func fold(_ string: String) {
             for byte in string.utf8 {
@@ -47,14 +29,7 @@ enum ShuffleBag {
         return String(hash, radix: 16)
     }
 
-    /// One draw's state transition: given the previously-persisted state
-    /// (nil on the very first draw) and what the pool currently resolves to,
-    /// returns the reference to show plus the state to persist next.
-    ///
-    /// Reshuffles whenever the fingerprint doesn't match the stored one (the
-    /// active pool or its rules changed) or the bag is empty (it was fully
-    /// dealt). Returns nil only when `resolved` is empty, which callers must
-    /// not let happen — see `VersePoolStore.activePool`.
+    /// Draws with the system generator; see `advance(_:pool:resolved:using:)`.
     static func advance(
         _ state: ShuffleBagState?,
         pool: VersePool,
@@ -64,6 +39,7 @@ enum ShuffleBag {
         return advance(state, pool: pool, resolved: resolved, using: &generator)
     }
 
+    /// Returns the next reference and new state, reshuffling on a new fingerprint or empty bag; `nil` if `resolved` is empty.
     static func advance(
         _ state: ShuffleBagState?,
         pool: VersePool,

@@ -1,8 +1,7 @@
 import AppKit
 
-/// Writes the overlay's frame back into settings, debouncing rapid drag-resize
-/// events so they don't spam `SettingsStore` (which persists synchronously on
-/// every `didSet`).
+/// Writes the overlay's frame back into settings, debouncing drag and resize
+/// events because `SettingsStore` persists synchronously on every write.
 @MainActor
 final class OverlayFrameSaver {
     private let settingsStore: SettingsStore
@@ -14,6 +13,7 @@ final class OverlayFrameSaver {
         self.currentFrame = currentFrame
     }
 
+    /// Saves the frame after a short quiet period, replacing any pending save.
     func scheduleSave() {
         pendingSave?.cancel()
         let work = DispatchWorkItem { [weak self] in
@@ -23,11 +23,13 @@ final class OverlayFrameSaver {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
     }
 
+    /// Drops a scheduled save without writing.
     func cancelPendingSave() {
         pendingSave?.cancel()
         pendingSave = nil
     }
 
+    /// Writes the current frame immediately if it differs from the stored one.
     func saveNow() {
         cancelPendingSave()
         let frame = currentFrame()

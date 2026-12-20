@@ -1,7 +1,7 @@
 import Foundation
 
-/// Whether the app has ever launched before, so the on-launch Settings
-/// prompt shows only the very first time.
+/// Records in user defaults whether the app has launched before, so Settings
+/// opens on its own only on the very first launch.
 struct FirstLaunchFlag {
     private static let key = "hasLaunchedBefore"
 
@@ -15,6 +15,7 @@ struct FirstLaunchFlag {
         !defaults.bool(forKey: Self.key)
     }
 
+    /// Records that the first launch has happened.
     func markLaunched() {
         defaults.set(true, forKey: Self.key)
     }

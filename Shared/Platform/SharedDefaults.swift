@@ -1,7 +1,7 @@
 import Foundation
 
-/// Chooses the `UserDefaults` domain a store persists to: the App Group suite
-/// when it round-trips a write, `UserDefaults.standard` otherwise.
+/// Chooses the `UserDefaults` domain a store uses: the App Group suite when a probe write round
+/// trips there, otherwise standard defaults.
 struct SharedDefaults: Sendable {
     let suiteName: String
     let probeKey: String
@@ -17,6 +17,7 @@ struct SharedDefaults: Sendable {
         self.probeToken = probeToken
     }
 
+    /// The App Group defaults if usable, else standard defaults.
     func resolve() -> (defaults: UserDefaults, isShared: Bool) {
         if let shared = UserDefaults(suiteName: suiteName), isUsable(shared) {
             return (shared, true)
@@ -24,23 +25,10 @@ struct SharedDefaults: Sendable {
         return (.standard, false)
     }
 
-    /// Whether the shared domain can actually be written to and read back.
-    ///
-    /// Neither obvious test works here. `UserDefaults(suiteName:)` returns a
-    /// usable object for any string — a suite name is just a domain, entitlement
-    /// or not — and on macOS
-    /// `containerURL(forSecurityApplicationGroupIdentifier:)` likewise returns a
-    /// path for a process that isn't sandboxed.
-    ///
-    /// A round trip is the honest test: where the App Group is denied — a
-    /// sandboxed build without the entitlement — the write is dropped and the
-    /// read comes back empty.
-    ///
-    /// It tests this process only. It cannot tell whether the widget, which is
-    /// sandboxed on its own terms, can reach the same domain, so a true result
-    /// means "nothing is stopping us from our side" rather than a guarantee that
-    /// sharing works end to end.
+    /// Whether a probe value written to `defaults` reads back, then removes it.
     func isUsable(_ defaults: UserDefaults) -> Bool {
+        // `UserDefaults(suiteName:)` and `containerURL` succeed even without the entitlement; only a
+        // round trip shows the write is dropped. It checks this process only, not the widget's access.
         let token = probeToken()
         defaults.set(token, forKey: probeKey)
         let readBack = defaults.string(forKey: probeKey)

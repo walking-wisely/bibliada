@@ -1,6 +1,8 @@
 import AppKit
 
-/// The menu bar only appears while the app is active, e.g. with Settings open.
+/// Builds the app's main menu: app, Edit and Window menus with a localized
+/// Settings item. It only shows while the app is active, e.g. with Settings
+/// open, and keeps the Settings action target alive.
 @MainActor
 enum MainMenu {
     private final class SettingsAction: NSObject {
@@ -11,6 +13,7 @@ enum MainMenu {
 
     private static var settingsAction: SettingsAction?
 
+    /// Builds the main menu and registers its Window menu with `NSApp`.
     static func build(language: AppLanguage, openSettings: @escaping () -> Void) -> NSMenu {
         let action = SettingsAction(openSettings)
         settingsAction = action
@@ -51,6 +54,7 @@ enum MainMenu {
         return main
     }
 
+    /// Adds a titled submenu to `parent` and returns it.
     private static func submenu(of parent: NSMenu, title: String) -> NSMenu {
         let item = parent.addItem(withTitle: title, action: nil, keyEquivalent: "")
         let menu = NSMenu(title: title)

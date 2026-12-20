@@ -1,7 +1,8 @@
 import Foundation
 import CoreGraphics
 
-/// How often the overlay/widget should refresh to a new verse.
+/// The widget's verse-change cadences. Raw values appear in settings saved by released
+/// versions; do not rename cases.
 enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
     case hourly
     case every3Hours
@@ -11,6 +12,7 @@ enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
+    /// The cadence in seconds.
     var interval: TimeInterval {
         switch self {
         case .hourly: return 60 * 60
@@ -23,6 +25,7 @@ enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var displayName: String { displayName(.en) }
 
+    /// The cadence's label in `language`.
     func displayName(_ language: AppLanguage) -> String {
         switch (self, language) {
         case (.hourly, .en): return "Every hour"
@@ -39,69 +42,41 @@ enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// The full set of user-configurable app/widget/overlay settings, persisted via `SettingsStore`.
+/// Every user setting for the app, overlay and widget, persisted through `StoredSettings`.
+///
+/// Ranges: `refreshMinutes` within `refreshMinutesRange`, `fontScale` 0.6...2.0,
+/// `cornerRadius` 0...40, `opacity` 0.2...1.0; `overlayFrame` is in screen coordinates.
+/// `refreshMinutes` is free-form because the overlay honours it exactly.
 struct AppSettings: Codable, Sendable, Equatable {
-    /// Bounds for `refreshMinutes`: one minute to 24 hours.
     static let refreshMinutesRange = 1...(24 * 60)
 
     var theme: GradientTheme
-    /// Refresh cadence in minutes. The desktop overlay honors this exactly,
-    /// which is why it's free-form rather than a fixed set of choices.
     var refreshMinutes: Int
-    /// Typeface for the verse text.
     var font: FontChoice
     var overlayEnabled: Bool
-    /// Arbitrary rectangle, screen coordinates.
     var overlayFrame: CGRect
-    /// 0.6...2.0, 1.0 default.
     var fontScale: Double
     var showReference: Bool
-    /// Which single bundled translation verse selection draws from. Only one
-    /// at a time — picking more than one would mean the verse's language
-    /// changes at random between refreshes, which isn't a real choice, just
-    /// an ungoverned one. Callers that read it directly should still treat an
-    /// unrecognized id as "use WEB" rather than assuming it's always valid
-    /// (see `TranslationCatalog.randomVerse`).
+    // May name a translation that is not bundled; readers fall back to the default.
     var translationID: String
-    /// The language every label, button and menu item in the app is drawn in.
-    /// Independent of `translationID` — see `AppLanguage`.
     var language: AppLanguage
-    /// Which verse pool selection draws from, by `VersePool.id`. nil, or an id
-    /// no longer in `VersePoolStore`, means the built-in curated pool — so a
-    /// deleted pool degrades to the default rather than to nothing. Resolve it
-    /// through `VersePoolStore.activePool(settings:)` rather than reading it
-    /// directly. See docs/verse-pool-customization.md.
+    // `nil` or a deleted pool's id means the curated pool; resolve via `VersePoolStore.activePool`.
     var activePoolID: UUID?
-    /// 0...40.
     var cornerRadius: Double
-    /// 0.2...1.0.
     var opacity: Double
-    /// Locks the desktop card in place: it stops responding to the mouse, so it
-    /// can't be dragged or resized by accident. Clicks land on whatever is
-    /// beneath it, as they would if it weren't there.
-    ///
-    /// This is what the old `clickThrough` did — the behaviour was useful, the
-    /// name described the side effect rather than the reason anyone wanted it.
+    // Locked, the card ignores the mouse and clicks pass through to what is beneath it.
     var positionLocked: Bool
-    /// No longer read by anything: the overlay always accepts its own mouse
-    /// events unless `positionLocked` is set. Kept so settings saved by earlier versions
-    /// still decode, and so anyone who had it switched on isn't left with an
-    /// overlay they can't grab and no toggle to turn it off.
+    // Unused; kept so settings from released versions decode. Seeds `positionLocked` when absent.
     var clickThrough: Bool
 
-    /// Clamped cadence in seconds, for the overlay's timer.
+    /// The overlay's refresh cadence in seconds, clamped to `refreshMinutesRange`.
     var refreshInterval: TimeInterval {
         let clamped = min(max(refreshMinutes, Self.refreshMinutesRange.lowerBound),
                           Self.refreshMinutesRange.upperBound)
         return TimeInterval(clamped) * 60
     }
 
-    /// The coarse cadence handed to WidgetKit.
-    ///
-    /// A widget cannot honor sub-hourly refreshes — macOS budgets widget reloads
-    /// to roughly 40–70 a day — so anything faster than hourly is reported as
-    /// hourly rather than pretending. Values in between round down to the
-    /// nearest cadence the system can plausibly deliver.
+    /// The widget cadence: `refreshMinutes` rounded down to a fixed step, at least hourly.
     var widgetFrequency: UpdateFrequency {
         switch refreshMinutes {
         case ..<(3 * 60): return .hourly
@@ -112,7 +87,7 @@ struct AppSettings: Codable, Sendable, Equatable {
         }
     }
 
-    /// Human-readable form of `refreshMinutes`, e.g. "every 1 h 30 min".
+    /// `refreshMinutes` as text, e.g. "every 1 h 30 min".
     var refreshDescription: String {
         let hours = refreshMinutes / 60
         let minutes = refreshMinutes % 60
@@ -136,10 +111,7 @@ struct AppSettings: Codable, Sendable, Equatable {
         activePoolID: nil,
         cornerRadius: 20,
         opacity: 1.0,
-        // Locked from the start: the card is meant to sit still and be read, and
-        // a stray drag on the desktop shouldn't move it. Positioning is done from
-        // Size & Position (the widget grid, or the fields), and the lock comes off
-        // from there, the menu bar, or the card's own right-click menu.
+        // Locked so a stray drag cannot move the card; Size & Position places it.
         positionLocked: true,
         clickThrough: false
     )

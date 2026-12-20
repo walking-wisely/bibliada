@@ -1,15 +1,11 @@
 import Foundation
 import SwiftUI
 
-/// The app's entry points into pool interchange, and the production wiring
-/// of `PoolInterchange`.
-///
-/// `interchangeControls` is the seam docs/verse-pool-contracts.md defines:
-/// Track 1's `VersesSettingsTab` ships it as `EmptyView()` and, at merge,
-/// calls straight through to `PoolImportExport.interchangeControls` in its
-/// place.
+/// The app's entry points into pool import and export: the Verses tab's
+/// Import and Export controls, and opening `.bibliadapool` files from Finder.
 @MainActor
 enum PoolImportExport {
+    /// The Import and Export controls for the Verses tab.
     @ViewBuilder
     static func interchangeControls(
         store: VersePoolStore, settingsStore: SettingsStore, selection: Binding<UUID?>
@@ -17,15 +13,7 @@ enum PoolImportExport {
         InterchangeControls(store: store, settingsStore: settingsStore, selection: selection)
     }
 
-    // MARK: - Double-click / "Open With" entry point
-
-    /// Called from `AppDelegate.application(_:openURLs:)` when the user
-    /// double-clicks a `.bibliadapool` file or drops one on the app/Dock
-    /// icon — the payoff of registering the document type in `Info.plist`.
-    /// Runs the same import-and-validate path as the Verses tab's Import…
-    /// button and presents the result as a standalone `NSAlert`, since at
-    /// this point in the app's lifecycle there is no guarantee the Settings
-    /// window (or any SwiftUI view) is even open to attach a report to.
+    /// Imports files opened from Finder or the Dock, reporting each in an `NSAlert` since no view may be open.
     static func handleOpen(urls: [URL], store: VersePoolStore, settings: SettingsStore) {
         let interchange = PoolInterchange.live(store: store, settings: settings)
         for url in urls {
@@ -37,6 +25,7 @@ enum PoolImportExport {
 }
 
 extension PoolInterchange {
+    /// An interchange wired to the real file system, pool store and current settings.
     static func live(store: VersePoolStore, settings: SettingsStore) -> PoolInterchange {
         PoolInterchange(
             translationID: settings.settings.translationID,
@@ -49,20 +38,21 @@ extension PoolInterchange {
     }
 }
 
+/// File access for pool interchange from inside the sandbox.
 enum PoolFileAccess {
-    /// Panel and Finder URLs arrive already authorized for this access, but
-    /// the start/stop pair is still required to actually use them inside the
-    /// sandbox.
+    /// Runs `body` with security-scoped access to `url`, which panel and Finder URLs need in the sandbox.
     static func withSecurityScope(_ url: URL, _ body: () -> Void) {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         body()
     }
 
+    /// The contents of `url`, or nil if it cannot be read.
     static func read(_ url: URL) -> Data? {
         try? Data(contentsOf: url)
     }
 
+    /// Writes `data` to `url` atomically.
     static func write(_ data: Data, to url: URL) throws {
         try data.write(to: url, options: .atomic)
     }

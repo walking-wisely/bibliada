@@ -1,19 +1,11 @@
 import Foundation
 
-/// One of the four settings tabs, plus what its switcher button shows.
-///
-/// `TabView` only gets the native icon-above-label switcher (see the
-/// reference screenshot this was built to match) when it's hosted inside a
-/// real SwiftUI `Settings` scene. `SettingsView` is hosted in a plain
-/// `NSWindow` instead — see `SettingsWindowController` for why — so `TabBar`
-/// hand-rolls a matching switcher, driven by this enum, rather than
-/// falling back to `TabView`'s plain-text default.
+/// The settings tabs in display order, with the icon and localized title
+/// `TabBar` shows for each.
 enum SettingsTab: CaseIterable {
-    // `verses` sits between `sizePosition` and `verseChanges` — "between
-    // Appearance and Verse changes" per docs/verse-pool-customization.md —
-    // rather than displacing the tabs already there.
     case appearance, sizePosition, verses, verseChanges, general, about
 
+    /// The SF Symbol shown on the tab's button.
     var systemImage: String {
         switch self {
         case .appearance: return "paintpalette"
@@ -25,6 +17,7 @@ enum SettingsTab: CaseIterable {
         }
     }
 
+    /// The tab's title in `language`.
     func title(_ language: AppLanguage) -> String {
         switch self {
         case .appearance: return language.t(.tabAppearance)

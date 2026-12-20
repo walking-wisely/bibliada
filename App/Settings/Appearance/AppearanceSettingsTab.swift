@@ -1,32 +1,22 @@
 import SwiftUI
 
+/// The Appearance settings tab: gradient presets and colors, font, text color
+/// and card shape, under a pinned live preview of the verse card that stays
+/// in view while the controls scroll.
 struct AppearanceSettingsTab: View {
     @Binding var settings: AppSettings
 
-    // Picked once when the tab appears — in the translation currently
-    // selected in General — rather than inline in `body`: every settings
-    // tweak (dragging a slider, moving a color picker) re-evaluates `body`,
-    // and `VerseProvider.bundledRandom()` called there would reroll the
-    // preview's verse on every single change instead of just once. Rerolled
-    // explicitly, below, only when the translation itself changes, so the
-    // preview actually reflects what the card will show rather than being
-    // stuck in whatever translation happened to be picked at launch.
+    // Held in state so the verse rerolls only on a translation change, not on every edit.
     @State private var previewVerse: Verse
 
+    /// Picks a preview verse from the selected translation.
     init(settings: Binding<AppSettings>) {
         _settings = settings
         _previewVerse = State(initialValue: VerseProvider.bundledRandom(enabledTranslations: [settings.wrappedValue.translationID]))
     }
 
-    /// Small enough that the controls below still get most of the window, big
-    /// enough for the card's proportions and a line or two of verse to read
-    /// honestly.
     private let previewHeight: CGFloat = 132
 
-    /// The preview sits outside the scrolling `Form` rather than in a section at
-    /// the top of it, so it stays put while the settings scroll underneath —
-    /// dragging Corner radius at the bottom of the list still shows the corners
-    /// changing.
     private var language: AppLanguage { settings.language }
 
     var body: some View {
@@ -78,9 +68,6 @@ struct AppearanceSettingsTab: View {
 
                 Section(language.t(.textSectionHeader)) {
                     FontPicker(selection: $settings.font, language: language)
-                    // Lives here rather than under Gradient: it's the colour of
-                    // the text, and the thing it has to stay legible against is
-                    // chosen two sections up either way.
                     ColorPicker(
                         language.t(.textColor),
                         selection: Binding(
@@ -95,9 +82,7 @@ struct AppearanceSettingsTab: View {
                     SliderSettingRow(label: language.t(.cornerRadius), value: $settings.cornerRadius, range: 0...40, step: 1)
                     SliderSettingRow(
                         label: language.t(.opacity),
-                        // Opacity is stored 0.2...1.0 but shown/typed as a
-                        // 20...100 percentage, so the conversion lives here
-                        // rather than inside the row or field.
+                        // Stored as 0.2...1.0, shown as a percentage.
                         value: Binding<Double>(
                             get: { settings.opacity * 100 },
                             set: { settings.opacity = $0 / 100 }
@@ -116,10 +101,7 @@ struct AppearanceSettingsTab: View {
         }
     }
 
-    /// The pinned header: a quiet title and the card itself.
-    ///
-    /// Drawn on `.bar` so the scrolling list reads as passing beneath it rather
-    /// than being cut off by it.
+    /// The pinned header with a title and the live verse card.
     private var preview: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(language.t(.stylePreview))

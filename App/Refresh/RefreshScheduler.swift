@@ -1,9 +1,8 @@
 import AppKit
 
-/// Drives scheduled (non-manual) refreshes. We intentionally avoid a bare
-/// repeating `Timer`/`Task.sleep` loop as the sole mechanism: macOS suspends
-/// timers across sleep, so on wake we separately check elapsed time via
-/// `NSWorkspace.didWakeNotification` and catch up immediately if overdue.
+/// Drives scheduled refreshes with a re-armed sleep task. macOS suspends
+/// timers across sleep, so on wake it also checks the elapsed time and catches
+/// up at once if a refresh is overdue.
 @MainActor
 final class RefreshScheduler: NSObject {
     private let refreshInterval: () -> TimeInterval
@@ -13,8 +12,7 @@ final class RefreshScheduler: NSObject {
     private let scheduledRefresh: () async -> Void
     private let catchUp: () -> Void
 
-    /// Kept separate from any manual-refresh task so a "New verse now" click
-    /// can never accidentally cancel the recurring schedule.
+    // Separate from the manual-refresh task so "New verse now" never cancels the schedule.
     private var timerTask: Task<Void, Never>?
 
     init(
@@ -58,6 +56,7 @@ final class RefreshScheduler: NSObject {
         }
     }
 
+    /// Catches up if a refresh came due during sleep, then re-arms from now.
     @objc
     private func handleWake() {
         Task { @MainActor in
@@ -66,8 +65,6 @@ final class RefreshScheduler: NSObject {
             if elapsed >= interval {
                 self.catchUp()
             }
-            // Whether or not we caught up, re-arm relative to "now" so the next
-            // fire lands a full interval from the most recent refresh.
             self.arm()
         }
     }

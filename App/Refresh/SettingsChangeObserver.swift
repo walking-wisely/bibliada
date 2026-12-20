@@ -1,8 +1,8 @@
 import Foundation
 
-/// Polls settings for changes, since `@Observable` change notification is
-/// per-property-access rather than a Combine publisher we can subscribe to
-/// from a plain class outside SwiftUI's view body tracking.
+/// Polls settings every half second and reports each change with the previous
+/// and current values. Polls because `@Observable` offers no subscription a
+/// plain class can hold outside SwiftUI.
 @MainActor
 final class SettingsChangeObserver {
     private let settings: () -> AppSettings
@@ -20,6 +20,7 @@ final class SettingsChangeObserver {
         self.onChange = onChange
     }
 
+    /// Starts polling, replacing any running poll.
     func start() {
         task?.cancel()
         var last = settings()
@@ -29,10 +30,7 @@ final class SettingsChangeObserver {
                 guard !Task.isCancelled else { return }
                 let current = self.settings()
 
-                // Nothing changed: do no work at all. In particular, never touch
-                // the overlay's frame on a tick where the user didn't edit it —
-                // doing so fights an in-progress drag/resize and snaps the window
-                // back to its stored position.
+                // An unchanged tick must do nothing, or it would snap a dragged overlay back.
                 guard current != last else { continue }
 
                 let previous = last

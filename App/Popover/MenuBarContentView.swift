@@ -1,8 +1,8 @@
 import SwiftUI
 import AppKit
 
-/// The content of the menu-bar popover: a small live verse preview plus the
-/// handful of actions/toggles the SPEC calls for.
+/// The menu-bar popover's content: a live verse preview, the overlay and lock
+/// toggles, pool actions for the current verse, Settings and Quit.
 struct MenuBarContentView: View {
     let appState: AppState
     let settingsStore: SettingsStore
@@ -23,8 +23,7 @@ struct MenuBarContentView: View {
 
             Toggle(language.t(.showVerseOnDesktop), isOn: overlayEnabledBinding)
 
-            // Also on the card's own right-click menu, but that one goes away
-            // while the card is locked — this is the way back.
+            // The card's own menu is unreachable while locked, so unlocking lives here too.
             Toggle(language.t(.lockPosition), isOn: OverlayCardView.positionLockedBinding(settingsStore))
                 .disabled(!settingsStore.settings.overlayEnabled)
 
@@ -51,6 +50,7 @@ struct MenuBarContentView: View {
         .frame(width: 288)
     }
 
+    /// Binding that writes the overlay switch through to the settings store.
     private var overlayEnabledBinding: Binding<Bool> {
         Binding(
             get: { settingsStore.settings.overlayEnabled },
@@ -62,10 +62,7 @@ struct MenuBarContentView: View {
         )
     }
 
-    /// "Add current verse to ▸ [pool]" — one item per user-created pool. The
-    /// built-in curated pool never appears here: `VersePoolStore.append` is a
-    /// no-op for it (see `VersePoolStore.update`), so offering it would
-    /// silently do nothing.
+    /// Submenu with one item per user pool; the built-in pool is absent because it can't be appended to.
     @ViewBuilder
     private var addToPoolMenu: some View {
         Menu(language.t(PoolBrowserLoc.menuAddCurrentVerseTo)) {
@@ -81,28 +78,24 @@ struct MenuBarContentView: View {
         }
     }
 
-    /// The pool "Exclude this verse" writes into: the active pool, but only
-    /// when it's user-created — the curated one can be active with no pool
-    /// selected yet, and it can't be mutated, so the item disables instead of
-    /// silently doing nothing.
+    /// The active pool if it is user-created, else nil so the exclude item disables.
     private var excludeTargetPool: VersePool? {
         let pool = poolStore.activePool(settings: settingsStore.settings)
         return pool.isBuiltIn ? nil : pool
     }
 
-    /// `appState.verse.reference` is a display string ("John 3:16"), not a
-    /// canonical `VerseReference` — reparsing it through `ReferenceParser`
-    /// reuses the one parser that already knows every bundled translation's
-    /// book names, rather than teaching this view its own book-name lookup.
+    /// Parses the current display reference back into a range via the shared parser.
     private func currentRange() -> VerseRange? {
         ReferenceParser.parseOne(appState.verse.reference)
     }
 
+    /// Appends the current verse as an inclusion rule to the given pool.
     private func addCurrentVerse(toPoolWithID id: UUID) {
         guard let range = currentRange() else { return }
         poolStore.append(rule: PoolRule(range: range), toPoolWithID: id)
     }
 
+    /// Appends the current verse as an exclusion rule to the active user pool.
     private func excludeCurrentVerse() {
         guard let pool = excludeTargetPool, let range = currentRange() else { return }
         poolStore.append(rule: PoolRule(range: range, isExclusion: true), toPoolWithID: pool.id)

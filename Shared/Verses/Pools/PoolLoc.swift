@@ -1,15 +1,9 @@
 import Foundation
 
-/// Track 1's own string set — the Verses tab, the pool editor window, the
-/// reference omnibar and the rule table. Kept out of `Loc` for the reason
-/// `LocalizedKeySet`'s doc comment gives: three tracks editing one enum in one
-/// file is a guaranteed merge conflict, so each track owns its own key set
-/// and its own table instead.
+/// Strings for the Verses tab, the pool editor, the reference omnibar and the rule table.
 enum PoolLoc: String, LocalizedKeySet {
-    // Settings tab
     case tabVerses
 
-    // Verses settings tab
     case versesTabHeader
     case versesTabFooter
     case poolVerseCount
@@ -24,19 +18,16 @@ enum PoolLoc: String, LocalizedKeySet {
     case deletePoolConfirmCancel
     case newPoolDefaultName
 
-    // Pool editor window
     case poolEditorWindowTitle
     case poolNameFieldLabel
     case poolEditorReadOnlyHint
 
-    // Reference omnibar
     case omnibarPlaceholder
     case omnibarAddButton
     case omnibarParseFailureUnknownBook
     case omnibarParseFailureMalformed
     case omnibarParseFailureOutOfRange
 
-    // Rule table
     case ruleTableReferenceColumn
     case ruleTableVersesColumn
     case ruleTableIncludeExcludeColumn
@@ -45,7 +36,6 @@ enum PoolLoc: String, LocalizedKeySet {
     case ruleTableEmptyHint
     case ruleTableDeleteRow
 
-    // Verse counter / preview
     case verseCounterSingular
     case verseCounterPlural
     case verseCounterEmptyWarning

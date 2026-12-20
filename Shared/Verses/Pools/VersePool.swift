@@ -1,22 +1,17 @@
 import Foundation
 
-/// A canonical range of scripture: a whole book, a whole chapter, or a span of
-/// verses within one chapter.
+/// A canonical range of scripture: a whole book (`chapter` nil), a whole chapter (`verses` nil)
+/// or a verse span within one chapter.
 ///
-/// Ranges rather than resolved verse lists are what a pool stores — "all of
-/// Psalms except Psalm 137" is two rules instead of 2,458 ids, the exported
-/// form stays readable and hand-editable, and because ranges are expressed in
-/// canonical `BOOK.C.V` terms (the join key every bundled translation shares)
-/// a pool built in English resolves verbatim against Kulish. See
-/// docs/verse-pool-customization.md.
+/// Pools store ranges, not resolved verses, so they stay small, hand-editable and valid in every
+/// translation. Encoded as its `key` string in stored pools and `.bibliadapool` files; released
+/// versions read that form.
 struct VerseRange: Codable, Hashable, Sendable {
-    /// Canonical book id, e.g. "ROM".
     let book: String
-    /// nil = the whole book.
     let chapter: Int?
-    /// nil = the whole chapter. Ignored when `chapter` is nil.
     let verses: ClosedRange<Int>?
 
+    /// Creates a range, dropping `verses` when `chapter` is nil.
     init(book: String, chapter: Int? = nil, verses: ClosedRange<Int>? = nil) {
         self.book = book
         self.chapter = chapter
@@ -28,11 +23,7 @@ struct VerseRange: Codable, Hashable, Sendable {
         self.init(book: reference.book, chapter: reference.chapter, verses: reference.verse...reference.verse)
     }
 
-    // MARK: - Wire form
-
-    /// The compact serialized form, and the form the reference parser produces:
-    /// `"PSA"` (whole book), `"PSA.23"` (whole chapter), `"ROM.8.28"` (one
-    /// verse), `"ROM.8.28-39"` (a span).
+    /// The stored form: `PSA`, `PSA.23`, `ROM.8.28` or `ROM.8.28-39`.
     var key: String {
         guard let chapter else { return book }
         guard let verses else { return "\(book).\(chapter)" }
@@ -40,6 +31,7 @@ struct VerseRange: Codable, Hashable, Sendable {
         return "\(book).\(chapter).\(verses.lowerBound)-\(verses.upperBound)"
     }
 
+    /// Parses the stored form; `nil` if it is malformed.
     init?(key: String) {
         let parts = key.split(separator: ".", omittingEmptySubsequences: false)
         guard let bookPart = parts.first, !bookPart.isEmpty else { return nil }
@@ -62,8 +54,7 @@ struct VerseRange: Codable, Hashable, Sendable {
         }
     }
 
-    /// Encoded as its `key` string, not as a nested object — that is what makes
-    /// an exported `.bibliadapool` file readable and editable by hand.
+    /// Decodes the `key` string form.
     init(from decoder: any Decoder) throws {
         let key = try decoder.singleValueContainer().decode(String.self)
         guard let parsed = VerseRange(key: key) else {
@@ -74,13 +65,15 @@ struct VerseRange: Codable, Hashable, Sendable {
         self = parsed
     }
 
+    /// Encodes the `key` string form.
     func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         try container.encode(key)
     }
 }
 
-/// One line of a pool: a range, either added to or subtracted from it.
+/// One line of a pool: a range added to it or, with `isExclusion`, removed from it. Stored as
+/// `range` plus an optional `exclude` flag; `id` is for SwiftUI only and is not stored.
 struct PoolRule: Codable, Hashable, Sendable, Identifiable {
     let id: UUID
     var range: VerseRange
@@ -92,12 +85,11 @@ struct PoolRule: Codable, Hashable, Sendable, Identifiable {
         self.isExclusion = isExclusion
     }
 
-    /// `id` is identity for SwiftUI only — it is deliberately absent from the
-    /// wire form, so a hand-written pool file needs nothing but ranges.
     private enum CodingKeys: String, CodingKey {
         case range, exclude
     }
 
+    /// Decodes a rule with a fresh id; `exclude` defaults to false.
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = UUID()
@@ -105,6 +97,7 @@ struct PoolRule: Codable, Hashable, Sendable, Identifiable {
         isExclusion = try container.decodeIfPresent(Bool.self, forKey: .exclude) ?? false
     }
 
+    /// Encodes the range, and `exclude` only when set.
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(range, forKey: .range)
@@ -112,18 +105,14 @@ struct PoolRule: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
-/// A named, ordered set of rules defining which verses the app may show.
-///
-/// Rules apply in order, later winning over earlier: `[+PSA, -PSA.137]` is all
-/// of Psalms without Psalm 137, and `[+PSA, -PSA.137, +PSA.137.1]` adds that
-/// one verse back. Resolution lives in `VersePoolResolver`.
+/// A named, ordered list of rules defining which verses the app may show. Later rules win:
+/// `[+PSA, -PSA.137, +PSA.137.1]` is Psalms without Psalm 137 except its first verse.
 struct VersePool: Codable, Hashable, Sendable, Identifiable {
     let id: UUID
     var name: String
     var rules: [PoolRule]
 
-    /// True for the bundled curated pool, which cannot be edited or deleted —
-    /// only duplicated. See `VersePool.curated`.
+    // Set only on the curated pool, which can be duplicated but not edited or deleted.
     var isBuiltIn: Bool
 
     init(id: UUID = UUID(), name: String, rules: [PoolRule], isBuiltIn: Bool = false) {
@@ -137,14 +126,10 @@ struct VersePool: Codable, Hashable, Sendable, Identifiable {
         case id, name, rules, isBuiltIn
     }
 
-    /// The built-in pool: the 178 editorially-chosen references the app shipped
-    /// with before pools existed, and still the default for every user.
-    ///
-    /// Its rules are one single-verse range per curated reference, built at
-    /// load time from `curated-references.json` rather than stored, so the
-    /// curated list stays a data file and not a duplicated blob in defaults.
+    // Stored as `activePoolID` in settings; must never change.
     static let curatedID = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
 
+    /// The built-in default pool, built from `curated-references.json` rather than stored.
     static var curated: VersePool {
         VersePool(
             id: curatedID,

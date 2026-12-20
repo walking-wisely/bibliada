@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// The pool editor's body: name field and omnibar on top, the discovery
-/// section (browser/search, filled in by Track 2) beneath it, the rule table
-/// below that, and a live verse counter with a random preview at the bottom.
-/// Hosted by `PoolEditorWindowController` in its own resizable window — see
-/// that controller for why it isn't a sheet over Settings.
+/// The pool editor: name field and reference omnibar, the browse and search
+/// section, the rule table, and a live verse count with a random preview.
+/// Every control is read-only for the built-in pool, which the store refuses
+/// to update.
 struct PoolEditorView: View {
     @Binding var pool: VersePool
     let translationID: String
@@ -16,9 +15,6 @@ struct PoolEditorView: View {
     @State private var omnibarFocusToken = 0
     @State private var previewVerse: Verse?
 
-    /// The built-in curated pool can't be edited — `VersePoolStore.update`
-    /// silently refuses it — so the editor reflects that instead of letting
-    /// every control appear to work and then quietly do nothing.
     private var isReadOnly: Bool { pool.isBuiltIn }
 
     private var resolvedCount: Int { VersePoolResolver.count(rules: pool.rules) }
@@ -42,10 +38,7 @@ struct PoolEditorView: View {
             minWidth: 640, idealWidth: 900, maxWidth: .infinity,
             minHeight: 420, idealHeight: 560, maxHeight: .infinity
         )
-        // A hidden, zero-size button is the standard SwiftUI way to attach a
-        // window-wide keyboard shortcut that isn't tied to any one visible
-        // control — clicking nothing, it exists purely to catch ⌘F and hand
-        // focus back to the omnibar from wherever it currently is.
+        // Hidden button that gives the window a ⌘F shortcut to focus the omnibar.
         .background(
             Button("") { omnibarFocusToken += 1 }
                 .keyboardShortcut("f", modifiers: .command)
@@ -53,8 +46,6 @@ struct PoolEditorView: View {
                 .opacity(0)
         )
     }
-
-    // MARK: - Sections
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -148,30 +139,25 @@ struct PoolEditorView: View {
         }
     }
 
+    /// Singular or plural verse count label.
     private var counterText: String {
         resolvedCount == 1
             ? language.t(PoolLoc.verseCounterSingular, resolvedCount)
             : language.t(PoolLoc.verseCounterPlural, resolvedCount)
     }
 
-    // MARK: - Actions
-
+    /// Adds the parsed ranges as rules, as exclusions when the omnibar toggle is on.
     private func handleOmnibarCommit(_ result: ReferenceParseResult) {
         guard !isReadOnly else { return }
         addRules(result.references.map(\.range), isExclusion: omnibarExcludes)
     }
 
+    /// Draws a new random preview verse from the current rules.
     private func rollPreview() {
         previewVerse = PoolPreview.randomVerse(rules: pool.rules, translationID: translationID)
     }
 
-    // MARK: - Extension points (see docs/verse-pool-contracts.md)
-
-    /// The browse-and-search half of the editor, filled in at integration by
-    /// `PoolDiscoverySection`. Shipped as `EmptyView()` while the tracks were
-    /// building in parallel; `language` joined the signature here because the
-    /// two views behind it are localized and a static seam can't reach the
-    /// editor's own copy of it.
+    /// The browse and search section bound to the given pool.
     @ViewBuilder
     static func discoverySection(
         pool: Binding<VersePool>,
@@ -182,8 +168,7 @@ struct PoolEditorView: View {
         PoolDiscoverySection(pool: pool, translationID: translationID, language: language, search: search)
     }
 
-    /// Called by the browser and search surfaces to add what the user
-    /// selected. Track 1 owns the implementation; other tracks only call it.
+    /// Appends one rule per range to the pool.
     func addRules(_ ranges: [VerseRange], isExclusion: Bool) {
         for range in ranges {
             pool.rules.append(PoolRule(range: range, isExclusion: isExclusion))

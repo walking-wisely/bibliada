@@ -1,5 +1,7 @@
 import Foundation
 
+/// Loads and saves the shared `ShuffleBagState` and draws from it. The storage key is read by
+/// released versions and must not change.
 struct ShuffleBagStore {
     private static let key = "versePoolShuffleBag.v1"
 
@@ -9,15 +11,18 @@ struct ShuffleBagStore {
         resolveDefaults = { defaults }
     }
 
+    /// Uses the shared defaults, resolving the domain again on every read and write.
     init(sharedDefaults: SharedDefaults = .shuffleBag) {
         resolveDefaults = { sharedDefaults.resolve().defaults }
     }
 
+    /// Draws with the system generator.
     func draw(pool: VersePool, resolved: [VerseReference]) -> VerseReference? {
         var generator = SystemRandomNumberGenerator()
         return draw(pool: pool, resolved: resolved, using: &generator)
     }
 
+    /// Draws the next reference and saves the updated bag.
     func draw(
         pool: VersePool,
         resolved: [VerseReference],
@@ -30,11 +35,13 @@ struct ShuffleBagStore {
         return reference
     }
 
+    /// Decodes the stored bag, or `nil` if none is stored or it is unreadable.
     func load() -> ShuffleBagState? {
         guard let data = resolveDefaults().data(forKey: Self.key) else { return nil }
         return try? JSONDecoder().decode(ShuffleBagState.self, from: data)
     }
 
+    /// Stores `state` as JSON.
     func save(_ state: ShuffleBagState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
         resolveDefaults().set(data, forKey: Self.key)

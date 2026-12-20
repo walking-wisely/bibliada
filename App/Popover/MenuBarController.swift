@@ -1,12 +1,9 @@
 import SwiftUI
 import AppKit
 
-/// Manages the menu-bar status item and its popover directly with AppKit.
-///
-/// This exists instead of SwiftUI's `MenuBarExtra` because `MenuBarExtra` only
-/// opens its window on a primary (left) click — there's no public API to make
-/// a right-click do the same thing. An `NSStatusItem` button, by contrast,
-/// lets us route both click types to one action via `sendAction(on:)`.
+/// Owns the menu-bar status item, its popover and the Settings window, and
+/// opens Settings on first launch. Uses AppKit instead of `MenuBarExtra`
+/// because only an `NSStatusItem` can open the popover on right click too.
 @MainActor
 final class MenuBarController: NSObject, NSPopoverDelegate {
     private let statusItem: NSStatusItem
@@ -14,8 +11,6 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     private let hostingController: NSHostingController<MenuBarContentView>
     private let settingsWindowController: SettingsWindowController
 
-    /// Fixed width the popover content is laid out at — `sizeThatFits`, below,
-    /// measures the height that results from it.
     private static let contentWidth: CGFloat = 288
 
     init(
@@ -48,13 +43,10 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
             button.image = image
             button.target = self
             button.action = #selector(togglePopover(_:))
-            // Left AND right click both open/close the popover — the whole
-            // point of dropping `MenuBarExtra` for this controller.
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
 
-        // `openSettings` closes over `self`, so it's wired up here rather than
-        // at construction above, once `self` exists.
+        // `openSettings` needs `self`, so the real root view is set after `super.init()`.
         hostingController.rootView = MenuBarContentView(
             appState: appState,
             settingsStore: settingsStore,
@@ -66,52 +58,26 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         popover.delegate = self
         popover.contentViewController = hostingController
 
-        // First launch ever: an `LSUIElement` app with no Dock icon and no
-        // window otherwise gives a first-time user nothing to look at beyond
-        // a small menu-bar glyph they have to already know to look for — see
-        // the discovery problem in docs/publishing/CHECKLIST.md §6. Opening
-        // Settings straight to About answers it without waiting for the user
-        // to find the icon on their own.
-        //
-        // Deferred a run-loop turn (plus a short delay) rather than called
-        // synchronously here: this whole initializer runs inside
-        // `applicationDidFinishLaunching`, and calling
-        // `NSApp.setActivationPolicy`/`activate()` that early — before the OS
-        // has finished registering the launch with the window server — was
-        // observed to silently no-op. `SettingsWindowController.show()`
-        // still creates the window either way, just left behind every other
-        // app on screen with no way to tell it happened.
+        // Activation silently no-ops this early in `applicationDidFinishLaunching`,
+        // leaving the window behind other apps, so opening is delayed.
         if isFirstLaunch {
             firstLaunchFlag.markLaunched()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.openSettings() }
         }
     }
 
+    /// Closes the popover if shown, otherwise activates the app, sizes the popover and shows it.
     @objc private func togglePopover(_ sender: Any?) {
         if popover.isShown {
             popover.performClose(sender)
             return
         }
         guard let button = statusItem.button else { return }
-        // As an `LSUIElement` app, we're never the active app, so without this
-        // the popover shows without ever becoming key: it mispositions itself
-        // and `.transient` dismissal doesn't work on the first outside click,
-        // since there's no key window to resign. Activating first — the same
-        // fix `SettingsWindowController.show()` needs — makes both behave
-        // normally. `activate()` (no `ignoringOtherApps:`) is the non-deprecated
-        // macOS 14+ replacement; this call site is always in response to a real
-        // click on the status item, so — unlike the auto-opened Settings window
-        // on first launch — cooperative activation reliably grants it without
-        // needing `orderFrontRegardless()` too.
+        // An `LSUIElement` app is never active, so without this the popover never
+        // becomes key, mispositions and ignores the first outside click.
         NSApp.activate()
-        // Measured explicitly and set *before* `show()`, rather than left to
-        // `NSHostingController`'s own automatic (but here unreliable —
-        // sometimes under, sometimes over) sizing: an under-measurement just
-        // silently clips the popover's content with no scrollbar to reveal
-        // the rest, and an over/late measurement animates a resize after the
-        // popover is already on screen, which previously showed up as the
-        // whole popover drifting up over the menu bar mid-appearance.
-        // Measuring once, synchronously, up front avoids both.
+        // Automatic hosting sizing is unreliable here: it clips content or resizes
+        // the popover on screen, so measure once before showing.
         popover.contentSize = hostingController.sizeThatFits(
             in: CGSize(width: Self.contentWidth, height: .greatestFiniteMagnitude)
         )
@@ -119,6 +85,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         popover.contentViewController?.view.window?.makeKey()
     }
 
+    /// Closes the popover and shows the Settings window.
     func openSettings() {
         popover.performClose(nil)
         settingsWindowController.show()

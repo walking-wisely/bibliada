@@ -1,15 +1,9 @@
 import SwiftUI
 
-/// The icon-above-label row of tab buttons, standing in for `TabView`'s own
-/// switcher (see `SettingsTab`'s doc comment for why).
-///
-/// Four labeled buttons at 76pt each don't have anywhere to give: that's a
-/// hard ~340pt floor on the whole bar regardless of what the window itself
-/// is willing to shrink to, so a narrower window just clipped the overflow
-/// instead of the bar actually getting smaller. `ViewThatFits` picks the
-/// icon-only row once the labeled one no longer fits — same fix as
-/// `SliderSettingRow` uses for its track — so the bar keeps shrinking down to
-/// icon width instead of clipping.
+/// The icon-above-label row of tab buttons that switches between settings
+/// tabs, standing in for `TabView`'s switcher, which a plain `NSWindow` does
+/// not get. Falls back to an icon-only row when the labeled one does not fit,
+/// so the bar shrinks with the window instead of clipping.
 struct TabBar: View {
     @Binding var selectedTab: SettingsTab
     let language: AppLanguage
@@ -25,6 +19,7 @@ struct TabBar: View {
         .background(.bar)
     }
 
+    /// One button per tab, with or without text labels.
     private func row(showsLabel: Bool) -> some View {
         HStack(spacing: 4) {
             ForEach(SettingsTab.allCases, id: \.self) { tab in
@@ -41,6 +36,9 @@ struct TabBar: View {
     }
 }
 
+/// A single tab switcher button: icon, optional label and a highlight when
+/// selected. Keeps the title as tooltip and VoiceOver label when the label is
+/// hidden.
 private struct TabBarButton: View {
     let title: String
     let systemImage: String
@@ -65,15 +63,9 @@ private struct TabBarButton: View {
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
                     .fill(isSelected ? Color.accentColor.opacity(0.15) : Color.clear)
             )
-            // `Color.clear` isn't hit-testable on its own, so without this the
-            // button only responds where the icon/text glyphs are actually
-            // drawn — not across the padded box around them, unlike a native
-            // tab switcher.
+            // `Color.clear` is not hit-testable, so the padded box needs an explicit shape.
             .contentShape(Rectangle())
         }
-        // The icon-only row drops its only visible label, so both the
-        // hover tooltip and VoiceOver's label fall back to the title text
-        // that's still there, just not drawn.
         .help(showsLabel ? "" : title)
         .accessibilityLabel(title)
         .buttonStyle(.plain)

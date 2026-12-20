@@ -1,9 +1,9 @@
 import SwiftUI
 import AppKit
 
+/// Converts between `RGBAColor` and SwiftUI `Color` in sRGB.
 extension RGBAColor {
-    /// Converts a SwiftUI `Color` to sRGB components via `NSColor`.
-    /// Falls back to opaque black if the color space conversion fails.
+    /// Takes `color`'s sRGB components, or opaque black if it cannot be converted.
     init(_ color: Color) {
         let nsColor = NSColor(color)
         if let converted = nsColor.usingColorSpace(.sRGB) {
@@ -18,18 +18,19 @@ extension RGBAColor {
         }
     }
 
+    /// The SwiftUI color for these components.
     var color: Color {
         Color(.sRGB, red: red, green: green, blue: blue, opacity: alpha)
     }
 }
 
+/// Renders a `GradientTheme` as a SwiftUI gradient.
 extension GradientTheme {
-    /// Resolves `angle` (degrees, 0 = top→bottom, clockwise) to unit-space start/end points.
+    /// A linear gradient whose start and end points follow `angle`.
     var gradient: LinearGradient {
         let radians = (angle - 90) * .pi / 180
         let dx = cos(radians)
         let dy = sin(radians)
-        // Project a unit vector centered at (0.5, 0.5) onto the unit square.
         let start = UnitPoint(x: 0.5 - dx / 2, y: 0.5 - dy / 2)
         let end = UnitPoint(x: 0.5 + dx / 2, y: 0.5 + dy / 2)
         return LinearGradient(

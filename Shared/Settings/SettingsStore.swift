@@ -1,11 +1,10 @@
 import Foundation
 import Observation
 
-/// Persists `AppSettings` to the shared App Group container so the app and
-/// widget extension can both read/write the same values. Degrades gracefully
-/// to `UserDefaults.standard` when the App Group is unavailable (e.g. no
-/// signing team configured), in which case the widget will only ever see
-/// `AppSettings.default`.
+/// Owns the current `AppSettings` and saves every change to the shared App Group defaults, so
+/// the app and widget see the same values. Without the App Group it uses standard defaults and
+/// the widget sees only `AppSettings.default`. The storage key is read by released versions and
+/// must not change.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -14,7 +13,7 @@ final class SettingsStore {
     private static let key = "appSettings"
     private let defaults: UserDefaults
 
-    /// True when the App Group container was reachable (i.e. app<->widget sharing works).
+    /// Whether the App Group defaults passed the write probe.
     let isShared: Bool
 
     var settings: AppSettings {
@@ -23,29 +22,31 @@ final class SettingsStore {
         }
     }
 
+    /// Uses the shared defaults resolved at launch.
     private convenience init() {
         let resolved = SharedDefaults.settings.resolve()
         self.init(defaults: resolved.defaults, isShared: resolved.isShared)
     }
 
+    /// Loads settings from `defaults`, or the defaults if none are stored.
     init(defaults: UserDefaults, isShared: Bool) {
         self.defaults = defaults
         self.isShared = isShared
         settings = Self.read(from: defaults) ?? .default
     }
 
-    /// Re-reads settings from disk. The widget process calls this at the start
-    /// of every timeline computation, since the app may have changed settings
-    /// since the widget's own copy was loaded.
+    /// Re-reads stored settings, picking up changes the other process made.
     func reload() {
         settings = Self.read(from: defaults) ?? .default
     }
 
+    /// Writes the current settings.
     private func persist() {
         guard let data = StoredSettings.encode(settings) else { return }
         defaults.set(data, forKey: Self.key)
     }
 
+    /// Reads stored settings, or `nil` if none or unreadable.
     private static func read(from defaults: UserDefaults) -> AppSettings? {
         guard let data = defaults.data(forKey: key) else { return nil }
         return StoredSettings.decode(data)

@@ -1,39 +1,27 @@
 import AppIntents
 import WidgetKit
 
-// MARK: - Theme selection
-
-/// A selectable gradient theme for a widget instance's configuration UI.
+/// A gradient theme choice in a widget's configuration UI.
 ///
-/// This mirrors `GradientTheme.presets` (from `Shared/GradientTheme.swift`) at
-/// *runtime* via `ThemeEntityQuery`, rather than hardcoding each preset name as a
-/// fixed `AppEnum` case. That way the configuration UI never falls out of sync if
-/// presets are added/renamed/removed in `Shared/GradientTheme.swift`. One extra
-/// sentinel entity (`useAppSettings`) represents "use whatever theme is currently
-/// set in the main app's settings" and is the default selection.
+/// Entities are built at runtime from `GradientTheme.presets`, so the picker follows the preset
+/// list. The `useAppSettings` sentinel, the default, means "use the app's current theme".
+/// The id is the preset name and is stored in each placed widget's configuration.
 struct ThemeEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Colours"
     static let defaultQuery = ThemeEntityQuery()
 
-    /// Either a `GradientTheme.presets` preset name, or `Self.useAppSettingsID`.
     let id: String
 
+    /// Shows "Match the app" for the sentinel, otherwise the preset name.
     var displayRepresentation: DisplayRepresentation {
         let title = id == Self.useAppSettingsID ? "Match the app" : id
         return DisplayRepresentation(title: "\(title)")
     }
 
-    /// Sentinel id meaning "don't use a fixed preset; read the app's current theme".
     static let useAppSettingsID = "__useAppSettings__"
     static let useAppSettings = ThemeEntity(id: useAppSettingsID)
 
-    /// Resolves this selection to a concrete `GradientTheme`.
-    ///
-    /// This is the small resolver the per-instance selection needs, since
-    /// `GradientTheme` itself is a struct (not something `AppEntity` can vend
-    /// directly): for the sentinel entity, or for a preset name that no longer
-    /// exists (e.g. presets changed across an app update), it falls back to
-    /// `appTheme`.
+    /// Returns the chosen preset, or `appTheme` for the sentinel or a preset that no longer exists.
     func resolvedTheme(appTheme: GradientTheme) -> GradientTheme {
         guard id != Self.useAppSettingsID else {
             return appTheme
@@ -43,7 +31,9 @@ struct ThemeEntity: AppEntity {
     }
 }
 
+/// Lists the theme entities for the widget configuration picker.
 struct ThemeEntityQuery: EntityQuery {
+    /// Returns the entities whose ids are in `identifiers`.
     func entities(for identifiers: [ThemeEntity.ID]) async throws -> [ThemeEntity] {
         let all = Self.allEntities()
         return all.filter { identifiers.contains($0.id) }
@@ -57,16 +47,16 @@ struct ThemeEntityQuery: EntityQuery {
         ThemeEntity.useAppSettings
     }
 
+    /// Returns the sentinel followed by one entity per preset.
     private static func allEntities() -> [ThemeEntity] {
         [ThemeEntity.useAppSettings] + GradientTheme.presets.map { ThemeEntity(id: $0.name) }
     }
 }
 
-// MARK: - Frequency selection
-
-/// Mirrors `UpdateFrequency` (hourly ... daily) for the widget configuration UI,
-/// plus a `useAppSettings` sentinel case (the default) meaning "read
-/// `SettingsStore.shared.settings.frequency` instead of a fixed per-instance value".
+/// A verse-change frequency choice in a widget's configuration UI.
+///
+/// Mirrors `UpdateFrequency` plus a `useAppSettings` sentinel, the default, meaning "use the
+/// app's frequency". Raw values are stored in placed widgets' configurations; do not rename cases.
 enum FrequencyOption: String, AppEnum {
     case useAppSettings
     case hourly
@@ -86,8 +76,7 @@ enum FrequencyOption: String, AppEnum {
         .daily: "Once a day",
     ]
 
-    /// Maps to the shared `UpdateFrequency` enum, or `nil` for the sentinel
-    /// meaning "fall back to the app's own configured frequency".
+    /// The matching `UpdateFrequency`, or `nil` for the sentinel.
     var updateFrequency: UpdateFrequency? {
         switch self {
         case .useAppSettings: return nil
@@ -100,9 +89,8 @@ enum FrequencyOption: String, AppEnum {
     }
 }
 
-// MARK: - Widget configuration intent
-
-/// Per-widget-instance configuration, edited via the "Edit Widget" UI.
+/// Per-widget configuration edited in "Edit Widget": theme, verse-change frequency and
+/// whether the reference is shown. Theme and frequency default to following the app.
 struct VerseWidgetConfigurationIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Verse widget options"
     static let description = IntentDescription(

@@ -1,6 +1,7 @@
 import Foundation
 
-/// Owns the desktop overlay window, creating it the first time it is enabled.
+/// Owns the desktop overlay window, creating it lazily the first time it is
+/// enabled and forwarding verse and settings changes to it once it exists.
 @MainActor
 final class OverlayHost {
     private let isEnabled: () -> Bool
@@ -12,6 +13,7 @@ final class OverlayHost {
         self.makeController = makeController
     }
 
+    /// Shows the overlay, creating it if needed, or hides it to match the setting.
     func applyEnabledState() {
         let enabled = isEnabled()
         if enabled {

@@ -1,17 +1,14 @@
 import Foundation
 
-/// One book in the canonical skeleton: its id, position, testament, per-
-/// translation display names, and how many verses each of its chapters has.
+/// One book of the canon: id (e.g. "ROM"), order, testament, each translation's name for it,
+/// and the verse count of each chapter (`verseCounts[i]` is chapter `i + 1`).
 struct CanonBook: Codable, Hashable, Sendable, Identifiable {
     var id: String { bookID }
 
-    /// Canonical book id, e.g. "ROM". Matches `TranslationBook.id`.
     let bookID: String
     let order: Int
     let testament: String
-    /// Translation id -> that translation's own name for this book.
     let names: [String: String]
-    /// `verseCounts[i]` is the number of verses in chapter `i + 1`.
     let verseCounts: [Int]
 
     var chapterCount: Int { verseCounts.count }
@@ -22,8 +19,7 @@ struct CanonBook: Codable, Hashable, Sendable, Identifiable {
         return verseCounts[chapter - 1]
     }
 
-    /// This book's name in `translationID`, falling back to any bundled name
-    /// and finally to the raw id.
+    /// The book's name in `translationID`, else the default translation's, any name, or the id.
     func name(translationID: String) -> String {
         names[translationID] ?? names[BundledTranslations.defaultID] ?? names.values.sorted().first ?? bookID
     }
@@ -34,25 +30,16 @@ struct CanonBook: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
-/// The canonical book/chapter/verse skeleton shared by every bundled
-/// translation, loaded from `Shared/Resources/canon.json`.
+/// The book, chapter and verse skeleton shared by every bundled translation, loaded lazily
+/// from the small `canon.json` so enumerating scripture needs no full corpus.
 ///
-/// This exists so anything that needs to *enumerate* scripture — the pool
-/// browser's three columns, range resolution, reference validation — doesn't
-/// have to decode a 5 MB corpus file to find out how many verses Psalm 119
-/// has. The generated file is ~22 KB (see `scripts/generate_canon.py`).
-///
-/// Verse counts are the **union** across bundled translations, so a
-/// versification gap in one translation (WEB's four Textus-Receptus-only
-/// omissions — see docs/translation-json-schema.md) doesn't shrink the canon.
-/// A reference being in the canon therefore does *not* guarantee
-/// `TranslationCatalog.verse(reference:translationID:)` can resolve it in a
-/// given translation; callers that care must still handle nil.
+/// Verse counts are the union across translations, so a verse in the canon may still be
+/// missing from one translation; `TranslationCatalog.verse` can return `nil` for it.
 enum BibleCanon {
-    /// Every book, in canonical order. Empty (not a crash) if the bundled file
-    /// is missing or fails to decode.
+    /// Every book in canonical order; empty if `canon.json` is missing or unreadable.
     static var books: [CanonBook] { storage.books }
 
+    /// The book with `id`, or `nil`.
     static func book(id: String) -> CanonBook? { storage.book(id: id) }
 
     /// Number of chapters in a book, 0 if unknown.
@@ -65,32 +52,31 @@ enum BibleCanon {
         storage.book(id: book)?.verseCount(chapter: chapter) ?? 0
     }
 
-    /// Whether a reference exists anywhere in the canon. Translation-agnostic:
-    /// see the note above on versification gaps.
+    /// Whether the verse exists in the canon, whatever any one translation has.
     static func contains(_ reference: VerseReference) -> Bool {
         let count = verseCount(book: reference.book, chapter: reference.chapter)
         return reference.verse >= 1 && reference.verse <= count
     }
 
-    /// Total verses in the canon — the ceiling any pool's verse count is
-    /// measured against.
+    /// Total verses in the canon.
     static var totalVerseCount: Int { storage.totalVerseCount }
-
-    // MARK: - Private
 
     private static let storage = CanonStorage()
 
+    /// Loads the canon once and indexes it by id; a lock guards it, hence `@unchecked Sendable`.
     private final class CanonStorage: @unchecked Sendable {
         private let lock = NSLock()
         private var loaded: [CanonBook]?
         private var index: [String: CanonBook] = [:]
 
+        /// The loaded books.
         var books: [CanonBook] {
             lock.lock()
             defer { lock.unlock() }
             return loadLocked()
         }
 
+        /// The indexed book with `id`.
         func book(id: String) -> CanonBook? {
             lock.lock()
             defer { lock.unlock() }
@@ -98,13 +84,14 @@ enum BibleCanon {
             return index[id]
         }
 
+        /// The sum of all chapter verse counts.
         var totalVerseCount: Int {
             lock.lock()
             defer { lock.unlock() }
             return loadLocked().reduce(0) { $0 + $1.verseCounts.reduce(0, +) }
         }
 
-        /// Must be called with `lock` already held.
+        /// Loads and indexes the canon on first use; the caller must hold `lock`.
         private func loadLocked() -> [CanonBook] {
             if let loaded { return loaded }
             let books = Self.load() ?? []
@@ -117,6 +104,7 @@ enum BibleCanon {
             let books: [CanonBook]
         }
 
+        /// Decodes `canon.json` from the bundle, sorted by order.
         private static func load() -> [CanonBook]? {
             let bundle = Bundle(for: BundleToken.self)
             guard let url = bundle.url(forResource: "canon", withExtension: "json"),

@@ -1,14 +1,8 @@
 import SwiftUI
 
-/// The rule table: the single source of truth for a pool's contents, and the
-/// only view a user directly edits `pool.rules` through — the omnibar and
-/// the discovery section (browser/search, Track 2) only ever append to it via
-/// `PoolEditorView.addRules(_:isExclusion:)`.
-///
-/// Rows keep the array's own order rather than being sorted canonically.
-/// Order is meaningful here — `VersePoolResolver.resolve` applies rules in
-/// sequence, later ones winning — so resorting the table would silently
-/// change what the pool selects out from under whoever built it.
+/// Table for editing a pool's rules directly: toggle include or exclude and
+/// delete selected rows. Rows stay in array order because later rules win in
+/// `VersePoolResolver.resolve`, so sorting would change what the pool selects.
 struct PoolRuleTable: View {
     @Binding var pool: VersePool
     let translationID: String
@@ -49,12 +43,11 @@ struct PoolRuleTable: View {
                 includeExcludeControl(for: rule)
             }
         }
-        // `Table` has no `List`-style `.onDelete`, but it's still an
-        // NSResponder-backed view on macOS, so the standard delete-key
-        // modifier reaches it the same way it would a `List`.
+        // `Table` has no `.onDelete`, but the delete-key command still reaches it.
         .onDeleteCommand(perform: deleteCommand)
     }
 
+    /// The delete action, or nil when the table is read-only.
     private var deleteCommand: (() -> Void)? {
         guard !isReadOnly else { return nil }
         return deleteSelected
@@ -72,9 +65,7 @@ struct PoolRuleTable: View {
         .disabled(isReadOnly)
     }
 
-    /// A live binding into `pool.rules[index].isExclusion`, found by id since
-    /// `Table` hands its row-content builder a value copy of the row, not an
-    /// index into the backing array.
+    /// Binding to the rule's `isExclusion`, found by id because `Table` rows are value copies.
     private func binding(for rule: PoolRule) -> Binding<Bool> {
         guard let index = pool.rules.firstIndex(where: { $0.id == rule.id }) else {
             return .constant(rule.isExclusion)
@@ -85,6 +76,7 @@ struct PoolRuleTable: View {
         )
     }
 
+    /// Removes the selected rules unless the table is read-only.
     private func deleteSelected() {
         guard !isReadOnly, !selection.isEmpty else { return }
         pool.rules.removeAll { selection.contains($0.id) }

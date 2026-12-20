@@ -1,29 +1,10 @@
 import SwiftUI
 
-/// A full slider-backed setting row: label, the slider itself flanked by its
-/// own min/max as small caption hints (so the range never has to be guessed
-/// by dragging to the end), and an exact-value field with stepper.
-///
-/// Layout notes, since this row is fussier than it looks:
-///
-/// * The whole control group lives inside a single `LabeledContent`, not as
-///   loose subviews of the row. Handing a grouped `Form` a multi-view `HStack`
-///   lets it decide for itself which subviews are "label" and which are
-///   "content", which is what used to strand the min hint way off at the left
-///   of the row with a dead gap before the slider. One label, one content
-///   view: the columns then line up with the `ColorPicker`/`Picker` rows.
-/// * `hintWidth` is fixed and the value field group is `fixedSize`, so every
-///   slider in a section starts and ends on the same x regardless of whether
-///   its hints read "0" or "0.6×" — ragged track edges were the other half of
-///   the mess.
-/// * Everything is centered on one horizontal axis at the shared
-///   `settingRowHeight`, so rows have identical heights instead of each one
-///   being as tall as whatever control it happens to contain.
-///
-/// Operates entirely in "display units" — a caller whose underlying setting
-/// isn't in the same units as what's shown (Opacity is stored 0.2...1.0 but
-/// shown as 20...100%) passes a converting `Binding`, same as any other
-/// SwiftUI control.
+/// A settings row with a label, a slider flanked by its min and max, and an
+/// exact-value field with stepper. Works in display units; callers storing
+/// other units pass a converting binding. The controls sit in one
+/// `LabeledContent` with fixed-width hints so tracks line up across rows, and
+/// the slider drops to its own line when the window is too narrow.
 struct SliderSettingRow: View {
     let label: String
     @Binding var value: Double
@@ -32,28 +13,18 @@ struct SliderSettingRow: View {
     var decimals: Int = 0
     var suffix: String = ""
 
-    /// Wide enough for the longest hint any current row shows ("360°", "100%",
-    /// "2.0×") at caption size.
     private let hintWidth: CGFloat = 32
 
-    /// Below this much room for the track itself, a slider stops reading as
-    /// a slider — its travel shrinks to a sliver and the thumb all but
-    /// swallows it. `ViewThatFits` uses this as the horizontal layout's
-    /// floor: narrower than this and `compactRow` takes over instead of the
-    /// track getting crushed further.
     private let minTrackWidth: CGFloat = 120
 
     var body: some View {
-        // Tries `wideRow` first; once the window is too narrow for it to fit
-        // at `minTrackWidth`, falls back to `compactRow`. Both stay mounted
-        // candidates rather than a manually-measured switch, so the row
-        // reflows live as the window is dragged, not just on next open.
         ViewThatFits(in: .horizontal) {
             wideRow
             compactRow
         }
     }
 
+    /// Label, hints, slider and field on one line.
     private var wideRow: some View {
         LabeledContent {
             HStack(alignment: .center, spacing: 8) {
@@ -69,9 +40,7 @@ struct SliderSettingRow: View {
         }
     }
 
-    /// The narrow-window fallback: label and exact-value field share a line,
-    /// same as every other settings row, and the slider — with room to
-    /// actually act like one — drops to its own line underneath.
+    /// Label and field on one line with the slider on its own line below.
     private var compactRow: some View {
         VStack(alignment: .leading, spacing: 4) {
             LabeledContent {
@@ -87,11 +56,9 @@ struct SliderSettingRow: View {
         }
     }
 
+    /// A small slider that snaps to `step`.
     private var slider: some View {
-        // A slider given a `step:` draws a row of tiny tick marks under its
-        // track — that faint dotted line. The snapping is worth keeping, the
-        // dots aren't, so the rounding happens in the binding and the slider
-        // itself stays smooth.
+        // Snapping in the binding avoids the tick marks `Slider(step:)` draws.
         Slider(
             value: Binding(
                 get: { value },
@@ -102,6 +69,7 @@ struct SliderSettingRow: View {
         .controlSize(.small)
     }
 
+    /// A caption showing one end of the range.
     private func hint(_ bound: Double, alignment: Alignment) -> some View {
         Text(NumericInput.format(bound, decimals: decimals) + suffix)
             .font(.caption2)

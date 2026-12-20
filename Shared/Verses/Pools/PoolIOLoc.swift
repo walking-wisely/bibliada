@@ -1,61 +1,37 @@
 import Foundation
 
-/// Strings for pool import/export — the Track 3 half of the Verses tab (see
-/// docs/verse-pool-contracts.md's Strings section for why every feature keeps
-/// its own `LocalizedKeySet` rather than adding cases to `Loc`).
+/// Strings for pool import and export.
 ///
-/// Kept independent of `NSAlert`'s own default button titles ("OK", "Cancel")
-/// deliberately: those come from macOS's own localization of the *system*
-/// locale, which is not what `AppSettings.language` switches, so an app whose
-/// interface language differs from the Mac's would otherwise show an
-/// English/system alert body next to a mismatched system button. Every button
-/// this file's UI presents is spelled out here instead.
+/// Includes its own "OK" and "Cancel": `NSAlert`'s defaults follow the system language, not the
+/// app's.
 enum PoolIOLoc: String, LocalizedKeySet {
-    // MARK: Verses tab row
     case importEllipsis
     case exportEllipsis
     case importFromClipboard
 
-    // MARK: Export panel
     case exportFormatBibliadaPool
     case exportFormatPlainText
     case exportFormatLabel
 
-    // MARK: Alerts — shared buttons
     case ok
     case cancel
 
-    // MARK: Import success
     case importSucceededTitle
-    /// "Imported \"%@\" — %d verses." — pool name, verse count.
     case importSucceededMessage
-    /// "%d reference(s) aren't in %@:" — count, translation id. Prefixes the
-    /// missing-reference list in the same alert.
     case importMissingInTranslation
-    /// "%d line(s) couldn't be read:" — count. Prefixes the failed-line list.
     case importLinesFailed
 
-    // MARK: Import failure
     case importFailedTitle
     case importRefusedEmptyTitle
-    /// Body for `importRefusedEmptyTitle`: explains the guardrail rather than
-    /// just saying no.
     case importRefusedEmptyMessage
     case errorNotAnObject
     case errorMissingName
     case errorMissingRules
     case errorNoRules
-    /// "\"%@\" isn't a valid verse range." — the offending range key.
     case errorInvalidRange
     case errorUnreadable
 
-    // MARK: Naming an import
-    /// Default name offered for a pool imported from a `.bibliadapool` file
-    /// that is itself missing/blank — should not happen given
-    /// `PoolDocumentError.missingName`, but a plain-text import has no name
-    /// of its own to fall back on.
     case importedPoolDefaultName
-    /// Default name for a pool built from the pasteboard.
     case pastedPoolDefaultName
 
     static let table: [PoolIOLoc: [AppLanguage: String]] = [

@@ -1,9 +1,8 @@
 import SwiftUI
 
-/// The Settings window, opened from the menu-bar extra. Four tabs: Appearance,
-/// Size & Position, Verse changes, and General. Every control writes straight through
-/// to `SettingsStore.settings`, so changes persist and (where relevant)
-/// apply live to an already-visible overlay via `AppState`'s settings poller.
+/// The root view of the Settings window: the tab bar and the selected tab.
+/// Every control writes straight through to `SettingsStore.settings`, so
+/// changes persist and apply live to a visible overlay.
 struct SettingsView: View {
     private let settingsStore: SettingsStore
     private let poolStore: VersePoolStore
@@ -11,10 +10,7 @@ struct SettingsView: View {
 
     @State private var selectedTab: SettingsTab
 
-    /// Defaults to Appearance for every normal open; `SettingsWindowController`
-    /// passes `.about` instead the very first time the app ever launches, so a
-    /// user who's never seen the app before lands somewhere that explains what
-    /// it is rather than on an empty-feeling settings tab.
+    /// Opens on `initialTab`, which is `.about` on the app's very first launch.
     init(
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
@@ -35,18 +31,14 @@ struct SettingsView: View {
             Divider()
             selectedTabView
         }
-        // Taller than the content strictly needs: Appearance now spends a fixed
-        // strip at the top on the pinned preview, and without the extra height
-        // the list underneath it would only show two rows at a time. 520×560 is
-        // the size the window opens at; below that it's user-resizable down to
-        // 300×500 — see `SettingsWindowController.minWindowSize`, which is what
-        // actually enforces this floor.
+        // The real floor is enforced by `SettingsWindowController.minWindowSize`.
         .frame(
             minWidth: 300, idealWidth: 520, maxWidth: .infinity,
             minHeight: 500, idealHeight: 560, maxHeight: .infinity
         )
     }
 
+    /// The content view for the selected tab.
     @ViewBuilder
     private var selectedTabView: some View {
         switch selectedTab {
@@ -59,6 +51,7 @@ struct SettingsView: View {
         }
     }
 
+    /// A binding that reads and writes the store's settings.
     private var settingsBinding: Binding<AppSettings> {
         Binding(
             get: { settingsStore.settings },

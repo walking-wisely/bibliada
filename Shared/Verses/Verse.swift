@@ -1,13 +1,12 @@
 import Foundation
 
-/// A single Bible verse, either fetched from bible-api.com or loaded from the bundled catalog.
+/// A single Bible verse as shown on the card: display reference (e.g. "John 3:16"), text with
+/// whitespace collapsed, and translation id (e.g. "WEB"). Encoded inside `CachedVerse`, so its
+/// property names are a stored format.
 struct Verse: Codable, Hashable, Sendable, Identifiable {
     var id: String { reference }
 
-    /// Human-readable reference, e.g. "John 3:16".
     let reference: String
-    /// Whitespace-trimmed, newlines collapsed to single spaces.
     let text: String
-    /// Translation identifier, e.g. "WEB".
     let translation: String
 }

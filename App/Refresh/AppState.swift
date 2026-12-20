@@ -7,15 +7,8 @@ import Observation
 @MainActor
 @Observable
 final class AppState {
-    /// The verse currently displayed in the menu bar / overlay.
     private(set) var verse: Verse
-
-    /// Wall-clock time of the last successful refresh, used to detect how much
-    /// time elapsed across sleep so we can catch up immediately on wake.
     private(set) var lastFetchDate: Date
-
-    /// A single in-flight manual/initial refresh, cancelled+replaced if the
-    /// user mashes "New verse now" repeatedly.
     @ObservationIgnored private var manualRefreshTask: Task<Void, Never>?
     @ObservationIgnored private let settings: () -> AppSettings
     @ObservationIgnored private let nextVerse: (_ enabledTranslations: [String]) async -> Verse
@@ -45,6 +38,7 @@ final class AppState {
         makeController: { [unowned self] in self.makeOverlayController(self) }
     )
 
+    /// Starts from the cached verse, or a bundled one when there is no cache.
     init(
         settings: @escaping () -> AppSettings,
         cachedVerse: () -> CachedVerse?,
@@ -72,12 +66,11 @@ final class AppState {
             lastFetchDate = .distantPast
         }
 
-        // Constructing the scheduler registers it for wake notifications.
+        // Touching the lazy scheduler registers it for wake notifications.
         _ = refreshScheduler
     }
 
-    /// Call once at launch to start the refresh loop, perform the
-    /// initial async refresh, and stand up the overlay if enabled.
+    /// Call once at launch: fetches a verse, arms the schedule, shows the overlay and starts polling settings.
     func start() {
         refreshNow()
         refreshScheduler.arm()
@@ -85,8 +78,7 @@ final class AppState {
         settingsObserver.start()
     }
 
-    /// Manual "New verse now" action from the menu (also used for the very
-    /// first refresh after launch, and to catch up after sleep/wake).
+    /// Fetches a new verse now, replacing any refresh already in flight.
     func refreshNow() {
         manualRefreshTask?.cancel()
         manualRefreshTask = Task {
@@ -94,6 +86,7 @@ final class AppState {
         }
     }
 
+    /// Fetches the next verse and pushes it to the overlay and widget unless cancelled.
     private func performRefresh() async {
         let next = await nextVerse([settings().translationID])
         guard !Task.isCancelled else { return }
@@ -103,18 +96,12 @@ final class AppState {
         widgetReloader.reload()
     }
 
+    /// Re-arms, toggles the overlay, refetches or restyles according to what changed.
     private func applySettingsChange(from previous: AppSettings, to current: AppSettings) {
         let frequencyChanged = current.refreshMinutes != previous.refreshMinutes
         let overlayEnabledChanged = current.overlayEnabled != previous.overlayEnabled
-        // Only reposition when the *stored* frame changed (i.e. the user
-        // edited width/height in Settings). A frame written back by the
-        // overlay itself after a drag also lands here, but then the
-        // panel already has that frame, so the apply is a no-op.
+        // A frame the overlay saved after a drag also lands here; the panel already has it, so applying is a no-op.
         let frameChanged = current.overlayFrame != previous.overlayFrame
-        // The displayed `verse` is fetched text, not a live-rendered
-        // property of settings — switching translations otherwise
-        // leaves the menu bar and overlay showing the old verse in the
-        // old translation until the next scheduled refresh.
         let translationChanged = current.translationID != previous.translationID
 
         if frequencyChanged {
@@ -126,7 +113,6 @@ final class AppState {
         if translationChanged {
             refreshNow()
         }
-        // Live-apply theme/opacity/click-through edits to a visible overlay.
         overlayHost.applySettingsChange(current, applyFrame: frameChanged)
     }
 }

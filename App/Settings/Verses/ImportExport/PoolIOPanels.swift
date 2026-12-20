@@ -1,26 +1,24 @@
 import AppKit
 import UniformTypeIdentifiers
 
-/// The `.bibliadapool` document type, declared in code as well as in
-/// `App/Info.plist`'s `UTExportedTypeDeclarations` (belt and suspenders: the
-/// dynamic declaration here is what lets `NSOpenPanel`/`NSSavePanel` reason
-/// about the type even if Launch Services hasn't re-scanned the Info.plist
-/// yet, e.g. right after a debug build).
+/// The `.bibliadapool` document type. Also declared in `App/Info.plist`;
+/// declaring it in code lets the panels use it before Launch Services has
+/// scanned the plist.
 extension UTType {
     static let bibliadaPool = UTType(exportedAs: "com.bibliada.pool", conformingTo: .json)
 }
 
+/// The AppKit panels, clipboard access and alerts used by pool import and export.
 @MainActor
 enum PoolIOPanels {
-    /// `.bibliadapool`, `.txt`, `.md`, and generic text — a `.md` UTType has
-    /// to be looked up rather than referenced as a constant since
-    /// `UniformTypeIdentifiers` has no built-in one for it.
+    /// Pool documents, plain text and Markdown, which has no built-in `UTType` constant.
     static var importableTypes: [UTType] {
         var types: [UTType] = [.bibliadaPool, .plainText, .utf8PlainText, .text]
         if let markdown = UTType(filenameExtension: "md") { types.append(markdown) }
         return types
     }
 
+    /// The file the user picks to import, or nil if cancelled.
     static func chooseImportFile() -> URL? {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = importableTypes
@@ -30,6 +28,7 @@ enum PoolIOPanels {
         return panel.url
     }
 
+    /// The destination the user picks for exporting `pool`, or nil if cancelled.
     static func chooseExportDestination(for pool: VersePool, as format: PoolExportFormat) -> URL? {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = pool.name
@@ -45,10 +44,12 @@ enum PoolIOPanels {
         return panel.url
     }
 
+    /// The clipboard's text, or an empty string.
     static func clipboardText() -> String {
         NSPasteboard.general.string(forType: .string) ?? ""
     }
 
+    /// Shows `alert` as a modal `NSAlert`.
     static func present(_ alert: PoolIOAlert, okTitle: String) {
         let nsAlert = NSAlert()
         nsAlert.messageText = alert.title

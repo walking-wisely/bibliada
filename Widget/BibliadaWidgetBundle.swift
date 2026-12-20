@@ -2,6 +2,7 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
+/// Entry point of the widget extension; registers the widgets it ships.
 @main
 struct BibliadaWidgetBundle: WidgetBundle {
     var body: some Widget {
@@ -9,9 +10,13 @@ struct BibliadaWidgetBundle: WidgetBundle {
     }
 }
 
+/// The verse widget: wires the timeline provider to the shared settings store, verse cache
+/// and verse provider, and paints the configured theme as the widget background.
+/// The `kind` string identifies placed widgets, so changing it orphans existing ones.
 struct VerseWidget: Widget {
     let kind: String = "com.bibliada.verse-widget"
 
+    /// Configures the widget's intent, timeline provider, families and themed background.
     var body: some WidgetConfiguration {
         AppIntentConfiguration(
             kind: kind,

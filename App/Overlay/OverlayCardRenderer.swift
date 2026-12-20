@@ -1,5 +1,7 @@
 import SwiftUI
 
+/// Owns the hosting view that draws the overlay card and rebuilds its SwiftUI
+/// root whenever the verse or settings change.
 @MainActor
 struct OverlayCardRenderer {
     let hostingView: NSHostingView<OverlayCardView>
@@ -26,6 +28,7 @@ struct OverlayCardRenderer {
         ))
     }
 
+    /// Replaces the card's root view with one for the given verse and settings.
     func render(verse: Verse, settings: AppSettings) {
         hostingView.rootView = OverlayCardView(
             verse: verse,

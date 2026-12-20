@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Maps a system design to SwiftUI's `Font.Design`.
 extension FontChoice.SystemDesign {
     var swiftUIDesign: Font.Design {
         switch self {

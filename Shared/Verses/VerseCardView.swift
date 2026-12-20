@@ -1,9 +1,7 @@
 import SwiftUI
 
-/// Renders a verse on a gradient card. Used by both the desktop overlay
-/// (arbitrary size, up to ~1400x900) and the widget (fixed system sizes,
-/// down to ~150x150), so all sizing is derived from the available space
-/// rather than fixed point sizes.
+/// Renders a verse on a gradient card for both the desktop overlay (up to about 1400x900) and
+/// the widget (down to about 150x150), so every size is derived from the available space.
 struct VerseCardView: View {
     let verse: Verse
     let settings: AppSettings
@@ -13,6 +11,7 @@ struct VerseCardView: View {
         self.settings = settings
     }
 
+    /// Lays out the verse and optional reference with fonts and padding scaled to the card size.
     var body: some View {
         GeometryReader { proxy in
             let size = proxy.size
@@ -57,20 +56,18 @@ struct VerseCardView: View {
         }
     }
 
+    /// The verse font for the chosen system design or font family.
     private func bodyFont(size: Double) -> Font {
         switch settings.font {
         case .system(let design):
             return .system(size: size, weight: .medium, design: design.swiftUIDesign)
         case .family(let name):
-            // `Font.custom(_:size:)` silently falls back to the system font if the
-            // family isn't installed, which is the behavior we want — a font that
-            // was uninstalled shouldn't leave the card blank.
+            // Falls back to the system font if the family was uninstalled.
             return .custom(name, size: size)
         }
     }
 
-    /// The reference keeps its own treatment when a system design is in use, but
-    /// follows a chosen family so the card reads as one typeface.
+    /// The reference font: rounded for system designs, otherwise the chosen family.
     private func referenceFont(size: Double) -> Font {
         switch settings.font {
         case .system:
@@ -80,6 +77,7 @@ struct VerseCardView: View {
         }
     }
 
+    /// Limits `value` to `lower...upper`.
     private func clamp(_ value: Double, min lower: Double, max upper: Double) -> Double {
         Swift.min(Swift.max(value, lower), upper)
     }
@@ -97,12 +95,8 @@ struct VerseCardView: View {
     .frame(width: 150, height: 150)
 }
 
-/// Worst case for `docs/publishing/CHECKLIST.md`'s §4 truncation risk: the
-/// longest verse text across the whole curated reference pool
-/// (`Shared/Resources/curated-references.json`), in the translation that
-/// renders it longest — Joshua 24:15 KJV, 277 characters — at the smallest
-/// widget size. If this doesn't fully render, `minimumScaleFactor(0.5)`
-/// isn't enough and a real verse could visibly get cut off in production.
+// Truncation worst case: the longest curated verse (Joshua 24:15 KJV, 277 characters) at the
+// smallest widget size. If it does not fit, real verses get cut off.
 #Preview("Widget Small — worst-case length") {
     VerseCardView(
         verse: Verse(

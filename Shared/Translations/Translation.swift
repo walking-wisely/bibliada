@@ -1,7 +1,6 @@
 import Foundation
 
-/// One book entry inside a bundled translation file — this translation's own
-/// display name for a canonical book id. See docs/translation-json-schema.md.
+/// A book entry in a bundled translation file: the translation's own name for a canonical book id.
 struct TranslationBook: Codable, Sendable, Hashable {
     let id: String
     let name: String
@@ -9,7 +8,7 @@ struct TranslationBook: Codable, Sendable, Hashable {
     let testament: String
 }
 
-/// One verse entry inside a bundled translation file.
+/// A verse entry in a bundled translation file.
 struct TranslationVerseEntry: Codable, Sendable, Hashable {
     let book: String
     let chapter: Int
@@ -17,7 +16,7 @@ struct TranslationVerseEntry: Codable, Sendable, Hashable {
     let text: String
 }
 
-/// The full decoded contents of one `Shared/Resources/Translations/*.json` file.
+/// The decoded contents of one bundled `Translations/*.json` file.
 struct TranslationDocument: Codable, Sendable {
     let id: String
     let language: String
@@ -27,10 +26,7 @@ struct TranslationDocument: Codable, Sendable {
     let verses: [TranslationVerseEntry]
 }
 
-/// Lightweight, hardcoded metadata for every bundled translation — enough to
-/// populate a picker without decoding a multi-megabyte corpus file just to list
-/// what's available. Keep this in sync with `Translations/*.json` whenever a
-/// translation is added or removed.
+/// Metadata for a bundled translation, enough for a picker without decoding its corpus.
 struct TranslationMeta: Identifiable, Hashable, Sendable {
     let id: String
     let displayName: String
@@ -38,6 +34,8 @@ struct TranslationMeta: Identifiable, Hashable, Sendable {
     let languageName: String
 }
 
+/// The hardcoded list of bundled translations; keep it in sync with `Translations/*.json`.
+/// Ids are stored in settings and pools.
 enum BundledTranslations {
     static let all: [TranslationMeta] = [
         TranslationMeta(id: "WEB", displayName: "World English Bible", language: "en", languageName: "English"),
@@ -45,16 +43,15 @@ enum BundledTranslations {
         TranslationMeta(id: "KULISH", displayName: "Kulish (1903)", language: "uk", languageName: "Ukrainian"),
     ]
 
-    /// The translation used until the user picks one — the first bundled entry.
+    /// The translation used until the user picks one.
     static let defaultID: String = all.first?.id ?? "WEB"
 
+    /// The translation with `id`, or `nil`.
     static func meta(id: String) -> TranslationMeta? {
         all.first { $0.id == id }
     }
 
-    /// The first bundled translation in a given language (an ISO code like
-    /// "en"/"uk"), if any — used to suggest a matching translation when the
-    /// interface language changes.
+    /// The first bundled translation in a language code such as "uk".
     static func firstMeta(languageCode: String) -> TranslationMeta? {
         all.first { $0.language == languageCode }
     }

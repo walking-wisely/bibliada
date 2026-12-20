@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// The state behind `PoolSearchView`: the query, its hits, which hits are
-/// checked, and the debounced search that fills them in.
+/// checked, and the debounced, cancellable search task that fills them in.
 @MainActor
 @Observable
 final class PoolSearchModel {
@@ -19,6 +19,7 @@ final class PoolSearchModel {
         self.search = search
     }
 
+    /// Whether the query has any non-whitespace text.
     var hasQuery: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -27,15 +28,12 @@ final class PoolSearchModel {
         checked.contains(reference)
     }
 
+    /// Checks or unchecks a hit.
     func setChecked(_ reference: VerseReference, _ isOn: Bool) {
         if isOn { checked.insert(reference) } else { checked.remove(reference) }
     }
 
-    /// Debounced: `VerseSearch` is cheap once its per-translation cache is
-    /// warm, but there's no reason to run a scan for every intermediate
-    /// keystroke of a fast typist. Cancelling the previous task rather than
-    /// letting both run also means a stale, slower search can never land
-    /// after a newer one and clobber its results.
+    /// Runs a debounced search, cancelling the previous one so stale results never land.
     func scheduleSearch(_ newValue: String, translationID: String) {
         searchTask?.cancel()
         checked = []
@@ -60,10 +58,12 @@ final class PoolSearchModel {
         searchTask?.cancel()
     }
 
+    /// Every hit as a single-verse range.
     var allHitRanges: [VerseRange] {
         hits.map { VerseRange($0.reference) }
     }
 
+    /// The checked hits as single-verse ranges.
     var checkedRanges: [VerseRange] {
         checked.map(VerseRange.init)
     }

@@ -2,24 +2,13 @@ import CoreGraphics
 import Foundation
 
 /// The desktop widget grid on one display: where it starts, how big its cells
-/// are, and how a span of cells maps to a card frame.
-///
-/// All of it follows from reading the real widget windows on macOS 26: each small
-/// widget owns a 180×180 window, adjacent windows tile exactly 180 apart, the
-/// first one starts 8 points in from the top-left of the space below the menu
-/// bar, and the rounded card drawn inside each window is inset 9 points per side.
-/// So cards are 162 across with 18 between them, and a card spanning `n` cells is
-/// `n × 180 - 18`.
-///
-/// The anchor is derived from the screen rather than hardcoded at the measured
-/// (8, 41): the 41 was the menu bar's 33 points plus the 8-point margin, and menu
-/// bar height varies by display.
+/// are, and how a span of cells maps to a card frame. The metrics were
+/// measured from real widget windows on macOS 26: 180-point cells starting 8
+/// points below the menu bar and in from the left, with cards inset 9 points,
+/// so a card spanning `n` cells is `n × 180 - 18`. The origin is derived from
+/// the screen because menu bar height varies by display.
 struct WidgetGrid {
     /// One widget cell, including the padding around its card.
-    ///
-    /// Not `private` (unlike the rest of this type) because
-    /// `SettingsWindowController` also reads it, as the settings window's
-    /// minimum resizable width.
     static let cell: Double = 180
     /// Padding between a cell's edge and the card drawn inside it.
     static let cardInset: Double = 9
@@ -28,17 +17,9 @@ struct WidgetGrid {
     /// Roughly what the system rounds widget cards by, used only for drawing.
     static let cardCornerRadius: Double = 18
 
-    /// Whether these numbers were measured on the running system. They come from
-    /// reading real widget windows on macOS 26 (Tahoe): each small widget owns a
-    /// 180×180 window, adjacent windows tile exactly 180 apart, and the rounded
-    /// card inside is inset 9 points per side — so cards are 162 across with 18
-    /// between them, and a card spanning `n` cells is `n × 180 - 18`.
-    ///
-    /// Apple documents widget dimensions for iOS, iPadOS, visionOS and watchOS,
-    /// but there is no Mac table, so measuring is the only way to know. Other
-    /// versions therefore get no grid rather than Tahoe's numbers: these metrics
-    /// have changed between releases before and would quietly be wrong.
+    /// Whether the running macOS is the version these metrics were measured on.
     static var isMeasuredSystem: Bool {
+        // Apple publishes no Mac widget sizes and they change between releases, so other versions get no grid.
         ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 26
     }
 
@@ -47,6 +28,7 @@ struct WidgetGrid {
     let screenFrame: CGRect
     let visibleFrame: CGRect
 
+    /// The card size for a span of `columns` by `rows` cells.
     static func cardSize(columns: Int, rows: Int) -> CGSize {
         CGSize(
             width: Double(columns) * cell - cardInset * 2,
@@ -61,7 +43,9 @@ struct WidgetGrid {
         return CGPoint(x: visibleFrame.minX - screenFrame.minX + Self.margin, y: menuBarHeight + Self.margin)
     }
 
+    /// How many whole cells fit across the usable area.
     var columns: Int { max(1, Int((visibleFrame.width - Self.margin) / Self.cell)) }
+    /// How many whole cells fit down the usable area.
     var rows: Int { max(1, Int((visibleFrame.height - Self.margin) / Self.cell)) }
 
     /// The card frame for a rectangular span of cells, in the same AppKit

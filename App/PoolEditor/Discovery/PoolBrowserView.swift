@@ -1,20 +1,12 @@
 import SwiftUI
 
-/// The pool editor's discovery path: three columns, Book | Chapter | Verse,
-/// driven entirely by `BibleCanon` rather than by decoding a translation
-/// corpus to draw a list of numbers. See docs/verse-pool-customization.md.
-///
-/// Standalone and self-contained by design: Track 1 owns the editor window
-/// this is meant to sit inside (`PoolEditorView.discoverySection`), but that
-/// seam is built concurrently in a separate worktree, so this view takes only
-/// a translation id, a language, and a callback rather than reaching into
-/// anything Track 1 owns. See docs/verse-pool-contracts.md.
+/// Three-column Book, Chapter, Verse browser for the pool editor, driven by
+/// `BibleCanon` rather than a decoded translation. Adds the selected verses or
+/// a whole chapter through `onAdd`, all as inclusions or all as exclusions.
+/// Depends only on a translation id, a language and the callback.
 struct PoolBrowserView: View {
     let translationID: String
     let language: AppLanguage
-    /// Called with the ranges the user chose to add. `isExclusion` reflects
-    /// the "Exclude" toggle at the top of this view, not per-range state —
-    /// a browser selection is either all-include or all-exclude at once.
     let onAdd: ([VerseRange], _ isExclusion: Bool) -> Void
 
     @State private var selectedBookID: String?
@@ -57,8 +49,7 @@ struct PoolBrowserView: View {
         }
     }
 
-    // MARK: - Columns
-
+    /// A captioned column, fixed width or filling the rest.
     @ViewBuilder
     private func column<Content: View>(header: PoolBrowserLoc, width: CGFloat?, @ViewBuilder content: () -> Content) -> some View {
         let labeled = VStack(alignment: .leading, spacing: 4) {
@@ -80,6 +71,7 @@ struct PoolBrowserView: View {
         }
     }
 
+    /// Chapters of the selected book, or a prompt to pick a book.
     private var chapterList: some View {
         Group {
             if let book = selectedBook, book.chapterCount > 0 {
@@ -92,6 +84,7 @@ struct PoolBrowserView: View {
         }
     }
 
+    /// Verses of the selected chapter with a ⌘A select-all, or a prompt.
     private var verseList: some View {
         Group {
             if let book = selectedBook, let chapter = selectedChapter {
@@ -100,10 +93,7 @@ struct PoolBrowserView: View {
                     List(1...count, id: \.self, selection: $selectedVerses) { verse in
                         verseRow(book: book.bookID, chapter: chapter, verse: verse)
                     }
-                    // A hidden ⌘A button rather than relying on `List`'s own
-                    // key handling: SwiftUI's `List` has no public "select
-                    // all" API, and the platform ⌘A (select-all-text) would
-                    // otherwise not touch this list's selection at all.
+                    // `List` has no select-all API and the system ⌘A ignores its selection.
                     .background(
                         Button("") { selectedVerses = Set(1...count) }
                             .keyboardShortcut("a", modifiers: .command)
@@ -132,12 +122,7 @@ struct PoolBrowserView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    /// One verse row: number plus its text truncated to one line — bare verse
-    /// numbers are the standard failure mode of this UI, since nobody
-    /// remembers what Romans 8:31 says by number alone. `translationID` is a
-    /// union-canon lookup that can come back nil (a versification gap in this
-    /// particular translation); the row still shows and stays selectable,
-    /// since the range it adds isn't translation-specific.
+    /// Verse number with its one-line text, still selectable when the translation lacks the verse.
     private func verseRow(book: String, chapter: Int, verse: Int) -> some View {
         let text = TranslationCatalog.verse(
             reference: VerseReference(book: book, chapter: chapter, verse: verse),
@@ -155,17 +140,15 @@ struct PoolBrowserView: View {
         }
     }
 
-    // MARK: - Actions
-
+    /// Adds the selected verses as merged ranges.
     private func addSelection() {
         guard let book = selectedBook, let chapter = selectedChapter, !selectedVerses.isEmpty else { return }
         onAdd(VerseSelection.mergedRanges(book: book.bookID, chapter: chapter, verses: selectedVerses), isExclusion)
     }
 
+    /// Adds the selected chapter as a single chapter-level range.
     private func addWholeChapter() {
         guard let book = selectedBook, let chapter = selectedChapter else { return }
-        // One chapter-level range, not one rule per verse: "Add whole
-        // chapter" on Psalm 119 must not turn into 176 rows in the table.
         onAdd([VerseRange(book: book.bookID, chapter: chapter)], isExclusion)
     }
 }

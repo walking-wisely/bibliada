@@ -1,31 +1,19 @@
 import SwiftUI
 
-/// The reference omnibar: a token-style field across the top of the pool
-/// editor, in the shape of Mail's `To:` field. Type `Ps 23; Rom 8:28-39` and
-/// press Return (or click Add) to have every fragment parsed and handed to
-/// `onCommit` in one shot.
-///
-/// One parser backs this field, pasted text, and — once Track 3 lands —
-/// plain-text import: `ReferenceParser` lives in `Shared/` for exactly that
-/// reason, and this view is nothing but the UI wrapped around it.
+/// The pool editor's reference field: typing `Ps 23; Rom 8:28-39` and pressing
+/// Return parses every fragment with `ReferenceParser` and hands the result to
+/// `onCommit`. Offers book-name completions and keeps the last commit's parse
+/// failures on screen until the next commit.
 struct ReferenceOmnibar: View {
     @Binding var text: String
     let translationID: String
     let language: AppLanguage
-    /// Bumped by the editor's hidden ⌘F button to steal focus back to this
-    /// field from anywhere else in the window. A plain `Int` rather than a
-    /// shared `@FocusState` binding because focus state can't cross view
-    /// boundaries without one side owning it — bumping a counter this view
-    /// watches is the simplest way to say "focus, now" from outside.
+    // Bumping this from outside focuses the field; `@FocusState` can't cross view boundaries.
     var focusToken: Int = 0
     var onCommit: (ReferenceParseResult) -> Void
 
     @FocusState private var isFocused: Bool
     @State private var completions: [CanonBook] = []
-    /// Failures from the *last* commit, kept on screen until the next commit
-    /// replaces or clears them — the contract that a parse failure is
-    /// surfaced, never silently dropped, applies here as much as it does to
-    /// plain-text import.
     @State private var lastFailures: [ReferenceParseFailure] = []
 
     var body: some View {
@@ -75,6 +63,7 @@ struct ReferenceOmnibar: View {
         }
     }
 
+    /// Parses the field, hands the result on and leaves only the failed fragments in the field.
     private func commit() {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
@@ -89,6 +78,7 @@ struct ReferenceOmnibar: View {
         completions = OmnibarText.completions(for: newValue)
     }
 
+    /// Puts the picked book name into the last fragment and refocuses the field.
     private func apply(_ book: CanonBook) {
         text = OmnibarText.replacingLastBookName(in: text, with: book.name(translationID: translationID))
         completions = []

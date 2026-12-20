@@ -1,11 +1,8 @@
 import SwiftUI
 
-/// The pool editor's third discovery surface: search the bundled corpus,
-/// check individual hits or add every result at once. See
-/// docs/verse-pool-customization.md.
-///
-/// Standalone and self-contained, like `PoolBrowserView` — see that file's
-/// header and docs/verse-pool-contracts.md's Extension points section for why.
+/// Full-text search over the bundled translation for the pool editor: check
+/// individual hits or add every result, as inclusions or exclusions. Depends
+/// only on a translation id, a language, a search function and an add callback.
 struct PoolSearchView: View {
     let translationID: String
     let language: AppLanguage
@@ -91,6 +88,7 @@ struct PoolSearchView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    /// Binding to whether a hit is checked in the model.
     private func checkedBinding(for reference: VerseReference) -> Binding<Bool> {
         Binding(
             get: { model.isChecked(reference) },
@@ -102,6 +100,7 @@ struct PoolSearchView: View {
         onAdd(model.allHitRanges, isExclusion)
     }
 
+    /// Adds the checked hits and clears the checks.
     private func addChecked() {
         onAdd(model.checkedRanges, isExclusion)
         model.clearChecked()

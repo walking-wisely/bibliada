@@ -1,11 +1,10 @@
 import AppKit
 import SwiftUI
 
-/// A borderless `NSPanel` that hosts `VerseCardView` pinned at desktop level,
-/// behind normal app windows but above the desktop icons/wallpaper. This is the
-/// "fake widget" / desktop overlay described in SPEC.md: it supports arbitrary
-/// rectangular sizes and drag-resizing, unlike the real WidgetKit widget which
-/// is limited to fixed system sizes.
+/// The desktop overlay: a borderless panel at desktop level showing the verse
+/// card at any size the user drags it to, unlike the fixed WidgetKit sizes.
+/// Builds and owns the panel, card renderer, frame tracker, visibility and
+/// Mission Control observer.
 @MainActor
 final class OverlayWindowController {
     private let settingsStore: SettingsStore
@@ -38,9 +37,7 @@ final class OverlayWindowController {
             refreshNow: refreshNow
         )
 
-        // `.borderless` + `.resizable`: no titlebar chrome to fight the card's own
-        // rounded corners, but the resizable style mask is what lets AppKit install
-        // edge-drag resize handles even though there's no visible frame.
+        // `.resizable` still gives a borderless panel edge-drag resize handles.
         let newPanel = OverlayPanel(
             contentRect: initialFrame,
             styleMask: [.borderless, .resizable, .nonactivatingPanel],
@@ -74,8 +71,7 @@ final class OverlayWindowController {
         newPanel.overlayController = self
     }
 
-    // MARK: - Show/hide
-
+    /// Applies the position lock and shows the panel.
     func show() {
         panel.applyPositionLock(settingsStore.settings.positionLocked)
         visibility.show()
@@ -85,13 +81,11 @@ final class OverlayWindowController {
         visibility.hide()
     }
 
-    // MARK: - Live settings updates
-
     func applySettingsChange(_ settings: AppSettings, applyFrame: Bool) {
         settingsApplier.apply(settings, applyFrame: applyFrame)
     }
 
-    /// Refreshes the card's verse without touching frame/appearance.
+    /// Redraws the card for a new verse without touching the frame.
     func applyVerseChange(_ verse: Verse) {
         card.render(verse: verse, settings: settingsStore.settings)
     }

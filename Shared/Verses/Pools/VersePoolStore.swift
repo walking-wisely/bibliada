@@ -1,17 +1,9 @@
 import Foundation
 import Observation
 
-/// Persists the user's verse pools to the shared App Group container, next to
-/// `SettingsStore` and `VerseCache`, so the widget extension selects from the
-/// same pool the app does.
-///
-/// Degrades to `UserDefaults.standard` when the App Group is unavailable; see
-/// `SharedDefaults`.
-///
-/// The built-in curated pool is never stored — it's rebuilt from
-/// `curated-references.json` on demand and prepended to whatever the user has
-/// created, so the curated list stays a data file rather than a copy in
-/// defaults that could drift from it.
+/// Owns the user's verse pools and saves every change to the shared App Group defaults, so the
+/// widget draws from the same pools as the app. The curated pool is never stored; it is rebuilt
+/// and listed first. The `versePools.v1` key and its JSON are read by released versions.
 @MainActor
 @Observable
 final class VersePoolStore {
@@ -21,44 +13,36 @@ final class VersePoolStore {
 
     private let defaults: UserDefaults
 
-    /// User-created pools, in the order they appear in the Verses tab. The
-    /// built-in curated pool is not in here — see `allPools`.
     var pools: [VersePool] {
         didSet { persist() }
     }
 
-    /// Curated first, then the user's own.
+    /// The curated pool followed by the user's pools.
     var allPools: [VersePool] { [VersePool.curated] + pools }
 
+    /// Uses the shared defaults resolved at launch.
     private convenience init() {
         self.init(defaults: SharedDefaults.versePools.resolve().defaults)
     }
 
+    /// Loads pools from `defaults`, or none if nothing readable is stored.
     init(defaults: UserDefaults) {
         self.defaults = defaults
         pools = Self.read(from: defaults) ?? []
     }
 
-    /// Re-reads from disk. The widget calls this at the start of every timeline
-    /// computation, mirroring `SettingsStore.reload`.
+    /// Re-reads stored pools, picking up changes the other process made.
     func reload() {
         pools = Self.read(from: defaults) ?? []
     }
 
-    // MARK: - Lookup
-
+    /// The pool with `id`, including the curated one.
     func pool(id: UUID?) -> VersePool? {
         guard let id else { return nil }
         return allPools.first { $0.id == id }
     }
 
-    /// The pool selection should currently draw from: the one named by
-    /// `AppSettings.activePoolID`, falling back to curated when that id is
-    /// unknown (deleted pool, blob from another machine) or when the named pool
-    /// resolves to nothing.
-    ///
-    /// Never returns an empty pool — `TranslationCatalog.randomVerse` contracts
-    /// to always return a verse, and an empty pool would break that.
+    /// The pool named by `activePoolID`, or curated when it is unknown or resolves to no verses.
     func activePool(settings: AppSettings) -> VersePool {
         guard let pool = pool(id: settings.activePoolID),
               !VersePoolResolver.resolve(rules: pool.rules).isEmpty else {
@@ -67,44 +51,41 @@ final class VersePoolStore {
         return pool
     }
 
-    // MARK: - Mutation
-
     func add(_ pool: VersePool) {
         pools.append(pool)
     }
 
-    /// No-op for the built-in pool, which cannot be edited.
+    /// Replaces the stored pool with the same id; ignores the built-in pool.
     func update(_ pool: VersePool) {
         guard !pool.isBuiltIn, let index = pools.firstIndex(where: { $0.id == pool.id }) else { return }
         pools[index] = pool
     }
 
+    /// Deletes a user pool; the built-in pool cannot be deleted.
     func delete(id: UUID) {
         pools.removeAll { $0.id == id && !$0.isBuiltIn }
     }
 
-    /// A copy under a new id, named "<name> copy" — the only way to get an
-    /// editable version of the curated pool.
+    /// Adds and returns an editable copy named "<name> copy".
     func duplicate(_ pool: VersePool) -> VersePool {
         let copy = VersePool(name: "\(pool.name) copy", rules: pool.rules)
         add(copy)
         return copy
     }
 
-    /// Appends a rule to a pool by id and persists. The in-context "Add to
-    /// pool" / "Exclude this verse" commands go through here.
+    /// Appends `rule` to the user pool with `id`.
     func append(rule: PoolRule, toPoolWithID id: UUID) {
         guard let index = pools.firstIndex(where: { $0.id == id }) else { return }
         pools[index].rules.append(rule)
     }
 
-    // MARK: - Private
-
+    /// Writes the user pools as JSON.
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
         defaults.set(data, forKey: Self.poolsKey)
     }
 
+    /// Reads stored pools, or `nil` if none or unreadable.
     private static func read(from defaults: UserDefaults) -> [VersePool]? {
         guard let data = defaults.data(forKey: poolsKey) else { return nil }
         return try? JSONDecoder().decode([VersePool].self, from: data)

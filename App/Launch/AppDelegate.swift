@@ -1,11 +1,15 @@
 import AppKit
 
+/// The application delegate: installs the main menu, builds the app state and
+/// menu-bar controller at launch and owns them for the app's lifetime, and
+/// opens `.bibliadapool` files.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var appState: AppState?
     private var menuBarController: MenuBarController?
     private var quitShortcutMonitor: Any?
 
+    /// Installs the main menu before launch completes.
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.build(
             language: SettingsStore.shared.settings.language,
@@ -13,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
     }
 
+    /// Wires up and starts the app state, menu-bar controller and ⌘Q monitor.
     func applicationDidFinishLaunching(_ notification: Notification) {
         let settingsStore = SettingsStore.shared
         let appState = AppState(
@@ -50,6 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Imports pool files opened with the app.
     func application(_ application: NSApplication, open urls: [URL]) {
         PoolImportExport.handleOpen(urls: urls, store: VersePoolStore.shared, settings: SettingsStore.shared)
     }

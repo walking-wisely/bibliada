@@ -1,14 +1,13 @@
 import AppKit
 import SwiftUI
 
+/// The General settings tab: interface language, launch at login, overlay
+/// toggles, translation choice and Quit. Offers to switch the translation
+/// when the interface language changes to one a bundled translation is in.
 struct GeneralSettingsTab: View {
     @Binding var settings: AppSettings
     let settingsStore: SettingsStore
 
-    /// Set right after the user changes `settings.language`, when a bundled
-    /// translation exists in that language and the current translation isn't
-    /// already it — cleared once the confirmation dialog is dismissed either
-    /// way. See `handleLanguageChange`.
     @State private var suggestedTranslation: TranslationMeta?
 
     @State private var launchAtLogin = LaunchAtLogin()
@@ -125,10 +124,7 @@ struct GeneralSettingsTab: View {
         }
     }
 
-    /// Offers to switch the Bible translation to match a newly chosen
-    /// interface language — but only when a bundled translation actually
-    /// exists in that language and the current translation isn't already it,
-    /// so the prompt never appears with nothing useful to suggest.
+    /// Suggests a bundled translation in the new language if the current one is in another.
     private func handleLanguageChange(to newLanguage: AppLanguage) {
         guard let currentMeta = BundledTranslations.meta(id: settings.translationID),
               currentMeta.language != newLanguage.translationLanguageCode,

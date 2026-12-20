@@ -1,5 +1,6 @@
 import Foundation
 
+/// The file formats a pool can be exported as.
 enum PoolExportFormat {
     case bibliadaPoolDocument
     case plainText
@@ -17,15 +18,12 @@ struct PoolInterchange {
     let writeFile: (Data, URL) throws -> Void
     let addPool: (VersePool) -> Void
 
-    // MARK: - Import
-
-    /// `handle` runs inside the same file access as the read, so a caller
-    /// presenting the outcome modally keeps that access open until it is
-    /// dismissed.
+    /// Imports the file at `url`; `handle` runs inside the file access, so a modal report keeps it open.
     func importFile(at url: URL, then handle: (PoolImportOutcome) -> Void) {
         accessFile(url) { handle(importAccessibleFile(at: url)) }
     }
 
+    /// Reads the file and imports it as a pool document or as plain text by extension.
     private func importAccessibleFile(at url: URL) -> PoolImportOutcome {
         guard let data = readFile(url) else {
             return PoolImportOutcome(
@@ -44,6 +42,7 @@ struct PoolInterchange {
         )
     }
 
+    /// Imports references from text, one per line, as a new pool.
     func importPlainText(_ text: String, defaultName: String) -> PoolImportOutcome {
         let result = PoolTextFormat.read(text)
         let rules = result.ranges.map { PoolRule(range: $0) }
@@ -51,6 +50,7 @@ struct PoolInterchange {
         return finishImport(pool: pool, lineFailures: result.failures)
     }
 
+    /// Decodes a `.bibliadapool` document into a new pool.
     private func importDocument(data: Data, fallbackName: String) -> PoolImportOutcome {
         let document: PoolDocument
         do {
@@ -65,12 +65,7 @@ struct PoolInterchange {
         return finishImport(pool: pool, lineFailures: [])
     }
 
-    /// Common tail of both import paths: validate against the active
-    /// translation, refuse an empty result (the design's guardrail — never
-    /// save an empty pool), and otherwise commit it and report what was
-    /// found, including anything that failed to parse or resolve. Nothing
-    /// here drops a reference silently; every failure the caller collected
-    /// ends up in the returned alert.
+    /// Validates the pool, refuses an empty one, otherwise adds it and reports every failed line or reference.
     private func finishImport(pool: VersePool, lineFailures: [PoolTextFormat.LineFailure]) -> PoolImportOutcome {
         let report = PoolValidationReport.validate(rules: pool.rules, translationID: translationID)
         guard !report.resolvesToNothing else {
@@ -101,16 +96,14 @@ struct PoolInterchange {
         )
     }
 
-    /// Caps a list shown inline in an alert at 12 lines, since a pool that's
-    /// missing 400 references (a translation mismatch, say) shouldn't turn
-    /// the dialog into an unscrollable wall of text — the count in the
-    /// header line already says how many there are.
+    /// The first 12 items plus a count of the rest, to keep alerts short.
     private func summarize(_ items: [String]) -> [String] {
         let cap = 12
         guard items.count > cap else { return items }
         return Array(items.prefix(cap)) + ["… and \(items.count - cap) more"]
     }
 
+    /// The localized message for a document decoding error.
     private func message(for error: PoolDocumentError) -> String {
         switch error {
         case .notAnObject: return language.t(PoolIOLoc.errorNotAnObject)
@@ -121,8 +114,7 @@ struct PoolInterchange {
         }
     }
 
-    // MARK: - Export
-
+    /// Writes `pool` to `url` in `format`.
     func export(_ pool: VersePool, as format: PoolExportFormat, to url: URL) {
         let data: Data?
         switch format {

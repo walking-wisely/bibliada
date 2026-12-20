@@ -1,21 +1,13 @@
 import AppKit
 
-/// macOS exposes no public API for "Mission Control is up". The reliable,
-/// permission-free proxy is that invoking Mission Control, App Exposé, or
-/// Launchpad activates the Dock (`com.apple.dock`) as the frontmost
-/// application, and dismissing it activates something else. Real desktop
-/// widgets fade out for the duration, so we mirror that.
-///
-/// This is a heuristic, not a guarantee: it also fires when the user simply
-/// clicks a Dock item, which fades the card briefly. That's a deliberate
-/// trade-off — a stray fade is far less jarring than the card hanging over
-/// Mission Control.
+/// Reports when Mission Control, App Exposé or Launchpad covers the desktop so
+/// the overlay can fade out. macOS has no API for this, so it treats the Dock
+/// becoming frontmost as the signal; a plain Dock click also fades the card
+/// briefly. Owns its workspace observers and removes them on deinit.
 @MainActor
 final class MissionControlObserver {
     private let center: NotificationCenter
-    /// `nonisolated(unsafe)` so `deinit` (which is not main-actor isolated) can
-    /// unregister them. Only ever mutated on the main actor during setup, and
-    /// read once at teardown when no other reference to `self` survives.
+    // Unsafe so the nonisolated deinit can read it; only mutated on the main actor in init.
     private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
 
     init(center: NotificationCenter,
@@ -35,15 +27,8 @@ final class MissionControlObserver {
             }
         })
 
-        // A completed Space switch means whatever was covering the desktop is
-        // gone, so make sure we're not left stuck hidden.
-        //
-        // Deliberately does NOT re-fade the card in. This notification fires
-        // *after* the switch animation, so forcing alpha to 0 and animating back
-        // up reads as a flicker on arrival, not as a graceful appearance. And
-        // there's nothing to mask: because the panel is on all Spaces at a fixed
-        // position, the outgoing and incoming desktops both show the card in the
-        // same place, exactly like per-desktop widgets do.
+        // A finished Space switch clears suppression; it fires after the animation,
+        // so fading out and back in here would only flicker.
         observers.append(center.addObserver(
             forName: NSWorkspace.activeSpaceDidChangeNotification,
             object: nil,

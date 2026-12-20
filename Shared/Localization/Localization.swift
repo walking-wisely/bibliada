@@ -1,44 +1,35 @@
 import Foundation
 
+/// String lookup for the app-wide `Loc` keys.
 extension AppLanguage {
-    /// Looks up `key`'s text in this language, falling back to English and
-    /// then to the key itself so a missing translation degrades to readable
-    /// (if untranslated) text instead of a crash.
+    /// The string for `key` in this language, else English, else the raw key.
     func t(_ key: Loc) -> String {
         Loc.table[key]?[self] ?? Loc.table[key]?[.en] ?? key.rawValue
     }
 
-    /// `t(_:)` with `%@`-style placeholders substituted in order via
-    /// `String(format:)`.
+    /// The string for `key` with `%@`-style placeholders filled in order.
     func t(_ key: Loc, _ args: CVarArg...) -> String {
         String(format: t(key), arguments: args)
     }
 }
 
-/// Every user-facing string key in the main app UI (menu bar, Settings
-/// window, desktop-card context menu). Widget-extension strings are excluded:
-/// WidgetKit's own configuration UI is drawn by the system using the
-/// standard `Localizable.strings`/String Catalog mechanism tied to the
-/// system's language, which this in-app switch has no reach into.
+/// The app-wide UI strings in English and Ukrainian. Widget configuration strings are not here:
+/// the system draws that UI in the system language.
 enum Loc: String {
-    // Menu bar
     case newVerseNow
     case showVerseOnDesktop
     case lockPosition
     case settingsEllipsis
     case quit
 
-    // Settings window
     case settingsWindowTitle
 
-    // Settings tabs
     case tabAppearance
     case tabSizePosition
     case tabVerseChanges
     case tabGeneral
     case tabAbout
 
-    // Appearance tab
     case presets
     case startColor
     case endColor
@@ -54,7 +45,6 @@ enum Loc: String {
     case textSize
     case stylePreview
 
-    // Size & Position tab
     case placeOnWidgetGrid
     case widgetGridFooter
     case widgetGridFooterShowOverlayHint
@@ -71,7 +61,6 @@ enum Loc: String {
     case widgetGridAccessibilityLabel
     case widgetGridAccessibilityHint
 
-    // Verse changes (Updates) tab
     case hours
     case minutes
     case changeVerseEvery
@@ -80,7 +69,6 @@ enum Loc: String {
     case minutesShort
     case hoursShort
 
-    // General tab
     case enableOverlayHint
     case lockedHint
     case showReferenceToggle
@@ -98,10 +86,8 @@ enum Loc: String {
     case switchTranslationConfirm
     case switchTranslationKeep
 
-    // Translation picker
     case allLanguages
 
-    // About tab
     case aboutTagline
     case aboutPrivacyPolicy
     case aboutSupport
@@ -251,8 +237,7 @@ enum Loc: String {
             .en: "The Bible translations bundled with this app are in the public domain.",
             .uk: "Переклади Біблії, вбудовані в цей застосунок, є суспільним надбанням.",
         ],
-        // Kept as the literal English sentence in every language: the LICENSE
-        // requires this exact statement to appear, not a translation of it.
+        // The LICENSE requires this exact English sentence in every language.
         .aboutAcknowledgement: [.en: "Jesus is King.", .uk: "Jesus is King."],
     ]
 }

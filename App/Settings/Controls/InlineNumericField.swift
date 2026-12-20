@@ -1,20 +1,10 @@
 import SwiftUI
 
-/// The exact-value half of `SliderSettingRow`: a compact text field with a
-/// stepper, showing the same value the slider controls.
-///
-/// Typing is committed only on Return or when focus leaves, never per
-/// keystroke. A `TextField(value:format:)` writes through on every keystroke,
-/// which made these fields unusable: each intermediate digit was published and
-/// clamped, so typing "340" into a field with a 150 minimum went 3 → 150 → 15 →
-/// 150…, reading as "my last digit vanished and the old value came back". The
-/// in-progress text therefore lives in local state until commit.
-///
-/// Fractional input is rounded rather than discarded — typing "97.6" into a
-/// whole-number field lands on 98. The stepper writes through immediately (a
-/// click is already a deliberate, complete edit) and doubles as a second, more
-/// discoverable way to find the row's bounds: it simply stops responding at
-/// them. `IntField` follows the same contract.
+/// A compact numeric text field with a stepper, used by the settings rows.
+/// Typed text is held locally and committed only on Return or loss of focus,
+/// since committing per keystroke would clamp each partial number. Commits
+/// are rounded to `decimals` and clamped to `range`; the stepper steps from
+/// the shown value, typed text included, and writes at once.
 struct InlineNumericField: View {
     @Binding var value: Double
     let range: ClosedRange<Double>
@@ -25,18 +15,14 @@ struct InlineNumericField: View {
     var suffixWidth: CGFloat = 10
 
     @State private var text: String = ""
-    /// The last text this field wrote for itself. Comparing against it tells
-    /// "the user has typed something we haven't taken yet" apart from "the value
-    /// changed elsewhere and we re-displayed it" — without that distinction,
-    /// losing focus on an untouched field writes its stale contents back over
-    /// whatever changed in the meantime.
+    // The last text the field displayed itself; differing `text` means an uncommitted edit.
     @State private var displayedText: String = ""
     @FocusState private var isFocused: Bool
 
+    /// Whether the user has typed text that is not yet committed.
     private var hasPendingEdit: Bool { text != displayedText }
 
-    /// What the user can currently see, which is what the arrows must step from
-    /// — typed-but-not-yet-committed text included.
+    /// The value on screen, including uncommitted typed text.
     private var shownValue: Double {
         guard hasPendingEdit, let parsed = NumericInput.parse(text) else { return value }
         return parsed
@@ -44,16 +30,7 @@ struct InlineNumericField: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 3) {
-            // The system's bordered field, exactly as the Updates tab uses it,
-            // rather than anything hand-drawn.
-            //
-            // Three attempts at a custom box all landed the digits low and
-            // off-centre, for the same root reason each time: a text field's
-            // height and baseline are its own business, and every trick for
-            // overriding them — a background with padding, an explicit height, a
-            // stack that centres it — fought that instead of using it. The
-            // bordered style already centres its text properly and insets it from
-            // the right edge, so the fix is to stop reinventing it.
+            // Custom-drawn boxes misplace a text field's baseline; the bordered style centres it.
             TextField("", text: $text)
                 .textFieldStyle(.roundedBorder)
                 .font(.callout)
@@ -67,10 +44,7 @@ struct InlineNumericField: View {
                 }
                 .onAppear { display(value) }
                 .onChange(of: value) { _, newValue in
-                    // Follow changes made elsewhere — the overlay being dragged,
-                    // the grid picker, the arrows — but never clobber typing in
-                    // progress. A focused field the user hasn't touched still
-                    // follows along.
+                    // Follow outside changes without overwriting typing in progress.
                     if !hasPendingEdit { display(newValue) }
                 }
             Text(suffix)
@@ -83,16 +57,7 @@ struct InlineNumericField: View {
         .fixedSize()
     }
 
-    /// Hand-rolled rather than `Stepper(value:in:step:)`, which reads and writes
-    /// the binding directly and so steps from the stored value while ignoring
-    /// anything typed but not yet committed. That produced the wrong number
-    /// twice over: click an arrow after typing "500" and it stepped 340 → 341,
-    /// then losing focus committed the stale "500" on top — the new value
-    /// appearing first and the old one landing after it.
-    ///
-    /// Stepping from what's on screen fixes both halves: the arrow takes the
-    /// typed number as its starting point and writes the result straight to the
-    /// field, which leaves nothing pending to be committed later.
+    /// Arrows that step from the shown value rather than the stored one, so typed text is not lost.
     private var stepper: some View {
         Stepper(
             "",
@@ -103,13 +68,14 @@ struct InlineNumericField: View {
         .controlSize(.small)
     }
 
+    /// Steps the shown value by `delta` and writes it.
     private func nudge(by delta: Double) {
         write(shownValue + delta)
     }
 
+    /// Writes pending typed text, or restores the live value if there is none or it does not parse.
     private func commit() {
-        // Nothing typed: re-display rather than write, so a focus change can't
-        // resurrect an older number.
+        // Re-display rather than write, so a focus change cannot resurrect an older number.
         guard hasPendingEdit else {
             display(value)
             return
@@ -121,14 +87,14 @@ struct InlineNumericField: View {
         write(parsed)
     }
 
-    /// Rounds to the field's precision, clamps to its range, publishes, and
-    /// re-displays — the single path by which this field changes anything.
+    /// Rounds, clamps, publishes and re-displays; the only way the field changes the value.
     private func write(_ newValue: Double) {
         let clamped = NumericInput.committed(newValue, decimals: decimals, in: range)
         value = clamped
         display(clamped)
     }
 
+    /// Shows `newValue` and marks it as not pending.
     private func display(_ newValue: Double) {
         text = NumericInput.format(newValue, decimals: decimals)
         displayedText = text

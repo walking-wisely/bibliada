@@ -1,10 +1,8 @@
 import Foundation
 
+/// Turns a set of selected verse numbers into compact verse ranges.
 enum VerseSelection {
-    /// Selected verse numbers collapse into contiguous spans — a multi-select
-    /// of 4, 5, 6, 9 becomes two ranges (4-6, 9) instead of four single-verse
-    /// ones, so the rule table (and an exported pool) stays as compact as the
-    /// underlying selection actually is.
+    /// Merges selected verses into contiguous ranges, e.g. 4, 5, 6, 9 into 4-6 and 9.
     static func mergedRanges(book: String, chapter: Int, verses: Set<Int>) -> [VerseRange] {
         let sorted = verses.sorted()
         var ranges: [VerseRange] = []

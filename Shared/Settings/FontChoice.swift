@@ -1,16 +1,14 @@
 import Foundation
 
-/// The typeface used for verse text.
+/// The typeface for verse text: a system design, always available to the sandboxed widget, or an
+/// installed font family by name.
 ///
-/// Either one of the four system designs — which track the user's system font
-/// and are always available to a sandboxed widget extension — or a specific
-/// installed font family by name. Stored as a plain string so the persisted
-/// form stays readable and forward-compatible: system designs use a reserved
-/// `system:` prefix, everything else is a family name.
+/// Stored as one string, `system:<design>` or the family name; released versions read this form.
 enum FontChoice: Codable, Hashable, Sendable {
     case system(SystemDesign)
     case family(String)
 
+    /// The four system font designs.
     enum SystemDesign: String, Codable, CaseIterable, Identifiable, Sendable {
         case serif
         case standard
@@ -19,6 +17,7 @@ enum FontChoice: Codable, Hashable, Sendable {
 
         var id: String { rawValue }
 
+        /// The design's name in the font picker.
         var displayName: String {
             switch self {
             case .serif: return "System Serif"
@@ -31,6 +30,7 @@ enum FontChoice: Codable, Hashable, Sendable {
 
     static let `default` = FontChoice.system(.serif)
 
+    /// The choice's name in the font picker.
     var displayName: String {
         switch self {
         case .system(let design): return design.displayName
@@ -38,18 +38,19 @@ enum FontChoice: Codable, Hashable, Sendable {
         }
     }
 
-    // MARK: Codable via a single string
-
+    /// Decodes the stored string form.
     init(from decoder: any Decoder) throws {
         let raw = try decoder.singleValueContainer().decode(String.self)
         self = Self(storageValue: raw)
     }
 
+    /// Encodes the stored string form.
     func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         try container.encode(storageValue)
     }
 
+    /// The stored string form.
     var storageValue: String {
         switch self {
         case .system(let design): return "system:\(design.rawValue)"
@@ -57,6 +58,7 @@ enum FontChoice: Codable, Hashable, Sendable {
         }
     }
 
+    /// Parses the stored form; an empty string or unknown design becomes `.default`.
     init(storageValue raw: String) {
         guard raw.hasPrefix("system:") else {
             self = raw.isEmpty ? .default : .family(raw)

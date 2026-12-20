@@ -1,34 +1,25 @@
 import Foundation
 
-/// Loads bundled translation corpora and the curated reference pool, decoding
-/// and indexing each lazily and caching the result — the same lock-protected,
-/// decode-once-then-cache shape `VerseProvider.catalog` used before this.
+/// Loads the bundled translation corpora and the curated reference list, each decoded and
+/// indexed once on first use and cached behind a lock.
 enum TranslationCatalog {
-    /// The full decoded document for a translation id, or nil if the bundled
-    /// file is missing or fails to decode. Cached after first access.
+    /// The decoded translation, or `nil` if its file is missing or unreadable.
     static func document(id: String) -> TranslationDocument? {
         storage.document(id: id)
     }
 
-    /// The curated, editorially-sound reference pool — verified present in
-    /// every bundled translation by scripts/generate_curated_references.py, so
-    /// a lookup below never has to fall back mid-selection. Empty (not a
-    /// crash) if the bundled file is missing.
+    /// The curated references, present in every bundled translation; empty if the file is missing.
     static var curatedReferences: [VerseReference] {
         storage.curatedReferences
     }
 
-    /// A random verse from one of `enabledTranslations`, restricted to the
-    /// curated reference pool, avoiding `avoidingReference` (a `Verse.reference`
-    /// display string) when there's more than one candidate. Falls back to
-    /// `["WEB"]` if `enabledTranslations` is empty, and to a hardcoded verse if
-    /// even that — or the curated pool — is unavailable, mirroring the old
-    /// `VerseProvider.bundledRandom()` contract of never returning nothing.
+    /// A random curated verse with the system generator; see `randomVerse(enabledTranslations:avoidingReference:using:)`.
     static func randomVerse(enabledTranslations: [String], avoidingReference: String?) -> Verse {
         var generator = SystemRandomNumberGenerator()
         return randomVerse(enabledTranslations: enabledTranslations, avoidingReference: avoidingReference, using: &generator)
     }
 
+    /// A random curated verse, trying to avoid the `avoidingReference` display string; never fails.
     static func randomVerse(
         enabledTranslations: [String],
         avoidingReference: String?,
@@ -47,21 +38,15 @@ enum TranslationCatalog {
         return candidate ?? Self.hardcodedFallback
     }
 
-    /// One specific reference resolved against one translation, or nil if that
-    /// translation doesn't contain it (e.g. WEB's 4 Textus-Receptus-only gaps —
-    /// see docs/translation-json-schema.md).
+    /// The verse in `translationID`, or `nil` if that translation lacks it.
     static func verse(reference: VerseReference, translationID: String) -> Verse? {
         storage.verse(reference: reference, translationID: translationID)
     }
 
-    /// Every curated verse resolved against one translation — used by the
-    /// widget's timeline to build a shuffle pool of "other" verses in the same
-    /// translation as the entry anchoring that timeline.
+    /// Every curated verse in one translation.
     static func curatedVerses(translationID: String) -> [Verse] {
         curatedReferences.compactMap { storage.verse(reference: $0, translationID: translationID) }
     }
-
-    // MARK: - Private
 
     private static let hardcodedFallback = Verse(
         reference: "John 3:16",
@@ -69,6 +54,7 @@ enum TranslationCatalog {
         translation: "WEB"
     )
 
+    /// A random curated verse in a random translation, retrying a few references on gaps.
     private static func pick(
         translations: [String],
         references: [VerseReference],
@@ -78,8 +64,6 @@ enum TranslationCatalog {
               let reference = references.randomElement(using: &generator) else {
             return nil
         }
-        // A translation is allowed to be missing an individual reference (versification
-        // gaps); retry a few times with fresh random picks before giving up on this call.
         var attempts = 0
         var result = storage.verse(reference: reference, translationID: translationID)
         while result == nil, attempts < 5, let nextReference = references.randomElement(using: &generator) {
@@ -91,6 +75,8 @@ enum TranslationCatalog {
 
     private static let storage = CatalogStorage()
 
+    /// Caches decoded translations, their verse and book-name indexes, and the curated list; a
+    /// lock guards it, hence `@unchecked Sendable`.
     private final class CatalogStorage: @unchecked Sendable {
         private let lock = NSLock()
         private var documents: [String: TranslationDocument] = [:]
@@ -98,12 +84,14 @@ enum TranslationCatalog {
         private var bookNames: [String: [String: String]] = [:] // translationID -> (book id -> display name)
         private var loadedCuratedReferences: [VerseReference]??
 
+        /// The cached or freshly loaded translation.
         func document(id: String) -> TranslationDocument? {
             lock.lock()
             defer { lock.unlock() }
             return documentLocked(id: id)
         }
 
+        /// Looks up a verse and formats its reference with the translation's book name.
         func verse(reference: VerseReference, translationID: String) -> Verse? {
             lock.lock()
             defer { lock.unlock() }
@@ -114,6 +102,7 @@ enum TranslationCatalog {
             return Verse(reference: "\(bookName) \(entry.chapter):\(entry.verse)", text: entry.text, translation: doc.id)
         }
 
+        /// The curated list, loaded once; a failed load is cached too.
         var curatedReferences: [VerseReference] {
             lock.lock()
             defer { lock.unlock() }
@@ -123,7 +112,7 @@ enum TranslationCatalog {
             return loaded ?? []
         }
 
-        /// Must be called with `lock` already held.
+        /// Loads and indexes a translation on first use; the caller must hold `lock`.
         private func documentLocked(id: String) -> TranslationDocument? {
             if let cached = documents[id] { return cached }
             guard let doc = Self.load(id: id) else { return nil }
@@ -140,6 +129,7 @@ enum TranslationCatalog {
             return doc
         }
 
+        /// Decodes `<id>.json` from the bundle's `Translations` folder or its root.
         private static func load(id: String) -> TranslationDocument? {
             let bundle = Bundle(for: BundleToken.self)
             let filename = id.lowercased()
@@ -151,6 +141,7 @@ enum TranslationCatalog {
             return try? JSONDecoder().decode(TranslationDocument.self, from: data)
         }
 
+        /// Decodes `curated-references.json`, skipping malformed keys.
         private static func loadCuratedReferences() -> [VerseReference]? {
             let bundle = Bundle(for: BundleToken.self)
             guard let url = bundle.url(forResource: "curated-references", withExtension: "json") else {

@@ -1,16 +1,14 @@
 import Foundation
 
+/// Draws sample verses from a pool's rules for the editor's preview card.
 enum PoolPreview {
-    /// Draws a genuinely random verse from the pool's current resolution —
-    /// what the design doc calls "a real card drawn from the current pool" —
-    /// retrying a few times if the first pick or two lands on a reference this
-    /// translation happens not to contain (see `VersePoolResolver`'s note on
-    /// versification gaps).
+    /// Draws a random verse from the resolved pool using the system generator.
     static func randomVerse(rules: [PoolRule], translationID: String) -> Verse? {
         var generator = SystemRandomNumberGenerator()
         return randomVerse(rules: rules, translationID: translationID, using: &generator)
     }
 
+    /// Draws a random verse, retrying when the translation lacks the picked reference.
     static func randomVerse(
         rules: [PoolRule],
         translationID: String,

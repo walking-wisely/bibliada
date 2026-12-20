@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// The Verse changes settings tab: the refresh interval as hours and
+/// minutes, plus preset intervals. Keeps the total within
+/// `AppSettings.refreshMinutesRange`.
 struct UpdatesSettingsTab: View {
     @Binding var settings: AppSettings
 
@@ -8,9 +11,7 @@ struct UpdatesSettingsTab: View {
     var body: some View {
         Form {
             Section {
-                // Type an exact value; the arrows are there for nudging, not as
-                // the only way in. One control per row, since an HStack of two
-                // inside a Form hoists the first child into the label slot.
+                // One control per row: a Form hoists the first child of an HStack into the label slot.
                 IntField(
                     label: language.t(.hours),
                     range: 0...24,
@@ -45,25 +46,28 @@ struct UpdatesSettingsTab: View {
         .formStyle(.grouped)
     }
 
+    /// The whole hours of the refresh interval.
     private var hours: Int { settings.refreshMinutes / 60 }
+    /// The minutes left over after whole hours.
     private var minutes: Int { settings.refreshMinutes % 60 }
 
-    /// Both setters clamp the combined total into `refreshMinutesRange`, so the
-    /// interval can never land on 0 (which would busy-loop the refresh timer)
-    /// or exceed 24 hours.
+    /// Sets the hours part, keeping the total in range.
     private func setHours(_ newHours: Int) {
         settings.refreshMinutes = clampTotal(newHours * 60 + minutes)
     }
 
+    /// Sets the minutes part, keeping the total in range.
     private func setMinutes(_ newMinutes: Int) {
         settings.refreshMinutes = clampTotal(hours * 60 + newMinutes)
     }
 
+    /// Limits a total to `refreshMinutesRange`; zero would busy-loop the refresh timer.
     private func clampTotal(_ total: Int) -> Int {
         min(max(total, AppSettings.refreshMinutesRange.lowerBound),
             AppSettings.refreshMinutesRange.upperBound)
     }
 
+    /// A short localized label such as "1 h 30 min" for a preset.
     private func label(forMinutes total: Int) -> String {
         let minutesShort = language.t(.minutesShort)
         let hoursShort = language.t(.hoursShort)

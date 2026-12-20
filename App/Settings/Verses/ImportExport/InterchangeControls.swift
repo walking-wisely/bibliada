@@ -1,5 +1,7 @@
 import SwiftUI
 
+/// The Verses tab's Import, Import from Clipboard and Export buttons. Shows
+/// each outcome in an alert and selects a newly imported pool.
 struct InterchangeControls: View {
     let store: VersePoolStore
     @Binding var selection: UUID?
@@ -15,9 +17,7 @@ struct InterchangeControls: View {
 
     private var language: AppLanguage { settingsStore.settings.language }
 
-    /// The pool `Export…` acts on: the one selected in the Verses tab list,
-    /// falling back to curated so the button is never simply inert. Matches
-    /// `VersePoolStore.activePool`'s own "never nothing" stance.
+    /// The selected pool, or the curated pool when nothing is selected.
     private var exportCandidate: VersePool {
         store.pool(id: selection) ?? .curated
     }
@@ -38,10 +38,7 @@ struct InterchangeControls: View {
                     exportPool(exportCandidate, as: .plainText)
                 }
             }
-            // A `Menu` with a fixed label renders as a disclosure button
-            // rather than a plain push button in some contexts; a
-            // `menuStyle` keeps it visually in line with its two neighbors
-            // instead of standing out as a different control.
+            // Keeps the menu looking like its neighbouring buttons rather than a disclosure control.
             .menuStyle(.borderlessButton)
             .fixedSize()
         }
@@ -56,25 +53,25 @@ struct InterchangeControls: View {
         }
     }
 
-    // MARK: - Import
-
+    /// An interchange wired to the store and current settings.
     private var interchange: PoolInterchange {
         .live(store: store, settings: settingsStore)
     }
 
+    /// Imports a file the user picks in an open panel.
     private func importFromFile() {
         guard let url = PoolIOPanels.chooseImportFile() else { return }
         interchange.importFile(at: url, then: apply)
     }
 
+    /// Imports the clipboard text as a new pool.
     private func importFromClipboard() {
         let text = PoolIOPanels.clipboardText()
         let outcome = interchange.importPlainText(text, defaultName: language.t(PoolIOLoc.pastedPoolDefaultName))
         apply(outcome)
     }
 
-    /// Shows the outcome's alert and, on success, selects the newly imported
-    /// pool in the Verses tab list.
+    /// Shows the outcome's alert and selects the imported pool, if any.
     private func apply(_ outcome: PoolImportOutcome) {
         alert = outcome.alert
         if let importedPoolID = outcome.importedPoolID {
@@ -82,8 +79,7 @@ struct InterchangeControls: View {
         }
     }
 
-    // MARK: - Export
-
+    /// Exports `pool` to a location the user picks in a save panel.
     private func exportPool(_ pool: VersePool, as format: PoolExportFormat) {
         guard let url = PoolIOPanels.chooseExportDestination(for: pool, as: format) else { return }
         interchange.export(pool, as: format, to: url)

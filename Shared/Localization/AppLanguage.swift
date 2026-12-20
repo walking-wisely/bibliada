@@ -1,20 +1,15 @@
 import Foundation
 
-/// The interface language: what every label, button and menu item in the app
-/// is drawn in. Independent of `AppSettings.translationID` — the language the
-/// *Bible verse itself* is shown in — though picking one often suggests the
-/// other (see `SettingsView`'s General tab).
-///
-/// Selected in Settings → General and applied live, without a relaunch: every
-/// piece of UI reads it off `AppSettings.language` (via `Loc.t`) rather than
-/// through `NSLocalizedString`/String Catalogs, which are tied to the *system*
-/// locale and only take effect after the app restarts.
+/// The interface language, separate from the verse translation. Applied live through `t(_:)`
+/// lookups, since `NSLocalizedString` follows the system locale and needs a relaunch. Raw values
+/// are stored in settings.
 enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
     case en
     case uk
 
     var id: String { rawValue }
 
+    /// The language's own name.
     var displayName: String {
         switch self {
         case .en: return "English"
@@ -22,9 +17,7 @@ enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// The `TranslationMeta.language` code this interface language naturally
-    /// pairs with — used to offer switching the Bible translation to match a
-    /// newly chosen interface language.
+    /// The `TranslationMeta.language` code that matches this interface language.
     var translationLanguageCode: String {
         switch self {
         case .en: return "en"
@@ -32,8 +25,7 @@ enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// Best guess at start-up: the system's preferred language if Bibliada has
-    /// an interface for it, English otherwise.
+    /// The system's preferred language if supported, else English.
     static var systemDefault: AppLanguage {
         let preferred = Locale.preferredLanguages.first ?? "en"
         return preferred.hasPrefix("uk") ? .uk : .en
