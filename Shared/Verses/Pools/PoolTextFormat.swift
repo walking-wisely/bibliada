@@ -69,8 +69,41 @@ enum PoolTextFormat {
 
     /// The verses `rules` select, as whole books, whole chapters and verse spans in translation `translationID`'s names.
     static func export(rules: [PoolRule], translationID: String) -> Export {
-        let ranges = VersePoolResolver.resolve(rules: rules).map(VerseRange.init)
-        return Export(text: write(ranges, translationID: translationID), appliedExclusions: false)
+        Export(
+            text: write(ranges(covering: VersePoolResolver.resolve(rules: rules)), translationID: translationID),
+            appliedExclusions: rules.contains(where: \.isExclusion)
+        )
+    }
+
+    /// The fewest whole books, whole chapters and verse spans covering `references`, which are distinct and in canonical order.
+    private static func ranges(covering references: [VerseReference]) -> [VerseRange] {
+        var ranges: [VerseRange] = []
+        var start = references.startIndex
+        while start < references.endIndex {
+            let book = references[start].book
+            let bookEnd = references[start...].firstIndex { $0.book != book } ?? references.endIndex
+            if bookEnd - start == BibleCanon.book(id: book)?.verseCounts.reduce(0, +) {
+                ranges.append(VerseRange(book: book))
+                start = bookEnd
+                continue
+            }
+            while start < bookEnd {
+                let chapter = references[start].chapter
+                let chapterEnd = references[start..<bookEnd].firstIndex { $0.chapter != chapter } ?? bookEnd
+                if chapterEnd - start == BibleCanon.verseCount(book: book, chapter: chapter) {
+                    ranges.append(VerseRange(book: book, chapter: chapter))
+                    start = chapterEnd
+                    continue
+                }
+                while start < chapterEnd {
+                    var end = start + 1
+                    while end < chapterEnd, references[end].verse == references[end - 1].verse + 1 { end += 1 }
+                    ranges.append(VerseRange(book: book, chapter: chapter, verses: references[start].verse...references[end - 1].verse))
+                    start = end
+                }
+            }
+        }
+        return ranges
     }
 
     /// Removes leading "-", "*" or "•" list markers and the space after them.

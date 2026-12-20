@@ -28,15 +28,23 @@ enum PoolExport {
     static func export(
         _ pool: VersePool, as format: PoolExportFormat, translationID: String, write: (Data) throws -> Void
     ) throws(PoolExportError) -> Result {
+        let data: Data
+        let appliedExclusions: Bool
         switch format {
         case .bibliadaPoolDocument:
-            guard let data = try? PoolDocument(pool: pool).encoded() else { return Result(appliedExclusions: false) }
-            try? write(data)
-            return Result(appliedExclusions: false)
+            guard let encoded = try? PoolDocument(pool: pool).encoded() else { throw .encodingFailed }
+            data = encoded
+            appliedExclusions = false
         case .plainText:
             let export = PoolTextFormat.export(rules: pool.rules, translationID: translationID)
-            try? write(Data(export.text.utf8))
-            return Result(appliedExclusions: export.appliedExclusions)
+            data = Data(export.text.utf8)
+            appliedExclusions = export.appliedExclusions
         }
+        do {
+            try write(data)
+        } catch {
+            throw .writeFailed(reason: error.localizedDescription)
+        }
+        return Result(appliedExclusions: appliedExclusions)
     }
 }

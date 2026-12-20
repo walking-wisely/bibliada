@@ -75,7 +75,11 @@ extension PoolDocument: Codable {
             throw PoolDocumentError.missingName
         }
         self.name = name
-        createdWith = try? container.decodeIfPresent(String.self, forKey: .createdWith)
+        do {
+            createdWith = try container.decodeIfPresent(String.self, forKey: .createdWith)
+        } catch {
+            throw PoolDocumentError.invalidCreatedWith
+        }
 
         guard container.contains(.rules) else {
             throw PoolDocumentError.missingRules
@@ -101,10 +105,11 @@ extension PoolDocument: Codable {
         try container.encode(rules, forKey: .rules)
     }
 
-    /// Decodes file bytes, reporting any malformed JSON as `notAnObject`.
+    /// Decodes file bytes, refusing them through `PoolFileBytes` first and any malformed JSON as `notAnObject`.
     static func decode(from data: Data) throws -> PoolDocument {
+        let text = try PoolFileBytes.text(from: data)
         do {
-            return try JSONDecoder().decode(PoolDocument.self, from: data)
+            return try JSONDecoder().decode(PoolDocument.self, from: Data(text.utf8))
         } catch let error as PoolDocumentError {
             throw error
         } catch is DecodingError {

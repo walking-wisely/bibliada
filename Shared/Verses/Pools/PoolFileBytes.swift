@@ -12,11 +12,16 @@ enum PoolFileBytes {
 
     /// The file at `url`, read only up to one byte past `limit` so an oversized file is never loaded whole.
     static func read(contentsOf url: URL, limit: Int = maxByteCount) throws -> Data {
-        try Data(contentsOf: url)
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        return try handle.read(upToCount: limit + 1) ?? Data()
     }
 
     /// The text `data` holds, refusing it as too large or as not UTF-8 or byte-order-marked UTF-16.
     static func text(from data: Data) throws(PoolDocumentError) -> String {
-        String(data: data, encoding: .utf8) ?? ""
+        guard data.count <= maxByteCount else { throw .tooLarge }
+        let isUTF16 = data.starts(with: [0xFF, 0xFE]) || data.starts(with: [0xFE, 0xFF])
+        guard let text = String(data: data, encoding: isUTF16 ? .utf16 : .utf8) else { throw .unreadableText }
+        return text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text
     }
 }

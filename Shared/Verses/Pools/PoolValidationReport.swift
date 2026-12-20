@@ -8,8 +8,8 @@ import Foundation
 /// rules it found in rule order: rules naming nothing in the canon, even when other rules select
 /// verses; rules repeating an earlier rule; inclusions adding verses already selected at their
 /// point; and rules starting in the canon before the rule before them. A rule may appear in more
-/// than one finding. Validation expands each rule a fixed number of times, so its cost grows with
-/// the verses the rules cover and not with pairs of rules.
+/// than one finding. Validation resolves the rules once and expands each rule twice, so its cost
+/// grows with the verses the rules cover and not with pairs of rules.
 struct PoolValidationReport: Hashable, Sendable {
     /// The translation the rules were checked against.
     let translationID: String
@@ -31,14 +31,39 @@ struct PoolValidationReport: Hashable, Sendable {
 
     /// Resolves `rules`, checks each verse against `translationID` and looks for rule mistakes.
     static func validate(rules: [PoolRule], translationID: String) -> PoolValidationReport {
-        PoolValidationReport(
+        var namingNothing: [PoolRule] = []
+        var duplicates: [PoolRule] = []
+        var overlapping: [PoolRule] = []
+        var outOfOrder: [PoolRule] = []
+        var seen: Set<String> = []
+        var selected: Set<String> = []
+        var previousStart: VerseReference?
+        for rule in rules {
+            let isDuplicate = !seen.insert((rule.isExclusion ? "-" : "+") + rule.range.key).inserted
+            if isDuplicate { duplicates.append(rule) }
+            let verses = VersePoolResolver.expand(rule.range)
+            guard let start = verses.first else {
+                namingNothing.append(rule)
+                continue
+            }
+            if let previousStart, VersePoolResolver.canonicalOrder(start, previousStart) { outOfOrder.append(rule) }
+            previousStart = start
+            if rule.isExclusion {
+                selected.subtract(verses.map(\.key))
+            } else {
+                if !isDuplicate, verses.contains(where: { selected.contains($0.key) }) { overlapping.append(rule) }
+                selected.formUnion(verses.map(\.key))
+            }
+        }
+        let resolved = VersePoolResolver.resolve(rules: rules)
+        return PoolValidationReport(
             translationID: translationID,
-            verseCount: VersePoolResolver.count(rules: rules),
-            missingInTranslation: VersePoolResolver.missingReferences(in: translationID, rules: rules),
-            rulesNamingNothing: [],
-            duplicateRules: [],
-            overlappingRules: [],
-            rulesOutOfOrder: []
+            verseCount: resolved.count,
+            missingInTranslation: resolved.filter { TranslationCatalog.verse(reference: $0, translationID: translationID) == nil },
+            rulesNamingNothing: namingNothing,
+            duplicateRules: duplicates,
+            overlappingRules: overlapping,
+            rulesOutOfOrder: outOfOrder
         )
     }
 }
