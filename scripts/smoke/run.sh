@@ -8,29 +8,26 @@
 # signing, no simulator, and no App Group.
 #
 # Only files with no AppKit/SwiftUI dependency can go in SOURCES; anything
-# touching NSWindow belongs in a real build. ShuffleBag.swift and
-# AppGroup.swift are the one exception worth noting: ShuffleBag's I/O
-# (`draw`/`load`/`save`) does touch a UserDefaults suite, but pool-smoke.swift
-# below only calls its pure state-transition half (`advance`/`fingerprint`),
-# so the file is safe to include — the CLI just never exercises the I/O path.
+# touching NSWindow belongs in a real build.
 #
 # Usage: scripts/smoke/run.sh
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 SOURCES=(
-  Shared/BibleCanon.swift
-  Shared/VersePool.swift
-  Shared/VersePoolResolver.swift
-  Shared/ReferenceParser.swift
-  Shared/TranslationCatalog.swift
-  Shared/Verse.swift
-  Shared/Translation.swift
-  Shared/AppGroup.swift
-  Shared/ShuffleBag.swift
-  Shared/VerseSearch.swift
-  Shared/PoolDocument.swift
-  Shared/PoolTextFormat.swift
+  Shared/Storage/BibleCanon.swift
+  Shared/Model/VersePool.swift
+  Shared/Logic/VersePoolResolver.swift
+  Shared/Logic/ReferenceParser.swift
+  Shared/Storage/TranslationCatalog.swift
+  Shared/Model/Verse.swift
+  Shared/Model/Translation.swift
+  Shared/Logic/ShuffleBag.swift
+  Shared/Logic/VerseSearch.swift
+  Shared/Logic/PoolDocument.swift
+  Shared/Logic/PoolTextFormat.swift
+  Shared/Logic/PoolValidationReport.swift
+  Shared/Model/VerseReference.swift
 )
 
 WORK="$(mktemp -d)"

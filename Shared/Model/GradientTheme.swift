@@ -1,5 +1,4 @@
-import SwiftUI
-import AppKit
+import Foundation
 
 /// A simple, Codable, Sendable RGBA color value, independent of `Color`'s
 /// non-Codable storage. Used so themes can be persisted to `UserDefaults`.
@@ -15,27 +14,6 @@ struct RGBAColor: Codable, Hashable, Sendable {
         self.blue = blue
         self.alpha = alpha
     }
-
-    /// Converts a SwiftUI `Color` to sRGB components via `NSColor`.
-    /// Falls back to opaque black if the color space conversion fails.
-    init(_ color: Color) {
-        let nsColor = NSColor(color)
-        if let converted = nsColor.usingColorSpace(.sRGB) {
-            self.red = Double(converted.redComponent)
-            self.green = Double(converted.greenComponent)
-            self.blue = Double(converted.blueComponent)
-            self.alpha = Double(converted.alphaComponent)
-        } else {
-            self.red = 0
-            self.green = 0
-            self.blue = 0
-            self.alpha = 1
-        }
-    }
-
-    var color: Color {
-        Color(.sRGB, red: red, green: green, blue: blue, opacity: alpha)
-    }
 }
 
 /// A two-stop linear gradient theme with a companion text color, persisted as part of
@@ -46,21 +24,6 @@ struct GradientTheme: Codable, Hashable, Sendable {
     /// Degrees, 0 = top→bottom, clockwise.
     var angle: Double
     var textColor: RGBAColor
-
-    /// Resolves `angle` (degrees, 0 = top→bottom, clockwise) to unit-space start/end points.
-    var gradient: LinearGradient {
-        let radians = (angle - 90) * .pi / 180
-        let dx = cos(radians)
-        let dy = sin(radians)
-        // Project a unit vector centered at (0.5, 0.5) onto the unit square.
-        let start = UnitPoint(x: 0.5 - dx / 2, y: 0.5 - dy / 2)
-        let end = UnitPoint(x: 0.5 + dx / 2, y: 0.5 + dy / 2)
-        return LinearGradient(
-            colors: [startColor.color, endColor.color],
-            startPoint: start,
-            endPoint: end
-        )
-    }
 
     static let presets: [ThemePreset] = [
         ThemePreset(

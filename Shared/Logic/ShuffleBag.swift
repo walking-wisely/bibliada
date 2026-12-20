@@ -24,11 +24,8 @@ struct ShuffleBagState: Codable, Sendable, Equatable {
 /// showing the same pool would visibly disagree about what "hasn't come up
 /// yet" means.
 enum ShuffleBag {
-    // MARK: - Pure logic
-
-    // Kept free of `UserDefaults`/`AppGroup` so it can run in
-    // `scripts/smoke/run.sh`'s throwaway CLI, which exercises this state
-    // transition directly (`advance`) rather than through `draw`'s I/O.
+    // Persistence lives in ShuffleBag+Storage.swift so this file compiles into
+    // `scripts/smoke/run.sh`'s throwaway CLI without `UserDefaults`/`AppGroup`.
 
     /// Identifies "this exact pool selection": the pool's id, so switching
     /// pools resets the bag, plus a hash of what the pool currently resolves
@@ -63,6 +60,16 @@ enum ShuffleBag {
         pool: VersePool,
         resolved: [VerseReference]
     ) -> (VerseReference, ShuffleBagState)? {
+        var generator = SystemRandomNumberGenerator()
+        return advance(state, pool: pool, resolved: resolved, using: &generator)
+    }
+
+    static func advance(
+        _ state: ShuffleBagState?,
+        pool: VersePool,
+        resolved: [VerseReference],
+        using generator: inout some RandomNumberGenerator
+    ) -> (VerseReference, ShuffleBagState)? {
         guard !resolved.isEmpty else { return nil }
         let fp = fingerprint(pool: pool, resolved: resolved)
 
@@ -70,64 +77,12 @@ enum ShuffleBag {
         if let state, state.fingerprint == fp, !state.remaining.isEmpty {
             working = state
         } else {
-            working = ShuffleBagState(fingerprint: fp, remaining: resolved.map(\.key).shuffled())
+            working = ShuffleBagState(fingerprint: fp, remaining: resolved.map(\.key).shuffled(using: &generator))
         }
 
         guard let key = working.remaining.popLast(), let reference = VerseReference(key: key) else {
             return nil
         }
         return (reference, working)
-    }
-
-    // MARK: - Persistence
-
-    private static let key = "versePoolShuffleBag.v1"
-
-    private static let probeKey = "shuffleBagDomainProbe"
-
-    /// Mirrors `VerseCache.isUsable` and `SettingsStore.isUsable` — see the
-    /// long note on either for why `UserDefaults(suiteName:)` returning an
-    /// object proves nothing and a round trip is the only honest test.
-    ///
-    /// The bag needs this more than the other two do, because here a dropped
-    /// write fails *silently rather than visibly*. Settings falling back to
-    /// local defaults is something the user can see; a bag whose `save` goes
-    /// nowhere reloads as nil on every draw, reshuffles every time, and
-    /// degenerates into exactly the plain randomness it exists to replace —
-    /// while still looking, from the outside, like a working shuffle bag.
-    /// Unsigned local builds have no App Group at all (see README.md), so
-    /// this is the common case during development, not an edge one.
-    private static func isUsable(_ defaults: UserDefaults) -> Bool {
-        let token = UUID().uuidString
-        defaults.set(token, forKey: probeKey)
-        let readBack = defaults.string(forKey: probeKey)
-        defaults.removeObject(forKey: probeKey)
-        return readBack == token
-    }
-
-    private static var defaults: UserDefaults {
-        if let shared = UserDefaults(suiteName: AppGroup.suiteName), isUsable(shared) {
-            return shared
-        }
-        return .standard
-    }
-
-    /// Draws the next reference for `pool`, persisting the resulting bag
-    /// state so the next call — from this process or the other one sharing
-    /// the App Group — continues from where this one left off.
-    static func draw(pool: VersePool, resolved: [VerseReference]) -> VerseReference? {
-        guard let (reference, next) = advance(load(), pool: pool, resolved: resolved) else { return nil }
-        save(next)
-        return reference
-    }
-
-    private static func load() -> ShuffleBagState? {
-        guard let data = defaults.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(ShuffleBagState.self, from: data)
-    }
-
-    private static func save(_ state: ShuffleBagState) {
-        guard let data = try? JSONEncoder().encode(state) else { return }
-        defaults.set(data, forKey: key)
     }
 }
