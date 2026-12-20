@@ -30,7 +30,7 @@ final class SettingsStore {
     /// Whether stored settings that could not be read are being kept: found under `key` at the
     /// last read, or already moved to `unreadableKey`. When it was found at a read, `settings`
     /// started from defaults. Main actor only.
-    private(set) var keepsUnreadableSettings = false
+    private(set) var keepsUnreadableSettings: Bool
 
     /// Set while `reload()` assigns `settings`, so a read does not write.
     @ObservationIgnored private var isReading = false
