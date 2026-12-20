@@ -9,12 +9,12 @@ import SwiftUI
 @MainActor
 final class OverlayWindowController {
     private let settingsStore: SettingsStore
-    private let currentVerse: () -> Verse
     private let panel: OverlayPanel
     private let card: OverlayCardRenderer
     private let frameTracker: OverlayFrameTracker
     private let visibility: OverlayVisibility
-    private var missionControlObserver: MissionControlObserver?
+    private let settingsApplier: OverlaySettingsApplier
+    private let missionControlObserver: MissionControlObserver
 
     init(
         settingsStore: SettingsStore,
@@ -24,7 +24,6 @@ final class OverlayWindowController {
         refreshNow: @escaping () -> Void
     ) {
         self.settingsStore = settingsStore
-        self.currentVerse = currentVerse
 
         let settings = settingsStore.settings
         let verse = currentVerse()
@@ -53,19 +52,26 @@ final class OverlayWindowController {
             panel: newPanel,
             frameSaver: OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame })
         )
-        visibility = OverlayVisibility(panel: newPanel)
+        let visibility = OverlayVisibility(panel: newPanel)
+        self.visibility = visibility
+        settingsApplier = OverlaySettingsApplier(
+            panel: newPanel,
+            card: card,
+            frameTracker: frameTracker,
+            currentVerse: currentVerse
+        )
 
-        panel.configureAsDesktopOverlay()
-        panel.contentView = card.hostingView
-        panel.setFrame(initialFrame, display: false)
-        panel.delegate = frameTracker
-        panel.overlayController = self
+        newPanel.configureAsDesktopOverlay()
+        newPanel.contentView = card.hostingView
+        newPanel.setFrame(initialFrame, display: false)
+        newPanel.delegate = frameTracker
 
         missionControlObserver = MissionControlObserver(
             center: workspaceNotificationCenter
-        ) { [weak visibility = self.visibility] isSuppressed in
+        ) { [weak visibility] isSuppressed in
             visibility?.isSuppressedByExpose = isSuppressed
         }
+        newPanel.overlayController = self
     }
 
     // MARK: - Show/hide
@@ -81,20 +87,8 @@ final class OverlayWindowController {
 
     // MARK: - Live settings updates
 
-    /// Called when settings actually changed, so appearance and
-    /// click-through edits made in Settings apply live.
-    ///
-    /// `applyFrame` must only be true when the *stored* frame changed (a size
-    /// edit in Settings). The panel's own position is authoritative while the
-    /// user is dragging or live-resizing it: pushing a stored frame in on a
-    /// timer would snap the window out from under the cursor mid-drag.
     func applySettingsChange(_ settings: AppSettings, applyFrame: Bool) {
-        card.render(verse: currentVerse(), settings: settings)
-        panel.applyPositionLock(settings.positionLocked)
-
-        guard applyFrame, !panel.isUserInteracting, !panel.inLiveResize else { return }
-        let stored = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: panel.screen)
-        frameTracker.applyStoredFrame(stored)
+        settingsApplier.apply(settings, applyFrame: applyFrame)
     }
 
     /// Refreshes the card's verse without touching frame/appearance.
