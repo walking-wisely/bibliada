@@ -77,30 +77,24 @@ enum PoolTextFormat {
 
     /// The fewest whole books, whole chapters and verse spans covering `references`, which are distinct and in canonical order.
     private static func ranges(covering references: [VerseReference]) -> [VerseRange] {
-        var ranges: [VerseRange] = []
-        var start = references.startIndex
-        while start < references.endIndex {
-            let book = references[start].book
-            let bookEnd = references[start...].firstIndex { $0.book != book } ?? references.endIndex
-            if bookEnd - start == BibleCanon.book(id: book)?.verseCounts.reduce(0, +) {
-                ranges.append(VerseRange(book: book))
-                start = bookEnd
-                continue
+        var spans: [VerseRange] = []
+        for reference in references {
+            if let last = spans.last, let verses = last.verses, last.book == reference.book,
+               last.chapter == reference.chapter, verses.upperBound + 1 == reference.verse {
+                spans[spans.count - 1] = VerseRange(book: last.book, chapter: last.chapter, verses: verses.lowerBound...reference.verse)
+            } else {
+                spans.append(VerseRange(reference))
             }
-            while start < bookEnd {
-                let chapter = references[start].chapter
-                let chapterEnd = references[start..<bookEnd].firstIndex { $0.chapter != chapter } ?? bookEnd
-                if chapterEnd - start == BibleCanon.verseCount(book: book, chapter: chapter) {
-                    ranges.append(VerseRange(book: book, chapter: chapter))
-                    start = chapterEnd
-                    continue
-                }
-                while start < chapterEnd {
-                    var end = start + 1
-                    while end < chapterEnd, references[end].verse == references[end - 1].verse + 1 { end += 1 }
-                    ranges.append(VerseRange(book: book, chapter: chapter, verses: references[start].verse...references[end - 1].verse))
-                    start = end
-                }
+        }
+        let selectedPerBook = Dictionary(grouping: references, by: \.book).mapValues(\.count)
+        var ranges: [VerseRange] = []
+        for span in spans {
+            if selectedPerBook[span.book] == BibleCanon.book(id: span.book)?.verseCounts.reduce(0, +) {
+                if ranges.last != VerseRange(book: span.book) { ranges.append(VerseRange(book: span.book)) }
+            } else if let chapter = span.chapter, span.verses == 1...BibleCanon.verseCount(book: span.book, chapter: chapter) {
+                ranges.append(VerseRange(book: span.book, chapter: chapter))
+            } else {
+                ranges.append(span)
             }
         }
         return ranges
