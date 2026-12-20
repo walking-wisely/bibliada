@@ -45,6 +45,7 @@ screen needs it, and to `Shared/` only when the widget needs it too.
 - **Injection.** `UserDefaults(suiteName:)` appears only in `SharedDefaults`. The store singletons
   (`SettingsStore.shared` and the like) are touched only by composition roots. `Date()` appears only in
   `AppDelegate` and the storage probe. Pass stores, clocks and generators in through initializers.
+  `SharedDefaults.resolve()` blocks on defaults I/O, so no `@MainActor` initializer calls it (two stores are exempt until fixed).
 - **Docs.** Every type and every property has a `///` comment (`CodingKeys` and SwiftUI `body` excepted).
 
 ## Comments
