@@ -1096,7 +1096,7 @@ failure	fl:G.less.observes:step:start.schedule	claimed	open	inferred	fresh	runne
 failure	fl:G.less.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
-failure	fl:G.less.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.fresh_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.settings	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
