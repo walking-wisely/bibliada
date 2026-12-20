@@ -19,18 +19,18 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 SOURCES=(
-  Shared/BibleCanon.swift
-  Shared/VersePool.swift
-  Shared/VersePoolResolver.swift
-  Shared/ReferenceParser.swift
-  Shared/TranslationCatalog.swift
-  Shared/Verse.swift
-  Shared/Translation.swift
-  Shared/AppGroup.swift
-  Shared/ShuffleBag.swift
-  Shared/VerseSearch.swift
-  Shared/PoolDocument.swift
-  Shared/PoolTextFormat.swift
+  Shared/Storage/BibleCanon.swift
+  Shared/Model/VersePool.swift
+  Shared/Logic/VersePoolResolver.swift
+  Shared/Logic/ReferenceParser.swift
+  Shared/Storage/TranslationCatalog.swift
+  Shared/Model/Verse.swift
+  Shared/Model/Translation.swift
+  Shared/Storage/AppGroup.swift
+  Shared/Logic/ShuffleBag.swift
+  Shared/Logic/VerseSearch.swift
+  Shared/Logic/PoolDocument.swift
+  Shared/Logic/PoolTextFormat.swift
 )
 
 WORK="$(mktemp -d)"
