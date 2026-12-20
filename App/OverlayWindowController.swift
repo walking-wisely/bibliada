@@ -49,7 +49,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         let settings = settingsStore.settings
         let verse = currentVerse()
 
-        let initialFrame = Self.clampedFrame(settings.overlayFrame, forFrameOf: nil)
+        let initialFrame = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: nil)
 
         let card = OverlayCardView(
             verse: verse,
@@ -130,7 +130,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         applyPositionLock(settings.positionLocked)
 
         guard applyFrame, !panel.isUserInteracting, !panel.inLiveResize else { return }
-        let stored = Self.clampedFrame(settings.overlayFrame, forFrameOf: panel.screen)
+        let stored = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: panel.screen)
         if panel.frame != stored {
             // Applying a stored frame makes the panel post move/resize
             // notifications, and persisting those would write the frame we were
@@ -200,37 +200,10 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     }
 
     func windowDidChangeScreen(_ notification: Notification) {
-        let clamped = Self.clampedFrame(panel.frame, forFrameOf: panel.screen)
+        let clamped = OverlayScreen.clampedFrame(panel.frame, forFrameOf: panel.screen)
         if clamped != panel.frame {
             panel.setFrame(clamped, display: true)
             frameSaver.scheduleSave()
         }
-    }
-
-    // MARK: - Screen clamping
-
-    /// Clamps `frame` to lie within the visible frame of the nearest screen,
-    /// handling the case where the stored frame is off-screen entirely (e.g.
-    /// an external display was disconnected since last launch) or the display
-    /// configuration otherwise changed.
-    private static func clampedFrame(_ frame: CGRect, forFrameOf screen: NSScreen?) -> CGRect {
-        let targetScreen = screen
-            ?? NSScreen.screens.first { $0.frame.intersects(frame) }
-            ?? NSScreen.main
-            ?? NSScreen.screens.first
-
-        guard let visible = targetScreen?.visibleFrame else {
-            return frame
-        }
-
-        var size = frame.size
-        size.width = min(max(size.width, 150), visible.width)
-        size.height = min(max(size.height, 150), visible.height)
-
-        var origin = frame.origin
-        origin.x = min(max(origin.x, visible.minX), visible.maxX - size.width)
-        origin.y = min(max(origin.y, visible.minY), visible.maxY - size.height)
-
-        return CGRect(origin: origin, size: size)
     }
 }

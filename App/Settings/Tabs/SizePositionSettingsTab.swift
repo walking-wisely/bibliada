@@ -19,7 +19,7 @@ struct SizePositionSettingsTab: View {
     @State private var screenChangeTick = 0
 
     /// The display the card is on, chosen the same way
-    /// `OverlayWindowController.clampedFrame` chooses it.
+    /// `OverlayScreen.clampedFrame` chooses it.
     ///
     /// Everything screen-derived on this tab hangs off this one answer, because
     /// the two that used to disagree with it were both wrong in practice. The
