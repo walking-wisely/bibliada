@@ -160,24 +160,8 @@ struct PoolEditorView: View {
         addRules(result.references.map(\.range), isExclusion: omnibarExcludes)
     }
 
-    /// Draws a genuinely random verse from the pool's current resolution —
-    /// what the design doc calls "a real card drawn from the current pool" —
-    /// retrying a few times if the first pick or two lands on a reference this
-    /// translation happens not to contain (see `VersePoolResolver`'s note on
-    /// versification gaps).
     private func rollPreview() {
-        let references = VersePoolResolver.resolve(rules: pool.rules)
-        guard !references.isEmpty else {
-            previewVerse = nil
-            return
-        }
-        var attempts = 0
-        var verse: Verse?
-        while verse == nil, attempts < 10, let reference = references.randomElement() {
-            verse = TranslationCatalog.verse(reference: reference, translationID: translationID)
-            attempts += 1
-        }
-        previewVerse = verse
+        previewVerse = PoolPreview.randomVerse(rules: pool.rules, translationID: translationID)
     }
 
     // MARK: - Extension points (see docs/verse-pool-contracts.md)

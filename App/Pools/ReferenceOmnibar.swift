@@ -68,18 +68,10 @@ struct ReferenceOmnibar: View {
     private var failuresView: some View {
         VStack(alignment: .leading, spacing: 2) {
             ForEach(Array(lastFailures.enumerated()), id: \.offset) { _, failure in
-                Text(message(for: failure))
+                Text(OmnibarText.message(for: failure, language: language))
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
-        }
-    }
-
-    private func message(for failure: ReferenceParseFailure) -> String {
-        switch failure.reason {
-        case .unknownBook: return language.t(PoolLoc.omnibarParseFailureUnknownBook, failure.source)
-        case .malformed: return language.t(PoolLoc.omnibarParseFailureMalformed, failure.source)
-        case .outOfRange: return language.t(PoolLoc.omnibarParseFailureOutOfRange, failure.source)
         }
     }
 
@@ -90,45 +82,15 @@ struct ReferenceOmnibar: View {
         onCommit(result)
         lastFailures = result.failures
         completions = []
-        // Fragments that parsed are consumed; anything that failed to parse
-        // stays in the field so fixing one typo doesn't mean retyping the
-        // whole line.
-        text = result.failures.map(\.source).joined(separator: "; ")
+        text = OmnibarText.remainder(after: result)
     }
 
-    /// The last fragment's book-name part — everything up to its first
-    /// digit — which is what `ReferenceParser.completions(for:)` expects.
-    /// This mirrors `ReferenceParser`'s own (private) book/number split just
-    /// enough to know what the user is mid-typing; it doesn't need to be
-    /// exact, only good enough to drive a helpful suggestion list.
     private func updateCompletions(for newValue: String) {
-        guard let lastFragment = newValue.split(whereSeparator: { $0 == ";" || $0 == "\n" || $0 == "\r" || $0 == "," }).last else {
-            completions = []
-            return
-        }
-        let namePart = String(lastFragment).trimmingCharacters(in: .whitespaces).prefix(while: { !$0.isNumber })
-        let matches = ReferenceParser.completions(for: String(namePart))
-        // Nothing typed yet, or the fragment already resolved to a single
-        // exact book (further typing is chapter/verse numbers): no point
-        // showing a suggestion list.
-        completions = namePart.trimmingCharacters(in: .whitespaces).isEmpty ? [] : matches
+        completions = OmnibarText.completions(for: newValue)
     }
 
     private func apply(_ book: CanonBook) {
-        // Replace the last fragment's name part with the picked book's own
-        // display name, leaving any chapter/verse numbers already typed —
-        // and any earlier, already-separated fragments — untouched.
-        let separators: Set<Character> = [";", "\n", "\r", ","]
-        let bookName = book.name(translationID: translationID)
-        if let lastSeparatorIndex = text.lastIndex(where: { separators.contains($0) }) {
-            let prefix = text[...lastSeparatorIndex]
-            let fragment = text[text.index(after: lastSeparatorIndex)...]
-            let numberPart = fragment.drop(while: { !$0.isNumber })
-            text = "\(prefix) \(bookName)\(numberPart.isEmpty ? "" : " ")\(numberPart)"
-        } else {
-            let numberPart = text.drop(while: { !$0.isNumber })
-            text = "\(bookName)\(numberPart.isEmpty ? "" : " ")\(numberPart)"
-        }
+        text = OmnibarText.replacingLastBookName(in: text, with: book.name(translationID: translationID))
         completions = []
         isFocused = true
     }
