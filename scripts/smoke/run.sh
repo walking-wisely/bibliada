@@ -25,6 +25,7 @@ SOURCES=(
   Shared/Verses/ShuffleBag.swift
   Shared/Verses/VerseSearch.swift
   Shared/Verses/Pools/PoolDocument.swift
+  Shared/Verses/Pools/PoolFileBytes.swift
   Shared/Verses/Pools/PoolTextFormat.swift
   Shared/Verses/Pools/PoolValidationReport.swift
   Shared/Verses/VerseReference.swift

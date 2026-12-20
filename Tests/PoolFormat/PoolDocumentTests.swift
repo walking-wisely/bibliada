@@ -14,6 +14,13 @@ struct PoolDocumentTests {
         try PoolDocument.decode(from: Data(json.utf8))
     }
 
+    /// `json` followed by spaces up to `count` bytes.
+    static func padded(_ json: String, to count: Int) -> Data {
+        var data = Data(json.utf8)
+        data.append(Data(repeating: 0x20, count: count - data.count))
+        return data
+    }
+
     /// The error `decode` throws for `data`, or `nil` if it decodes.
     static func refusal(_ data: Data) -> PoolDocumentError? {
         do {
@@ -93,10 +100,46 @@ struct PoolDocumentTests {
         #expect(Self.refusal(Data()) == .notAnObject)
     }
 
-    @Test func bytesThatAreNotUTF8TextAreRefused() {
-        #expect(Self.refusal(Data([0x80, 0x81, 0xFE, 0xFF, 0xC3, 0x28])) == .notAnObject)
-        let invalidInsideAString = Data(#"{"name":""#.utf8) + Data([0xC3, 0x28]) + Data(#"","rules":[{"range":"GEN.1"}]}"#.utf8)
-        #expect(throws: (any Error).self) { try PoolDocument.decode(from: invalidInsideAString) }
+    @Test func bytesThatAreNotUTF8TextAreRefusedAsUnreadableTextWhereverTheySit() {
+        #expect(Self.refusal(Data([0x80, 0x81, 0xFE, 0xFF, 0xC3, 0x28])) == .unreadableText)
+        let invalid = Data([0xC3, 0x28])
+        let inTheName = Data(#"{"name":""#.utf8) + invalid + Data(#"","rules":[{"range":"GEN.1"}]}"#.utf8)
+        let inARange = Data(#"{"name":"X","rules":[{"range":"GEN.1"#.utf8) + invalid + Data(#""}]}"#.utf8)
+        let inAnUnknownKey = Data(#"{"name":"X","note":""#.utf8) + invalid + Data(#"","rules":[{"range":"GEN.1"}]}"#.utf8)
+        #expect(Self.refusal(inTheName) == .unreadableText)
+        #expect(Self.refusal(inARange) == .unreadableText)
+        #expect(Self.refusal(inAnUnknownKey) == .unreadableText)
+    }
+
+    @Test func aFileOfUTF16TextWithAByteOrderMarkDecodes() throws {
+        let json = #"{"name":"Вірші","rules":[{"range":"GEN.1"}]}"#
+        for (mark, encoding) in [([UInt8]([0xFF, 0xFE]), String.Encoding.utf16LittleEndian), ([0xFE, 0xFF], .utf16BigEndian)] {
+            let data = Data(mark) + json.data(using: encoding)!
+            let document = try PoolDocument.decode(from: data)
+            #expect(document.name == "Вірші")
+            #expect(Self.shape(document.rules) == ["+GEN.1"])
+        }
+    }
+
+    @Test func aFileOneBytePastTheSizeLimitIsRefusedAsTooLargeBeforeParsing() {
+        #expect(Self.refusal(Self.padded(#"{"name":"X","rules":[{"range":"GEN.1"}]}"#, to: PoolFileBytes.maxByteCount + 1)) == .tooLarge)
+        #expect(Self.refusal(Data(repeating: 0xFF, count: PoolFileBytes.maxByteCount + 1)) == .tooLarge)
+    }
+
+    @Test func aFileOfExactlyTheSizeLimitIsParsed() throws {
+        let document = try PoolDocument.decode(from: Self.padded(#"{"name":"X","rules":[{"range":"GEN.1"}]}"#, to: PoolFileBytes.maxByteCount))
+        #expect(Self.shape(document.rules) == ["+GEN.1"])
+    }
+
+    @Test func aCreatedWithThatIsNotAStringIsRefusedInsteadOfDropped() {
+        for value in ["5", "true", "{}", "[\"Bibliada 1.0\"]"] {
+            let json = #"{"name":"X","createdWith":\#(value),"rules":[{"range":"GEN.1"}]}"#
+            #expect(Self.refusal(Data(json.utf8)) == .invalidCreatedWith, "createdWith \(value)")
+        }
+    }
+
+    @Test func aNullCreatedWithReadsAsMissing() throws {
+        #expect(try Self.decode(#"{"name":"X","createdWith":null,"rules":[{"range":"GEN.1"}]}"#).createdWith == nil)
     }
 
     @Test func everyTruncationOfAValidFileIsRefusedAsNotAnObject() throws {

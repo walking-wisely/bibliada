@@ -1,11 +1,5 @@
 import Foundation
 
-/// The file formats a pool can be exported as.
-enum PoolExportFormat {
-    case bibliadaPoolDocument
-    case plainText
-}
-
 /// Turns files and text into pools and pools into files, reporting every
 /// outcome as a `PoolIOAlert`. It reads, writes and stores only through the
 /// closures it is given; `PoolInterchange.live` wires the production ones.
@@ -19,7 +13,7 @@ struct PoolInterchange {
     let accessFile: (URL, () -> Void) -> Void
     /// Reads a file's bytes; nil when it cannot be read.
     let readFile: (URL) -> Data?
-    /// Writes bytes to a URL; a thrown error is ignored by `export`.
+    /// Writes bytes to a URL; `export` reports a thrown error to the person.
     let writeFile: (Data, URL) throws -> Void
     /// Stores an imported pool; not called when validation finds the pool resolves to nothing.
     let addPool: (VersePool) -> Void
@@ -32,25 +26,31 @@ struct PoolInterchange {
     /// Reads the file and imports it as a pool document or as plain text by extension.
     private func importAccessibleFile(at url: URL) -> PoolImportOutcome {
         guard let data = readFile(url) else {
-            return PoolImportOutcome(
-                alert: PoolIOAlert(title: language.t(PoolIOLoc.importFailedTitle), message: language.t(PoolIOLoc.errorUnreadable)),
-                importedPoolID: nil
-            )
+            return refusal(language.t(PoolIOLoc.errorUnreadable))
         }
         let suggestedName = url.deletingPathExtension().lastPathComponent
         if url.pathExtension.lowercased() == "bibliadapool" {
             return importDocument(data: data, fallbackName: suggestedName)
         }
-        let text = String(data: data, encoding: .utf8) ?? ""
-        return importPlainText(
-            text,
+        let result: PoolTextFormat.ReadResult
+        do throws(PoolDocumentError) {
+            result = try PoolTextFormat.read(data)
+        } catch {
+            return refusal(message(for: error))
+        }
+        return importReadResult(
+            result,
             defaultName: suggestedName.isEmpty ? language.t(PoolIOLoc.importedPoolDefaultName) : suggestedName
         )
     }
 
     /// Imports references from text, one per line, as a new pool.
     func importPlainText(_ text: String, defaultName: String) -> PoolImportOutcome {
-        let result = PoolTextFormat.read(text)
+        importReadResult(PoolTextFormat.read(text), defaultName: defaultName)
+    }
+
+    /// Turns read references into a new pool, reporting the lines that failed.
+    private func importReadResult(_ result: PoolTextFormat.ReadResult, defaultName: String) -> PoolImportOutcome {
         let rules = result.ranges.map { PoolRule(range: $0) }
         let pool = VersePool(name: defaultName, rules: rules)
         return finishImport(pool: pool, lineFailures: result.failures)
@@ -62,9 +62,9 @@ struct PoolInterchange {
         do {
             document = try PoolDocument.decode(from: data)
         } catch let error as PoolDocumentError {
-            return PoolImportOutcome(alert: PoolIOAlert(title: language.t(PoolIOLoc.importFailedTitle), message: message(for: error)), importedPoolID: nil)
+            return refusal(message(for: error))
         } catch {
-            return PoolImportOutcome(alert: PoolIOAlert(title: language.t(PoolIOLoc.importFailedTitle), message: language.t(PoolIOLoc.errorUnreadable)), importedPoolID: nil)
+            return refusal(language.t(PoolIOLoc.errorUnreadable))
         }
         var pool = document.makePool()
         if pool.name.isEmpty { pool.name = fallbackName }
@@ -96,10 +96,32 @@ struct PoolInterchange {
             lines.append(language.t(PoolIOLoc.importLinesFailed, lineFailures.count))
             lines.append(contentsOf: summarize(lineFailures.map { "line \($0.line): \($0.text)" }))
         }
+        let findings: [(PoolIOLoc, [PoolRule])] = [
+            (.importRulesNamingNothing, report.rulesNamingNothing),
+            (.importDuplicateRules, report.duplicateRules),
+            (.importOverlappingRules, report.overlappingRules),
+            (.importRulesOutOfOrder, report.rulesOutOfOrder),
+        ]
+        for (heading, rules) in findings where !rules.isEmpty {
+            lines.append("")
+            lines.append(language.t(heading, rules.count))
+            lines.append(contentsOf: summarize(rules.map(ruleText)))
+        }
         return PoolImportOutcome(
             alert: PoolIOAlert(title: language.t(PoolIOLoc.importSucceededTitle), message: lines.joined(separator: "\n")),
             importedPoolID: pool.id
         )
+    }
+
+    /// A failed-import outcome carrying `message`.
+    private func refusal(_ message: String) -> PoolImportOutcome {
+        PoolImportOutcome(alert: PoolIOAlert(title: language.t(PoolIOLoc.importFailedTitle), message: message), importedPoolID: nil)
+    }
+
+    /// A rule as the person reads it, an exclusion marked with a minus sign.
+    private func ruleText(_ rule: PoolRule) -> String {
+        let range = ReferenceParser.displayString(for: rule.range, translationID: translationID)
+        return rule.isExclusion ? "\u{2212} \(range)" : range
     }
 
     /// The first 12 items plus a count of the rest, to keep alerts short.
@@ -112,25 +134,32 @@ struct PoolInterchange {
     /// The localized message for a document decoding error.
     private func message(for error: PoolDocumentError) -> String {
         switch error {
+        case .tooLarge: return language.t(PoolIOLoc.errorTooLarge, PoolFileBytes.maxByteCount / (1024 * 1024))
+        case .unreadableText: return language.t(PoolIOLoc.errorUnreadableText)
         case .notAnObject: return language.t(PoolIOLoc.errorNotAnObject)
         case .missingName: return language.t(PoolIOLoc.errorMissingName)
+        case .invalidCreatedWith: return language.t(PoolIOLoc.errorInvalidCreatedWith)
         case .missingRules: return language.t(PoolIOLoc.errorMissingRules)
         case .noRules: return language.t(PoolIOLoc.errorNoRules)
         case .invalidRange(let key): return language.t(PoolIOLoc.errorInvalidRange, key)
         }
     }
 
-    /// Writes `pool` to `url` in `format`.
-    func export(_ pool: VersePool, as format: PoolExportFormat, to url: URL) {
-        let data: Data?
-        switch format {
-        case .bibliadaPoolDocument:
-            data = try? PoolDocument(pool: pool).encoded()
-        case .plainText:
-            let ranges = VersePoolResolver.resolve(rules: pool.rules).map(VerseRange.init)
-            data = PoolTextFormat.write(ranges, translationID: translationID).data(using: .utf8)
+    /// Writes `pool` to `url` in `format`; the alert reports a failure or applied exclusions, nil a plain success.
+    func export(_ pool: VersePool, as format: PoolExportFormat, to url: URL) -> PoolIOAlert? {
+        let result: PoolExport.Result
+        do throws(PoolExportError) {
+            result = try PoolExport.export(pool, as: format, translationID: translationID) { try writeFile($0, url) }
+        } catch {
+            switch error {
+            case .encodingFailed: return PoolIOAlert(title: language.t(PoolIOLoc.exportFailedTitle))
+            case .writeFailed(let reason): return PoolIOAlert(title: language.t(PoolIOLoc.exportFailedTitle), message: reason)
+            }
         }
-        guard let data else { return }
-        try? writeFile(data, url)
+        guard result.appliedExclusions else { return nil }
+        return PoolIOAlert(
+            title: language.t(PoolIOLoc.exportSucceededTitle),
+            message: language.t(PoolIOLoc.exportAppliedExclusionsMessage)
+        )
     }
 }

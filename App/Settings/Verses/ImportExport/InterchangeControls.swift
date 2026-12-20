@@ -87,6 +87,6 @@ struct InterchangeControls: View {
     /// Exports `pool` to a location the user picks in a save panel.
     private func exportPool(_ pool: VersePool, as format: PoolExportFormat) {
         guard let url = PoolIOPanels.chooseExportDestination(for: pool, as: format) else { return }
-        interchange.export(pool, as: format, to: url)
+        alert = interchange.export(pool, as: format, to: url)
     }
 }
