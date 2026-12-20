@@ -41,3 +41,4 @@ card:eb688f	1	('gap', 'step:start.fresh_verse', 'gap:2a.05')	rule	keep	A	A	2bd97
 card:80085d	3	('close', 'the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing')	rule	keep	A	A	eeacd78659122c6e	owner
 card:8ea820	3	('close', 'register is not an establishing step of this invariant, so its row is no longer on the gate')	rule	keep	A	A	74db393258c99371	owner
 card:afd4fa	3	('close', 'the spec already lets a step count an input that an earlier step produced by reading the node, so no rule change or waiver is needed')	rule	keep	A	A	12347be0097e321c	owner
+card:cb4213	3	('gap', 'step:quit.choose', 'gap:2a.12')	rule	keep	A	A	b66ac5ef8f3fdec7	owner

@@ -84,3 +84,4 @@ card:80085d	3	inv:start.offline
 card:80085d	3	inv:start.verse_shown
 card:8ea820	3	step:login.register
 card:afd4fa	3	inv:start.verse_shown
+card:cb4213	3	step:quit.choose
