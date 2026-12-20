@@ -4,23 +4,29 @@ import ServiceManagement
 @MainActor
 @Observable
 final class LaunchAtLogin {
-    private(set) var status: SMAppService.Status = SMAppService.mainApp.status
+    @ObservationIgnored private let service: SMAppService
+    private(set) var status: SMAppService.Status
     private(set) var lastError: String?
+
+    init(service: SMAppService = .mainApp) {
+        self.service = service
+        status = service.status
+    }
 
     var isEnabled: Bool { status == .enabled || status == .requiresApproval }
     var needsApproval: Bool { status == .requiresApproval }
 
     func refresh() {
-        status = SMAppService.mainApp.status
+        status = service.status
     }
 
     func setEnabled(_ enabled: Bool) {
         lastError = nil
         do {
             if enabled {
-                try SMAppService.mainApp.register()
+                try service.register()
             } else {
-                try SMAppService.mainApp.unregister()
+                try service.unregister()
             }
         } catch {
             lastError = error.localizedDescription

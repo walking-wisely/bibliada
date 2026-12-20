@@ -11,8 +11,7 @@ enum MainMenu {
 
     private static var settingsAction: SettingsAction?
 
-    static func build(openSettings: @escaping () -> Void) -> NSMenu {
-        let language = SettingsStore.shared.settings.language
+    static func build(language: AppLanguage, openSettings: @escaping () -> Void) -> NSMenu {
         let action = SettingsAction(openSettings)
         settingsAction = action
 

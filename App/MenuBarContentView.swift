@@ -4,20 +4,10 @@ import AppKit
 /// The content of the menu-bar popover: a small live verse preview plus the
 /// handful of actions/toggles the SPEC calls for.
 struct MenuBarContentView: View {
+    let appState: AppState
+    let settingsStore: SettingsStore
+    let poolStore: VersePoolStore
     let openSettings: () -> Void
-
-    private var appState = AppState.shared
-    private var settingsStore = SettingsStore.shared
-    private var poolStore = VersePoolStore.shared
-
-    // The synthesized memberwise init would be `private` here (it touches the
-    // `private` `appState`/`settingsStore` properties), which even within
-    // this file is scoped to this struct's own declaration — not visible from
-    // `MenuBarController`, which constructs this view. Spelling it out avoids
-    // that.
-    init(openSettings: @escaping () -> Void) {
-        self.openSettings = openSettings
-    }
 
     private var language: AppLanguage { settingsStore.settings.language }
 
@@ -35,7 +25,7 @@ struct MenuBarContentView: View {
 
             // Also on the card's own right-click menu, but that one goes away
             // while the card is locked — this is the way back.
-            Toggle(language.t(.lockPosition), isOn: OverlayCardView.positionLockedBinding)
+            Toggle(language.t(.lockPosition), isOn: OverlayCardView.positionLockedBinding(settingsStore))
                 .disabled(!settingsStore.settings.overlayEnabled)
 
             Divider()

@@ -7,8 +7,6 @@ import Observation
 @MainActor
 @Observable
 final class AppState {
-    static let shared = AppState()
-
     /// The verse currently displayed in the menu bar / overlay.
     private(set) var verse: Verse
 
@@ -19,28 +17,54 @@ final class AppState {
     /// A single in-flight manual/initial refresh, cancelled+replaced if the
     /// user mashes "New verse now" repeatedly.
     @ObservationIgnored private var manualRefreshTask: Task<Void, Never>?
-    @ObservationIgnored private let overlayHost = OverlayHost()
-    @ObservationIgnored private let widgetReloader = WidgetReloader()
+    @ObservationIgnored private let settings: () -> AppSettings
+    @ObservationIgnored private let nextVerse: (_ enabledTranslations: [String]) async -> Verse
+    @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private let widgetReloader: WidgetReloader
     @ObservationIgnored private var refreshScheduler: RefreshScheduler!
     @ObservationIgnored private var settingsObserver: SettingsChangeObserver!
+    @ObservationIgnored private var overlayHost: OverlayHost!
 
-    private init() {
-        if let cached = VerseCache.load() {
+    init(
+        settings: @escaping () -> AppSettings,
+        cachedVerse: () -> CachedVerse?,
+        bundledVerse: (_ enabledTranslations: [String]) -> Verse,
+        nextVerse: @escaping (_ enabledTranslations: [String]) async -> Verse,
+        now: @escaping () -> Date,
+        sleep: @escaping (Duration) async throws -> Void,
+        notificationCenter: NotificationCenter,
+        widgetReloader: WidgetReloader,
+        makeOverlayController: @escaping (AppState) -> OverlayWindowController
+    ) {
+        self.settings = settings
+        self.nextVerse = nextVerse
+        self.now = now
+        self.widgetReloader = widgetReloader
+
+        if let cached = cachedVerse() {
             verse = cached.verse
             lastFetchDate = cached.fetchedAt
         } else {
-            verse = VerseProvider.bundledRandom(enabledTranslations: [SettingsStore.shared.settings.translationID])
+            verse = bundledVerse([settings().translationID])
             lastFetchDate = .distantPast
         }
 
         refreshScheduler = RefreshScheduler(
+            refreshInterval: { settings().refreshInterval },
             lastFetchDate: { [unowned self] in self.lastFetchDate },
+            now: now,
+            sleep: sleep,
+            notificationCenter: notificationCenter,
             scheduledRefresh: { [unowned self] in await self.performRefresh() },
             catchUp: { [unowned self] in self.refreshNow() }
         )
-        settingsObserver = SettingsChangeObserver { [unowned self] previous, current in
+        settingsObserver = SettingsChangeObserver(settings: settings, sleep: sleep) { [unowned self] previous, current in
             self.applySettingsChange(from: previous, to: current)
         }
+        overlayHost = OverlayHost(
+            isEnabled: { settings().overlayEnabled },
+            makeController: { [unowned self] in makeOverlayController(self) }
+        )
     }
 
     /// Call once at launch to start the refresh loop, perform the
@@ -62,10 +86,10 @@ final class AppState {
     }
 
     private func performRefresh() async {
-        let next = await VerseProvider.shared.nextVerse(enabledTranslations: [SettingsStore.shared.settings.translationID])
+        let next = await nextVerse([settings().translationID])
         guard !Task.isCancelled else { return }
         verse = next
-        lastFetchDate = Date()
+        lastFetchDate = now()
         overlayHost.applyVerseChange(next)
         widgetReloader.reload()
     }

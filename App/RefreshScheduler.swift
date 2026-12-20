@@ -6,7 +6,10 @@ import AppKit
 /// `NSWorkspace.didWakeNotification` and catch up immediately if overdue.
 @MainActor
 final class RefreshScheduler: NSObject {
+    private let refreshInterval: () -> TimeInterval
     private let lastFetchDate: () -> Date
+    private let now: () -> Date
+    private let sleep: (Duration) async throws -> Void
     private let scheduledRefresh: () async -> Void
     private let catchUp: () -> Void
 
@@ -15,16 +18,23 @@ final class RefreshScheduler: NSObject {
     private var timerTask: Task<Void, Never>?
 
     init(
+        refreshInterval: @escaping () -> TimeInterval,
         lastFetchDate: @escaping () -> Date,
+        now: @escaping () -> Date,
+        sleep: @escaping (Duration) async throws -> Void,
+        notificationCenter: NotificationCenter,
         scheduledRefresh: @escaping () async -> Void,
         catchUp: @escaping () -> Void
     ) {
+        self.refreshInterval = refreshInterval
         self.lastFetchDate = lastFetchDate
+        self.now = now
+        self.sleep = sleep
         self.scheduledRefresh = scheduledRefresh
         self.catchUp = catchUp
         super.init()
 
-        NotificationCenter.default.addObserver(
+        notificationCenter.addObserver(
             self,
             selector: #selector(handleWake),
             name: NSWorkspace.didWakeNotification,
@@ -34,11 +44,11 @@ final class RefreshScheduler: NSObject {
 
     /// Re-arms the timer to fire one refresh interval from now.
     func arm() {
-        let interval = SettingsStore.shared.settings.refreshInterval
+        let interval = refreshInterval()
         timerTask?.cancel()
         timerTask = Task {
             do {
-                try await Task.sleep(for: .seconds(interval))
+                try await self.sleep(.seconds(interval))
             } catch {
                 return // cancelled (e.g. settings changed, re-arming)
             }
@@ -51,8 +61,8 @@ final class RefreshScheduler: NSObject {
     @objc
     private func handleWake() {
         Task { @MainActor in
-            let interval = SettingsStore.shared.settings.refreshInterval
-            let elapsed = Date().timeIntervalSince(self.lastFetchDate())
+            let interval = self.refreshInterval()
+            let elapsed = self.now().timeIntervalSince(self.lastFetchDate())
             if elapsed >= interval {
                 self.catchUp()
             }

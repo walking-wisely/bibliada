@@ -5,10 +5,12 @@ import AppKit
 /// every `didSet`).
 @MainActor
 final class OverlayFrameSaver {
+    private let settingsStore: SettingsStore
     private let currentFrame: () -> CGRect
     private var pendingSave: DispatchWorkItem?
 
-    init(currentFrame: @escaping () -> CGRect) {
+    init(settingsStore: SettingsStore, currentFrame: @escaping () -> CGRect) {
+        self.settingsStore = settingsStore
         self.currentFrame = currentFrame
     }
 
@@ -29,9 +31,9 @@ final class OverlayFrameSaver {
     func saveNow() {
         cancelPendingSave()
         let frame = currentFrame()
-        guard SettingsStore.shared.settings.overlayFrame != frame else { return }
-        var settings = SettingsStore.shared.settings
+        guard settingsStore.settings.overlayFrame != frame else { return }
+        var settings = settingsStore.settings
         settings.overlayFrame = frame
-        SettingsStore.shared.settings = settings
+        settingsStore.settings = settings
     }
 }

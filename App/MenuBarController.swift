@@ -23,11 +23,16 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     /// relaunch never shows it again.
     private static let hasLaunchedBeforeKey = "hasLaunchedBefore"
 
-    override init() {
+    init(appState: AppState, settingsStore: SettingsStore, poolStore: VersePoolStore) {
         let isFirstLaunch = !UserDefaults.standard.bool(forKey: Self.hasLaunchedBeforeKey)
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         popover = NSPopover()
-        hostingController = NSHostingController(rootView: MenuBarContentView(openSettings: {}))
+        hostingController = NSHostingController(rootView: MenuBarContentView(
+            appState: appState,
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            openSettings: {}
+        ))
         settingsWindowController = SettingsWindowController(initialTab: isFirstLaunch ? .about : .appearance)
         super.init()
 
@@ -44,7 +49,12 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
 
         // `openSettings` closes over `self`, so it's wired up here rather than
         // at construction above, once `self` exists.
-        hostingController.rootView = MenuBarContentView(openSettings: { [weak self] in self?.openSettings() })
+        hostingController.rootView = MenuBarContentView(
+            appState: appState,
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            openSettings: { [weak self] in self?.openSettings() }
+        )
 
         popover.behavior = .transient
         popover.delegate = self

@@ -5,21 +5,29 @@ import Foundation
 /// from a plain class outside SwiftUI's view body tracking.
 @MainActor
 final class SettingsChangeObserver {
+    private let settings: () -> AppSettings
+    private let sleep: (Duration) async throws -> Void
     private let onChange: (_ previous: AppSettings, _ current: AppSettings) -> Void
     private var task: Task<Void, Never>?
 
-    init(onChange: @escaping (_ previous: AppSettings, _ current: AppSettings) -> Void) {
+    init(
+        settings: @escaping () -> AppSettings,
+        sleep: @escaping (Duration) async throws -> Void,
+        onChange: @escaping (_ previous: AppSettings, _ current: AppSettings) -> Void
+    ) {
+        self.settings = settings
+        self.sleep = sleep
         self.onChange = onChange
     }
 
     func start() {
         task?.cancel()
-        var last = SettingsStore.shared.settings
+        var last = settings()
         task = Task {
             while !Task.isCancelled {
-                try? await Task.sleep(for: .milliseconds(500))
+                try? await self.sleep(.milliseconds(500))
                 guard !Task.isCancelled else { return }
-                let current = SettingsStore.shared.settings
+                let current = self.settings()
 
                 // Nothing changed: do no work at all. In particular, never touch
                 // the overlay's frame on a tick where the user didn't edit it —

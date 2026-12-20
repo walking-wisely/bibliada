@@ -8,6 +8,10 @@ import SwiftUI
 /// is limited to fixed system sizes.
 @MainActor
 final class OverlayWindowController: NSObject, NSWindowDelegate {
+    private let settingsStore: SettingsStore
+    private let poolStore: VersePoolStore
+    private let currentVerse: () -> Verse
+    private let refreshNow: () -> Void
     private let panel: OverlayPanel
     private let hostingView: NSHostingView<OverlayCardView>
     private let frameSaver: OverlayFrameSaver
@@ -30,13 +34,30 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         }
     }
 
-    override init() {
-        let settings = SettingsStore.shared.settings
-        let verse = AppState.shared.verse
+    init(
+        settingsStore: SettingsStore,
+        poolStore: VersePoolStore,
+        workspaceNotificationCenter: NotificationCenter,
+        currentVerse: @escaping () -> Verse,
+        refreshNow: @escaping () -> Void
+    ) {
+        self.settingsStore = settingsStore
+        self.poolStore = poolStore
+        self.currentVerse = currentVerse
+        self.refreshNow = refreshNow
+
+        let settings = settingsStore.settings
+        let verse = currentVerse()
 
         let initialFrame = Self.clampedFrame(settings.overlayFrame, forFrameOf: nil)
 
-        let card = OverlayCardView(verse: verse, settings: settings)
+        let card = OverlayCardView(
+            verse: verse,
+            settings: settings,
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            refreshNow: refreshNow
+        )
         let hosting = NSHostingView(rootView: card)
         hostingView = hosting
 
@@ -50,7 +71,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
             defer: false
         )
         panel = newPanel
-        frameSaver = OverlayFrameSaver(currentFrame: { newPanel.frame })
+        frameSaver = OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame })
 
         super.init()
 
@@ -61,7 +82,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         panel.overlayController = self
 
         missionControlObserver = MissionControlObserver(
-            center: NSWorkspace.shared.notificationCenter
+            center: workspaceNotificationCenter
         ) { [weak self] isSuppressed in
             self?.isSuppressedByExpose = isSuppressed
         }
@@ -70,7 +91,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     // MARK: - Show/hide
 
     func show() {
-        applyPositionLock(SettingsStore.shared.settings.positionLocked)
+        applyPositionLock(settingsStore.settings.positionLocked)
         isVisibleBySetting = true
         panel.orderBack(nil)
         updateEffectiveVisibility(animated: false)
@@ -97,7 +118,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
 
     // MARK: - Live settings updates
 
-    /// Called by `AppState` when settings actually changed, so appearance and
+    /// Called when settings actually changed, so appearance and
     /// click-through edits made in Settings apply live.
     ///
     /// `applyFrame` must only be true when the *stored* frame changed (a size
@@ -105,7 +126,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     /// user is dragging or live-resizing it: pushing a stored frame in on a
     /// timer would snap the window out from under the cursor mid-drag.
     func applySettingsChange(_ settings: AppSettings, applyFrame: Bool) {
-        hostingView.rootView = OverlayCardView(verse: AppState.shared.verse, settings: settings)
+        hostingView.rootView = makeCard(verse: currentVerse(), settings: settings)
         applyPositionLock(settings.positionLocked)
 
         guard applyFrame, !panel.isUserInteracting, !panel.inLiveResize else { return }
@@ -131,7 +152,17 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
 
     /// Refreshes the card's verse without touching frame/appearance.
     func applyVerseChange(_ verse: Verse) {
-        hostingView.rootView = OverlayCardView(verse: verse, settings: SettingsStore.shared.settings)
+        hostingView.rootView = makeCard(verse: verse, settings: settingsStore.settings)
+    }
+
+    private func makeCard(verse: Verse, settings: AppSettings) -> OverlayCardView {
+        OverlayCardView(
+            verse: verse,
+            settings: settings,
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            refreshNow: refreshNow
+        )
     }
 
     /// Locking the card is implemented by having the panel ignore mouse events

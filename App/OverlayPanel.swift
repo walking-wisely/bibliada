@@ -12,7 +12,7 @@ final class OverlayPanel: NSPanel {
     ///
     /// `isMovableByWindowBackground` drags run inside a nested event-tracking
     /// loop within `super.mouseDown(with:)`, which does not return until the
-    /// mouse comes back up. Main-queue work (including `AppState`'s settings
+    /// mouse comes back up. Main-queue work (including `SettingsChangeObserver`'s
     /// poll) is still serviced during that loop, so this flag is what keeps a
     /// concurrent frame apply from stealing the window mid-drag.
     private(set) var isUserInteracting = false
