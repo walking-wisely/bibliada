@@ -113,6 +113,18 @@ struct SettingsStoreTests {
         #expect(other.keepsUnreadableSettings)
     }
 
+    @Test(arguments: [Blob.corrupt, Blob.newerShape])
+    func unreadableSettingsStoredSinceTheLastReadAreReportedOnceTheNextChangeKeepsThem(_ blob: Blob) throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let store = SettingsStore(defaults: suite.defaults, isShared: true)
+        suite.defaults.set(try blob.data(), forKey: Self.releasedKey)
+
+        store.settings.showReference.toggle()
+
+        #expect(store.keepsUnreadableSettings)
+    }
+
     /// Every value the suite holds, whatever its key.
     private static func storedValues(_ suite: DefaultsSuite) -> [Any] {
         Array((suite.defaults.persistentDomain(forName: suite.name) ?? [:]).values)
