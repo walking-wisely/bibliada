@@ -33,6 +33,26 @@ Migrations already in the code for pre-release data stay.
   read, all of it is replaced, after the same backup, with no partial recovery.
 - The widget writes the same stores, so the same rules bind it.
 
+## Malformed JSON
+
+Every place the app or widget reads JSON is one of four kinds, and each kind has one rule. A
+place that reads JSON declares its kind through the one ingest wrapper; nothing else may decode.
+
+- Derived state (verse cache, shuffle bag): anything unreadable makes the whole value
+  unreadable. It is kept unchanged in the backup and rebuilt, with no partial recovery.
+- What the person made or set (settings, verse pools): salvaged by item or by field. A field
+  that is missing, of the wrong type or rejected takes its default, and a pool that cannot be
+  read is left out. A top level that is not a JSON object (settings) or array (pools) loads
+  nothing.
+- Files the person imports (`.bibliadapool`, plain text): strict. A size limit and an encoding
+  check come first, and a bad file is refused with a typed failure that says where. Nothing is
+  imported in part without saying so.
+- Bundled resources: signed, so there is no runtime handling; a test decodes each one.
+
+For every kind, reading never writes, and whatever a rewrite would lose is first kept byte for
+byte in the backup. Unknown keys from a newer version are never an error. Whenever data is
+left out, replaced or refused, the person is told in words, with a way to reach the kept copy.
+
 ## Samples
 
 Each release adds a sample of everything in the table as that version writes it, and
