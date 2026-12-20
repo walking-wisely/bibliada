@@ -394,9 +394,11 @@ struct StoredSettingsTests {
         #expect(!decoded.fellBack)
     }
 
-    @Test func anEmptyObjectDecodesToTheDefaultsWithFallbacks() throws {
+    @Test func anEmptyObjectDecodesToTheDefaultsWithFallbacksAndPositionLockedTakesClickThrough() throws {
+        var expected = AppSettings.default
+        expected.positionLocked = expected.clickThrough
         let decoded = try #require(StoredSettings.decodeReportingFallbacks(Data("{}".utf8)))
-        #expect(decoded.settings == AppSettings.default)
+        #expect(decoded.settings == expected)
         #expect(decoded.fellBack)
     }
 
