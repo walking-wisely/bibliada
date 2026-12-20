@@ -998,7 +998,7 @@ failure	fl:C.not_provided:step:reopen.request	claimed	open	inferred	fresh	runner
 failure	fl:C.not_provided:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:start.menus	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:start.settings	claimed	open	inferred	fresh	runner	
-failure	fl:C.not_provided:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:start.widget_reload	claimed	handled	inferred	fresh	runner	
 failure	fl:C.not_provided:step:window.close_request	claimed	open	inferred	fresh	runner	
 failure	fl:C.provided_unsafe:step:login.read_status	claimed	open	inferred	fresh	runner	
 failure	fl:C.provided_unsafe:step:quit.choose	claimed	open	inferred	fresh	runner	
@@ -1140,7 +1140,7 @@ failure	fl:G.none.shows:step:window.dock_hidden	claimed	open	inferred	fresh	runn
 failure	fl:G.none.takes_input:step:quit.choose	claimed	open	inferred	fresh	runner	
 failure	fl:G.none.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
 failure	fl:G.none.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
-failure	fl:G.none.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.time:step:start.schedule	claimed	handled	inferred	fresh	runner	
 failure	fl:G.none.time:step:start.welcome	claimed	open	inferred	fresh	runner	
 failure	fl:G.none.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
 failure	fl:G.none.writes:step:start.welcome	claimed	open	inferred	fresh	runner	
