@@ -1,14 +1,5 @@
 import Foundation
 
-extension ShuffleBag {
-    /// Draws the next reference for `pool`, persisting the resulting bag
-    /// state so the next call — from this process or the other one sharing
-    /// the App Group — continues from where this one left off.
-    static func draw(pool: VersePool, resolved: [VerseReference]) -> VerseReference? {
-        ShuffleBagStore().draw(pool: pool, resolved: resolved)
-    }
-}
-
 struct ShuffleBagStore {
     private static let key = "versePoolShuffleBag.v1"
 
@@ -23,7 +14,18 @@ struct ShuffleBagStore {
     }
 
     func draw(pool: VersePool, resolved: [VerseReference]) -> VerseReference? {
-        guard let (reference, next) = ShuffleBag.advance(load(), pool: pool, resolved: resolved) else { return nil }
+        var generator = SystemRandomNumberGenerator()
+        return draw(pool: pool, resolved: resolved, using: &generator)
+    }
+
+    func draw(
+        pool: VersePool,
+        resolved: [VerseReference],
+        using generator: inout some RandomNumberGenerator
+    ) -> VerseReference? {
+        guard let (reference, next) = ShuffleBag.advance(load(), pool: pool, resolved: resolved, using: &generator) else {
+            return nil
+        }
         save(next)
         return reference
     }

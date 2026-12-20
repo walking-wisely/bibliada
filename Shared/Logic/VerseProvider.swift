@@ -12,12 +12,33 @@ import Foundation
 /// handle. See docs/translation-json-schema.md and docs/verse-source.md for
 /// the full reasoning.
 actor VerseProvider {
-    static let shared = VerseProvider()
+    static let shared = VerseProvider(
+        activePool: { VersePoolStore.shared.activePool(settings: SettingsStore.shared.settings) },
+        verseCache: VerseCache(),
+        shuffleBag: ShuffleBagStore()
+    )
+
+    private let activePool: @MainActor @Sendable () -> VersePool
+    private let verseCache: VerseCache
+    private let shuffleBag: ShuffleBagStore
+    private var generator: any RandomNumberGenerator
+
+    init(
+        activePool: @escaping @MainActor @Sendable () -> VersePool,
+        verseCache: VerseCache,
+        shuffleBag: ShuffleBagStore,
+        generator: any RandomNumberGenerator = SystemRandomNumberGenerator()
+    ) {
+        self.activePool = activePool
+        self.verseCache = verseCache
+        self.shuffleBag = shuffleBag
+        self.generator = generator
+    }
 
     /// Picks the next verse from the active pool, translated into one of
     /// `enabledTranslations`, and writes the result back to the cache. Never
     /// throws and never surfaces an empty pool — see the fallback chain in
-    /// `pick(pool:translations:avoidingReference:)`.
+    /// `pick(pool:translations:avoidingReference:shuffleBag:using:)`.
     ///
     /// Takes `enabledTranslations` (rather than reading
     /// `SettingsStore.shared.settings.translationID` itself) to keep this
@@ -25,10 +46,16 @@ actor VerseProvider {
     /// timeline provider); the active *pool*, which those callers have no
     /// reason to know about, is looked up here instead.
     func nextVerse(enabledTranslations: [String]) async -> Verse {
-        let avoiding = VerseCache.load()?.verse.reference
-        let pool = await MainActor.run { VersePoolStore.shared.activePool(settings: SettingsStore.shared.settings) }
-        let result = Self.pick(pool: pool, translations: enabledTranslations, avoidingReference: avoiding)
-        VerseCache.save(result)
+        let avoiding = verseCache.load()?.verse.reference
+        let pool = await activePool()
+        let result = Self.pick(
+            pool: pool,
+            translations: enabledTranslations,
+            avoidingReference: avoiding,
+            shuffleBag: shuffleBag,
+            using: &generator
+        )
+        verseCache.save(result)
         return result
     }
 
@@ -57,22 +84,36 @@ actor VerseProvider {
     /// see docs/translation-json-schema.md) before giving up and falling back
     /// to the old curated-pool random pick, which preserves this actor's
     /// long-standing contract of never returning nothing.
-    private static func pick(pool: VersePool, translations: [String], avoidingReference: String?) -> Verse {
+    private static func pick(
+        pool: VersePool,
+        translations: [String],
+        avoidingReference: String?,
+        shuffleBag: ShuffleBagStore,
+        using generator: inout some RandomNumberGenerator
+    ) -> Verse {
         let translations = translations.isEmpty ? ["WEB"] : translations
         let resolved = VersePoolResolver.resolve(rules: pool.rules)
         guard !resolved.isEmpty else {
-            return TranslationCatalog.randomVerse(enabledTranslations: translations, avoidingReference: avoidingReference)
+            return TranslationCatalog.randomVerse(
+                enabledTranslations: translations,
+                avoidingReference: avoidingReference,
+                using: &generator
+            )
         }
 
         var attempts = 0
         while attempts < 6 {
-            guard let translationID = translations.randomElement(),
-                  let reference = ShuffleBag.draw(pool: pool, resolved: resolved) else { break }
+            guard let translationID = translations.randomElement(using: &generator),
+                  let reference = shuffleBag.draw(pool: pool, resolved: resolved, using: &generator) else { break }
             if let verse = TranslationCatalog.verse(reference: reference, translationID: translationID) {
                 return verse
             }
             attempts += 1
         }
-        return TranslationCatalog.randomVerse(enabledTranslations: translations, avoidingReference: avoidingReference)
+        return TranslationCatalog.randomVerse(
+            enabledTranslations: translations,
+            avoidingReference: avoidingReference,
+            using: &generator
+        )
     }
 }
