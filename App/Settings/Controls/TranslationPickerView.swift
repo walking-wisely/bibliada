@@ -22,9 +22,9 @@ struct TranslationPickerView: View {
 
     @State private var languageFilter: String? = nil // nil = All
 
-    /// Every row's fixed height, matched to `settingRowHeight` in
-    /// `SettingsView.swift` so this reads as one more control group in that
-    /// same visual language rather than a foreign list widget.
+    /// Every row's fixed height, matched to `settingRowHeight` so this reads
+    /// as one more control group in that same visual language rather than a
+    /// foreign list widget.
     private let rowHeight: CGFloat = 24
     /// Caps the list at roughly 5 rows before it scrolls, so the 3 bundled
     /// translations today — and a few dozen down the road — never blow out
