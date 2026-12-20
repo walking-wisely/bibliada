@@ -3,8 +3,13 @@ import Observation
 
 /// Owns the current `AppSettings` and saves every change to the shared App Group defaults, so
 /// the app and widget see the same values. Without the App Group it uses standard defaults and
-/// the widget sees only `AppSettings.default`. The storage key is read by released versions and
-/// must not change.
+/// the widget sees only `AppSettings.default`.
+///
+/// `settings` is what is stored, or `AppSettings.default` when nothing readable is stored.
+/// Reading, at init and in `reload()`, never writes. Stored settings it cannot read, corrupt or
+/// written by a newer version, are never lost: they are kept unchanged in a backup when the
+/// first change is saved, and `keepsUnreadableSettings` says so. The storage keys are read by
+/// released versions and must not change.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -18,6 +23,10 @@ final class SettingsStore {
 
     /// Whether the App Group defaults passed the write probe.
     let isShared: Bool
+
+    /// Whether stored settings could not be read, so `settings` started from defaults and the
+    /// unreadable data is kept aside; stays `true` while the kept copy exists.
+    private(set) var keepsUnreadableSettings = false
 
     /// The current settings; every change is written to `defaults` at once. Main actor only.
     var settings: AppSettings {
