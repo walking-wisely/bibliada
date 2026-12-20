@@ -31,6 +31,8 @@ struct SharedDefaults: Sendable {
     private let probeToken: @Sendable () -> String
     /// Opens the suite named `suiteName`; `nil` when it cannot be opened.
     private let makeDefaults: @Sendable (String) -> UserDefaults?
+    /// The remembered shared suite, held by reference so copies of this value share it.
+    private let memo = SharedSuiteMemo()
 
     init(
         suiteName: String = AppGroup.suiteName,
@@ -41,17 +43,19 @@ struct SharedDefaults: Sendable {
     ) {
         self.suiteName = suiteName
         self.probeKey = probeKey
-        processProbeKey = probeKey
+        processProbeKey = "\(probeKey).\(processID)"
         self.probeToken = probeToken
         self.makeDefaults = makeDefaults
     }
 
-    /// The App Group defaults if usable, else standard defaults.
+    /// The remembered App Group defaults, else the suite if a probe now passes, else standard defaults.
     func resolve() -> (defaults: UserDefaults, isShared: Bool) {
-        if let shared = makeDefaults(suiteName), isUsable(shared) {
-            return (shared, true)
+        let shared = memo.shared {
+            guard let suite = makeDefaults(suiteName), isUsable(suite) else { return nil }
+            return suite
         }
-        return (.standard, false)
+        guard let shared else { return (.standard, false) }
+        return (shared, true)
     }
 
     /// Whether a probe value written to `defaults` reads back, then removes it.
@@ -63,6 +67,24 @@ struct SharedDefaults: Sendable {
         let readBack = defaults.string(forKey: processProbeKey)
         defaults.removeObject(forKey: processProbeKey)
         return readBack == token
+    }
+}
+
+/// The suite a `SharedDefaults` value resolved as shared, once one probe passed. Its lock is held for
+/// the whole probe, so concurrent callers in one process wait instead of probing alongside it.
+private final class SharedSuiteMemo: @unchecked Sendable {
+    /// Guards `suite`.
+    private let lock = NSLock()
+    /// The shared suite; `nil` until a probe passes, and never cleared after that.
+    private var suite: UserDefaults?
+
+    /// The remembered suite, or the result of `probe`, remembered when it is not `nil`.
+    func shared(probe: () -> UserDefaults?) -> UserDefaults? {
+        lock.withLock {
+            if let suite { return suite }
+            suite = probe()
+            return suite
+        }
     }
 }
 

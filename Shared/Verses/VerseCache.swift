@@ -38,7 +38,7 @@ struct VerseCache {
         self.now = now
     }
 
-    /// Uses the shared defaults, resolving the domain again on every read and write.
+    /// Uses the shared defaults, asking `sharedDefaults` for the domain on every read and write.
     init(sharedDefaults: SharedDefaults = .verseCache, now: @escaping () -> Date = Date.init) {
         resolveDefaults = { sharedDefaults.resolve().defaults }
         self.now = now

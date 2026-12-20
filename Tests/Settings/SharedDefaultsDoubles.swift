@@ -64,20 +64,21 @@ final class ThreadRecordingDefaults: UserDefaults {
     }
 }
 
-/// A real suite that counts every write per key and, while `dropsWrites` is on, ignores writes and
+/// A real suite that counts every write of a value per key and, while `dropsWrites` is on, ignores writes and
 /// removals as an App Group without the entitlement does. It can run one action right after its next
 /// write, to stand in for another process acting mid-probe. Safe to use from any thread.
 final class ProbeSpyDefaults: UserDefaults {
     /// Guards every stored property below.
     private let lock = NSLock()
-    /// Number of `set` calls per key since creation, dropped ones included.
+    /// Number of `set` calls with a value per key since creation, dropped ones included. A `nil` value is
+    /// not counted, since `UserDefaults` removes a key through it.
     private var writes: [String: Int] = [:]
     /// Whether writes and removals are ignored; off at creation.
     private var dropping = false
     /// Runs once after the next write, then is cleared; `nil` when none is pending.
     private var afterNextWrite: (() -> Void)?
 
-    /// Keys written at least once since creation.
+    /// Keys a value was written to since creation.
     var writtenKeys: Set<String> { lock.withLock { Set(writes.keys) } }
 
     /// Whether writes and removals are ignored; settable from any thread.
@@ -86,7 +87,7 @@ final class ProbeSpyDefaults: UserDefaults {
         set { lock.withLock { dropping = newValue } }
     }
 
-    /// Number of writes to `key` since creation.
+    /// Number of value writes to `key` since creation.
     func writeCount(forKey key: String) -> Int {
         lock.withLock { writes[key, default: 0] }
     }
@@ -99,7 +100,7 @@ final class ProbeSpyDefaults: UserDefaults {
     /// Counts the write, writes unless dropping, then runs a pending action.
     override func set(_ value: Any?, forKey defaultName: String) {
         let (drop, action) = lock.withLock {
-            writes[defaultName, default: 0] += 1
+            if value != nil { writes[defaultName, default: 0] += 1 }
             defer { afterNextWrite = nil }
             return (dropping, afterNextWrite)
         }
