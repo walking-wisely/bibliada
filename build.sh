@@ -43,6 +43,9 @@ if ! command -v xcodegen >/dev/null 2>&1; then
   exit 1
 fi
 
+echo "==> Checking layering and injection rules"
+scripts/check-seams.sh
+
 echo "==> Generating Xcode project (xcodegen generate)"
 xcodegen generate
 
