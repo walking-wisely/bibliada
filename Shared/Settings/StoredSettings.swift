@@ -30,9 +30,17 @@ struct CodableRect: Codable {
 ///
 /// Released versions wrote this format, so decoding must accept every older shape: keys added
 /// later are optional, and the legacy `frequency` and `enabledTranslationIDs` keys still migrate.
-/// Keys it does not know are ignored. Data that is not a JSON object, or lacks a required key, or
-/// holds a value of the wrong type in one, decodes to `nil`, never to guessed values. Encoding
-/// writes the current keys only, and decoding its output gives back the same `AppSettings`.
+/// Keys it does not know are ignored. Data that is not a JSON object decodes to `nil`.
+///
+/// Settings are the person's own choices, so an object is read field by field: a field that cannot
+/// be read, because its value has the wrong type or one the decoding rejects, or because a required
+/// key is absent, falls back and every other field keeps its stored value. A field that falls back
+/// takes the value it gets when its key is absent, or for a required key the value in
+/// `AppSettings.default`; a legacy key that cannot be read, when it is read, counts for the field it
+/// migrates to. `decodeReportingFallbacks(_:)` says whether any field fell back. A value the codec
+/// maps on purpose, such as an unknown font design to the default font, is not a fallback.
+///
+/// Encoding writes the current keys only, and decoding its output gives back the same `AppSettings`.
 struct StoredSettings: Codable {
     /// Stored as `theme`; required.
     var theme: GradientTheme

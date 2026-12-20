@@ -5,13 +5,16 @@ import Observation
 /// the app and widget see the same values. Without the App Group it uses standard defaults and
 /// the widget sees only `AppSettings.default`.
 ///
-/// `settings` is what is stored, or `AppSettings.default` when nothing readable is stored.
-/// Reading, at init and in `reload()`, never writes. Stored settings it cannot read, corrupt or
+/// `settings` is what is stored, read field by field as `StoredSettings` describes: a stored field
+/// it cannot read takes its default and the others load. When nothing is stored, or the stored
+/// value is not a JSON object, `settings` is `AppSettings.default`. Reading, at init and in
+/// `reload()`, never writes. Stored settings it cannot read, whole or in one field, corrupt or
 /// written by a newer version, are never lost: they are kept unchanged in a backup when the
-/// first change is saved, and `keepsUnreadableSettings` says so. Stored settings it can read but
-/// would write back without some of their keys or values, such as keys a newer version added, are
-/// kept the same way before the first change replaces them; the legacy keys `StoredSettings`
-/// migrates do not count. The storage keys are read by released versions and must not change.
+/// first change is saved, and `keepsUnreadableSettings` says so from the read on. Stored settings
+/// it can read but would write back without some of their keys or values, such as keys a newer
+/// version added, are kept the same way before the first change replaces them, and from then on
+/// `keepsUnreadableSettings` says so; the legacy keys `StoredSettings` migrates do not count. The
+/// storage keys are read by released versions and must not change.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -31,8 +34,8 @@ final class SettingsStore {
     let isShared: Bool
 
     /// Whether stored settings that could not be read are being kept: found under `key` at the
-    /// last read, or already moved to `unreadableKey`. When it was found at a read, `settings`
-    /// started from defaults. Main actor only.
+    /// last read, whole or in one field, or already moved to `unreadableKey`. When it was found at
+    /// a read, the fields that could not be read started from their defaults. Main actor only.
     private(set) var keepsUnreadableSettings: Bool
 
     /// Set while `reload()` assigns `settings`, so a read does not write.

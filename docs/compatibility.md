@@ -22,13 +22,15 @@ Migrations already in the code for pre-release data stay.
 - Old data still reads: a new field has a default, and a renamed or retired key or value is
   migrated on read.
 - Data the app cannot read, whether corrupt or written by a newer version, is kept untouched
-  in a backup. The app runs on defaults and says so in Settings. An older version need not
-  understand newer data, but must not destroy it.
-- Things the person made, the verse pools, are read one by one: one that cannot be read is
-  left out and the others load, and the whole stored value goes to the backup before the next
-  change. Pools that share an id all load, and each after the first gets a new id; the stored
-  list goes to the same backup before the next change. Derived state, the verse cache and the shuffle bag, is read whole: if any of it cannot
-  be read, all of it is replaced, after the same backup, with no partial recovery.
+  in a backup. The app runs on defaults for what it cannot read and says so in Settings. An
+  older version need not understand newer data, but must not destroy it.
+- What the person made or set is salvaged by item or by field. Verse pools are read one by
+  one: one that cannot be read is left out and the others load. Pools that share an id all
+  load, and each after the first gets a new id. Settings are read field by field: one that
+  cannot be read takes its default and the others load; only a value that is not a JSON object
+  loads nothing. In each case the whole stored value goes to the backup before the next change.
+- Derived state, the verse cache and the shuffle bag, is replaced whole: if any of it cannot be
+  read, all of it is replaced, after the same backup, with no partial recovery.
 - The widget writes the same stores, so the same rules bind it.
 
 ## Samples
