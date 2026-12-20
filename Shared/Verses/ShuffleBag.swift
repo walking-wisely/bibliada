@@ -70,7 +70,7 @@ enum ShuffleBag {
         return advance(state, pool: pool, resolved: resolved, using: &generator)
     }
 
-    /// Returns the next reference and new state, reshuffling on a new fingerprint or empty bag; `nil` if `resolved` is empty.
+    /// Returns the next reference and new state, reshuffling on a new fingerprint or empty bag and passing over an avoided reference; `nil` if `resolved` is empty.
     static func advance(
         _ state: ShuffleBagState?,
         pool: VersePool,
@@ -90,6 +90,10 @@ enum ShuffleBag {
             working = ShuffleBagState(fingerprint: fp, remaining: resolved.map(\.key).shuffled(using: &generator))
         }
 
+        let count = working.remaining.count
+        if count > 1, let last = byKey[working.remaining[count - 1]], avoiding(last) {
+            working.remaining.swapAt(count - 1, count - 2)
+        }
         guard let key = working.remaining.popLast(), let reference = byKey[key] else {
             return nil
         }

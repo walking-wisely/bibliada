@@ -47,12 +47,12 @@ actor VerseProvider {
 
     /// Picks and caches the next verse in one of `enabledTranslations`; always returns a verse.
     func nextVerse(enabledTranslations: [String]) async -> Verse {
-        let avoiding = verseCache.load()?.verse.reference
+        let cached = verseCache.load()?.verse
         let pool = await activePool()
         let result = Self.pick(
             pool: pool,
             translations: enabledTranslations,
-            avoidingReference: avoiding,
+            avoiding: cached,
             shuffleBag: shuffleBag,
             using: &generator
         )
@@ -80,7 +80,7 @@ actor VerseProvider {
     private static func pick(
         pool: VersePool,
         translations: [String],
-        avoidingReference: String?,
+        avoiding cached: Verse?,
         shuffleBag: ShuffleBagStore,
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
@@ -88,15 +88,28 @@ actor VerseProvider {
         let available = VersePoolResolver.resolve(rules: pool.rules).filter { reference in
             translations.contains { TranslationCatalog.verse(reference: reference, translationID: $0) != nil }
         }
-        if let reference = shuffleBag.draw(pool: pool, resolved: available, using: &generator),
-           let verse = translations
-               .compactMap({ TranslationCatalog.verse(reference: reference, translationID: $0) })
-               .randomElement(using: &generator) {
-            return verse
+        let isCached = { (reference: VerseReference) -> Bool in
+            guard let cached else { return false }
+            return TranslationCatalog.verse(reference: reference, translationID: cached.translation)?.reference == cached.reference
+        }
+        // Loads and saves around `advance` instead of calling `draw`, which cannot pass `avoiding`.
+        if let (reference, next) = ShuffleBag.advance(
+            shuffleBag.load(),
+            pool: pool,
+            resolved: available,
+            avoiding: isCached,
+            using: &generator
+        ) {
+            shuffleBag.save(next)
+            if let verse = translations
+                .compactMap({ TranslationCatalog.verse(reference: reference, translationID: $0) })
+                .randomElement(using: &generator) {
+                return verse
+            }
         }
         return TranslationCatalog.randomVerse(
             enabledTranslations: translations,
-            avoidingReference: avoidingReference,
+            avoidingReference: cached?.reference,
             using: &generator
         )
     }
