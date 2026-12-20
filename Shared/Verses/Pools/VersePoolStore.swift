@@ -21,8 +21,9 @@ final class VersePoolStore {
     /// Defaults key of the user pools' JSON array; released versions read it, so it must not change.
     private static let poolsKey = "versePools.v1"
 
-    /// Defaults key holding, unchanged, the last value under `poolsKey` that could not be read; it is
-    /// set just before that value is overwritten and never removed.
+    /// Defaults key holding, unchanged, the last value under `poolsKey` that could not be read or
+    /// would be written back without some of its data; it is set just before that value is
+    /// overwritten and never removed.
     private static let unreadableKey = "versePoolsUnreadable"
 
     /// The defaults pools are read from and written to.
@@ -112,10 +113,10 @@ final class VersePoolStore {
         pools[index].rules.append(rule)
     }
 
-    /// Writes the user pools as JSON, first moving an unreadable stored value to `unreadableKey`.
+    /// Writes the user pools as JSON, first copying a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
-        if let stored = defaults.object(forKey: Self.poolsKey), Self.decode(stored) == nil {
+        if let stored = defaults.object(forKey: Self.poolsKey), !StoredJSON.survivesRewrite(stored, as: [VersePool].self) {
             defaults.set(stored, forKey: Self.unreadableKey)
             keepsUnreadablePools = true
         }

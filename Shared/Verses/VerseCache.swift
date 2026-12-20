@@ -26,8 +26,9 @@ struct CachedVerse: Codable, Sendable {
 struct VerseCache {
     /// Defaults key of the cached verse JSON; released versions read it, so it must not change.
     private static let key = "cachedVerse"
-    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
-    /// set just before that value is overwritten and never removed.
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read or would
+    /// be written back without some of its data; it is set just before that value is overwritten and
+    /// never removed.
     private static let unreadableKey = "verseCacheUnreadable"
 
     /// Returns the defaults to use; called on every load and save.
@@ -70,12 +71,12 @@ struct VerseCache {
         Self.decode(resolveDefaults().object(forKey: Self.key))
     }
 
-    /// Stores `verse` with the current time, first moving an unreadable stored value to `unreadableKey`.
+    /// Stores `verse` with the current time, first copying a stored value a rewrite would lose to `unreadableKey`.
     func save(_ verse: Verse) {
         let cached = CachedVerse(verse: verse, fetchedAt: now())
         guard let data = try? JSONEncoder().encode(cached) else { return }
         let defaults = resolveDefaults()
-        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+        if let stored = defaults.object(forKey: Self.key), !StoredJSON.survivesRewrite(stored, as: CachedVerse.self) {
             defaults.set(stored, forKey: Self.unreadableKey)
         }
         defaults.set(data, forKey: Self.key)

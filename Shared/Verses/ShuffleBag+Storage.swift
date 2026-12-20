@@ -13,8 +13,9 @@ import Foundation
 struct ShuffleBagStore {
     /// Defaults key of the bag JSON; released versions read it, so it must not change.
     private static let key = "versePoolShuffleBag.v1"
-    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
-    /// set just before a draw overwrites that value and never removed.
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read or would
+    /// be written back without some of its data; it is set just before a draw overwrites that value
+    /// and never removed.
     private static let unreadableKey = "versePoolShuffleBagUnreadable"
 
     /// Returns the defaults to use; called on every load and save.
@@ -62,11 +63,11 @@ struct ShuffleBagStore {
         return Self.decode(stored)
     }
 
-    /// Stores `state` as JSON, first moving an unreadable stored value to `unreadableKey`.
+    /// Stores `state` as JSON, first copying a stored value a rewrite would lose to `unreadableKey`.
     func save(_ state: ShuffleBagState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
         let defaults = resolveDefaults()
-        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+        if let stored = defaults.object(forKey: Self.key), !StoredJSON.survivesRewrite(stored, as: ShuffleBagState.self) {
             defaults.set(stored, forKey: Self.unreadableKey)
         }
         defaults.set(data, forKey: Self.key)

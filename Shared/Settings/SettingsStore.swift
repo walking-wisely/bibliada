@@ -22,8 +22,9 @@ final class SettingsStore {
     private static let key = "appSettings"
     /// The App Group defaults, or standard defaults when the App Group is unusable.
     private let defaults: UserDefaults
-    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
-    /// set just before that value is overwritten and never removed.
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read or would
+    /// be written back without some of its data; it is set just before that value is overwritten and
+    /// never removed.
     private static let unreadableKey = "appSettingsUnreadable"
 
     /// Whether the App Group defaults passed the write probe.
@@ -68,10 +69,11 @@ final class SettingsStore {
         keepsUnreadableSettings = loaded.keepsUnreadable
     }
 
-    /// Writes the current settings, first moving an unreadable stored value to `unreadableKey`.
+    /// Writes the current settings, first copying a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = StoredSettings.encode(settings) else { return }
-        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+        if let stored = defaults.object(forKey: Self.key),
+           !StoredJSON.survivesRewrite(stored, as: StoredSettings.self, migratedKeys: StoredSettings.migratedKeys) {
             defaults.set(stored, forKey: Self.unreadableKey)
             keepsUnreadableSettings = true
         }
