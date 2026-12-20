@@ -84,7 +84,8 @@ The goal is zero untriaged survivors, not a score. Do not drop mutators to save 
 
 Two kinds of mutation, in this order:
 1. **Failure-derived:** reintroduce each fixed bug in a scratch copy and confirm its pin goes red. This is cheap and targeted, and the result goes in the commit message.
-2. **Generic:** Muter over the slice's files (`--files-to-mutate`). Muter's `xcodebuild` runs are serial, so scope it to one slice and keep UI tests out of the test plan.
+2. **Generic:** `SMT_BIN=<path> scripts/mutate.sh <file-or-folder>...` (swift-mutation-testing; the script names the release and how to check it). It runs `xcodegen generate` first, then one tool run per path on the macOS destination with a single worker, about 1.3 s per mutant, and prints each file's score and its survivors as `file:line:col`. Reports go to a temp directory; the cache is off unless `MUTATE_CACHE=1`, and its folder is git-ignored.
+   Fallback when it cannot run: Muter. Its brew install failed on this Xcode; it needs a wrapper that runs `xcodegen generate` and passes `-collect-test-diagnostics never` to get to about 1.4 s per mutant, and it finds fewer mutants.
 
 State in the summary which of the two ran and why, or which blocker stopped it.
 

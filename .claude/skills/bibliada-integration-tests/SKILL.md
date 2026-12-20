@@ -66,4 +66,4 @@ These cannot be proven by a unit run and stay on the release checklist: the sign
 
 ## Mutation at this level
 
-A full mutation run is opt-in: it re-runs real I/O per mutant. The default closer is the provoked-failure set plus the manual form of the second question (drop the promise in a scratch copy, watch the test notice). Opt in for the money paths: settings storage and the shuffle bag. Give each worker its own suite name, or run with one worker. The summary names which verification closed the work.
+A full mutation run is opt-in: it re-runs real I/O per mutant. The default closer is the provoked-failure set plus the manual form of the second question (drop the promise in a scratch copy, watch the test notice). Opt in for the money paths: settings storage and the shuffle bag. Use `scripts/mutate.sh` on the slice's files as in `bibliada-unit-tests` (one run per path, macOS destination, one worker, so suites never collide); Muter is the fallback described there. Triage every survivor by the same rules. The summary names which verification closed the work.
