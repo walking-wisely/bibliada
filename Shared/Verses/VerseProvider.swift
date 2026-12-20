@@ -85,11 +85,16 @@ actor VerseProvider {
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
         let translations = bundled(translations)
+        let keySets = translations.map { TranslationCatalog.referenceKeys(translationID: $0) }
         let available = VersePoolResolver.resolve(rules: pool.rules).filter { reference in
-            translations.contains { TranslationCatalog.verse(reference: reference, translationID: $0) != nil }
+            let key = reference.key
+            return keySets.contains { $0.contains(key) }
         }
         let isCached = { (reference: VerseReference) -> Bool in
-            guard let cached else { return false }
+            guard let cached,
+                  TranslationCatalog.referenceKeys(translationID: cached.translation).contains(reference.key) else {
+                return false
+            }
             return TranslationCatalog.verse(reference: reference, translationID: cached.translation)?.reference == cached.reference
         }
         // Loads and saves around `advance` instead of calling `draw`, which cannot pass `avoiding`.
@@ -101,9 +106,12 @@ actor VerseProvider {
             using: &generator
         ) {
             shuffleBag.save(next)
-            if let verse = translations
-                .compactMap({ TranslationCatalog.verse(reference: reference, translationID: $0) })
-                .randomElement(using: &generator) {
+            let key = reference.key
+            if let translationID = zip(translations, keySets)
+                .filter({ $0.1.contains(key) })
+                .map(\.0)
+                .randomElement(using: &generator),
+               let verse = TranslationCatalog.verse(reference: reference, translationID: translationID) {
                 return verse
             }
         }
