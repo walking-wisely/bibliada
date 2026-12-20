@@ -89,11 +89,28 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         SKIP_INSTALL: YES
 
+  BibliadaTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Shared
+      - path: Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bibliada.BibliadaTests
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_HARDENED_RUNTIME: NO
+
 schemes:
   Bibliada:
     build:
       targets:
         Bibliada: all
+    test:
+      config: Debug
+      targets:
+        - BibliadaTests
     run:
       config: Debug
     archive:
