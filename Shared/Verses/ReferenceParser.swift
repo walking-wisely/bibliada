@@ -8,6 +8,7 @@ struct ParsedReference: Hashable, Sendable {
 
 /// A fragment that did not parse and why, shown to the person instead of being dropped.
 struct ReferenceParseFailure: Hashable, Sendable {
+    /// Why a fragment failed to parse.
     enum Reason: Hashable, Sendable {
         case unknownBook(String)
         case malformed
@@ -93,6 +94,7 @@ enum ReferenceParser {
         input.split(whereSeparator: { $0 == ";" || $0 == "\n" || $0 == "\r" || $0 == "," }).map(String.init)
     }
 
+    /// Outcome of parsing one comma-separated fragment.
     private enum FragmentResult {
         case success(VerseRange)
         case failure(ReferenceParseFailure.Reason)
@@ -190,6 +192,7 @@ enum ReferenceParser {
             .filter { $0.isLetter || $0.isNumber }
     }
 
+    /// Normalized book-name strings mapped to book ids.
     private struct Lookup {
         var exact: [String: String] = [:]
     }

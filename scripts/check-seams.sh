@@ -22,5 +22,7 @@ hits=$(grep -rnE '\bDate\(\)' App Widget Shared --include='*.swift' \
   | grep -vE ':[0-9]+:\s*///' || true)
 [ -n "$hits" ] && fail "Date() outside the composition root and the storage probe" "$hits"
 
+scripts/check-layers.py || status=1
+
 [ $status -eq 0 ] && echo "seam checks passed"
 exit $status

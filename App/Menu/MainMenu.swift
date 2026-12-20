@@ -5,6 +5,7 @@ import AppKit
 /// open, and keeps the Settings action target alive.
 @MainActor
 enum MainMenu {
+    /// Selector target that runs a closure for a menu item.
     private final class SettingsAction: NSObject {
         let handler: () -> Void
         init(_ handler: @escaping () -> Void) { self.handler = handler }

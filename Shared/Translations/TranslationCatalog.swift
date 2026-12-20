@@ -153,5 +153,6 @@ enum TranslationCatalog {
         }
     }
 
+    /// Anchor class used to locate the bundle that holds the translation JSON.
     private final class BundleToken {}
 }

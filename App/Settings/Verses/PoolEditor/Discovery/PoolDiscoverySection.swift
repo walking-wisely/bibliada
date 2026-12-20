@@ -10,6 +10,7 @@ struct PoolDiscoverySection: View {
     let language: AppLanguage
     let search: PoolSearchModel.Search
 
+    /// Which discovery view is showing: the browser or the search results.
     private enum Surface: Hashable {
         case browse
         case search

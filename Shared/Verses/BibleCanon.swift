@@ -100,6 +100,7 @@ enum BibleCanon {
             return books
         }
 
+        /// On-disk shape of `canon.json`.
         private struct Document: Codable {
             let books: [CanonBook]
         }
@@ -116,5 +117,6 @@ enum BibleCanon {
         }
     }
 
+    /// Anchor class used to locate the bundle that holds `canon.json`.
     private final class BundleToken {}
 }
