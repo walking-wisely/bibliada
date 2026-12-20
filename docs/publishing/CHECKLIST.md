@@ -151,10 +151,10 @@ Store delivery, a Team-ID prefix, or profile authorization. Your current
       XcodeGen expands it at build time, so one spelling serves both channels and
       both builds share one container. Done in
       `App/Bibliada.entitlements` and `Widget/BibliadaWidget.entitlements`.
-- [x] Update `Shared/SettingsStore.swift` and `Shared/VerseCache.swift`. Since
+- [x] Update `Shared/Storage/SettingsStore.swift` and `Shared/Storage/VerseCache.swift`. Since
       `$(TeamIdentifierPrefix)` is only expanded by Xcode inside entitlements
       files (not by Swift at runtime), both now resolve the suite name through
-      a new `Shared/AppGroup.swift`, which reads the team identifier back from
+      a new `Shared/Storage/AppGroup.swift`, which reads the team identifier back from
       the running process's own code signature (`SecTaskCopyValueForEntitlement`)
       and falls back to the bare group name when unsigned.
 - [x] ~~**[unverified]** that App Store ingestion accepts a Team-ID-prefixed group.~~
@@ -311,7 +311,7 @@ understands why the entitlement/copyright cleanup above exists.
       `Link`/`openURL` call anywhere. Hosted at
       `https://walking-wisely.github.io/bibliada/privacy-policy.html`
       (`docs/privacy-policy.html`) and now linked in-app from the new
-      Settings → About tab (`App/SettingsView.swift`'s `AboutSettingsTab`).
+      Settings → About tab (`App/Settings/Tabs/AboutSettingsTab.swift`).
 - [x] **Support URL** with a working contact method (Guideline 1.5). A public
       GitHub repo with Issues open qualifies —
       `https://github.com/walking-wisely/bibliada/issues`, already linked from
@@ -404,7 +404,7 @@ leaves the device.
       Both call sites now use the non-deprecated replacement:
       `App/MenuBarController.swift` calls plain `NSApp.activate()` (sufficient
       there since it always runs in response to a real click on the status
-      item), and `App/SettingsWindowController.swift` uses `NSApp.activate()`
+      item), and `App/Settings/SettingsWindowController.swift` uses `NSApp.activate()`
       plus `NSRunningApplication.current.activate(options:
       [.activateIgnoringOtherApps])` — confirmed via Accessibility and a
       screenshot to actually flip `isActive` and bring the window frontmost,
@@ -502,7 +502,7 @@ what remains is paperwork, a handful of code fixes, and the actual submissions.
 
 - **Privacy policy and support URL** — done. `docs/index.html` /
   `docs/privacy-policy.html` are hosted on GitHub Pages, and Settings → About
-  (`App/SettingsView.swift`) now links both in-app, satisfying Guideline
+  (`App/Settings/`) now links both in-app, satisfying Guideline
   5.1.1's in-app-link requirement.
 - **LICENSE file** — done, added at the repo root.
 - **Acknowledgements panel** with the non-affiliation line — done, same

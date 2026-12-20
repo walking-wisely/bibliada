@@ -7,8 +7,8 @@ related: [overview, desktop-overlay, widget]
 
 # Settings
 
-All settings live in one `AppSettings` value (`Shared/AppSettings.swift`), persisted by
-`SettingsStore` and edited through a four-tab Settings window (`App/SettingsView.swift`).
+All settings live in one `AppSettings` value (`Shared/Model/AppSettings.swift`), persisted by
+`SettingsStore` and edited through a four-tab Settings window (`App/Settings/`).
 Every change is written through immediately — there is no Save button.
 
 ## Appearance tab
@@ -173,10 +173,10 @@ all four of** `StoredSettings`'s properties, `init(from:)`, `encode(to:)`, and t
 
 | Path | Role |
 |---|---|
-| `App/SettingsView.swift` | All four tabs, `FrameField`, `IntField`, `AngleField`, `FontPicker`, `ThemeSwatchButton` |
-| `Shared/AppSettings.swift` | `AppSettings`, `UpdateFrequency`, `FontChoice`, cadence helpers |
-| `Shared/SettingsStore.swift` | Persistence, App Group fallback, migration |
-| `Shared/GradientTheme.swift` | `GradientTheme`, `RGBAColor`, the 8 presets |
+| `App/Settings/` | The window, one file per tab (`Tabs/`) and per control (`Controls/`), and `WidgetGrid/` |
+| `Shared/Model/AppSettings.swift` | `AppSettings`, `UpdateFrequency`, `FontChoice`, cadence helpers |
+| `Shared/Storage/SettingsStore.swift` | Persistence, App Group fallback, migration |
+| `Shared/Model/GradientTheme.swift` | `GradientTheme`, `RGBAColor`, the 8 presets |
 
 ## Things to know
 

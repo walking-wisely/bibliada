@@ -134,8 +134,8 @@ General shows an inline warning to this effect whenever the toggle is on.
 | Path | Role |
 |---|---|
 | `App/OverlayWindowController.swift` | Panel configuration, frame persistence, Exposé fading, screen clamping, `OverlayPanel` subclass |
-| `App/AppState.swift` | `applyOverlayState()` creates/shows/hides the controller; `observeSettings()` drives live updates |
-| `App/SettingsView.swift` | Size & Position tab, click-through toggle |
+| `App/OverlayHost.swift`, `App/SettingsChangeObserver.swift` | Create, show and hide the controller; the observer drives live updates |
+| `App/Settings/Tabs/SizePositionSettingsTab.swift` | Size & Position tab, click-through toggle |
 
 ## Related docs
 
