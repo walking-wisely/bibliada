@@ -16,17 +16,17 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 SOURCES=(
   Shared/Verses/BibleCanon.swift
-  Shared/Pools/VersePool.swift
-  Shared/Pools/VersePoolResolver.swift
+  Shared/Verses/Pools/VersePool.swift
+  Shared/Verses/Pools/VersePoolResolver.swift
   Shared/Verses/ReferenceParser.swift
-  Shared/Verses/TranslationCatalog.swift
+  Shared/Translations/TranslationCatalog.swift
   Shared/Verses/Verse.swift
-  Shared/Verses/Translation.swift
+  Shared/Translations/Translation.swift
   Shared/Verses/ShuffleBag.swift
   Shared/Verses/VerseSearch.swift
-  Shared/Pools/PoolDocument.swift
-  Shared/Pools/PoolTextFormat.swift
-  Shared/Pools/PoolValidationReport.swift
+  Shared/Verses/Pools/PoolDocument.swift
+  Shared/Verses/Pools/PoolTextFormat.swift
+  Shared/Verses/Pools/PoolValidationReport.swift
   Shared/Verses/VerseReference.swift
 )
 

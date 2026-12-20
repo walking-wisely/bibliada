@@ -311,7 +311,7 @@ understands why the entitlement/copyright cleanup above exists.
       `Link`/`openURL` call anywhere. Hosted at
       `https://walking-wisely.github.io/bibliada/privacy-policy.html`
       (`docs/privacy-policy.html`) and now linked in-app from the new
-      Settings → About tab (`App/Settings/Tabs/AboutSettingsTab.swift`).
+      Settings → About tab (`App/Settings/About/AboutSettingsTab.swift`).
 - [x] **Support URL** with a working contact method (Guideline 1.5). A public
       GitHub repo with Issues open qualifies —
       `https://github.com/walking-wisely/bibliada/issues`, already linked from
@@ -402,7 +402,7 @@ leaves the device.
 - [x] **`NSApp.activate(ignoringOtherApps: true)`**, deprecated since macOS 14,
       was still used in the AppKit-controller rewrite (`ba48631`/`c5d1a75`).
       Both call sites now use the non-deprecated replacement:
-      `App/MenuBar/MenuBarController.swift` calls plain `NSApp.activate()` (sufficient
+      `App/Popover/MenuBarController.swift` calls plain `NSApp.activate()` (sufficient
       there since it always runs in response to a real click on the status
       item), and `App/Settings/SettingsWindowController.swift` uses `NSApp.activate()`
       plus `NSRunningApplication.current.activate(options:

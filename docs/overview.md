@@ -67,7 +67,7 @@ window. Everything is reached from the menu bar item (a `book.closed` SF Symbol)
 | Path | Role |
 |---|---|
 | `App/BibliadaApp.swift` | `@main` entry point; `AppDelegate` and `Settings` scene |
-| `App/MenuBar/MenuBarController.swift` | Owns the `NSStatusItem`/`NSPopover` menu-bar UI (AppKit, not `MenuBarExtra`, so left- and right-click both open it) |
+| `App/Popover/MenuBarController.swift` | Owns the `NSStatusItem`/`NSPopover` menu-bar UI (AppKit, not `MenuBarExtra`, so left- and right-click both open it) |
 | `App/Refresh/AppState.swift` | Current verse and the refresh flow; wires `RefreshScheduler`, `SettingsChangeObserver`, `OverlayHost` and `WidgetReloader` |
 | `App/Overlay/OverlayWindowController.swift` | The desktop overlay window (see `desktop-overlay.md`) |
 | `App/Settings/` | The settings window, one file per tab and control (see `settings.md`) |

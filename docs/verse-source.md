@@ -64,7 +64,7 @@ or don't matter, so it defaults to `["WEB"]` when no list is supplied.
 
 ## Translation catalog loading
 
-`TranslationCatalog` (`Shared/Verses/TranslationCatalog.swift`) decodes each translation's JSON
+`TranslationCatalog` (`Shared/Translations/TranslationCatalog.swift`) decodes each translation's JSON
 lazily, on first access to that specific translation, and caches it behind a lock-protected
 box keyed by translation id — the same shape the old single-catalog `VerseProvider.catalog`
 used, generalized to multiple files. It also builds, at first load, a `(book, chapter,
@@ -106,8 +106,8 @@ uses `fetchedAt` to decide whether to refresh on wake.
 | Path | Role |
 |---|---|
 | `Shared/Verses/VerseProvider.swift` | `nextVerse(enabledTranslations:)`, `bundledRandom(enabledTranslations:)`, `curatedVerses(translationID:)` |
-| `Shared/Verses/TranslationCatalog.swift` | `TranslationDocument` decode/cache, `VerseReference`, curated-pool loading, verse resolution |
-| `Shared/Verses/Translation.swift` | `TranslationDocument`/`TranslationBook`/`TranslationVerseEntry` models, `BundledTranslations` (hardcoded picker metadata) |
+| `Shared/Translations/TranslationCatalog.swift` | `TranslationDocument` decode/cache, `VerseReference`, curated-pool loading, verse resolution |
+| `Shared/Translations/Translation.swift` | `TranslationDocument`/`TranslationBook`/`TranslationVerseEntry` models, `BundledTranslations` (hardcoded picker metadata) |
 | `Shared/Verses/VerseCache.swift` | `CachedVerse`, `load()`, `save(_:)` |
 | `Shared/Verses/Verse.swift` | The `Verse` model (`reference`, `text`, `translation`) — unchanged |
 | `Shared/Resources/Translations/*.json` | The three full-corpus translation files |
