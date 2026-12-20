@@ -1,0 +1,129 @@
+import Foundation
+import Testing
+
+/// The verse provider end to end with its real pool resolution, shuffle bag, verse cache and
+/// bundled translations over one real suite, drawing with a seeded generator.
+struct VerseProviderTests {
+    /// Seeds the order-dependent tests run with.
+    static let seeds: [UInt64] = [0, 1, 7, 42, 2026]
+
+    @Test(arguments: seeds)
+    func everyPoolVerseComesOnceBeforeAnyComesAgain(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = VerseProviderFixtures.commonKeys
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let drawn = await VerseProviderFixtures.draws(keys.count * 2, from: provider)
+
+        let poolVerses = VerseProviderFixtures.verses(keys, in: "WEB")
+        #expect(Set(drawn.prefix(keys.count)) == poolVerses)
+        #expect(Set(drawn.suffix(keys.count)) == poolVerses)
+    }
+
+    @Test(arguments: ["WEB", "KJV", "KULISH"])
+    func aDrawnVerseIsInTheEnabledTranslation(translationID: String) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = VerseProviderFixtures.commonKeys
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: 3)
+
+        let drawn = await VerseProviderFixtures.draws(keys.count, from: provider, translations: [translationID])
+
+        #expect(Set(drawn) == VerseProviderFixtures.verses(keys, in: translationID))
+    }
+
+    @Test(arguments: [VerseProviderFixtures.commonKeys, []])
+    func theReturnedVerseIsSavedAsTheCachedVerse(keys: [String]) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: 5)
+
+        let verse = await provider.nextVerse(enabledTranslations: ["KJV"])
+
+        #expect(VerseCache(defaults: suite.defaults).load()?.verse == verse)
+    }
+
+    @Test(arguments: seeds)
+    func aReferenceTheTranslationLacksIsSkippedForOneItHas(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = VerseProviderFixtures.missingFromKulish + ["GEN.1.1"]
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let drawn = await VerseProviderFixtures.draws(4, from: provider, translations: ["KULISH"])
+
+        #expect(Set(drawn) == VerseProviderFixtures.verses(["GEN.1.1"], in: "KULISH"))
+    }
+
+    @Test(arguments: seeds)
+    func aPoolTheTranslationLacksEntirelyGivesACuratedVerseInThatTranslation(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let pool = VerseProviderFixtures.pool(VerseProviderFixtures.missingFromKulish)
+        let provider = VerseProviderFixtures.provider(suite, pool: pool, seed: seed)
+
+        let verse = await provider.nextVerse(enabledTranslations: ["KULISH"])
+
+        #expect(VerseProvider.curatedVerses(translationID: "KULISH").contains(verse))
+    }
+
+    @Test(arguments: [
+        [PoolRule](),
+        [PoolRule(range: VerseRange(book: "GEN", chapter: 1), isExclusion: true)],
+        [PoolRule(range: VerseRange(book: "GEN", chapter: 1)), PoolRule(range: VerseRange(book: "GEN", chapter: 1), isExclusion: true)],
+        [PoolRule(range: VerseRange(book: "XYZ"))],
+    ])
+    func aPoolThatSelectsNothingGivesACuratedVerseInTheTranslation(rules: [PoolRule]) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let provider = VerseProviderFixtures.provider(suite, pool: VersePool(name: "Empty", rules: rules), seed: 11)
+
+        let verse = await provider.nextVerse(enabledTranslations: ["KJV"])
+
+        #expect(VerseProvider.curatedVerses(translationID: "KJV").contains(verse))
+    }
+
+    @Test(arguments: 0..<20 as Range<UInt64>)
+    func aCuratedVerseIsNotTheCachedVerse(seed: UInt64) async {
+        let empty = VersePool(name: "Empty", rules: [])
+        let first = DefaultsSuite()
+        defer { first.drop() }
+        let unavoided = await VerseProviderFixtures.provider(first, pool: empty, seed: seed)
+            .nextVerse(enabledTranslations: ["WEB"])
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        VerseCache(defaults: suite.defaults).save(unavoided)
+
+        let verse = await VerseProviderFixtures.provider(suite, pool: empty, seed: seed)
+            .nextVerse(enabledTranslations: ["WEB"])
+
+        #expect(verse != unavoided)
+    }
+
+    @Test(arguments: seeds)
+    func noEnabledTranslationMeansTheDefaultTranslation(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = VerseProviderFixtures.commonKeys
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let verse = await provider.nextVerse(enabledTranslations: [])
+
+        #expect(VerseProviderFixtures.verses(keys, in: BundledTranslations.defaultID).contains(verse))
+    }
+
+    @Test(arguments: seeds)
+    func aDrawOverAnUnreadableBagAndCacheStillGivesAPoolVerse(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        VerseProviderFixtures.storeUnreadableBag(in: suite)
+        VerseProviderFixtures.storeUnreadableCache(in: suite)
+        let keys = VerseProviderFixtures.commonKeys
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let verse = await provider.nextVerse(enabledTranslations: ["WEB"])
+
+        #expect(VerseProviderFixtures.verses(keys, in: "WEB").contains(verse))
+    }
+}
