@@ -1,0 +1,240 @@
+import AppKit
+import Testing
+
+/// An `AppState` over real settings, pool, cache and shuffle-bag stores in one throwaway suite,
+/// with a real `VerseProvider`, a test clock, a private notification center and a recorded
+/// widget reloader. The overlay is off, so no window is built. Main-actor only; call `drop()`
+/// when the test ends.
+@MainActor
+final class RefreshHarness {
+    /// Storage behind every store.
+    let suite = DefaultsSuite()
+    /// Clock, timer and poll sleeps.
+    let clock = TestClock()
+    /// Center wake is posted on.
+    let center = NotificationCenter()
+    /// Reload requests sent to the widget.
+    let reloads = ReloadRecorder()
+    /// Settings the state polls.
+    let settingsStore: SettingsStore
+    /// A view of the verse cache the provider writes and the state starts from.
+    let cache: VerseCache
+    /// The provider the state fetches from.
+    let provider: VerseProvider
+
+    /// Stores over an empty suite with the overlay off; `seed` runs before the state is built.
+    init(seed: (RefreshHarness) -> Void = { _ in }) {
+        settingsStore = SettingsStore(defaults: suite.defaults, isShared: true)
+        settingsStore.settings.overlayEnabled = false
+        cache = VerseCache(defaults: suite.defaults, now: { [clock] in clock.now })
+        let pools = VersePoolStore(defaults: suite.defaults)
+        provider = Self.makeProvider(
+            suiteName: suite.name,
+            now: { [clock] in clock.now },
+            activePool: { [pools, settingsStore] in pools.activePool(settings: settingsStore.settings) }
+        )
+        seed(self)
+    }
+
+    /// A provider whose cache and shuffle bag live in the named suite; it opens its own handle so nothing it holds is shared.
+    private nonisolated static func makeProvider(
+        suiteName: String,
+        now: @escaping @Sendable () -> Date,
+        activePool: @escaping @MainActor @Sendable () -> VersePool
+    ) -> VerseProvider {
+        let defaults = UserDefaults(suiteName: suiteName)!
+        return VerseProvider(
+            activePool: activePool,
+            verseCache: VerseCache(defaults: defaults, now: now),
+            shuffleBag: ShuffleBagStore(defaults: defaults)
+        )
+    }
+
+    /// The state once built; nil until `state` is first read.
+    private var built: AppState?
+
+    /// The state under test, built on first read.
+    var state: AppState {
+        if let built { return built }
+        let state = makeState()
+        built = state
+        return state
+    }
+
+    /// Builds the state over the harness's stores and seams.
+    private func makeState() -> AppState {
+        let provider = provider
+        let clock = clock
+        return AppState(
+            settings: { [settingsStore] in settingsStore.settings },
+            cachedVerse: { [cache] in cache.load() },
+            bundledVerse: { VerseProvider.bundledRandom(enabledTranslations: $0) },
+            nextVerse: { await provider.nextVerse(enabledTranslations: $0) },
+            now: { clock.now },
+            sleep: { try await clock.sleep($0) },
+            notificationCenter: center,
+            widgetReloader: reloads.reloader,
+            makeOverlayController: { _ in preconditionFailure("the overlay stays off in these tests") }
+        )
+    }
+
+    /// Duration of one refresh interval as the timer sleeps it.
+    var timer: Duration { .seconds(settingsStore.settings.refreshInterval) }
+
+    /// Ends every pending settings poll; timer sleeps are never shorter than a minute, so they stay.
+    func poll() {
+        clock.fire { $0 < .seconds(60) }
+    }
+
+    /// Posts the wake notification.
+    func postWake() {
+        center.post(name: NSWorkspace.didWakeNotification, object: nil)
+    }
+
+    /// Starts the state and waits until its first refresh has reached the widget.
+    func startAndWaitForFirstRefresh() async -> Bool {
+        state.start()
+        return await eventually { self.reloads.kinds.count == 1 }
+    }
+
+    /// Deletes the suite.
+    func drop() {
+        suite.drop()
+    }
+}
+
+@MainActor
+struct AppStateTests {
+    @Test func theCachedVerseIsShownFromTheStart() {
+        let fetchedAt = Date(timeIntervalSinceReferenceDate: 700_000_000)
+        let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
+        let h = RefreshHarness { h in
+            h.clock.now = fetchedAt
+            h.cache.save(verse)
+        }
+        defer { h.drop() }
+
+        #expect(h.state.verse == verse)
+        #expect(h.state.lastFetchDate == fetchedAt)
+        #expect(h.reloads.kinds.isEmpty)
+    }
+
+    @Test func withoutACacheABundledVerseInTheSelectedTranslationIsShown() {
+        let h = RefreshHarness { $0.settingsStore.settings.translationID = "KJV" }
+        defer { h.drop() }
+
+        #expect(h.state.verse.translation == "KJV")
+        #expect(h.state.lastFetchDate == .distantPast)
+    }
+
+    @Test func startFetchesAVerseAndArmsTheSchedule() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(h.state.lastFetchDate == h.clock.now)
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+    }
+
+    @Test func aCompletedRefreshShowsTheFetchedVerseAndReloadsTheWidgetOnce() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        h.clock.now = h.clock.now.addingTimeInterval(42)
+
+        h.state.refreshNow()
+        #expect(await eventually { h.reloads.kinds.count == 1 })
+        await settle()
+
+        #expect(h.reloads.kinds == [WidgetReloader().kind])
+        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(h.state.lastFetchDate == h.clock.now)
+    }
+
+    @Test func aManualRefreshReplacedByANewerOneDoesNotReachTheWidget() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+
+        h.state.refreshNow()
+        h.state.refreshNow()
+        #expect(await eventually { h.reloads.kinds.count == 1 })
+        await settle()
+        #expect(h.reloads.kinds.count == 1)
+    }
+
+    @Test func aScheduledRefreshComesOneIntervalAfterStart() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+
+        h.clock.now = h.clock.now.addingTimeInterval(h.settingsStore.settings.refreshInterval)
+        h.clock.fire(h.timer)
+
+        #expect(await eventually { h.reloads.kinds.count == 2 })
+        #expect(h.state.lastFetchDate == h.clock.now)
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+    }
+
+    @Test func aWakeAfterAFullIntervalCatchesUpAtOnce() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+
+        h.clock.now = h.clock.now.addingTimeInterval(h.settingsStore.settings.refreshInterval)
+        h.postWake()
+
+        #expect(await eventually { h.reloads.kinds.count == 2 })
+        #expect(h.state.lastFetchDate == h.clock.now)
+        #expect(h.state.verse == h.cache.load()?.verse)
+    }
+
+    @Test func aWakeBeforeAFullIntervalKeepsTheVerse() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        let armed = h.clock.pendingIDs(of: h.timer)
+        let shown = h.state.verse
+
+        h.clock.now = h.clock.now.addingTimeInterval(h.settingsStore.settings.refreshInterval - 1)
+        h.postWake()
+        #expect(await eventually {
+            let now = h.clock.pendingIDs(of: h.timer)
+            return now.count == 1 && now != armed
+        })
+        await settle()
+
+        #expect(h.reloads.kinds.count == 1)
+        #expect(h.state.verse == shown)
+    }
+
+    @Test func aNewTranslationFetchesAVerseInItAndReloadsTheWidgetOnce() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+
+        h.settingsStore.settings.translationID = "KJV"
+        h.poll()
+
+        #expect(await eventually { h.reloads.kinds.count == 2 })
+        await settle()
+        #expect(h.reloads.kinds.count == 2)
+        #expect(h.state.verse.translation == "KJV")
+    }
+
+    @Test func aNewFrequencyReArmsTheScheduleWithIt() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        let old = h.timer
+        #expect(await eventually { h.clock.pendingIDs(of: old).count == 1 })
+
+        h.settingsStore.settings.refreshMinutes += 5
+        h.poll()
+
+        #expect(await eventually {
+            h.clock.pendingIDs(of: h.timer).count == 1 && h.clock.pendingIDs(of: old).isEmpty
+        })
+    }
+}

@@ -4,6 +4,13 @@ import Observation
 /// Owns the current verse and wires the services that refresh it and present
 /// it: the refresh schedule, the settings poller, the desktop overlay and the
 /// widget. Lives for the lifetime of the process.
+///
+/// It shows the cached verse from init, or a bundled verse in the selected translation when
+/// nothing is cached. `start()` fetches a verse and arms the schedule. A refresh that completes
+/// shows the verse it fetched, stamps `lastFetchDate` from `now` and asks the widget to reload
+/// exactly once; a manual refresh replaced by a newer one shows nothing and does not reload.
+/// When polled settings change, a new frequency re-arms the schedule and a new translation
+/// fetches a verse at once.
 @MainActor
 @Observable
 final class AppState {
@@ -21,7 +28,7 @@ final class AppState {
     @ObservationIgnored private let now: () -> Date
     /// Sleeps for a duration; throws when the task is cancelled.
     @ObservationIgnored private let sleep: (Duration) async throws -> Void
-    /// Center the scheduler observes for wake notifications.
+    /// Center the scheduler observes for wake; AppKit posts wake only on `NSWorkspace.shared.notificationCenter`.
     @ObservationIgnored private let notificationCenter: NotificationCenter
     /// Reloads the widget's timelines after each refresh.
     @ObservationIgnored private let widgetReloader: WidgetReloader
