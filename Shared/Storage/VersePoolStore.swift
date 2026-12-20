@@ -5,10 +5,8 @@ import Observation
 /// `SettingsStore` and `VerseCache`, so the widget extension selects from the
 /// same pool the app does.
 ///
-/// Degrades to `UserDefaults.standard` when the App Group is unavailable, on
-/// the same round-trip probe `SettingsStore.isUsable` uses and for the same
-/// reason (a denied group domain still hands back a usable-looking object and
-/// silently drops writes).
+/// Degrades to `UserDefaults.standard` when the App Group is unavailable; see
+/// `SharedDefaults`.
 ///
 /// The built-in curated pool is never stored — it's rebuilt from
 /// `curated-references.json` on demand and prepended to whatever the user has
@@ -20,7 +18,6 @@ final class VersePoolStore {
     static let shared = VersePoolStore()
 
     private static let poolsKey = "versePools.v1"
-    private static let probeKey = "versePoolsDomainProbe"
 
     private let defaults: UserDefaults
 
@@ -34,11 +31,7 @@ final class VersePoolStore {
     var allPools: [VersePool] { [VersePool.curated] + pools }
 
     private init() {
-        if let shared = UserDefaults(suiteName: AppGroup.suiteName), Self.isUsable(shared) {
-            defaults = shared
-        } else {
-            defaults = .standard
-        }
+        defaults = SharedDefaults.versePools.resolve().defaults
         pools = Self.read(from: defaults) ?? []
     }
 
@@ -102,14 +95,6 @@ final class VersePoolStore {
     }
 
     // MARK: - Private
-
-    private static func isUsable(_ defaults: UserDefaults) -> Bool {
-        let token = UUID().uuidString
-        defaults.set(token, forKey: probeKey)
-        let readBack = defaults.string(forKey: probeKey)
-        defaults.removeObject(forKey: probeKey)
-        return readBack == token
-    }
 
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
