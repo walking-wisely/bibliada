@@ -1,0 +1,108 @@
+import Foundation
+import Testing
+
+/// Pins `PoolTextFormat`: what reading tolerates, that every bad fragment is reported with its line, and that
+/// whatever `write` produces `read` parses back.
+struct PoolTextFormatTests {
+    /// Range keys of a read, in order.
+    static func keys(_ result: PoolTextFormat.ReadResult) -> [String] {
+        result.ranges.map(\.key)
+    }
+
+    @Test func aFileExportedByTheFirstReleaseReadsBackWithoutFailures() throws {
+        let result = PoolTextFormat.read(try PoolSamples.text("plain-text-exported-by-1.0", "txt"))
+        #expect(Self.keys(result) == ["PSA.23", "ROM.8.28-39", "JHN.3.16", "1CO.13"])
+        #expect(result.failures.isEmpty)
+    }
+
+    @Test func aWindowsStyleListWithBulletsAndBlankLinesKeepsItsReferencesAndReportsTheBadOne() throws {
+        let result = PoolTextFormat.read(try PoolSamples.text("plain-text-by-hand-crlf", "txt"))
+        #expect(Self.keys(result) == ["PSA.23", "ROM.8.28-39", "JHN.3.16", "1CO.13"])
+        #expect(result.failures.map(\.text) == ["Blurble 3:1"])
+    }
+
+    @Test func aBadFragmentIsReportedOnItsOwnOneBasedLine() {
+        for separator in ["\n", "\r"] {
+            let text = ["Ps 23", "", "Blurble 3:1", "Jn 3:16", "Rom 99:1"].joined(separator: separator)
+            let result = PoolTextFormat.read(text)
+            #expect(result.failures.map(\.line) == [3, 5], "separator \(separator.debugDescription)")
+            #expect(result.failures.map(\.text) == ["Blurble 3:1", "Rom 99:1"])
+        }
+    }
+
+    @Test func aBadFragmentKeepsItsOneBasedLineWhenTheTextUsesWindowsLineEndings() throws {
+        let text = ["Ps 23", "", "Blurble 3:1", "Jn 3:16", "Rom 99:1"].joined(separator: "\r\n")
+        #expect(PoolTextFormat.read(text).failures.map(\.line) == [3, 5])
+        let sample = PoolTextFormat.read(try PoolSamples.text("plain-text-by-hand-crlf", "txt"))
+        #expect(sample.failures.map(\.line) == [4])
+    }
+
+    @Test func eachFailureCarriesTheReasonTheParserGaveForThatFragment() {
+        let result = PoolTextFormat.read("Blurble 3:1\nRom 99:1")
+        #expect(result.failures.map(\.reason) == [
+            ReferenceParser.parse("Blurble 3:1").failures[0].reason,
+            ReferenceParser.parse("Rom 99:1").failures[0].reason,
+        ])
+    }
+
+    @Test func blankLinesBulletsAndStrayWhitespaceAreTolerated() {
+        let result = PoolTextFormat.read("\n  - Ps 23  \n\t* Rom 8:28-39\n\u{2022} Jn 3:16\n\n-\n*\n   \n")
+        #expect(Self.keys(result) == ["PSA.23", "ROM.8.28-39", "JHN.3.16"])
+        #expect(result.failures.isEmpty)
+    }
+
+    @Test func aLineMayHoldSeveralReferencesAndTheyKeepInputOrderAndDuplicates() {
+        let result = PoolTextFormat.read("Jn 3:16; Ps 23\nPs 23\nGen 1; Exo 2")
+        #expect(Self.keys(result) == ["JHN.3.16", "PSA.23", "PSA.23", "GEN.1", "EXO.2"])
+    }
+
+    @Test func aBadFragmentDoesNotCostTheGoodFragmentsAroundIt() {
+        let result = PoolTextFormat.read("Ps 23; Blurble 3:1; Jn 3:16")
+        #expect(Self.keys(result) == ["PSA.23", "JHN.3.16"])
+        #expect(result.failures.map(\.text) == ["Blurble 3:1"])
+        #expect(result.failures.map(\.line) == [1])
+    }
+
+    @Test func textWithNeitherReferencesNorFailuresIsEmpty() {
+        #expect(PoolTextFormat.read("").isEmpty)
+        #expect(PoolTextFormat.read("\n \n\t\n- \n").isEmpty)
+        #expect(!PoolTextFormat.read("Ps 23").isEmpty)
+        #expect(!PoolTextFormat.read("Blurble").isEmpty)
+    }
+
+    @Test func writingNoRangesGivesNoText() {
+        #expect(PoolTextFormat.write([], translationID: "WEB").isEmpty)
+    }
+
+    @Test func writingGivesOneNonEmptyLinePerRangeInOrder() {
+        let ranges = ["JHN.3.16", "PSA", "ROM.8.28-39", "PSA.23"].map { VerseRange(key: $0)! }
+        for translation in BundledTranslations.all {
+            let lines = PoolTextFormat.write(ranges, translationID: translation.id).split(separator: "\n", omittingEmptySubsequences: false)
+            #expect(lines.count == ranges.count, "translation \(translation.id)")
+            #expect(lines.allSatisfy { !$0.isEmpty })
+        }
+    }
+
+    @Test func everyRangeShapeOfEveryBookReadsBackFromWhatWriteProducesInEveryTranslation() {
+        for translation in BundledTranslations.all {
+            var ranges: [VerseRange] = []
+            for book in BibleCanon.books {
+                let lastChapter = book.chapterCount
+                let lastVerse = book.verseCount(chapter: lastChapter)
+                ranges += [
+                    VerseRange(book: book.bookID),
+                    VerseRange(book: book.bookID, chapter: 1),
+                    VerseRange(book: book.bookID, chapter: 1, verses: 1...1),
+                    VerseRange(book: book.bookID, chapter: lastChapter, verses: 1...lastVerse),
+                ]
+            }
+            let text = PoolTextFormat.write(ranges, translationID: translation.id)
+            let result = PoolTextFormat.read(text)
+            #expect(result.failures.isEmpty, "translation \(translation.id): \(result.failures.prefix(3))")
+            #expect(result.ranges.count == ranges.count, "translation \(translation.id)")
+            for (written, read) in zip(ranges, result.ranges) where written != read {
+                Issue.record("translation \(translation.id): \(written.key) came back as \(read.key)")
+            }
+        }
+    }
+}

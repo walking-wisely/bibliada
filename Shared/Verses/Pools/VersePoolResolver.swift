@@ -1,7 +1,9 @@
 import Foundation
 
-/// Turns a pool's rules into the verse references it selects. Uses only `BibleCanon`, so it is
-/// cheap enough to run on every edit; only `missingReferences` decodes a translation.
+/// Turns a pool's rules into the verse references it selects. Later rules win, the result is
+/// each verse once in canonical order, and a range naming nothing in the canon selects nothing.
+/// Uses only `BibleCanon`, so it is cheap enough to run on every edit; only `missingReferences`
+/// decodes a translation.
 enum VersePoolResolver {
     /// The selected references in canonical order, applying rules in order so later ones win.
     static func resolve(rules: [PoolRule]) -> [VerseReference] {

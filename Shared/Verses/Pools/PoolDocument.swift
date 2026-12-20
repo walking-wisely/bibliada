@@ -13,8 +13,15 @@ enum PoolDocumentError: Error, Hashable, Sendable {
 /// The `.bibliadapool` file: a JSON object `{name, createdWith, rules}` whose rules use
 /// `PoolRule`'s own form. Files from every released version must keep importing.
 ///
-/// Decoding ignores unknown keys and a missing `createdWith`, and refuses a missing name, a
-/// missing or empty rules list, or an invalid range with a specific `PoolDocumentError`.
+/// Decoding ignores unknown keys, at the top and inside rules, and a missing `createdWith`. It keeps
+/// the rules in file order, duplicates included, and refuses what it cannot read faithfully, never
+/// dropping a rule: a missing or empty name, a missing or empty rules list, or a range that is not
+/// a range key throws a specific `PoolDocumentError`. A range key that is well formed but names
+/// nothing in the canon decodes, because judging it belongs to `PoolValidationReport`. Bytes that
+/// are empty, truncated or not a JSON object throw `notAnObject`; bytes that are not valid UTF-8
+/// and a rule of the wrong shape are refused too. A document carries no pool id, so importing one
+/// cannot overwrite a pool. Encoding then decoding gives back the same name, `createdWith` and
+/// rules in order.
 struct PoolDocument: Hashable, Sendable {
     /// Pool name under the JSON key `name`; decoding refuses a missing or empty one.
     var name: String
