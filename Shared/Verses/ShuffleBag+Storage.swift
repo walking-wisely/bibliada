@@ -6,7 +6,9 @@ import Foundation
 /// take the same entry; nothing prevents it. Loading never writes. A stored bag it cannot read,
 /// corrupt or written by a newer version, is never lost: it is kept unchanged under a backup key
 /// before a draw replaces it, and `keepsUnreadableBag` says so from then on, as it does for one still
-/// under the bag key. The storage key and format are read by released versions and must not change;
+/// under the bag key. A stored bag it can read but would write back without some of its keys or
+/// values, such as keys a newer version added, is kept the same way before a draw replaces it.
+/// The storage key and format are read by released versions and must not change;
 /// stored data rules are in `docs/compatibility.md`.
 struct ShuffleBagStore {
     /// Defaults key of the bag JSON; released versions read it, so it must not change.

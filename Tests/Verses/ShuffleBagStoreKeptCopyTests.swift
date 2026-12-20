@@ -4,6 +4,9 @@ import Testing
 /// Pins what `ShuffleBagStore` keeps and reports when the stored bag is unreadable or holds data
 /// this version would drop, on a real suite.
 struct ShuffleBagStoreKeptCopyTests {
+    /// Sample standing for a bag a newer version stored, with a key this version does not know.
+    private static let newerSample = "shuffle-bag-written-by-a-newer-version"
+
     /// Draws once from a fresh three-verse pool.
     private static func draw(_ store: ShuffleBagStore, seed: UInt64 = 3) {
         var generator = SeededGenerator(seed: seed)
@@ -47,5 +50,42 @@ struct ShuffleBagStoreKeptCopyTests {
 
         #expect(app.keepsUnreadableBag)
         #expect(ShuffleBagStore(defaults: suite.defaults).keepsUnreadableBag)
+    }
+
+    @Test func aBagANewerVersionStoredStillLoadsWithoutWriting() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        suite.defaults.set(try ShuffleBagFixtures.sample(Self.newerSample), forKey: ShuffleBagFixtures.key)
+        let before = ShuffleBagStoreTests.snapshot(suite)
+
+        let state = ShuffleBagStore(defaults: suite.defaults).load()
+
+        #expect(state == ShuffleBagState(fingerprint: "41d84ccea8410920", remaining: ["PSA.23.3", "PSA.23.1", "PSA.23.4"]))
+        #expect(ShuffleBagStoreTests.snapshot(suite) == before)
+    }
+
+    @Test func aBagANewerVersionStoredSurvivesTheNextDrawsUnchanged() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let original = try ShuffleBagFixtures.sample(Self.newerSample)
+        suite.defaults.set(original, forKey: ShuffleBagFixtures.key)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+
+        Self.draw(store)
+        Self.draw(store, seed: 4)
+
+        #expect(ShuffleBagStoreTests.suite(suite, holds: original))
+        #expect(store.load() != nil)
+    }
+
+    @Test func aBagANewerVersionStoredIsReportedKeptOnceADrawKeepsIt() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        suite.defaults.set(try ShuffleBagFixtures.sample(Self.newerSample), forKey: ShuffleBagFixtures.key)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+
+        Self.draw(store)
+
+        #expect(store.keepsUnreadableBag)
     }
 }

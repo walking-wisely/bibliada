@@ -19,6 +19,8 @@ struct CachedVerse: Codable, Sendable {
 /// Loading never changes what is stored. A stored value it cannot read, corrupt or written by a
 /// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it,
 /// and `keepsUnreadableVerse` says so from then on, as it does for one still under the cache key.
+/// A stored value it can read but would write back without some of its keys or values, such as keys
+/// a newer version added, is kept the same way before a save replaces it.
 /// The storage key and the `CachedVerse` shape are read by released versions and must not change;
 /// stored data rules are in `docs/compatibility.md`.
 struct VerseCache {

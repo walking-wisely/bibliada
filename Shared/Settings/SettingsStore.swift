@@ -8,8 +8,10 @@ import Observation
 /// `settings` is what is stored, or `AppSettings.default` when nothing readable is stored.
 /// Reading, at init and in `reload()`, never writes. Stored settings it cannot read, corrupt or
 /// written by a newer version, are never lost: they are kept unchanged in a backup when the
-/// first change is saved, and `keepsUnreadableSettings` says so. The storage keys are read by
-/// released versions and must not change.
+/// first change is saved, and `keepsUnreadableSettings` says so. Stored settings it can read but
+/// would write back without some of their keys or values, such as keys a newer version added, are
+/// kept the same way before the first change replaces them; the legacy keys `StoredSettings`
+/// migrates do not count. The storage keys are read by released versions and must not change.
 @MainActor
 @Observable
 final class SettingsStore {

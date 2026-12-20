@@ -8,8 +8,10 @@ import Observation
 /// `pools` is what is stored, or empty when nothing readable is stored. Reading, at init and in
 /// `reload()`, never writes. Stored pools it cannot read, corrupt or written by a newer version,
 /// are never lost: they are kept unchanged in a backup when the first change is saved, and
-/// `keepsUnreadablePools` says so. The storage keys and the JSON under `versePools.v1` are read
-/// by released versions and must not change; see `docs/compatibility.md`.
+/// `keepsUnreadablePools` says so. Stored pools it can read but would write back without some of
+/// their keys or values, such as keys a newer version added to a pool or a rule, are kept the same
+/// way before the first change replaces them. The storage keys and the JSON under `versePools.v1`
+/// are read by released versions and must not change; see `docs/compatibility.md`.
 @MainActor
 @Observable
 final class VersePoolStore {
