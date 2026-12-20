@@ -1,7 +1,15 @@
 import Foundation
 
-/// Picks the next verse from the active pool through a shuffle bag, so a small pool does not
-/// repeat itself, and records it in the verse cache. Fully offline: all text is bundled.
+/// Answers "which verse now?" for the app and the widget, fully offline from bundled text.
+///
+/// `nextVerse` always returns a verse and saves it as the verse cache's current verse. It draws
+/// from the active pool through the shuffle bag, so every pool verse comes once before any comes
+/// again, and providers over the same storage share one bag. Enabled translations that are not
+/// bundled are ignored; with none left it uses the default translation. A drawn reference the
+/// translation lacks is skipped. When the pool selects nothing, or no drawn reference is in the
+/// translation, it returns a random curated verse in an enabled translation, other than the
+/// cached one when it can. Stored bag or cache data it cannot read never stops a draw and is
+/// never lost.
 actor VerseProvider {
     /// The instance that reads the shared pool store and settings and writes the shared cache and bag.
     static let shared = VerseProvider(
@@ -49,12 +57,18 @@ actor VerseProvider {
 
     /// A random curated verse for placeholders, without touching pools, settings or the cache.
     static func bundledRandom(enabledTranslations: [String] = ["WEB"]) -> Verse {
-        TranslationCatalog.randomVerse(enabledTranslations: enabledTranslations, avoidingReference: nil)
+        TranslationCatalog.randomVerse(enabledTranslations: bundled(enabledTranslations), avoidingReference: nil)
     }
 
     /// Every curated verse in one translation.
     static func curatedVerses(translationID: String) -> [Verse] {
         TranslationCatalog.curatedVerses(translationID: translationID)
+    }
+
+    /// The translations whose text is bundled, or the default translation when none is.
+    private static func bundled(_ translations: [String]) -> [String] {
+        let bundled = translations.filter { TranslationCatalog.document(id: $0) != nil }
+        return bundled.isEmpty ? [BundledTranslations.defaultID] : bundled
     }
 
     /// Draws from the pool's shuffle bag, retrying on translation gaps, else a random curated verse.
@@ -65,7 +79,7 @@ actor VerseProvider {
         shuffleBag: ShuffleBagStore,
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
-        let translations = translations.isEmpty ? ["WEB"] : translations
+        let translations = bundled(translations)
         let resolved = VersePoolResolver.resolve(rules: pool.rules)
         guard !resolved.isEmpty else {
             return TranslationCatalog.randomVerse(
