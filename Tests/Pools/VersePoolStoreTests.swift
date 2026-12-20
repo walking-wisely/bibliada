@@ -140,6 +140,16 @@ struct VersePoolStoreTests {
         #expect(reader.pools.map(\.id) == [pool.id])
     }
 
+    @Test func aChangeAfterAReloadIsStillSaved() {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let store = VersePoolStore(defaults: suite.defaults)
+        store.reload()
+        let pool = Self.pool("Comfort", "PSA.23")
+        store.add(pool)
+        #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.id) == [pool.id])
+    }
+
     @Test func aPoolIsFoundByIdIncludingTheCuratedOneAndNeverByNilOrAnUnknownId() {
         let suite = DefaultsSuite()
         defer { suite.drop() }
@@ -331,11 +341,11 @@ enum PoolBlob: CaseIterable, Sendable {
         case .corrupt:
             return Data("[{\"id\": not json".utf8) as NSData
         case .newerShape:
-            return try JSONSerialization.data(withJSONObject: ["version": 2, "pools": [[String: Any]]()]) as NSData
+            return try JSONSerialization.data(withJSONObject: ["version": 2, "pools": [[String: Any]]()], options: .sortedKeys) as NSData
         case .oneBadPool:
             let good: [String: Any] = ["id": "11111111-1111-4111-8111-111111111111", "name": "Good", "rules": [["range": "PSA.23"]], "isBuiltIn": false]
             let bad: [String: Any] = ["id": "22222222-2222-4222-8222-222222222222", "name": "Bad", "rules": [["range": "PSA.0"]], "isBuiltIn": false]
-            return try JSONSerialization.data(withJSONObject: [good, bad]) as NSData
+            return try JSONSerialization.data(withJSONObject: [good, bad], options: .sortedKeys) as NSData
         case .notData:
             return "versePools" as NSString
         }

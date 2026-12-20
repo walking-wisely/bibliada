@@ -79,6 +79,9 @@ struct VersePoolStoreStoredShapeTests {
         ("PSA.23", VerseRange(book: "PSA", chapter: 23)),
         ("ROM.8.28", VerseRange(book: "ROM", chapter: 8, verses: 28...28)),
         ("ROM.8.28-39", VerseRange(book: "ROM", chapter: 8, verses: 28...39)),
+        ("GEN.1", VerseRange(book: "GEN", chapter: 1)),
+        ("GEN.1.1", VerseRange(book: "GEN", chapter: 1, verses: 1...1)),
+        ("GEN.1.1-3", VerseRange(book: "GEN", chapter: 1, verses: 1...3)),
     ])
     func eachStoredRangeFormReadsAndWritesBackAsTheSameKey(_ key: String, _ range: VerseRange) throws {
         #expect(VerseRange(key: key) == range)
@@ -88,7 +91,7 @@ struct VersePoolStoreStoredShapeTests {
         #expect(try JSONDecoder().decode([VerseRange].self, from: encoded) == [range])
     }
 
-    @Test(arguments: ["", ".1", "PSA.0", "PSA.-1", "PSA.x", "PSA.1.0", "PSA.1.x", "PSA.1.9-5", "PSA.1.2.3"])
+    @Test(arguments: ["", ".1", "PSA.0", "PSA.-1", "PSA.x", "PSA.1.0", "PSA.0.1", "PSA.1.x", "PSA.1.9-5", "PSA.1.2.3"])
     func aMalformedRangeKeyIsRejected(_ key: String) {
         #expect(VerseRange(key: key) == nil)
         #expect((try? JSONDecoder().decode([VerseRange].self, from: Data("[\"\(key)\"]".utf8))) == nil)
