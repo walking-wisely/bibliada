@@ -76,7 +76,7 @@ struct SettingsStoreTests {
         #expect(Self.domain(suite) == before)
     }
 
-    @Test(arguments: [Blob.corrupt, Blob.newerShape])
+    @Test(arguments: [Blob.corrupt])
     func aStoreOverUnreadableSettingsRunsOnDefaultsAndSaysSo(_ blob: Blob) throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
@@ -140,12 +140,13 @@ struct SettingsStoreTests {
 enum Blob: CaseIterable, Sendable {
     /// Bytes that are not JSON.
     case corrupt
-    /// Settings JSON whose `theme` is an object, a shape this version cannot decode.
+    /// Default settings JSON whose `theme` is an object of a shape this version cannot read, so
+    /// the theme falls back, and with a key this version does not know.
     case newerShape
     /// Readable default settings, pretty-printed so the bytes differ from what the store writes.
     case readableInAnotherLayout
 
-    /// The bytes to store; checks that each case really is (un)readable.
+    /// The bytes to store; checks that each case really is unreadable, has a field that falls back, or is readable.
     func data() throws -> Data {
         let data: Data
         switch self {
@@ -160,9 +161,14 @@ enum Blob: CaseIterable, Sendable {
             data = try JSONSerialization.data(
                 withJSONObject: try Self.defaultObject(), options: [.prettyPrinted, .sortedKeys])
         }
-        let readable = StoredSettings.decode(data) != nil
-        try #require(readable == (self == .readableInAnotherLayout))
-        if readable {
+        let fellBack = StoredSettings.decodeReportingFallbacks(data)?.fellBack
+        switch self {
+        case .corrupt:
+            try #require(fellBack == nil)
+        case .newerShape:
+            try #require(fellBack == true)
+        case .readableInAnotherLayout:
+            try #require(fellBack == false)
             try #require(data != StoredSettings.encode(.default))
         }
         return data

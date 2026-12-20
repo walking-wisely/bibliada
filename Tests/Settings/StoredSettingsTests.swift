@@ -200,35 +200,210 @@ struct StoredSettingsTests {
         #expect(try Self.decode(object) == expected)
     }
 
+    /// The settings of the `with-active-pool` sample, which `currentObject()` holds.
+    static func currentSettings() throws -> AppSettings {
+        try #require(StoredSettings.decode(try sample("with-active-pool")))
+    }
+
+    /// Decodes `object` and reports whether a field fell back.
+    static func decodeReportingFallbacks(_ object: [String: Any]) throws -> (settings: AppSettings, fellBack: Bool)? {
+        StoredSettings.decodeReportingFallbacks(try JSONSerialization.data(withJSONObject: object))
+    }
+
+    /// `settings` with the field stored under the required `key` set to its value in `AppSettings.default`.
+    static func withDefault(_ key: String, in settings: AppSettings) -> AppSettings {
+        var settings = settings
+        let defaults = AppSettings.default
+        switch key {
+        case "theme": settings.theme = defaults.theme
+        case "overlayEnabled": settings.overlayEnabled = defaults.overlayEnabled
+        case "overlayFrame": settings.overlayFrame = defaults.overlayFrame
+        case "fontScale": settings.fontScale = defaults.fontScale
+        case "showReference": settings.showReference = defaults.showReference
+        case "cornerRadius": settings.cornerRadius = defaults.cornerRadius
+        case "opacity": settings.opacity = defaults.opacity
+        case "clickThrough": settings.clickThrough = defaults.clickThrough
+        default: Issue.record("not a required key: \(key)")
+        }
+        return settings
+    }
+
     @Test(arguments: [
         "theme", "overlayEnabled", "overlayFrame", "fontScale", "showReference", "cornerRadius", "opacity",
         "clickThrough",
     ])
-    func aMissingRequiredKeyMakesTheSettingsUnreadable(key: String) throws {
+    func aMissingRequiredKeyTakesItsDefaultAndTheOtherFieldsLoad(key: String) throws {
         var object = try Self.currentObject()
         object[key] = nil
-        #expect(try Self.decode(object) == nil)
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == Self.withDefault(key, in: try Self.currentSettings()))
+        #expect(decoded.fellBack)
     }
 
     @Test(arguments: [
         ("theme", #""Indigo Dusk""#),
+        ("theme", #"{"family": "aurora"}"#),
         ("overlayEnabled", #""yes""#),
         ("overlayFrame", "[1, 2, 3, 4]"),
         ("fontScale", #""large""#),
         ("showReference", "3"),
         ("cornerRadius", #""round""#),
         ("opacity", "true"),
+        ("opacity", "null"),
         ("clickThrough", #""on""#),
     ])
-    func aRequiredKeyOfTheWrongTypeMakesTheSettingsUnreadable(key: String, json: String) throws {
+    func aRequiredFieldThatCannotBeReadTakesItsDefaultAndTheOtherFieldsLoad(key: String, json: String) throws {
         var object = try Self.currentObject()
         object[key] = try JSONSerialization.jsonObject(with: Data(json.utf8), options: .fragmentsAllowed)
-        #expect(try Self.decode(object) == nil)
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == Self.withDefault(key, in: try Self.currentSettings()))
+        #expect(decoded.fellBack)
     }
 
-    @Test(arguments: [Data(), Data("not json".utf8), Data("[]".utf8), Data("\"settings\"".utf8), Data("{}".utf8)])
-    func dataThatIsNotASettingsObjectIsUnreadable(data: Data) {
+    @Test func aFontOfTheWrongTypeTakesTheDefaultFont() throws {
+        var object = try Self.currentObject()
+        object["font"] = 7
+        var expected = try Self.currentSettings()
+        expected.font = .default
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func aLanguageThatDoesNotDecodeTakesTheSystemLanguage() throws {
+        var expected = try Self.currentSettings()
+        expected.language = .systemDefault
+        let decoded = try #require(StoredSettings.decodeReportingFallbacks(
+            try Self.sample("settings-with-a-value-that-does-not-decode")))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func aFieldOfTheWrongTypeTakesItsDefaultAndTheOtherFieldsLoad() throws {
+        var expected = try Self.currentSettings()
+        expected.fontScale = AppSettings.default.fontScale
+        let decoded = try #require(StoredSettings.decodeReportingFallbacks(
+            try Self.sample("settings-with-a-field-of-the-wrong-type")))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func anActivePoolIDThatIsNotAUUIDMeansTheCuratedPool() throws {
+        var object = try Self.currentObject()
+        object["activePoolID"] = "not-a-uuid"
+        var expected = try Self.currentSettings()
+        expected.activePoolID = nil
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func aTranslationIDOfTheWrongTypeTakesTheLegacyTranslationSetWhenStored() throws {
+        var object = try Self.currentObject()
+        object["translationID"] = 3
+        object["enabledTranslationIDs"] = ["WEB", "KJV"]
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings.translationID == "KJV")
+        #expect(decoded.settings.language == .uk)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func aTranslationIDOfTheWrongTypeTakesTheDefaultTranslationWithoutALegacySet() throws {
+        var object = try Self.currentObject()
+        object["translationID"] = ["KJV"]
+        var expected = try Self.currentSettings()
+        expected.translationID = BundledTranslations.defaultID
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func refreshMinutesOfTheWrongTypeTakesTheLegacyFrequencyWhenStored() throws {
+        var object = try Self.currentObject()
+        object["refreshMinutes"] = "ninety"
+        object["frequency"] = "every3Hours"
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings.refreshMinutes == 180)
+        #expect(decoded.settings.fontScale == 1.4)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func refreshMinutesOfTheWrongTypeTakesTheDefaultWithoutALegacyFrequency() throws {
+        var object = try Self.currentObject()
+        object["refreshMinutes"] = 1.5
+        var expected = try Self.currentSettings()
+        expected.refreshMinutes = AppSettings.default.refreshMinutes
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test(arguments: [true, false])
+    func positionLockedOfTheWrongTypeTakesClickThrough(clickThrough: Bool) throws {
+        var object = try Self.currentObject()
+        object["positionLocked"] = "locked"
+        object["clickThrough"] = clickThrough
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings.positionLocked == clickThrough)
+        #expect(decoded.settings.cornerRadius == 12)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func aLegacyFrequencyThatDoesNotDecodeGivesTheDefaultRefreshWhenItIsUsed() throws {
+        var object = try Self.currentObject()
+        object["refreshMinutes"] = nil
+        object["frequency"] = "weekly"
+        var expected = try Self.currentSettings()
+        expected.refreshMinutes = AppSettings.default.refreshMinutes
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func aLegacyTranslationSetOfTheWrongTypeGivesTheDefaultTranslationWhenItIsUsed() throws {
+        var object = try Self.currentObject()
+        object["translationID"] = nil
+        object["enabledTranslationIDs"] = "KJV"
+        var expected = try Self.currentSettings()
+        expected.translationID = BundledTranslations.defaultID
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == expected)
+        #expect(decoded.fellBack)
+    }
+
+    @Test func legacyKeysThatAreNotUsedAreNotReadAndDoNotFallBack() throws {
+        var object = try Self.currentObject()
+        object["frequency"] = "weekly"
+        object["enabledTranslationIDs"] = "KJV"
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings == (try Self.currentSettings()))
+        #expect(!decoded.fellBack)
+    }
+
+    @Test func anUnknownFontDesignBecomesTheDefaultFontWithoutAFallback() throws {
+        var object = try Self.currentObject()
+        object["font"] = "system:fancy"
+        let decoded = try #require(try Self.decodeReportingFallbacks(object))
+        #expect(decoded.settings.font == .default)
+        #expect(!decoded.fellBack)
+    }
+
+    @Test(arguments: SettingsStoreNewerDataTests.releasedSamples + ["settings-written-by-a-newer-version"])
+    func readableSamplesDecodeWithoutAFallback(name: String) throws {
+        let decoded = try #require(StoredSettings.decodeReportingFallbacks(try Self.sample(name)))
+        #expect(!decoded.fellBack)
+    }
+
+    @Test func anEmptyObjectDecodesToTheDefaultsWithFallbacks() throws {
+        let decoded = try #require(StoredSettings.decodeReportingFallbacks(Data("{}".utf8)))
+        #expect(decoded.settings == AppSettings.default)
+        #expect(decoded.fellBack)
+    }
+
+    @Test(arguments: [Data(), Data("not json".utf8), Data("[]".utf8), Data("\"settings\"".utf8), Data("null".utf8), Data("3".utf8)])
+    func dataThatIsNotAJSONObjectIsUnreadable(data: Data) {
         #expect(StoredSettings.decode(data) == nil)
+        #expect(StoredSettings.decodeReportingFallbacks(data) == nil)
     }
 }
 

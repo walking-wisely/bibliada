@@ -304,10 +304,10 @@ enum SettingsSharingSeeds {
     "clickThrough":false}
     """
 
-    /// Values no released version can decode: bytes that are not JSON, nothing at all, and JSON of the wrong shape.
+    /// Values no released version can decode: bytes that are not JSON, nothing at all, and JSON that is not an object.
     static let unreadable: [SettingsSharingSeed] = [
         SettingsSharingSeed(label: "garbage bytes", bytes: Data([0xFF, 0xFE, 0x00, 0x42, 0x9C])),
         SettingsSharingSeed(label: "empty data", bytes: Data()),
-        SettingsSharingSeed(label: "JSON of the wrong shape", bytes: Data(#"{"theme":"Indigo Dusk","fontScale":"large"}"#.utf8)),
+        SettingsSharingSeed(label: "JSON that is not an object", bytes: Data(#"["theme","Indigo Dusk"]"#.utf8)),
     ]
 }

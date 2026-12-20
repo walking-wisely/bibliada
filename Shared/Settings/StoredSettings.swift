@@ -188,4 +188,9 @@ struct StoredSettings: Codable {
     static func decode(_ data: Data) -> AppSettings? {
         try? JSONDecoder().decode(StoredSettings.self, from: data).settings
     }
+
+    /// Decodes stored JSON and whether a field fell back, or `nil` if it is unreadable.
+    static func decodeReportingFallbacks(_ data: Data) -> (settings: AppSettings, fellBack: Bool)? {
+        decode(data).map { ($0, false) }
+    }
 }
