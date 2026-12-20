@@ -1,0 +1,7 @@
+id	starts	reentrant	lens	can	cannot	goals
+actor:local_attacker	independent process	1	1	rewrite settings, verse cache, shuffle bag and first-launch flag between launches; craft a .bibliadapool file that launches the app	act as administrator or root; change the signed app bundle; reach the network of the app, which has none	stop or delay the start; change what the person set; make the app ask a question
+actor:os	system event	1	1	start the app at login, deliver reopen and open-file events, terminate at log out, deny the App Group, ask the person to approve a login item		
+actor:other_process	widget timeline	1	1	read the App Group store while the app starts or writes it		
+actor:person	explicit action	0	1	open the app, open a pool file, open the app again while it runs, quit from the menu bar, close windows, change settings, turn login on or off		see a verse without being asked anything
+actor:stale_state		0	1	present the app with preferences it did not write		
+actor:time	clock	1	1	pass a refresh interval, put the Mac to sleep and wake it, jump the clock		

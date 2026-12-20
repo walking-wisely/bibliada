@@ -1,0 +1,36 @@
+src	rel	dst	cond
+actor:os	starts	step:quit.terminate	log out, restart or shutdown
+actor:os	starts	step:start.process	the login item fires at login
+actor:person	starts	step:login.choose	'Open Bibliada at login' button in the first-launch window (planned)
+actor:person	starts	step:login.choose	Settings toggle
+actor:person	starts	step:quit.choose	chooses Quit from the menu bar item
+actor:person	starts	step:reopen.request	opens Bibliada while it is running
+actor:person	starts	step:start.process	opens a .bibliadapool file while the app is not running
+actor:person	starts	step:start.process	opens the app by hand while it is not running
+actor:person	starts	step:window.close_request	close button, Command-W, or Command-Q (planned)
+step:login.choose	then	step:login.register	
+step:login.read_status	then	step:login.show_result	
+step:login.register	on_fail	step:login.show_result	register or remove fails
+step:login.register	then	step:login.read_status	macOS accepts the call
+step:login.show_result	then	step:login.open_login_items	approval needed and the person clicks 'Open Login Items...'
+step:quit.choose	then	step:quit.terminate	
+step:reopen.request	then	step:reopen.open_settings	
+step:start.card	then	step:start.menubar	
+step:start.first_launch_check	then	step:start.welcome	first launch: no flag stored
+step:start.first_verse	then	step:start.refresh_due	
+step:start.fresh_verse	then	step:start.widget_reload	
+step:start.menubar	then	step:start.pool_handoff	
+step:start.menus	then	step:start.first_verse	
+step:start.pool_handoff	then	step:start.first_launch_check	
+step:start.process	then	step:start.settings	
+step:start.refresh_due	then	step:start.fresh_verse	no cached verse, or its refresh interval has passed
+step:start.refresh_due	then	step:start.schedule	cached verse still within its refresh interval
+step:start.schedule	then	step:start.card	
+step:start.settings	then	step:start.menus	stored settings read, from the App Group or the app's own copy
+step:start.settings	then	step:start.settings_backup	stored settings cannot be read
+step:start.settings_backup	then	step:start.menus	
+step:start.welcome	then	step:start.write_flag	
+step:start.widget_reload	then	step:start.schedule	
+step:window.close	then	step:window.last_check	
+step:window.close_request	then	step:window.close	one of the app's own windows is in front
+step:window.last_check	then	step:window.dock_hidden	no own window is still open

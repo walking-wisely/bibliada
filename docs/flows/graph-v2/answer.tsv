@@ -1,0 +1,781 @@
+question	outcome	ref	reason
+q:A.calls:step:login.choose	handled	code:App/LaunchAtLogin.swift:26;App/LaunchAtLogin.swift:28;App/SettingsView.swift:1276	
+q:A.calls:step:login.open_login_items	failure	fl:A.calls:step:login.open_login_items	
+q:A.calls:step:login.read_status	failure	fl:A.calls:step:login.read_status	
+q:A.calls:step:login.register	failure	fl:A.calls:step:login.register	
+q:A.calls:step:login.show_result	failure	fl:A.calls:step:login.show_result	
+q:A.calls:step:start.card	failure	fl:A.calls:step:start.card	
+q:A.calls:step:start.first_verse	handled	code:Shared/VerseCache.swift:38;absent[grep -rln 'URLSession|URLRequest' App Shared Widget (no matches), grep key App/Bibliada.entitlements]	
+q:A.calls:step:start.menubar	failure	fl:A.calls:step:start.menubar	
+q:A.calls:step:start.settings	failure	fl:A.calls:step:start.settings	
+q:A.calls:step:start.widget_reload	failure	fl:A.calls:step:start.widget_reload	
+q:A.observes:step:reopen.request	failure	fl:A.observes:step:reopen.request	
+q:A.observes:step:start.schedule	failure	fl:A.observes:step:start.schedule	
+q:A.reads:step:login.read_status	failure	fl:A.reads:step:login.read_status	
+q:A.reads:step:start.card	failure	fl:A.reads:step:start.card	
+q:A.reads:step:start.first_launch_check	failure	fl:A.reads:step:start.first_launch_check	
+q:A.reads:step:start.first_verse	failure	fl:A.reads:step:start.first_verse	
+q:A.reads:step:start.fresh_verse	failure	fl:A.reads:step:start.fresh_verse	
+q:A.reads:step:start.menubar	failure	fl:A.reads:step:start.menubar	
+q:A.reads:step:start.settings	failure	fl:A.reads:step:start.settings	
+q:A.reads:step:start.settings_backup	failure	fl:A.reads:step:start.settings_backup	
+q:A.registers:step:start.menus	handled	code:App/MainMenu.swift:14;App/AppDelegate.swift:9	
+q:A.shows:step:login.show_result	failure	fl:A.shows:step:login.show_result	
+q:A.shows:step:quit.choose	failure	fl:A.shows:step:quit.choose	
+q:A.shows:step:quit.terminate	handled	code:App/MenuBarController.swift:28	
+q:A.shows:step:reopen.open_settings	handled	code:App/SettingsWindowController.swift:88;App/SettingsWindowController.swift:73;App/SettingsWindowController.swift:69	
+q:A.shows:step:start.card	failure	fl:A.shows:step:start.card	
+q:A.shows:step:start.first_verse	failure	fl:A.shows:step:start.first_verse	
+q:A.shows:step:start.menubar	failure	fl:A.shows:step:start.menubar	
+q:A.shows:step:start.process	failure	fl:A.shows:step:start.process	
+q:A.shows:step:start.welcome	failure	fl:A.shows:step:start.welcome	
+q:A.shows:step:window.close	n/a		Closing removes a window and shows no text, so language, size and contrast do not apply to this step.
+q:A.shows:step:window.dock_hidden	n/a		The Dock icon is drawn by the OS and the app draws nothing in this step, so no language, size or contrast requirement applies to it.
+q:A.takes_input:step:login.open_login_items	n/a		The only input is one click on a button; it has no range, text or size to validate.
+q:A.takes_input:step:quit.choose	handled	code:App/MenuBarController.swift:42	
+q:A.takes_input:step:start.menubar	handled	code:App/MenuBarController.swift:42	
+q:A.takes_input:step:window.close_request	failure	fl:A.takes_input:step:window.close_request	
+q:A.time:step:start.refresh_due	failure	fl:A.time:step:start.refresh_due	
+q:A.time:step:start.schedule	failure	fl:A.time:step:start.schedule	
+q:A.time:step:start.welcome	handled	code:App/MenuBarController.swift:70;App/MenuBarController.swift:62	
+q:A.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:26;App/LaunchAtLogin.swift:28;App/LaunchAtLogin.swift:21;App/SettingsView.swift:1252	
+q:A.writes:step:start.fresh_verse	failure	fl:A.writes:step:start.fresh_verse	
+q:A.writes:step:start.settings_backup	failure	fl:A.writes:step:start.settings_backup	
+q:A.writes:step:start.welcome	handled	code:App/MenuBarController.swift:24;App/MenuBarController.swift:27;App/MenuBarController.swift:69	
+q:A.writes:step:start.write_flag	failure	fl:A.writes:step:start.write_flag	
+q:C.applied_long:step:login.choose	n/a		The toggle flip is a single instant register or unregister call, not an action that is held or applied over time.
+q:C.applied_long:step:login.open_login_items	n/a		A click is instantaneous; there is no held or continuing control action here.
+q:C.applied_long:step:login.read_status	failure	fl:C.applied_long:step:login.read_status	
+q:C.applied_long:step:login.register	n/a		Clicking the toggle is a single instantaneous action; register is one call with no duration the person can extend.
+q:C.applied_long:step:login.show_result	n/a		The control action is a single click on the toggle; there is no held or continuous input for it to be applied too long.
+q:C.applied_long:step:quit.choose	n/a		Quit is one click on a button that calls terminate once; there is no held or repeated control action.
+q:C.applied_long:step:quit.terminate	n/a		Quit is a single click on a menu item with no hold or duration, so it cannot be applied too long.
+q:C.applied_long:step:reopen.request	n/a		The reopen is a single instantaneous event with no duration, so there is no action that can be applied too long.
+q:C.applied_long:step:start.card	n/a		Starting is not a held control action; the person only launches once, so no duration applies
+q:C.applied_long:step:start.first_verse	n/a		The person's only action here is launching the app; it is a single event with no duration to apply too long.
+q:C.applied_long:step:start.menubar	n/a		The person's click is a single momentary mouse-up; no held or continuing action exists in this step.
+q:C.applied_long:step:start.menus	n/a		The menu build is a one-off synchronous call with no duration the person can extend, so it cannot be applied too long.
+q:C.applied_long:step:start.process	failure	fl:C.applied_long:step:start.process	
+q:C.applied_long:step:start.settings	n/a		The person's action here is launching the app; it is a single event with no duration that can be applied for too long.
+q:C.applied_long:step:start.widget_reload	n/a		The reload is one instantaneous call with no duration, so it cannot be applied too long.
+q:C.applied_long:step:window.close_request	handled	code:App/SettingsWindowController.swift:48;App/SettingsWindowController.swift:62	
+q:C.belief:step:login.choose	failure	fl:C.belief:step:login.choose	
+q:C.belief:step:login.open_login_items	failure	fl:C.belief:step:login.open_login_items	
+q:C.belief:step:login.read_status	failure	fl:C.belief:step:login.read_status	
+q:C.belief:step:login.register	failure	fl:C.belief:step:login.register	
+q:C.belief:step:login.show_result	failure	fl:C.belief:step:login.show_result	
+q:C.belief:step:quit.choose	failure	fl:C.belief:step:quit.choose	
+q:C.belief:step:quit.terminate	failure	fl:C.belief:step:quit.terminate	
+q:C.belief:step:reopen.request	failure	fl:C.belief:step:reopen.request	
+q:C.belief:step:start.card	failure	fl:C.belief:step:start.card	
+q:C.belief:step:start.first_verse	failure	fl:C.belief:step:start.first_verse	
+q:C.belief:step:start.menubar	failure	fl:C.belief:step:start.menubar	
+q:C.belief:step:start.menus	failure	fl:C.belief:step:start.menus	
+q:C.belief:step:start.process	failure	fl:C.belief:step:start.process	
+q:C.belief:step:start.settings	failure	fl:C.belief:step:start.settings	
+q:C.belief:step:start.widget_reload	failure	fl:C.belief:step:start.widget_reload	
+q:C.belief:step:window.close_request	failure	fl:C.belief:step:window.close_request	
+q:C.not_provided:step:login.choose	failure	fl:C.not_provided:step:login.choose	
+q:C.not_provided:step:login.open_login_items	failure	fl:C.not_provided:step:login.open_login_items	
+q:C.not_provided:step:login.read_status	failure	fl:C.not_provided:step:login.read_status	
+q:C.not_provided:step:login.register	failure	fl:C.not_provided:step:login.register	
+q:C.not_provided:step:login.show_result	failure	fl:C.not_provided:step:login.show_result	
+q:C.not_provided:step:quit.choose	failure	fl:C.not_provided:step:quit.choose	
+q:C.not_provided:step:quit.terminate	failure	fl:C.not_provided:step:quit.terminate	
+q:C.not_provided:step:reopen.request	failure	fl:C.not_provided:step:reopen.request	
+q:C.not_provided:step:start.card	n/a		The person gives no input at start; launch is by hand or login, so no control action is needed from them
+q:C.not_provided:step:start.first_verse	n/a		If the person never launches the app nothing runs and no verse is shown by design; launch at login is covered by other steps.
+q:C.not_provided:step:start.menubar	failure	fl:C.not_provided:step:start.menubar	
+q:C.not_provided:step:start.menus	failure	fl:C.not_provided:step:start.menus	
+q:C.not_provided:step:start.process	n/a		If the person or OS does not start the app, no process exists, so there is no start step whose promises could be broken.
+q:C.not_provided:step:start.settings	failure	fl:C.not_provided:step:start.settings	
+q:C.not_provided:step:start.widget_reload	failure	fl:C.not_provided:step:start.widget_reload	
+q:C.not_provided:step:window.close_request	failure	fl:C.not_provided:step:window.close_request	
+q:C.provided_unsafe:step:login.choose	handled	code:absent[grep -rnE 'SMAppService|LaunchAtLogin' App Shared Widget (register only in LaunchAtLogin.setEnabled)];App/LaunchAtLogin.swift:23	
+q:C.provided_unsafe:step:login.open_login_items	n/a		Clicking only opens a Settings pane and changes no login item state; the registration write is made elsewhere.
+q:C.provided_unsafe:step:login.read_status	failure	fl:C.provided_unsafe:step:login.read_status	
+q:C.provided_unsafe:step:login.register	handled	code:App/LaunchAtLogin.swift:23;absent[grep -n 'confirm' near launchAtLogin in SettingsView: none];App/LaunchAtLogin.swift:28	
+q:C.provided_unsafe:step:login.show_result	handled	code:App/SettingsView.swift:1273;absent[grep -rn 'LaunchAtLogin' App (only SettingsView and LaunchAtLogin.swift), MenuBarController first launch only sets initialTab]	
+q:C.provided_unsafe:step:quit.choose	failure	fl:C.provided_unsafe:step:quit.choose	
+q:C.provided_unsafe:step:quit.terminate	failure	fl:C.provided_unsafe:step:quit.terminate	
+q:C.provided_unsafe:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];App/AppDelegate.swift:14	
+q:C.provided_unsafe:step:start.card	handled	code:App/AppState.swift:155;App/OverlayWindowController.swift:219	
+q:C.provided_unsafe:step:start.first_verse	n/a		Launching the app only reads the cache and shows a verse; the facts show no harm from an extra launch beyond what the other answers cover.
+q:C.provided_unsafe:step:start.menubar	n/a		A click only toggles a read-only verse popover; opening it unintentionally changes no data and sends nothing.
+q:C.provided_unsafe:step:start.menus	handled	code:App/AppDelegate.swift:18;App/MainMenu.swift:32	
+q:C.provided_unsafe:step:start.process	failure	fl:C.provided_unsafe:step:start.process	
+q:C.provided_unsafe:step:start.settings	failure	fl:C.provided_unsafe:step:start.settings	
+q:C.provided_unsafe:step:start.widget_reload	failure	fl:C.provided_unsafe:step:start.widget_reload	
+q:C.provided_unsafe:step:window.close_request	failure	fl:C.provided_unsafe:step:window.close_request	
+q:C.stopped_early:step:login.choose	handled	code:App/LaunchAtLogin.swift:4;App/SettingsView.swift:1274;App/SettingsView.swift:1276	
+q:C.stopped_early:step:login.open_login_items	n/a		A single click is one atomic action; it cannot be stopped partway.
+q:C.stopped_early:step:login.read_status	failure	fl:C.stopped_early:step:login.read_status	
+q:C.stopped_early:step:login.register	failure	fl:C.stopped_early:step:login.register	
+q:C.stopped_early:step:login.show_result	n/a		The click is atomic and the step has no multi-part person action that could be abandoned partway.
+q:C.stopped_early:step:quit.choose	n/a		Quit is a single click action with no duration, so there is nothing to stop early.
+q:C.stopped_early:step:quit.terminate	n/a		Quit is a one-shot action with no duration, so there is nothing to stop early.
+q:C.stopped_early:step:reopen.request	n/a		A reopen is a single event, not a continuing action, so it cannot be stopped partway.
+q:C.stopped_early:step:start.card	failure	fl:C.stopped_early:step:start.card	
+q:C.stopped_early:step:start.first_verse	n/a		Quitting during start leaves the stored cache as it was, since this step writes nothing on the cache-hit path.
+q:C.stopped_early:step:start.menubar	n/a		Releasing the click or clicking outside only closes a read-only popover; nothing is half-done and nothing is lost.
+q:C.stopped_early:step:start.menus	n/a		The menu build is synchronous and returns the whole menu at once, so there is no action to stop early.
+q:C.stopped_early:step:start.process	n/a		If the person quits or kills the app before the first refresh completes, the start step wrote nothing to settings or pools, so nothing is left half-done.
+q:C.stopped_early:step:start.settings	handled	code:Shared/SettingsStore.swift:214	
+q:C.stopped_early:step:start.widget_reload	handled	code:Widget/VerseTimelineProvider.swift:80	
+q:C.stopped_early:step:window.close_request	n/a		A close request is a single instantaneous action with no duration that could be cut short by the person.
+q:C.wrong_timing:step:login.choose	handled	code:App/LaunchAtLogin.swift:26;App/LaunchAtLogin.swift:28	
+q:C.wrong_timing:step:login.open_login_items	failure	fl:C.wrong_timing:step:login.open_login_items	
+q:C.wrong_timing:step:login.read_status	failure	fl:C.wrong_timing:step:login.read_status	
+q:C.wrong_timing:step:login.register	handled	code:App/LaunchAtLogin.swift:4;App/LaunchAtLogin.swift:6	
+q:C.wrong_timing:step:login.show_result	failure	fl:C.wrong_timing:step:login.show_result	
+q:C.wrong_timing:step:quit.choose	failure	fl:C.wrong_timing:step:quit.choose	
+q:C.wrong_timing:step:quit.terminate	failure	fl:C.wrong_timing:step:quit.terminate	
+q:C.wrong_timing:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];App/MenuBarController.swift:70	
+q:C.wrong_timing:step:start.card	handled	code:App/OverlayWindowController.swift:235;App/OverlayWindowController.swift:219	
+q:C.wrong_timing:step:start.first_verse	handled	code:App/AppState.swift:32;App/AppDelegate.swift:13	
+q:C.wrong_timing:step:start.menubar	handled	code:App/AppState.swift:36;App/AppState.swift:51	
+q:C.wrong_timing:step:start.menus	n/a		The menu is visible only while the app is active with the Settings window open, which is after launch has finished, so Command-Comma before the controller exists cannot be pressed by the person.
+q:C.wrong_timing:step:start.process	failure	fl:C.wrong_timing:step:start.process	
+q:C.wrong_timing:step:start.settings	failure	fl:C.wrong_timing:step:start.settings	
+q:C.wrong_timing:step:start.widget_reload	failure	fl:C.wrong_timing:step:start.widget_reload	
+q:C.wrong_timing:step:window.close_request	failure	fl:C.wrong_timing:step:window.close_request	
+q:G.after.calls:step:login.choose	n/a		Nothing in the app is meant to follow the register call except the status re-read, which is part of the same method.
+q:G.after.calls:step:login.open_login_items	n/a		Nothing follows the open call in this step, so there is no later effect for it to come after.
+q:G.after.calls:step:login.read_status	failure	fl:G.after.calls:step:login.read_status	
+q:G.after.calls:step:login.register	handled	code:App/LaunchAtLogin.swift:28	
+q:G.after.calls:step:login.show_result	handled	code:App/LaunchAtLogin.swift:28	
+q:G.after.calls:step:start.card	handled	code:Shared/SettingsStore.swift:214;App/AppState.swift:53	
+q:G.after.calls:step:start.first_verse	n/a		The probe is a single synchronous write and remove with nothing that must follow it, so there is no later action to reorder.
+q:G.after.calls:step:start.menubar	handled	code:Shared/SettingsStore.swift:211	
+q:G.after.calls:step:start.settings	handled	code:Shared/SettingsStore.swift:195	
+q:G.after.calls:step:start.widget_reload	handled	code:App/AppState.swift:69;Shared/VerseProvider.swift:31	
+q:G.after.observes:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];absent[grep -n 'openSettings' App/*.swift -> AppDelegate:9 (menu), MenuBarController:47,70,106,160]	
+q:G.after.observes:step:start.schedule	failure	fl:G.after.observes:step:start.schedule	
+q:G.after.reads:step:login.read_status	n/a		Nothing follows the read except the toggle display, which is bound to the in-memory property.
+q:G.after.reads:step:start.card	handled	code:App/OverlayWindowController.swift:61;App/OverlayWindowController.swift:62	
+q:G.after.reads:step:start.first_launch_check	handled	code:App/MenuBarController.swift:27;App/AppDelegate.swift:14	
+q:G.after.reads:step:start.first_verse	n/a		The verse is placed in AppState during init and the popover reads it only when built later, so no read depends on a later step.
+q:G.after.reads:step:start.fresh_verse	handled	code:Shared/VerseProvider.swift:29	
+q:G.after.reads:step:start.menubar	handled	code:App/AppDelegate.swift:14	
+q:G.after.reads:step:start.settings	handled	code:App/MainMenu.swift:15;App/AppState.swift:123	
+q:G.after.reads:step:start.settings_backup	failure	fl:G.after.reads:step:start.settings_backup	
+q:G.after.registers:step:start.menus	handled	code:App/AppDelegate.swift:15;App/AppDelegate.swift:13	
+q:G.after.shows:step:login.show_result	handled	code:App/LaunchAtLogin.swift:28	
+q:G.after.shows:step:quit.choose	n/a		The Dock icon is not shown by Quit; it follows the Settings window and disappears with the process on terminate.
+q:G.after.shows:step:quit.terminate	n/a		Quit is the final step; no later effect exists that the menu bar disappearance could come after.
+q:G.after.shows:step:reopen.open_settings	handled	code:App/MenuBarController.swift:106;App/MenuBarController.swift:107	
+q:G.after.shows:step:start.card	handled	code:App/AppState.swift:53;absent[grep -n 'URLSession' App/OverlayWindowController.swift App/OverlayCardView.swift: no matches]	
+q:G.after.shows:step:start.first_verse	handled	code:App/AppDelegate.swift:13;App/MenuBarController.swift:134	
+q:G.after.shows:step:start.menubar	handled	code:App/SettingsWindowController.swift:110;App/AppDelegate.swift:14	
+q:G.after.shows:step:start.process	n/a		The facts show no ordering requirement between the Dock icon policy switch and any later effect; the only follow-up is the window itself.
+q:G.after.shows:step:start.welcome	handled	code:App/MenuBarController.swift:69;App/AppDelegate.swift:13	
+q:G.after.shows:step:window.close	handled	code:App/SettingsWindowController.swift:117	
+q:G.after.shows:step:window.dock_hidden	n/a		This is the last step of the window-close flow, so nothing is meant to follow the Dock icon removal.
+q:G.after.takes_input:step:login.open_login_items	n/a		No step depends on the click arriving after another; the click is the last action of this step.
+q:G.after.takes_input:step:quit.choose	n/a		Quit is a click with no required following step in the app; the next step is process termination itself.
+q:G.after.takes_input:step:start.menubar	handled	code:App/AppState.swift:51;App/AppState.swift:36	
+q:G.after.takes_input:step:window.close_request	failure	fl:G.after.takes_input:step:window.close_request	
+q:G.after.time:step:start.refresh_due	failure	fl:G.after.time:step:start.refresh_due	
+q:G.after.time:step:start.schedule	n/a		Arming the timer is the last thing start() does and the card step only reads the in-memory verse; arming later changes nothing the card needs.
+q:G.after.time:step:start.welcome	handled	code:App/MenuBarController.swift:69;App/AppDelegate.swift:13	
+q:G.after.writes:step:login.choose	n/a		The write is the register call itself and no other step in this flow depends on it happening before or after something else.
+q:G.after.writes:step:start.fresh_verse	failure	fl:G.after.writes:step:start.fresh_verse	
+q:G.after.writes:step:start.settings_backup	failure	fl:G.after.writes:step:start.settings_backup	
+q:G.after.writes:step:start.welcome	handled	code:App/MenuBarController.swift:69	
+q:G.after.writes:step:start.write_flag	handled	code:App/MenuBarController.swift:69;App/MenuBarController.swift:70	
+q:G.as_well_as.calls:step:login.choose	handled	code:App/SettingsView.swift:1274;absent[grep -rnE 'SMAppService|LaunchAtLogin' App Shared Widget (register only in LaunchAtLogin.setEnabled)]	
+q:G.as_well_as.calls:step:login.open_login_items	handled	code:App/Info.plist:44	
+q:G.as_well_as.calls:step:login.read_status	n/a		The step only asks the status; it has no side effects on the service or on Settings that could be extra.
+q:G.as_well_as.calls:step:login.register	handled	code:App/LaunchAtLogin.swift:21	
+q:G.as_well_as.calls:step:login.show_result	n/a		The step makes one register or unregister call per click and no other call or app storage write, so nothing unmeant accompanies it.
+q:G.as_well_as.calls:step:start.card	failure	fl:G.as_well_as.calls:step:start.card	
+q:G.as_well_as.calls:step:start.first_verse	handled	code:Shared/VerseCache.swift:26	
+q:G.as_well_as.calls:step:start.menubar	failure	fl:G.as_well_as.calls:step:start.menubar	
+q:G.as_well_as.calls:step:start.settings	handled	code:Shared/SettingsStore.swift:189;Shared/SettingsStore.swift:191	
+q:G.as_well_as.calls:step:start.widget_reload	failure	fl:G.as_well_as.calls:step:start.widget_reload	
+q:G.as_well_as.observes:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];App/AppDelegate.swift:14	
+q:G.as_well_as.observes:step:start.schedule	failure	fl:G.as_well_as.observes:step:start.schedule	
+q:G.as_well_as.reads:step:login.read_status	n/a		The read writes only one in-memory property and nothing else happens alongside it.
+q:G.as_well_as.reads:step:start.card	failure	fl:G.as_well_as.reads:step:start.card	
+q:G.as_well_as.reads:step:start.first_launch_check	handled	code:App/MenuBarController.swift:70;App/MenuBarController.swift:27;App/AppDelegate.swift:14	
+q:G.as_well_as.reads:step:start.first_verse	failure	fl:G.as_well_as.reads:step:start.first_verse	
+q:G.as_well_as.reads:step:start.fresh_verse	failure	fl:G.as_well_as.reads:step:start.fresh_verse	
+q:G.as_well_as.reads:step:start.menubar	failure	fl:G.as_well_as.reads:step:start.menubar	
+q:G.as_well_as.reads:step:start.settings	failure	fl:G.as_well_as.reads:step:start.settings	
+q:G.as_well_as.reads:step:start.settings_backup	failure	fl:G.as_well_as.reads:step:start.settings_backup	
+q:G.as_well_as.registers:step:start.menus	handled	code:App/AppDelegate.swift:9;App/MainMenu.swift:15;Shared/SettingsStore.swift:189	
+q:G.as_well_as.shows:step:login.show_result	failure	fl:G.as_well_as.shows:step:login.show_result	
+q:G.as_well_as.shows:step:quit.choose	n/a		The Dock icon appearing with the Settings window is the designed state and does not interfere with Quit.
+q:G.as_well_as.shows:step:quit.terminate	n/a		Process end removes the item and nothing else user-visible; the widget extension keeps running separately showing its last timeline, which is not a harmful side effect.
+q:G.as_well_as.shows:step:reopen.open_settings	handled	code:App/SettingsWindowController.swift:114	
+q:G.as_well_as.shows:step:start.card	failure	fl:G.as_well_as.shows:step:start.card	
+q:G.as_well_as.shows:step:start.first_verse	failure	fl:G.as_well_as.shows:step:start.first_verse	
+q:G.as_well_as.shows:step:start.menubar	failure	fl:G.as_well_as.shows:step:start.menubar	
+q:G.as_well_as.shows:step:start.process	n/a		The facts show the Dock icon changes only with the Settings window policy switch and nothing else bundled with it.
+q:G.as_well_as.shows:step:start.welcome	failure	fl:G.as_well_as.shows:step:start.welcome	
+q:G.as_well_as.shows:step:window.close	failure	fl:G.as_well_as.shows:step:window.close	
+q:G.as_well_as.shows:step:window.dock_hidden	failure	fl:G.as_well_as.shows:step:window.dock_hidden	
+q:G.as_well_as.takes_input:step:login.open_login_items	n/a		A click carries no extra data; nothing else is triggered together with it.
+q:G.as_well_as.takes_input:step:quit.choose	n/a		A click together with another input does not add behaviour here; Cmd-Q is swallowed and the click only toggles the popover.
+q:G.as_well_as.takes_input:step:start.menubar	failure	fl:G.as_well_as.takes_input:step:start.menubar	
+q:G.as_well_as.takes_input:step:window.close_request	failure	fl:G.as_well_as.takes_input:step:window.close_request	
+q:G.as_well_as.time:step:start.refresh_due	failure	fl:G.as_well_as.time:step:start.refresh_due	
+q:G.as_well_as.time:step:start.schedule	failure	fl:G.as_well_as.time:step:start.schedule	
+q:G.as_well_as.time:step:start.welcome	n/a		The time effect is a single delay with no other action attached; the popover side effect belongs to the shows effect.
+q:G.as_well_as.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:21;App/SettingsView.swift:1252	
+q:G.as_well_as.writes:step:start.fresh_verse	failure	fl:G.as_well_as.writes:step:start.fresh_verse	
+q:G.as_well_as.writes:step:start.settings_backup	failure	fl:G.as_well_as.writes:step:start.settings_backup	
+q:G.as_well_as.writes:step:start.welcome	handled	code:App/MenuBarController.swift:24;App/MenuBarController.swift:68	
+q:G.as_well_as.writes:step:start.write_flag	handled	code:App/MenuBarController.swift:69;App/MenuBarController.swift:24	
+q:G.before.calls:step:login.choose	handled	code:absent[grep -rnE 'SMAppService|LaunchAtLogin' App Shared Widget (register only in LaunchAtLogin.setEnabled)]	
+q:G.before.calls:step:login.open_login_items	n/a		The button is meant to be shown only after macOS reports approval needed, so no earlier call path exists.
+q:G.before.calls:step:login.read_status	handled	code:App/LaunchAtLogin.swift:14;absent[read App/LaunchAtLogin.swift in full: only SMAppService calls]	
+q:G.before.calls:step:login.register	failure	fl:G.before.calls:step:login.register	
+q:G.before.calls:step:login.show_result	handled	code:App/SettingsView.swift:1273;App/LaunchAtLogin.swift:7;absent[grep -rn 'LaunchAtLogin' App (only SettingsView and LaunchAtLogin.swift), MenuBarController first launch only sets initialTab]	
+q:G.before.calls:step:start.card	handled	code:Shared/SettingsStore.swift:214;Shared/SettingsStore.swift:207	
+q:G.before.calls:step:start.first_verse	n/a		Group access needs nothing before it; it is the first read of storage in this step.
+q:G.before.calls:step:start.menubar	handled	code:Shared/SettingsStore.swift:211;Shared/AppGroup.swift:16	
+q:G.before.calls:step:start.settings	handled	code:Shared/AppGroup.swift:24;Shared/SettingsStore.swift:207	
+q:G.before.calls:step:start.widget_reload	handled	code:Shared/VerseProvider.swift:31;App/AppState.swift:67	
+q:G.before.observes:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];App/main.swift:5	
+q:G.before.observes:step:start.schedule	handled	code:App/AppState.swift:37	
+q:G.before.reads:step:login.read_status	n/a		The in-memory property is initialised by the same read and nothing else must exist before it.
+q:G.before.reads:step:start.card	handled	code:App/OverlayWindowController.swift:315;App/OverlayWindowController.swift:40	
+q:G.before.reads:step:start.first_launch_check	handled	code:App/MenuBarController.swift:27	
+q:G.before.reads:step:start.first_verse	handled	code:App/AppState.swift:32;App/AppDelegate.swift:13	
+q:G.before.reads:step:start.fresh_verse	n/a		The draw runs from start() after init has loaded the pool store, so no read can occur before its inputs exist; the bundled translations are in the app.
+q:G.before.reads:step:start.menubar	handled	code:Shared/SettingsStore.swift:211;Shared/SettingsStore.swift:214	
+q:G.before.reads:step:start.settings	handled	code:App/MainMenu.swift:15;Shared/SettingsStore.swift:207	
+q:G.before.reads:step:start.settings_backup	failure	fl:G.before.reads:step:start.settings_backup	
+q:G.before.registers:step:start.menus	handled	code:Shared/SettingsStore.swift:214;Shared/SettingsStore.swift:211	
+q:G.before.shows:step:login.show_result	handled	code:App/SettingsView.swift:1345;App/LaunchAtLogin.swift:7	
+q:G.before.shows:step:quit.choose	n/a		The Dock icon needs nothing from Quit; it depends only on the Settings window being open.
+q:G.before.shows:step:quit.terminate	failure	fl:G.before.shows:step:quit.terminate	
+q:G.before.shows:step:reopen.open_settings	failure	fl:G.before.shows:step:reopen.open_settings	
+q:G.before.shows:step:start.card	handled	code:App/AppState.swift:53;App/AppState.swift:32	
+q:G.before.shows:step:start.first_verse	handled	code:App/AppDelegate.swift:13	
+q:G.before.shows:step:start.menubar	handled	code:App/AppDelegate.swift:14;App/MenuBarController.swift:70	
+q:G.before.shows:step:start.process	handled	code:App/MenuBarController.swift:70;App/AppDelegate.swift:14	
+q:G.before.shows:step:start.welcome	handled	code:App/MenuBarController.swift:62;App/MenuBarController.swift:70	
+q:G.before.shows:step:window.close	handled	code:Shared/VersePoolStore.swift:30;App/PoolEditorWindowController.swift:27;absent[grep -rn windowShouldClose App Shared Widget (no matches)]	
+q:G.before.shows:step:window.dock_hidden	n/a		The step needs only the close notification from Settings, and nothing else must have happened before the policy change.
+q:G.before.takes_input:step:login.open_login_items	n/a		The click has no prerequisite beyond the button being visible; there is nothing to be missing.
+q:G.before.takes_input:step:quit.choose	handled	code:App/MenuBarController.swift:49	
+q:G.before.takes_input:step:start.menubar	n/a		The person cannot click an item that does not yet exist, and the item is created at the end of launch.
+q:G.before.takes_input:step:window.close_request	handled	code:App/AppDelegate.swift:15	
+q:G.before.time:step:start.refresh_due	handled	code:App/AppState.swift:32;App/AppState.swift:34;App/AppState.swift:37	
+q:G.before.time:step:start.schedule	handled	code:App/AppState.swift:82;App/AppState.swift:51	
+q:G.before.time:step:start.welcome	n/a		The delay starts from init and needs nothing before it; there is no earlier input the timer could outrun.
+q:G.before.writes:step:login.choose	handled	code:absent[grep -rnE 'SMAppService|LaunchAtLogin' App Shared Widget (register only in LaunchAtLogin.setEnabled)];App/LaunchAtLogin.swift:21	
+q:G.before.writes:step:start.fresh_verse	n/a		nextVerse saves the cache and bag only after the pick has completed, so there is no write before the verse it records exists.
+q:G.before.writes:step:start.settings_backup	failure	fl:G.before.writes:step:start.settings_backup	
+q:G.before.writes:step:start.welcome	failure	fl:G.before.writes:step:start.welcome	
+q:G.before.writes:step:start.write_flag	handled	code:App/MenuBarController.swift:69;App/AppDelegate.swift:14;App/AppDelegate.swift:13	
+q:G.early.calls:step:login.choose	handled	code:absent[grep -rnE 'SMAppService|LaunchAtLogin' App Shared Widget (register only in LaunchAtLogin.setEnabled)];App/SettingsView.swift:1274	
+q:G.early.calls:step:login.open_login_items	n/a		Opening Settings earlier changes nothing in Bibliada's state; no login item write depends on it.
+q:G.early.calls:step:login.read_status	failure	fl:G.early.calls:step:login.read_status	
+q:G.early.calls:step:login.register	handled	code:App/SettingsView.swift:1274	
+q:G.early.calls:step:login.show_result	handled	code:App/SettingsView.swift:1273;absent[grep -rn 'LaunchAtLogin' App (only SettingsView and LaunchAtLogin.swift), MenuBarController first launch only sets initialTab]	
+q:G.early.calls:step:start.card	handled	code:Shared/SettingsStore.swift:214	
+q:G.early.calls:step:start.first_verse	n/a		Reaching the group earlier changes nothing, as it is a plain synchronous local read with no prerequisite.
+q:G.early.calls:step:start.menubar	n/a		The probe runs once at store init, before anything that uses the store, so it cannot run earlier than its consumers.
+q:G.early.calls:step:start.settings	failure	fl:G.early.calls:step:start.settings	
+q:G.early.calls:step:start.widget_reload	handled	code:App/AppState.swift:67;Shared/VerseProvider.swift:31	
+q:G.early.observes:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];App/AppDelegate.swift:14	
+q:G.early.observes:step:start.schedule	handled	code:App/AppState.swift:101;absent[grep -rniE 'URLSession|URLRequest|http' App/AppState.swift -> no matches]	
+q:G.early.reads:step:login.read_status	failure	fl:G.early.reads:step:login.read_status	
+q:G.early.reads:step:start.card	failure	fl:G.early.reads:step:start.card	
+q:G.early.reads:step:start.first_launch_check	handled	code:App/MenuBarController.swift:31;App/MenuBarController.swift:27	
+q:G.early.reads:step:start.first_verse	handled	code:App/AppDelegate.swift:13	
+q:G.early.reads:step:start.fresh_verse	n/a		Reading the bag, cache and pools earlier than expected returns the same stored data and has no effect apart from the early draw covered under the writes question.
+q:G.early.reads:step:start.menubar	n/a		Reading at start is the intended order; no fact shows a consumer that needs a later read.
+q:G.early.reads:step:start.settings	handled	code:App/MainMenu.swift:15	
+q:G.early.reads:step:start.settings_backup	failure	fl:G.early.reads:step:start.settings_backup	
+q:G.early.registers:step:start.menus	handled	code:App/AppDelegate.swift:13;App/AppDelegate.swift:9;App/MainMenu.swift:3	
+q:G.early.shows:step:login.show_result	n/a		The toggle is drawn from status read at creation; nothing is shown ahead of the result it depends on.
+q:G.early.shows:step:quit.choose	n/a		The Dock icon showing earlier than expected has no effect on whether Quit works.
+q:G.early.shows:step:quit.terminate	n/a		Quit happens only on an explicit click or an OS log out, restart or shutdown; there is no automatic trigger that could fire it early.
+q:G.early.shows:step:reopen.open_settings	handled	code:App/MenuBarController.swift:70	
+q:G.early.shows:step:start.card	handled	code:App/AppState.swift:32;App/AppState.swift:71	
+q:G.early.shows:step:start.first_verse	handled	code:App/AppState.swift:32;App/AppDelegate.swift:13	
+q:G.early.shows:step:start.menubar	n/a		The item is created at the earliest point in didFinishLaunching; no fact shows it needing anything earlier.
+q:G.early.shows:step:start.process	handled	code:App/Info.plist:44;App/SettingsWindowController.swift:110	
+q:G.early.shows:step:start.welcome	failure	fl:G.early.shows:step:start.welcome	
+q:G.early.shows:step:window.close	handled	code:App/PoolEditorWindowController.swift:27;Shared/VersePoolStore.swift:30	
+q:G.early.shows:step:window.dock_hidden	n/a		Hiding earlier than expected means while another window is open, which is the same cause as the as-well-as failure; windowWillClose itself is not cancellable.
+q:G.early.takes_input:step:login.open_login_items	n/a		An early click only opens Settings; the person can return and click again without loss.
+q:G.early.takes_input:step:quit.choose	failure	fl:G.early.takes_input:step:quit.choose	
+q:G.early.takes_input:step:start.menubar	handled	code:App/AppState.swift:51	
+q:G.early.takes_input:step:window.close_request	handled	code:App/MainMenu.swift:47;App/SettingsWindowController.swift:118	
+q:G.early.time:step:start.refresh_due	failure	fl:G.early.time:step:start.refresh_due	
+q:G.early.time:step:start.schedule	failure	fl:G.early.time:step:start.schedule	
+q:G.early.time:step:start.welcome	handled	code:App/MenuBarController.swift:70	
+q:G.early.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:7;absent[grep -rnE 'SMAppService|LaunchAtLogin' App Shared Widget (register only in LaunchAtLogin.setEnabled)]	
+q:G.early.writes:step:start.fresh_verse	failure	fl:G.early.writes:step:start.fresh_verse	
+q:G.early.writes:step:start.settings_backup	n/a		No backup write exists in the code, so there is nothing to run early; the absence is answered under none.writes
+q:G.early.writes:step:start.welcome	failure	fl:G.early.writes:step:start.welcome	
+q:G.early.writes:step:start.write_flag	failure	fl:G.early.writes:step:start.write_flag	
+q:G.late.calls:step:login.choose	failure	fl:G.late.calls:step:login.choose	
+q:G.late.calls:step:login.open_login_items	n/a		A slow pane open only delays the person; repeated clicks open it again and do no harm.
+q:G.late.calls:step:login.read_status	failure	fl:G.late.calls:step:login.read_status	
+q:G.late.calls:step:login.register	failure	fl:G.late.calls:step:login.register	
+q:G.late.calls:step:login.show_result	failure	fl:G.late.calls:step:login.show_result	
+q:G.late.calls:step:start.card	handled	code:Shared/SettingsStore.swift:226	
+q:G.late.calls:step:start.first_verse	failure	fl:G.late.calls:step:start.first_verse	
+q:G.late.calls:step:start.menubar	failure	fl:G.late.calls:step:start.menubar	
+q:G.late.calls:step:start.settings	failure	fl:G.late.calls:step:start.settings	
+q:G.late.calls:step:start.widget_reload	failure	fl:G.late.calls:step:start.widget_reload	
+q:G.late.observes:step:reopen.request	n/a		A late reopen is ignored the same as an on-time one since no code acts on it; there is no state that a late event could find stale.
+q:G.late.observes:step:start.schedule	failure	fl:G.late.observes:step:start.schedule	
+q:G.late.reads:step:login.read_status	failure	fl:G.late.reads:step:login.read_status	
+q:G.late.reads:step:start.card	failure	fl:G.late.reads:step:start.card	
+q:G.late.reads:step:start.first_launch_check	handled	code:App/MenuBarController.swift:70	
+q:G.late.reads:step:start.first_verse	failure	fl:G.late.reads:step:start.first_verse	
+q:G.late.reads:step:start.fresh_verse	failure	fl:G.late.reads:step:start.fresh_verse	
+q:G.late.reads:step:start.menubar	n/a		Settings are read at store init before the status item is created, so a late read has no separate path here.
+q:G.late.reads:step:start.settings	failure	fl:G.late.reads:step:start.settings	
+q:G.late.reads:step:start.settings_backup	failure	fl:G.late.reads:step:start.settings_backup	
+q:G.late.registers:step:start.menus	handled	code:App/AppDelegate.swift:8	
+q:G.late.shows:step:login.show_result	failure	fl:G.late.shows:step:login.show_result	
+q:G.late.shows:step:quit.choose	n/a		A late Dock icon change is cosmetic and does not stop the person quitting.
+q:G.late.shows:step:quit.terminate	n/a		The OS removes the status item when the process ends and the app has no delay on quit, so no fact shows a lingering item.
+q:G.late.shows:step:reopen.open_settings	failure	fl:G.late.shows:step:reopen.open_settings	
+q:G.late.shows:step:start.card	handled	code:App/AppDelegate.swift:13	
+q:G.late.shows:step:start.first_verse	failure	fl:G.late.shows:step:start.first_verse	
+q:G.late.shows:step:start.menubar	handled	code:App/AppState.swift:36;App/AppState.swift:51	
+q:G.late.shows:step:start.process	n/a		A late Dock icon only delays a convenience; the app stays findable from the menu bar, and the facts show no harm from later timing.
+q:G.late.shows:step:start.welcome	handled	code:App/AppDelegate.swift:13;App/MenuBarController.swift:70	
+q:G.late.shows:step:window.close	handled	code:App/SettingsWindowController.swift:117	
+q:G.late.shows:step:window.dock_hidden	n/a		A late removal only leaves the icon briefly visible, which does not harm the person and depends on the OS.
+q:G.late.takes_input:step:login.open_login_items	n/a		A late click opens the pane the same as an on-time one; the stale status effect is covered under wrong timing.
+q:G.late.takes_input:step:quit.choose	n/a		Termination time depends on the OS and the app has no handler to add delay; no fact shows the person being harmed by a slow quit.
+q:G.late.takes_input:step:start.menubar	n/a		A late click opens the same popover; the first-launch window delay of 0.3 s does not block it and nothing else depends on timing.
+q:G.late.takes_input:step:window.close_request	handled	code:App/MainMenu.swift:47;App/SettingsWindowController.swift:62;App/SettingsWindowController.swift:118	
+q:G.late.time:step:start.refresh_due	handled	code:App/AppState.swift:32;Shared/VerseProvider.swift:29	
+q:G.late.time:step:start.schedule	failure	fl:G.late.time:step:start.schedule	
+q:G.late.time:step:start.welcome	handled	code:App/MenuBarController.swift:70;App/AppDelegate.swift:13;App/MenuBarController.swift:69	
+q:G.late.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:28	
+q:G.late.writes:step:start.fresh_verse	handled	code:App/AppState.swift:61;App/AppState.swift:32	
+q:G.late.writes:step:start.settings_backup	failure	fl:G.late.writes:step:start.settings_backup	
+q:G.late.writes:step:start.welcome	handled	code:App/MenuBarController.swift:69	
+q:G.late.writes:step:start.write_flag	handled	code:App/MenuBarController.swift:70	
+q:G.less.calls:step:login.choose	handled	code:App/LaunchAtLogin.swift:26;App/LaunchAtLogin.swift:28;App/LaunchAtLogin.swift:18	
+q:G.less.calls:step:login.open_login_items	n/a		Opening only a general Settings page is covered by the other-than answer; no partial data exists here.
+q:G.less.calls:step:login.read_status	failure	fl:G.less.calls:step:login.read_status	
+q:G.less.calls:step:login.register	handled	code:App/SettingsView.swift:1281;App/LaunchAtLogin.swift:28;App/LaunchAtLogin.swift:26	
+q:G.less.calls:step:login.show_result	failure	fl:G.less.calls:step:login.show_result	
+q:G.less.calls:step:start.card	failure	fl:G.less.calls:step:start.card	
+q:G.less.calls:step:start.first_verse	handled	code:Shared/VerseCache.swift:38;App/AppState.swift:36	
+q:G.less.calls:step:start.menubar	failure	fl:G.less.calls:step:start.menubar	
+q:G.less.calls:step:start.settings	handled	code:Shared/SettingsStore.swift:192;Shared/SettingsStore.swift:207	
+q:G.less.calls:step:start.widget_reload	handled	code:Widget/VerseTimelineProvider.swift:54;Widget/VerseTimelineProvider.swift:80	
+q:G.less.observes:step:reopen.request	failure	fl:G.less.observes:step:reopen.request	
+q:G.less.observes:step:start.schedule	failure	fl:G.less.observes:step:start.schedule	
+q:G.less.reads:step:login.read_status	failure	fl:G.less.reads:step:login.read_status	
+q:G.less.reads:step:start.card	handled	code:App/OverlayWindowController.swift:315;App/OverlayWindowController.swift:328	
+q:G.less.reads:step:start.first_launch_check	failure	fl:G.less.reads:step:start.first_launch_check	
+q:G.less.reads:step:start.first_verse	failure	fl:G.less.reads:step:start.first_verse	
+q:G.less.reads:step:start.fresh_verse	failure	fl:G.less.reads:step:start.fresh_verse	
+q:G.less.reads:step:start.menubar	failure	fl:G.less.reads:step:start.menubar	
+q:G.less.reads:step:start.settings	failure	fl:G.less.reads:step:start.settings	
+q:G.less.reads:step:start.settings_backup	failure	fl:G.less.reads:step:start.settings_backup	
+q:G.less.registers:step:start.menus	failure	fl:G.less.registers:step:start.menus	
+q:G.less.shows:step:login.show_result	failure	fl:G.less.shows:step:login.show_result	
+q:G.less.shows:step:quit.choose	n/a		A Dock icon that fails to appear leaves the menu bar item and Quit unaffected.
+q:G.less.shows:step:quit.terminate	n/a		Quit happens once per run, so it cannot happen less often, and it shows no data to be less of.
+q:G.less.shows:step:reopen.open_settings	n/a		The effect is one show call with no count or payload; fewer occurrences is the case where it does not happen, covered under none.
+q:G.less.shows:step:start.card	failure	fl:G.less.shows:step:start.card	
+q:G.less.shows:step:start.first_verse	failure	fl:G.less.shows:step:start.first_verse	
+q:G.less.shows:step:start.menubar	failure	fl:G.less.shows:step:start.menubar	
+q:G.less.shows:step:start.process	n/a		The Dock icon is a binary state set by the policy switch; there is no quantity of data that can be partial.
+q:G.less.shows:step:start.welcome	failure	fl:G.less.shows:step:start.welcome	
+q:G.less.shows:step:window.close	handled	code:Shared/VersePoolStore.swift:30;App/SettingsWindowController.swift:73	
+q:G.less.shows:step:window.dock_hidden	handled	code:App/SettingsWindowController.swift:118;App/SettingsWindowController.swift:117	
+q:G.less.takes_input:step:login.open_login_items	n/a		A click has no data that can be reduced; a missed click is covered under not provided.
+q:G.less.takes_input:step:quit.choose	failure	fl:G.less.takes_input:step:quit.choose	
+q:G.less.takes_input:step:start.menubar	n/a		One mouse-up is the whole input, so no smaller input exists.
+q:G.less.takes_input:step:window.close_request	n/a		Fewer or smaller close inputs only means no close happens, which is the same as the no-input case and carries no data to shrink.
+q:G.less.time:step:start.refresh_due	handled	code:App/AppState.swift:32;Shared/VerseCache.swift:39;App/AppState.swift:37	
+q:G.less.time:step:start.schedule	failure	fl:G.less.time:step:start.schedule	
+q:G.less.time:step:start.welcome	n/a		The time effect is a single one-shot delay, so there is no count or amount that can be smaller.
+q:G.less.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:28	
+q:G.less.writes:step:start.fresh_verse	failure	fl:G.less.writes:step:start.fresh_verse	
+q:G.less.writes:step:start.settings_backup	failure	fl:G.less.writes:step:start.settings_backup	
+q:G.less.writes:step:start.welcome	handled	code:App/MenuBarController.swift:68;App/MenuBarController.swift:69	
+q:G.less.writes:step:start.write_flag	failure	fl:G.less.writes:step:start.write_flag	
+q:G.more.calls:step:login.choose	handled	code:App/SettingsView.swift:1274;App/LaunchAtLogin.swift:5;App/LaunchAtLogin.swift:28	
+q:G.more.calls:step:login.open_login_items	n/a		Repeated opens only bring System Settings forward again; no state is written.
+q:G.more.calls:step:login.read_status	handled	code:App/LaunchAtLogin.swift:14;App/LaunchAtLogin.swift:4	
+q:G.more.calls:step:login.register	handled	code:App/LaunchAtLogin.swift:4;App/LaunchAtLogin.swift:6;App/LaunchAtLogin.swift:18;App/LaunchAtLogin.swift:28	
+q:G.more.calls:step:login.show_result	handled	code:App/LaunchAtLogin.swift:28;App/LaunchAtLogin.swift:21	
+q:G.more.calls:step:start.card	handled	code:App/OverlayWindowController.swift:268	
+q:G.more.calls:step:start.first_verse	handled	code:Shared/VerseCache.swift:26	
+q:G.more.calls:step:start.menubar	n/a		The probe runs once per launch and removes its token; no fact shows a repeated or larger call.
+q:G.more.calls:step:start.settings	handled	code:Shared/SettingsStore.swift:195	
+q:G.more.calls:step:start.widget_reload	failure	fl:G.more.calls:step:start.widget_reload	
+q:G.more.observes:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];absent[grep -rn 'NSAppleEventManager\|kAEReopen\|applicationShouldHandleReopen' App Shared Widget -> no match]	
+q:G.more.observes:step:start.schedule	failure	fl:G.more.observes:step:start.schedule	
+q:G.more.reads:step:login.read_status	handled	code:App/LaunchAtLogin.swift:14	
+q:G.more.reads:step:start.card	handled	code:App/OverlayWindowController.swift:315	
+q:G.more.reads:step:start.first_launch_check	handled	code:App/AppDelegate.swift:14	
+q:G.more.reads:step:start.first_verse	n/a		The cache holds one verse under one key, and the facts describe no path where a larger read causes harm.
+q:G.more.reads:step:start.fresh_verse	handled	code:Shared/VerseProvider.swift:68;Shared/TranslationCatalog.swift:163	
+q:G.more.reads:step:start.menubar	n/a		No fact shows how extra fields in a blob are treated, and the step reads a fixed set of fields.
+q:G.more.reads:step:start.settings	failure	fl:G.more.reads:step:start.settings	
+q:G.more.reads:step:start.settings_backup	failure	fl:G.more.reads:step:start.settings_backup	
+q:G.more.registers:step:start.menus	handled	code:Shared/SettingsStore.swift:214;App/AppDelegate.swift:9;App/MainMenu.swift:17	
+q:G.more.shows:step:login.show_result	failure	fl:G.more.shows:step:login.show_result	
+q:G.more.shows:step:quit.choose	n/a		A repeated Dock icon change has no effect on Quit.
+q:G.more.shows:step:quit.terminate	n/a		Quit is by terminate, which ends the process once; a second Quit click in Settings or the menu cannot run after the process is gone.
+q:G.more.shows:step:reopen.open_settings	handled	code:App/SettingsWindowController.swift:114;App/SettingsWindowController.swift:62	
+q:G.more.shows:step:start.card	handled	code:App/AppState.swift:164;App/OverlayWindowController.swift:135	
+q:G.more.shows:step:start.first_verse	n/a		The popover shows one verse card; the facts describe no path where more than one verse is shown.
+q:G.more.shows:step:start.menubar	failure	fl:G.more.shows:step:start.menubar	
+q:G.more.shows:step:start.process	handled	code:App/SettingsWindowController.swift:118	
+q:G.more.shows:step:start.welcome	handled	code:App/MenuBarController.swift:68;App/MenuBarController.swift:31	
+q:G.more.shows:step:window.close	handled	code:App/SettingsWindowController.swift:110;App/SettingsWindowController.swift:62	
+q:G.more.shows:step:window.dock_hidden	handled	code:App/SettingsWindowController.swift:62;App/SettingsWindowController.swift:110;App/SettingsWindowController.swift:118	
+q:G.more.takes_input:step:login.open_login_items	n/a		Repeated clicks produce the same harmless open each time.
+q:G.more.takes_input:step:quit.choose	n/a		Extra clicks only toggle the popover open or closed; terminate runs once on the first Quit click and the process ends.
+q:G.more.takes_input:step:start.menubar	failure	fl:G.more.takes_input:step:start.menubar	
+q:G.more.takes_input:step:window.close_request	n/a		A repeated Command-W or close click on an already hidden Settings window has no front window to close; the extra input is idempotent and the policy is set to accessory again.
+q:G.more.time:step:start.refresh_due	failure	fl:G.more.time:step:start.refresh_due	
+q:G.more.time:step:start.schedule	handled	code:App/AppState.swift:82	
+q:G.more.time:step:start.welcome	n/a		The delay is scheduled once from init; nothing in the facts schedules it repeatedly.
+q:G.more.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:5;App/LaunchAtLogin.swift:28	
+q:G.more.writes:step:start.fresh_verse	failure	fl:G.more.writes:step:start.fresh_verse	
+q:G.more.writes:step:start.settings_backup	failure	fl:G.more.writes:step:start.settings_backup	
+q:G.more.writes:step:start.welcome	handled	code:App/MenuBarController.swift:68;App/MenuBarController.swift:24	
+q:G.more.writes:step:start.write_flag	handled	code:App/MenuBarController.swift:69	
+q:G.none.calls:step:login.choose	failure	fl:G.none.calls:step:login.choose	
+q:G.none.calls:step:login.open_login_items	failure	fl:G.none.calls:step:login.open_login_items	
+q:G.none.calls:step:login.read_status	failure	fl:G.none.calls:step:login.read_status	
+q:G.none.calls:step:login.register	handled	code:App/LaunchAtLogin.swift:28;App/SettingsView.swift:1281	
+q:G.none.calls:step:login.show_result	failure	fl:G.none.calls:step:login.show_result	
+q:G.none.calls:step:start.card	failure	fl:G.none.calls:step:start.card	
+q:G.none.calls:step:start.first_verse	handled	code:Shared/VerseCache.swift:38;App/AppState.swift:36	
+q:G.none.calls:step:start.menubar	failure	fl:G.none.calls:step:start.menubar	
+q:G.none.calls:step:start.settings	handled	code:Shared/SettingsStore.swift:207	
+q:G.none.calls:step:start.widget_reload	handled	code:Widget/VerseTimelineProvider.swift:80	
+q:G.none.observes:step:reopen.request	failure	fl:G.none.observes:step:reopen.request	
+q:G.none.observes:step:start.schedule	failure	fl:G.none.observes:step:start.schedule	
+q:G.none.reads:step:login.read_status	failure	fl:G.none.reads:step:login.read_status	
+q:G.none.reads:step:start.card	failure	fl:G.none.reads:step:start.card	
+q:G.none.reads:step:start.first_launch_check	handled	code:App/MenuBarController.swift:27	
+q:G.none.reads:step:start.first_verse	handled	code:Shared/VerseCache.swift:38;App/AppState.swift:36	
+q:G.none.reads:step:start.fresh_verse	handled	code:Shared/VersePoolStore.swift:42;Shared/VersePoolStore.swift:68;Shared/ShuffleBag.swift:73	
+q:G.none.reads:step:start.menubar	handled	code:Shared/SettingsStore.swift:214;Shared/SettingsStore.swift:226	
+q:G.none.reads:step:start.settings	handled	code:Shared/SettingsStore.swift:230	
+q:G.none.reads:step:start.settings_backup	n/a		The read runs synchronously in init on every launch, so it cannot be skipped
+q:G.none.registers:step:start.menus	handled	code:App/MainMenu.swift:14;App/AppDelegate.swift:9	
+q:G.none.shows:step:login.show_result	handled	code:App/SettingsView.swift:1273	
+q:G.none.shows:step:quit.choose	n/a		The Dock icon is not needed to quit; the popover and status item carry Quit.
+q:G.none.shows:step:quit.terminate	failure	fl:G.none.shows:step:quit.terminate	
+q:G.none.shows:step:reopen.open_settings	failure	fl:G.none.shows:step:reopen.open_settings	
+q:G.none.shows:step:start.card	failure	fl:G.none.shows:step:start.card	
+q:G.none.shows:step:start.first_verse	handled	code:Shared/VerseCache.swift:38;App/AppState.swift:36;Shared/TranslationCatalog.swift:56	
+q:G.none.shows:step:start.menubar	failure	fl:G.none.shows:step:start.menubar	
+q:G.none.shows:step:start.process	handled	code:App/SettingsWindowController.swift:110;App/Info.plist:44	
+q:G.none.shows:step:start.welcome	failure	fl:G.none.shows:step:start.welcome	
+q:G.none.shows:step:window.close	handled	code:absent[grep -rn windowShouldClose App Shared Widget (no matches)];App/MainMenu.swift:47	
+q:G.none.shows:step:window.dock_hidden	failure	fl:G.none.shows:step:window.dock_hidden	
+q:G.none.takes_input:step:login.open_login_items	n/a		No click means the step does not run; this is the same case as not provided and no extra harm arises.
+q:G.none.takes_input:step:quit.choose	failure	fl:G.none.takes_input:step:quit.choose	
+q:G.none.takes_input:step:start.menubar	n/a		If the person never clicks, the desktop card and the status item still show; nothing in this step requires input.
+q:G.none.takes_input:step:window.close_request	failure	fl:G.none.takes_input:step:window.close_request	
+q:G.none.time:step:start.refresh_due	failure	fl:G.none.time:step:start.refresh_due	
+q:G.none.time:step:start.schedule	failure	fl:G.none.time:step:start.schedule	
+q:G.none.time:step:start.welcome	failure	fl:G.none.time:step:start.welcome	
+q:G.none.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:28	
+q:G.none.writes:step:start.fresh_verse	handled	code:Shared/VerseCache.swift:39;App/AppState.swift:32	
+q:G.none.writes:step:start.settings_backup	failure	fl:G.none.writes:step:start.settings_backup	
+q:G.none.writes:step:start.welcome	failure	fl:G.none.writes:step:start.welcome	
+q:G.none.writes:step:start.write_flag	failure	fl:G.none.writes:step:start.write_flag	
+q:G.other_than.calls:step:login.choose	handled	code:App/LaunchAtLogin.swift:26;App/LaunchAtLogin.swift:28;App/SettingsView.swift:1276	
+q:G.other_than.calls:step:login.open_login_items	failure	fl:G.other_than.calls:step:login.open_login_items	
+q:G.other_than.calls:step:login.read_status	failure	fl:G.other_than.calls:step:login.read_status	
+q:G.other_than.calls:step:login.register	handled	code:App/SettingsView.swift:1276	
+q:G.other_than.calls:step:login.show_result	handled	code:App/LaunchAtLogin.swift:26;App/LaunchAtLogin.swift:28;App/SettingsView.swift:1281	
+q:G.other_than.calls:step:start.card	failure	fl:G.other_than.calls:step:start.card	
+q:G.other_than.calls:step:start.first_verse	handled	code:Shared/VerseCache.swift:39;App/AppState.swift:36	
+q:G.other_than.calls:step:start.menubar	failure	fl:G.other_than.calls:step:start.menubar	
+q:G.other_than.calls:step:start.settings	failure	fl:G.other_than.calls:step:start.settings	
+q:G.other_than.calls:step:start.widget_reload	failure	fl:G.other_than.calls:step:start.widget_reload	
+q:G.other_than.observes:step:reopen.request	n/a		The event carries no payload the app reads, so it cannot do something other than what was meant.
+q:G.other_than.observes:step:start.schedule	failure	fl:G.other_than.observes:step:start.schedule	
+q:G.other_than.reads:step:login.read_status	failure	fl:G.other_than.reads:step:login.read_status	
+q:G.other_than.reads:step:start.card	failure	fl:G.other_than.reads:step:start.card	
+q:G.other_than.reads:step:start.first_launch_check	failure	fl:G.other_than.reads:step:start.first_launch_check	
+q:G.other_than.reads:step:start.first_verse	failure	fl:G.other_than.reads:step:start.first_verse	
+q:G.other_than.reads:step:start.fresh_verse	failure	fl:G.other_than.reads:step:start.fresh_verse	
+q:G.other_than.reads:step:start.menubar	failure	fl:G.other_than.reads:step:start.menubar	
+q:G.other_than.reads:step:start.settings	failure	fl:G.other_than.reads:step:start.settings	
+q:G.other_than.reads:step:start.settings_backup	failure	fl:G.other_than.reads:step:start.settings_backup	
+q:G.other_than.registers:step:start.menus	failure	fl:G.other_than.registers:step:start.menus	
+q:G.other_than.shows:step:login.show_result	failure	fl:G.other_than.shows:step:login.show_result	
+q:G.other_than.shows:step:quit.choose	n/a		The Dock icon shows the app while Settings is open and hides on close; a wrong state does not change how Quit works.
+q:G.other_than.shows:step:quit.terminate	n/a		Terminate ends the process; skipping the accessory policy reset when Settings is open has no effect because the policy dies with the process.
+q:G.other_than.shows:step:reopen.open_settings	failure	fl:G.other_than.shows:step:reopen.open_settings	
+q:G.other_than.shows:step:start.card	failure	fl:G.other_than.shows:step:start.card	
+q:G.other_than.shows:step:start.first_verse	failure	fl:G.other_than.shows:step:start.first_verse	
+q:G.other_than.shows:step:start.menubar	failure	fl:G.other_than.shows:step:start.menubar	
+q:G.other_than.shows:step:start.process	n/a		The facts show only two Dock states, accessory and regular, and no path to any other behaviour.
+q:G.other_than.shows:step:start.welcome	handled	code:App/MenuBarController.swift:31;App/SettingsWindowController.swift:69;App/SettingsWindowController.swift:88	
+q:G.other_than.shows:step:window.close	handled	code:App/MainMenu.swift:47;App/PoolEditorWindowController.swift:51	
+q:G.other_than.shows:step:window.dock_hidden	failure	fl:G.other_than.shows:step:window.dock_hidden	
+q:G.other_than.takes_input:step:login.open_login_items	n/a		A click can only trigger the button; a different input such as keyboard activation uses the same action.
+q:G.other_than.takes_input:step:quit.choose	failure	fl:G.other_than.takes_input:step:quit.choose	
+q:G.other_than.takes_input:step:start.menubar	failure	fl:G.other_than.takes_input:step:start.menubar	
+q:G.other_than.takes_input:step:window.close_request	failure	fl:G.other_than.takes_input:step:window.close_request	
+q:G.other_than.time:step:start.refresh_due	failure	fl:G.other_than.time:step:start.refresh_due	
+q:G.other_than.time:step:start.schedule	failure	fl:G.other_than.time:step:start.schedule	
+q:G.other_than.time:step:start.welcome	n/a		The delay is a constant 0.3 s; there is no computed duration or time source that could differ in kind.
+q:G.other_than.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:23;App/LaunchAtLogin.swift:28	
+q:G.other_than.writes:step:start.fresh_verse	failure	fl:G.other_than.writes:step:start.fresh_verse	
+q:G.other_than.writes:step:start.settings_backup	failure	fl:G.other_than.writes:step:start.settings_backup	
+q:G.other_than.writes:step:start.welcome	failure	fl:G.other_than.writes:step:start.welcome	
+q:G.other_than.writes:step:start.write_flag	handled	code:App/MenuBarController.swift:69;App/MenuBarController.swift:24	
+q:G.part_of.calls:step:login.choose	handled	code:App/LaunchAtLogin.swift:10;App/SettingsView.swift:1276	
+q:G.part_of.calls:step:login.open_login_items	n/a		The open call either runs or does not; a half-open pane is an OS matter covered by the other-than answer.
+q:G.part_of.calls:step:login.read_status	n/a		The status call returns one value or none; it has no partial result.
+q:G.part_of.calls:step:login.register	handled	code:App/LaunchAtLogin.swift:26;App/LaunchAtLogin.swift:28;App/SettingsView.swift:1281	
+q:G.part_of.calls:step:login.show_result	failure	fl:G.part_of.calls:step:login.show_result	
+q:G.part_of.calls:step:start.card	handled	code:Shared/SettingsStore.swift:226	
+q:G.part_of.calls:step:start.first_verse	n/a		The probe is one synchronous round trip on the main actor; the facts show no partial state of it that changes what is shown.
+q:G.part_of.calls:step:start.menubar	failure	fl:G.part_of.calls:step:start.menubar	
+q:G.part_of.calls:step:start.settings	handled	code:Shared/SettingsStore.swift:191;Shared/SettingsStore.swift:192	
+q:G.part_of.calls:step:start.widget_reload	failure	fl:G.part_of.calls:step:start.widget_reload	
+q:G.part_of.observes:step:reopen.request	n/a		Observation is receipt of one event by the system; the code does no work on it that could partly complete.
+q:G.part_of.observes:step:start.schedule	failure	fl:G.part_of.observes:step:start.schedule	
+q:G.part_of.reads:step:login.read_status	n/a		The read assigns one value to one property, so it cannot be half done.
+q:G.part_of.reads:step:start.card	handled	code:App/OverlayWindowController.swift:324;App/OverlayWindowController.swift:328	
+q:G.part_of.reads:step:start.first_launch_check	n/a		A single bool read from UserDefaults is atomic; it returns a whole value or false, there is no partial result.
+q:G.part_of.reads:step:start.first_verse	failure	fl:G.part_of.reads:step:start.first_verse	
+q:G.part_of.reads:step:start.fresh_verse	failure	fl:G.part_of.reads:step:start.fresh_verse	
+q:G.part_of.reads:step:start.menubar	failure	fl:G.part_of.reads:step:start.menubar	
+q:G.part_of.reads:step:start.settings	failure	fl:G.part_of.reads:step:start.settings	
+q:G.part_of.reads:step:start.settings_backup	failure	fl:G.part_of.reads:step:start.settings_backup	
+q:G.part_of.registers:step:start.menus	handled	code:App/MainMenu.swift:14	
+q:G.part_of.shows:step:login.show_result	failure	fl:G.part_of.shows:step:login.show_result	
+q:G.part_of.shows:step:quit.choose	n/a		The Dock icon switch is one policy change that either occurs or does not; a partial state does not alter Quit.
+q:G.part_of.shows:step:quit.terminate	failure	fl:G.part_of.shows:step:quit.terminate	
+q:G.part_of.shows:step:reopen.open_settings	failure	fl:G.part_of.shows:step:reopen.open_settings	
+q:G.part_of.shows:step:start.card	handled	code:App/AppState.swift:32;App/OverlayWindowController.swift:324	
+q:G.part_of.shows:step:start.first_verse	n/a		The facts show VerseCardView reading a whole verse from appState; no partial rendering of it is described.
+q:G.part_of.shows:step:start.menubar	handled	code:App/SettingsWindowController.swift:118;App/Info.plist:44	
+q:G.part_of.shows:step:start.process	failure	fl:G.part_of.shows:step:start.process	
+q:G.part_of.shows:step:start.welcome	failure	fl:G.part_of.shows:step:start.welcome	
+q:G.part_of.shows:step:window.close	handled	code:App/SettingsWindowController.swift:118;App/SettingsWindowController.swift:117	
+q:G.part_of.shows:step:window.dock_hidden	handled	code:App/SettingsWindowController.swift:118;App/SettingsWindowController.swift:118	
+q:G.part_of.takes_input:step:login.open_login_items	n/a		A click is atomic and cannot partly complete.
+q:G.part_of.takes_input:step:quit.choose	n/a		A click is a single mouse-up event; the popover is transient, and a half click that closes it leaves the person to reopen it with no data harm.
+q:G.part_of.takes_input:step:start.menubar	n/a		A mouse press dragged away with no mouse-up does nothing and changes no data.
+q:G.part_of.takes_input:step:window.close_request	handled	code:App/SettingsWindowController.swift:62;App/SettingsWindowController.swift:118	
+q:G.part_of.time:step:start.refresh_due	failure	fl:G.part_of.time:step:start.refresh_due	
+q:G.part_of.time:step:start.schedule	failure	fl:G.part_of.time:step:start.schedule	
+q:G.part_of.time:step:start.welcome	n/a		The time effect is a single delay that either elapses or not; it has no stages that can stop half way.
+q:G.part_of.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:28	
+q:G.part_of.writes:step:start.fresh_verse	failure	fl:G.part_of.writes:step:start.fresh_verse	
+q:G.part_of.writes:step:start.settings_backup	failure	fl:G.part_of.writes:step:start.settings_backup	
+q:G.part_of.writes:step:start.welcome	handled	code:App/MenuBarController.swift:69	
+q:G.part_of.writes:step:start.write_flag	handled	code:App/MenuBarController.swift:69;App/MenuBarController.swift:70	
+q:G.reverse.calls:step:login.choose	failure	fl:G.reverse.calls:step:login.choose	
+q:G.reverse.calls:step:login.open_login_items	failure	fl:G.reverse.calls:step:login.open_login_items	
+q:G.reverse.calls:step:login.read_status	failure	fl:G.reverse.calls:step:login.read_status	
+q:G.reverse.calls:step:login.register	failure	fl:G.reverse.calls:step:login.register	
+q:G.reverse.calls:step:login.show_result	failure	fl:G.reverse.calls:step:login.show_result	
+q:G.reverse.calls:step:start.card	n/a		Selecting the store has no undo; the only reversal is another process writing the blob, covered under as-well-as
+q:G.reverse.calls:step:start.first_verse	handled	code:Shared/VerseCache.swift:26	
+q:G.reverse.calls:step:start.menubar	n/a		The probe's own removal of its token is the designed undo, and nothing else runs in reverse in this call.
+q:G.reverse.calls:step:start.settings	failure	fl:G.reverse.calls:step:start.settings	
+q:G.reverse.calls:step:start.widget_reload	n/a		A reload request cannot be undone and no code in the app withdraws or reverses it.
+q:G.reverse.observes:step:reopen.request	n/a		A reopen event has no inverse and the code makes no change on it that could be undone.
+q:G.reverse.observes:step:start.schedule	failure	fl:G.reverse.observes:step:start.schedule	
+q:G.reverse.reads:step:login.read_status	failure	fl:G.reverse.reads:step:login.read_status	
+q:G.reverse.reads:step:start.card	n/a		Reading the screen layout is read-only and has no opposite direction
+q:G.reverse.reads:step:start.first_launch_check	failure	fl:G.reverse.reads:step:start.first_launch_check	
+q:G.reverse.reads:step:start.first_verse	n/a		A read cannot be undone, and on the cache-hit path the step writes nothing, so there is no reverse action to analyse.
+q:G.reverse.reads:step:start.fresh_verse	n/a		Reading has no inverse and the facts show no path that undoes a read or runs the draw in the opposite direction.
+q:G.reverse.reads:step:start.menubar	n/a		A read has no undo; the write-back risks are covered under the other-than and none answers.
+q:G.reverse.reads:step:start.settings	handled	code:Shared/SettingsStore.swift:214;Shared/SettingsStore.swift:49	
+q:G.reverse.reads:step:start.settings_backup	failure	fl:G.reverse.reads:step:start.settings_backup	
+q:G.reverse.registers:step:start.menus	n/a		Nothing in the code removes or replaces the main menu after it is set; closing Settings only hides it by switching to accessory policy.
+q:G.reverse.shows:step:login.show_result	failure	fl:G.reverse.shows:step:login.show_result	
+q:G.reverse.shows:step:quit.choose	n/a		The Dock icon returns to accessory when Settings closes, which does not affect Quit.
+q:G.reverse.shows:step:quit.terminate	n/a		Quit cannot be undone; relaunch is a separate start, not a reversal of this step.
+q:G.reverse.shows:step:reopen.open_settings	failure	fl:G.reverse.shows:step:reopen.open_settings	
+q:G.reverse.shows:step:start.card	failure	fl:G.reverse.shows:step:start.card	
+q:G.reverse.shows:step:start.first_verse	n/a		The popover display of the first verse has no undo; it is replaced by the refresh, which is covered under as_well_as.
+q:G.reverse.shows:step:start.menubar	handled	code:App/SettingsWindowController.swift:118	
+q:G.reverse.shows:step:start.process	n/a		The facts show the policy returns to accessory only on Settings close, with no code that reverses it in the other direction at start.
+q:G.reverse.shows:step:start.welcome	handled	code:App/SettingsWindowController.swift:118	
+q:G.reverse.shows:step:window.close	handled	code:App/SettingsWindowController.swift:110;App/SettingsWindowController.swift:62;App/SettingsWindowController.swift:73	
+q:G.reverse.shows:step:window.dock_hidden	handled	code:App/SettingsWindowController.swift:110;App/MenuBarController.swift:28	
+q:G.reverse.takes_input:step:login.open_login_items	n/a		A click cannot be undone as input; undoing the approval is covered under the reverse calls answer.
+q:G.reverse.takes_input:step:quit.choose	n/a		Toggling the popover closed before clicking Quit just means the person reopens it; terminate is not undoable once clicked.
+q:G.reverse.takes_input:step:start.menubar	handled	code:App/MenuBarController.swift:42;App/MenuBarController.swift:49	
+q:G.reverse.takes_input:step:window.close_request	failure	fl:G.reverse.takes_input:step:window.close_request	
+q:G.reverse.time:step:start.refresh_due	failure	fl:G.reverse.time:step:start.refresh_due	
+q:G.reverse.time:step:start.schedule	handled	code:App/AppState.swift:83;App/AppState.swift:88	
+q:G.reverse.time:step:start.welcome	n/a		A delay cannot run backwards; cancelling is not done anywhere, and the clock is not used in this step.
+q:G.reverse.writes:step:login.choose	handled	code:App/LaunchAtLogin.swift:28;App/LaunchAtLogin.swift:18	
+q:G.reverse.writes:step:start.fresh_verse	n/a		The facts show no rollback or undo of a draw; a write can only be replaced by a later write, which is covered under the after and as-well-as questions.
+q:G.reverse.writes:step:start.settings_backup	n/a		No backup write exists in the code, so there is nothing to undo; covered by none.writes
+q:G.reverse.writes:step:start.welcome	handled	code:App/MenuBarController.swift:27;App/MenuBarController.swift:24	
+q:G.reverse.writes:step:start.write_flag	handled	code:absent[grep -rn 'removePersistentDomain\|removeObject' App Shared Widget --include=*.swift];absent[Settings use AppGroup suite in Shared/SettingsStore.swift, flag uses UserDefaults.standard]	
+q:T.denial_of_service:step:login.choose	n/a		The only outside party is the macOS login item service; a local attacker running as the same user has no extra reach through this step beyond what they already have.
+q:T.denial_of_service:step:login.open_login_items	n/a		Another local party could stall System Settings, but Bibliada only issues one open and does not wait for it, so it is not stuck.
+q:T.denial_of_service:step:login.read_status	n/a		The call is a local read of the app's own status; another party cannot slow it from outside beyond general OS load.
+q:T.denial_of_service:step:login.register	failure	fl:T.denial_of_service:step:login.register	
+q:T.denial_of_service:step:login.show_result	n/a		A local attacker able to stall the login service already controls the OS session; the app adds no new way to block it beyond the OS-dependent delay covered elsewhere.
+q:T.denial_of_service:step:quit.choose	n/a		Another local process running as the same user can already kill the app; Quit adds no new way to make this node stuck.
+q:T.denial_of_service:step:quit.terminate	n/a		No fact shows another party able to block or delay terminate, which has no delay and no confirmation; the app is sandboxed.
+q:T.denial_of_service:step:reopen.open_settings	handled	code:App/SettingsWindowController.swift:114;App/SettingsView.swift:45	
+q:T.denial_of_service:step:reopen.request	handled	code:absent[grep -rn -i 'reopen\|hasVisibleWindows\|applicationShouldHandle\|kAEReopen\|NSAppleEventManager' App Shared Widget -> only a comment in SettingsWindowController.swift:24];App/AppDelegate.swift:3	
+q:T.denial_of_service:step:start.card	handled	code:App/OverlayWindowController.swift:324;App/OverlayWindowController.swift:328	
+q:T.denial_of_service:step:start.first_launch_check	n/a		The step is one constant-time synchronous bool read; a local attacker cannot make it slow or stuck, and flag rewriting is covered under tampering.
+q:T.denial_of_service:step:start.first_verse	handled	code:Shared/VerseCache.swift:39;App/AppState.swift:36	
+q:T.denial_of_service:step:start.fresh_verse	failure	fl:T.denial_of_service:step:start.fresh_verse	
+q:T.denial_of_service:step:start.menubar	failure	fl:T.denial_of_service:step:start.menubar	
+q:T.denial_of_service:step:start.menus	handled	code:Shared/SettingsStore.swift:214;App/AppDelegate.swift:8	
+q:T.denial_of_service:step:start.process	failure	fl:T.denial_of_service:step:start.process	
+q:T.denial_of_service:step:start.refresh_due	handled	code:Shared/VerseCache.swift:39;Shared/AppSettings.swift:171;App/AppState.swift:32	
+q:T.denial_of_service:step:start.schedule	n/a		The scheduling code sleeps and starts a local refresh with no network; a same-user local attacker able to stall it could already kill the app, so no extra reach.
+q:T.denial_of_service:step:start.settings	failure	fl:T.denial_of_service:step:start.settings	
+q:T.denial_of_service:step:start.settings_backup	failure	fl:T.denial_of_service:step:start.settings_backup	
+q:T.denial_of_service:step:start.welcome	n/a		A local process running as the same user can already quit or starve the app; this step takes no input from other parties that could stall it.
+q:T.denial_of_service:step:start.widget_reload	n/a		The step is a fire-and-forget call to the OS; an attacker acting as the same user gains nothing here that macOS's own budget does not already limit.
+q:T.denial_of_service:step:start.write_flag	handled	code:App/MenuBarController.swift:70;absent[code read of init lines 26-71 shows only UserDefaults and AppKit calls]	
+q:T.denial_of_service:step:window.close_request	n/a		Another local process cannot send keys to this app's local monitor or windows without already having input access; the monitor does not see other apps' keys.
+q:T.denial_of_service:step:window.dock_hidden	n/a		The step is a local synchronous policy call with no input from another party that could stall it.
+q:T.elevation_of_privilege:step:login.choose	handled	code:App/LaunchAtLogin.swift:21	
+q:T.elevation_of_privilege:step:login.open_login_items	n/a		Opening a Settings pane grants nothing; the person must still flip the switch themselves in System Settings.
+q:T.elevation_of_privilege:step:login.read_status	n/a		The step only reads its own login item status and requests nothing that its caller could not already do.
+q:T.elevation_of_privilege:step:login.register	handled	code:App/LaunchAtLogin.swift:21;App/SettingsView.swift:1276	
+q:T.elevation_of_privilege:step:login.show_result	n/a		The step only registers or removes the app's own login item through the OS service, and approval stays with macOS, so it cannot do more than its caller.
+q:T.elevation_of_privilege:step:quit.choose	n/a		Quit only calls terminate on the app's own process and grants no capability beyond the caller's.
+q:T.elevation_of_privilege:step:quit.terminate	n/a		Terminate takes no argument and does nothing beyond ending the process, so it gives a caller no extra ability.
+q:T.elevation_of_privilege:step:reopen.open_settings	n/a		The step only shows an existing window and changes the activation policy; it takes no argument from the caller and does nothing privileged.
+q:T.elevation_of_privilege:step:reopen.request	n/a		The event runs no code and carries no data, so there is nothing for it to do beyond what the sender could already do.
+q:T.elevation_of_privilege:step:start.card	n/a		Card start performs no privileged action or command execution; it only reads settings and draws a window
+q:T.elevation_of_privilege:step:start.first_launch_check	n/a		The decision only chooses which Settings tab opens first and grants no capability the caller lacked.
+q:T.elevation_of_privilege:step:start.first_verse	n/a		The step only reads a verse and shows it in the sandboxed app, whose entitlements are only sandbox and app groups; there is no privileged action to hijack.
+q:T.elevation_of_privilege:step:start.fresh_verse	n/a		The step only draws a verse from bundled JSON and writes preference keys; the facts show no network call and no action the caller could not already do.
+q:T.elevation_of_privilege:step:start.menubar	n/a		The step only draws a status item and opens a read-only verse popover; it takes no caller input that could trigger a privileged action.
+q:T.elevation_of_privilege:step:start.menus	n/a		The menu build only reads the language and writes no settings or pools, and makes no network call, so there is nothing for a caller to gain.
+q:T.elevation_of_privilege:step:start.process	n/a		The app is sandboxed and the import reads only files the system hands it from the person's own open action, so it cannot do more than the caller could.
+q:T.elevation_of_privilege:step:start.refresh_due	n/a		The decision only reads the cache and settings and gates a refresh; it performs no action with more rights than the caller, so there is nothing to escalate.
+q:T.elevation_of_privilege:step:start.schedule	n/a		The step only arms an in-process timer and reads the cache and settings; it takes no input from other processes and runs with the app's own rights.
+q:T.elevation_of_privilege:step:start.settings	n/a		The step only decodes preference values into settings and calls no privileged operation; a changed value gives no new capability to the caller.
+q:T.elevation_of_privilege:step:start.settings_backup	n/a		The step only reads the app's own defaults and writes nothing at start; no privileged action is reachable from the data
+q:T.elevation_of_privilege:step:start.welcome	n/a		The step only opens the app's own window and sets a defaults Bool; it runs with the app's own rights and takes no input to redirect.
+q:T.elevation_of_privilege:step:start.widget_reload	n/a		The call takes no input from outside and grants no new capability; it only asks WidgetKit to reload the app's own widget kind.
+q:T.elevation_of_privilege:step:start.write_flag	n/a		The step only stores a Bool in the app's own sandbox preferences and does nothing with the caller's rights.
+q:T.elevation_of_privilege:step:window.close_request	n/a		A close request only hides a window and resets the activation policy; it gives no capability beyond what the caller already has.
+q:T.elevation_of_privilege:step:window.dock_hidden	n/a		Changing the app's own activation policy grants no capability the caller lacked.
+q:T.information_disclosure:step:login.choose	n/a		Only the system's error text is shown under the toggle, to the person at the Settings window; nothing is logged or written to a file.
+q:T.information_disclosure:step:login.open_login_items	n/a		The step sends only an open request and shows no data, logs or files.
+q:T.information_disclosure:step:login.read_status	n/a		It shows only the app's own login status to the person at the Mac and writes it to memory only.
+q:T.information_disclosure:step:login.register	handled	code:App/SettingsView.swift:1281;absent[grep -niE 'log|print|os_log' App/LaunchAtLogin.swift: no matches]	
+q:T.information_disclosure:step:login.show_result	n/a		The only text shown is the system error description in the person's own Settings window; nothing is logged or written to files.
+q:T.information_disclosure:step:quit.choose	n/a		Quit shows only a language label and the status description 'Bibliada', which reveal nothing sensitive.
+q:T.information_disclosure:step:quit.terminate	n/a		The terminate step shows nothing and writes nothing; no network or external use occurs.
+q:T.information_disclosure:step:reopen.open_settings	n/a		The window shows the same stored settings as the menu path to anyone using the session; nothing is logged or written by reopening beyond the window frame.
+q:T.information_disclosure:step:reopen.request	n/a		The step reads and shows nothing and writes no log, so it reveals nothing.
+q:T.information_disclosure:step:start.card	handled	code:absent[grep -n 'URLSession' App/OverlayWindowController.swift App/OverlayCardView.swift: no matches]	
+q:T.information_disclosure:step:start.first_launch_check	n/a		The step sends nothing off the device and shows or logs nothing; the flag reveals only that the app ran before.
+q:T.information_disclosure:step:start.first_verse	handled	code:absent[grep -rln 'URLSession|URLRequest' App Shared Widget (no matches), grep key App/Bibliada.entitlements]	
+q:T.information_disclosure:step:start.fresh_verse	n/a		The step stores only a verse, its time and bag keys in preferences and the facts show no logging or network use; nothing sensitive is revealed.
+q:T.information_disclosure:step:start.menubar	n/a		The step shows a public verse, makes no network call and logs nothing; the settings hold no secrets.
+q:T.information_disclosure:step:start.menus	n/a		The menu shows only fixed titles and the language label and logs nothing, so it reveals nothing about the person's data.
+q:T.information_disclosure:step:start.process	handled	code:absent[grep -rn 'URLSession' App Shared Widget (no matches)]	
+q:T.information_disclosure:step:start.refresh_due	handled	code:Shared/VerseProvider.swift:5;absent[grep -rn 'Logger|os_log|print(' App/AppState.swift Shared/VerseCache.swift Shared/VerseProvider.swift returned nothing]	
+q:T.information_disclosure:step:start.schedule	handled	code:App/AppState.swift:72;absent[grep -rniE 'URLSession|URLRequest|http' App/AppState.swift -> no matches]	
+q:T.information_disclosure:step:start.settings	handled	code:absent[grep -nE 'URLSession|http' Shared/SettingsStore.swift Shared/AppGroup.swift: no match];Shared/SettingsStore.swift:191	
+q:T.information_disclosure:step:start.settings_backup	handled	code:Shared/SettingsStore.swift:231;absent[grep -nE 'URLSession|URL\(' Shared/SettingsStore.swift Shared/VersePoolStore.swift: none]	
+q:T.information_disclosure:step:start.welcome	handled	code:absent[read the step code in MenuBarController.init, SettingsWindowController.show, no URLSession used there];App/SettingsView.swift:1381	
+q:T.information_disclosure:step:start.widget_reload	n/a		The step sends nothing off the device and shows nothing; the reload carries no data and no network call exists.
+q:T.information_disclosure:step:start.write_flag	handled	code:App/MenuBarController.swift:24;absent[code read of init lines 26-71 shows only UserDefaults and AppKit calls]	
+q:T.information_disclosure:step:window.close_request	n/a		A close request reveals nothing and the Command-Q swallow writes no log or message; the hidden Settings window keeps state in memory only.
+q:T.information_disclosure:step:window.dock_hidden	n/a		The step reveals only whether a window is open through the Dock icon, which is not sensitive.
+q:T.repudiation:step:login.choose	n/a		A single-user choice with no record kept; denying it later would have no consequence beyond the toggle state macOS already holds.
+q:T.repudiation:step:login.open_login_items	n/a		The click opens a pane and changes no state; there is nothing to deny that matters.
+q:T.repudiation:step:login.read_status	n/a		Reading a status changes nothing, so there is no action to deny afterwards.
+q:T.repudiation:step:login.register	handled	code:App/SettingsView.swift:1274;absent[grep -n 'confirm' near launchAtLogin in SettingsView: none]	
+q:T.repudiation:step:login.show_result	n/a		The app records nothing, but the login item is visible in System Settings and a denied toggle click has no consequence that matters.
+q:T.repudiation:step:quit.choose	n/a		Quit writes no log, but a person quitting their own app has no dispute to prove afterwards.
+q:T.repudiation:step:quit.terminate	n/a		Quit leaves no record and none is needed; ending one's own menu-bar app has no consequence to deny.
+q:T.repudiation:step:reopen.open_settings	n/a		Opening a window is not a change to data or a decision, so there is nothing to deny afterwards.
+q:T.repudiation:step:reopen.request	n/a		The step performs no action to deny afterwards, and nothing depends on a record of it.
+q:T.repudiation:step:start.card	n/a		Card start is a local display action with no record to deny and no consequence from denying it
+q:T.repudiation:step:start.first_launch_check	n/a		The step performs no action on behalf of anyone that needs a record; there is nothing to deny.
+q:T.repudiation:step:start.first_verse	n/a		Showing a verse is not a person's action that needs a record, so there is nothing to deny afterwards.
+q:T.repudiation:step:start.fresh_verse	n/a		A verse draw is a local, harmless action with no record or accountability requirement, so denying it later has no consequence.
+q:T.repudiation:step:start.menubar	n/a		Opening a verse popover is not an action that needs an audit trail; nothing here must be provable later.
+q:T.repudiation:step:start.menus	n/a		The step performs no person action that needs a record; it only builds menus in-process.
+q:T.repudiation:step:start.process	n/a		Start keeps no audit record and the actions are the person's own opens on a single-user device, so denial has no consequence.
+q:T.repudiation:step:start.refresh_due	n/a		A local verse-refresh decision creates no action anyone would later need to prove or deny, so it does not matter that none is recorded.
+q:T.repudiation:step:start.schedule	n/a		The step only arms a timer for a verse refresh; no action here needs an audit trail or can be disputed with consequence.
+q:T.repudiation:step:start.settings	n/a		The step makes no recorded action for the person; a local same-user rewrite has no audit expectation in a single-user preferences store.
+q:T.repudiation:step:start.settings_backup	failure	fl:T.repudiation:step:start.settings_backup	
+q:T.repudiation:step:start.welcome	n/a		The step performs no action by the person that needs proof afterwards; it only records a launched-before flag.
+q:T.repudiation:step:start.widget_reload	n/a		A widget reload is not an action the person must later prove or deny; nothing records or needs a record.
+q:T.repudiation:step:start.write_flag	n/a		The step records a first-run boolean and no person action whose denial would matter; there is no audit trail to dispute.
+q:T.repudiation:step:window.close_request	n/a		Closing a window leaves no record and no consequential action, so there is nothing to deny that matters.
+q:T.repudiation:step:window.dock_hidden	n/a		Hiding the Dock icon is not an action that needs a record or that anyone would deny.
+q:T.spoofing:step:login.choose	n/a		The step trusts macOS's own login item service through the system API; the code has no channel a local attacker can pose on.
+q:T.spoofing:step:login.open_login_items	n/a		The OS resolves the Settings destination; the facts show no code accepting a target from another party.
+q:T.spoofing:step:login.read_status	n/a		The status is read from the OS service for the main app bundle; the step has no network use and no other party it trusts.
+q:T.spoofing:step:login.register	n/a		The step calls an in-process system API; the facts show no channel, identity or reply that another party could pose as.
+q:T.spoofing:step:login.show_result	n/a		The app does not check any identity here; macOS decides which item is approved, and the step trusts only the status from SMAppService.
+q:T.spoofing:step:quit.choose	n/a		The Quit button is in the app's own popover and trusts no outside party identity.
+q:T.spoofing:step:quit.terminate	n/a		Terminate trusts no identity; it is called from the app's own menu or button.
+q:T.spoofing:step:reopen.open_settings	n/a		A local party that can launch the app already acts as the same user; the step trusts no identity and a second launch is left to the OS.
+q:T.spoofing:step:reopen.request	n/a		The app trusts nothing from the event; any local process sending one gets no effect from the code.
+q:T.spoofing:step:start.card	n/a		The card trusts no other party's identity at start; it reads local defaults and the screen list
+q:T.spoofing:step:start.first_launch_check	n/a		The flag carries no identity or trust claim; any pretence by another process is just a write to the flag, covered under tampering.
+q:T.spoofing:step:start.first_verse	failure	fl:T.spoofing:step:start.first_verse	
+q:T.spoofing:step:start.fresh_verse	failure	fl:T.spoofing:step:start.fresh_verse	
+q:T.spoofing:step:start.menubar	failure	fl:T.spoofing:step:start.menubar	
+q:T.spoofing:step:start.menus	n/a		The step trusts no other party or identity; it reads local settings and builds menus.
+q:T.spoofing:step:start.process	n/a		Start trusts no identity; a file posing as a pool is covered by the unsafe-open and tampering answers.
+q:T.spoofing:step:start.refresh_due	n/a		The step trusts no identity; it reads plain cached data and settings in the same user account, so there is no party to pose as.
+q:T.spoofing:step:start.schedule	n/a		The wake observer is on the in-process default center, so only code inside the app can post to it; there is no identity this step trusts.
+q:T.spoofing:step:start.settings	failure	fl:T.spoofing:step:start.settings	
+q:T.spoofing:step:start.settings_backup	n/a		The store trusts the defaults domain by location, not by any identity, so there is no identity to pose as; rewriting the data is tampering
+q:T.spoofing:step:start.welcome	n/a		The step trusts no other party; it reads its own defaults key and opens its own window.
+q:T.spoofing:step:start.widget_reload	n/a		The only counterparty is WidgetKit called in process by the system API; the code has no other WidgetCenter call and no channel to impersonate.
+q:T.spoofing:step:start.write_flag	n/a		The step trusts no identity or sender; it reads and writes its own defaults key and no other party is relied on.
+q:T.spoofing:step:window.close_request	n/a		The local monitor only sees events delivered to this app while active; there is no identity of a sender here to impersonate.
+q:T.spoofing:step:window.dock_hidden	n/a		The trigger is the app's own window delegate callback, with no identity to pose as.
+q:T.tampering:step:login.choose	handled	code:App/LaunchAtLogin.swift:21;App/LaunchAtLogin.swift:28	
+q:T.tampering:step:login.open_login_items	n/a		The step carries no data in or out other than the pane address, which is not stored or taken from input.
+q:T.tampering:step:login.read_status	n/a		The value is read and held in memory only; nothing is stored or sent where it could be changed.
+q:T.tampering:step:login.register	handled	code:App/SettingsView.swift:1274;App/LaunchAtLogin.swift:28	
+q:T.tampering:step:login.show_result	failure	fl:T.tampering:step:login.show_result	
+q:T.tampering:step:quit.choose	n/a		Quit passes no data in or out, so there is nothing to alter in transit or at rest.
+q:T.tampering:step:quit.terminate	n/a		The step reads or writes no data in transit; stored settings are written earlier in the sandbox, not at quit.
+q:T.tampering:step:reopen.open_settings	handled	code:App/SettingsWindowController.swift:73;App/SettingsWindowController.swift:69	
+q:T.tampering:step:reopen.request	n/a		The event carries no data the app reads or stores, so there is nothing to alter.
+q:T.tampering:step:start.card	failure	fl:T.tampering:step:start.card	
+q:T.tampering:step:start.first_launch_check	failure	fl:T.tampering:step:start.first_launch_check	
+q:T.tampering:step:start.first_verse	failure	fl:T.tampering:step:start.first_verse	
+q:T.tampering:step:start.fresh_verse	failure	fl:T.tampering:step:start.fresh_verse	
+q:T.tampering:step:start.menubar	failure	fl:T.tampering:step:start.menubar	
+q:T.tampering:step:start.menus	handled	code:Shared/SettingsStore.swift:214;Shared/SettingsStore.swift:231;App/MainMenu.swift:15	
+q:T.tampering:step:start.process	failure	fl:T.tampering:step:start.process	
+q:T.tampering:step:start.refresh_due	failure	fl:T.tampering:step:start.refresh_due	
+q:T.tampering:step:start.schedule	handled	code:App/AppState.swift:51;App/AppState.swift:86;Shared/VerseCache.swift:39	
+q:T.tampering:step:start.settings	failure	fl:T.tampering:step:start.settings	
+q:T.tampering:step:start.settings_backup	failure	fl:T.tampering:step:start.settings_backup	
+q:T.tampering:step:start.welcome	handled	code:App/MenuBarController.swift:27;App/MenuBarController.swift:24	
+q:T.tampering:step:start.widget_reload	failure	fl:T.tampering:step:start.widget_reload	
+q:T.tampering:step:start.write_flag	handled	code:App/MenuBarController.swift:24;App/MenuBarController.swift:27;absent[Settings use AppGroup suite in Shared/SettingsStore.swift, flag uses UserDefaults.standard]	
+q:T.tampering:step:window.close_request	n/a		The close request is an in-process key or click event carrying no data; the monitor is local, so another app cannot alter it in transit.
+q:T.tampering:step:window.dock_hidden	n/a		No data passes through this step; altering the app bundle's Info.plist is outside this step.
+q:X.after_teardown:step:start.menus	handled	code:App/MainMenu.swift:17;App/AppDelegate.swift:9	
+q:X.post_observer_order:step:start.menus	n/a		The step posts no notification and observes none, so no post/observer ordering applies.
+q:X.reentrancy:step:start.menus	handled	code:App/AppDelegate.swift:8	
+q:X.two_flows:step:start.menus	n/a		Menu quit by mouse and the Command-Q monitor are independent inputs that do not share state, so they do not interleave harmfully.
+q:X.two_writers:step:start.menus	n/a		The step writes no settings or pools and only reads the language, so no second writer can collide with it.
+q:X.writer_reader:step:start.menus	failure	fl:X.writer_reader:step:start.menus	

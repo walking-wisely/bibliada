@@ -1,0 +1,1233 @@
+claim_table	claim_id	level	status	confirmation	freshness	set_by	build
+answer	q:A.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:A.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:A.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:A.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:A.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:A.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:A.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:login.register	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:start.card	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:start.process	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:login.register	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:start.card	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:start.process	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:login.register	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:start.card	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:start.process	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:login.register	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:start.card	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:start.process	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:login.register	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:start.card	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:start.process	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:login.register	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:start.card	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:start.process	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.after.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.after.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.after.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.after.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.after.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.after.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.before.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.before.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.before.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.before.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.before.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.before.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.early.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.early.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.early.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.early.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.early.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.early.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.late.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.late.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.late.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.late.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.late.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.late.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.less.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.less.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.less.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.less.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.less.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.less.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.more.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.more.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.more.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.more.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.more.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.more.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.none.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.none.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.none.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.none.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.none.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.none.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.other_than.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.other_than.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.other_than.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.other_than.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.other_than.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.other_than.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.part_of.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.part_of.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.part_of.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.part_of.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.part_of.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.part_of.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:login.register	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.reverse.observes:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:G.reverse.observes:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.reverse.registers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:start.card	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:start.process	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:window.close	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:G.reverse.time:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:G.reverse.time:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:G.reverse.time:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:login.register	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.card	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.process	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:login.register	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.card	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.process	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:login.register	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.card	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.process	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:login.register	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.card	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.process	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:login.register	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.card	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.process	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:login.choose	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:login.open_login_items	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:login.read_status	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:login.register	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:login.show_result	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:quit.choose	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:quit.terminate	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:reopen.open_settings	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:reopen.request	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.card	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.first_launch_check	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.first_verse	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.fresh_verse	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.menubar	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.process	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.refresh_due	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.schedule	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.settings	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.settings_backup	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.welcome	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:start.write_flag	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:window.close_request	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:window.dock_hidden	claimed		inferred	fresh	runner	
+answer	q:X.after_teardown:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:X.post_observer_order:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:X.reentrancy:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:X.two_flows:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:X.two_writers:step:start.menus	claimed		inferred	fresh	runner	
+answer	q:X.writer_reader:step:start.menus	claimed		inferred	fresh	runner	
+assumption	as:login.choose.a1	claimed		inferred	fresh	runner	
+assumption	as:login.choose.a2	claimed		inferred	fresh	runner	
+assumption	as:login.choose.a3	claimed		inferred	fresh	runner	
+assumption	as:login.open_login_items.a1	claimed		inferred	fresh	runner	
+assumption	as:login.open_login_items.a2	claimed		inferred	fresh	runner	
+assumption	as:login.open_login_items.a3	claimed		inferred	fresh	runner	
+assumption	as:login.read_status.a1	claimed		inferred	fresh	runner	
+assumption	as:login.read_status.a2	claimed		inferred	fresh	runner	
+assumption	as:login.read_status.a3	claimed		inferred	fresh	runner	
+assumption	as:login.register.a1	claimed		inferred	fresh	runner	
+assumption	as:login.register.a2	claimed		inferred	fresh	runner	
+assumption	as:login.register.a3	claimed		inferred	fresh	runner	
+assumption	as:login.show_result.a1	claimed		inferred	fresh	runner	
+assumption	as:login.show_result.a2	claimed		inferred	fresh	runner	
+assumption	as:quit.choose.a1	claimed		inferred	fresh	runner	
+assumption	as:quit.choose.a2	claimed		inferred	fresh	runner	
+assumption	as:quit.terminate.a1	claimed		inferred	fresh	runner	
+assumption	as:quit.terminate.a2	claimed		inferred	fresh	runner	
+assumption	as:reopen.open_settings.a1	claimed		inferred	fresh	runner	
+assumption	as:reopen.open_settings.a2	claimed		inferred	fresh	runner	
+assumption	as:reopen.open_settings.a3	claimed		inferred	fresh	runner	
+assumption	as:reopen.request.a1	claimed		inferred	fresh	runner	
+assumption	as:reopen.request.a2	claimed		inferred	fresh	runner	
+assumption	as:row.A.calls	claimed		inferred	fresh	runner	
+assumption	as:row.A.observes	claimed		inferred	fresh	runner	
+assumption	as:row.A.reads	claimed		inferred	fresh	runner	
+assumption	as:row.A.shows	claimed		inferred	fresh	runner	
+assumption	as:row.A.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.A.time	claimed		inferred	fresh	runner	
+assumption	as:row.A.writes	claimed		inferred	fresh	runner	
+assumption	as:row.C.applied_long	claimed		inferred	fresh	runner	
+assumption	as:row.C.belief	claimed		inferred	fresh	runner	
+assumption	as:row.C.not_provided	claimed		inferred	fresh	runner	
+assumption	as:row.C.provided_unsafe	claimed		inferred	fresh	runner	
+assumption	as:row.C.stopped_early	claimed		inferred	fresh	runner	
+assumption	as:row.C.wrong_timing	claimed		inferred	fresh	runner	
+assumption	as:row.G.after.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.after.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.after.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.after.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.after.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.after.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.as_well_as.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.as_well_as.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.as_well_as.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.as_well_as.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.as_well_as.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.as_well_as.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.as_well_as.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.before.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.before.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.before.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.before.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.early.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.early.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.early.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.early.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.early.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.early.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.late.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.late.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.late.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.late.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.late.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.late.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.registers	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.less.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.more.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.more.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.more.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.more.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.more.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.more.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.more.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.none.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.none.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.none.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.none.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.none.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.none.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.none.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.registers	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.other_than.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.part_of.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.part_of.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.part_of.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.part_of.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.part_of.time	claimed		inferred	fresh	runner	
+assumption	as:row.G.part_of.writes	claimed		inferred	fresh	runner	
+assumption	as:row.G.reverse.calls	claimed		inferred	fresh	runner	
+assumption	as:row.G.reverse.observes	claimed		inferred	fresh	runner	
+assumption	as:row.G.reverse.reads	claimed		inferred	fresh	runner	
+assumption	as:row.G.reverse.shows	claimed		inferred	fresh	runner	
+assumption	as:row.G.reverse.takes_input	claimed		inferred	fresh	runner	
+assumption	as:row.G.reverse.time	claimed		inferred	fresh	runner	
+assumption	as:row.T.denial_of_service	claimed		inferred	fresh	runner	
+assumption	as:row.T.repudiation	claimed		inferred	fresh	runner	
+assumption	as:row.T.spoofing	claimed		inferred	fresh	runner	
+assumption	as:row.T.tampering	claimed		inferred	fresh	runner	
+assumption	as:row.X.writer_reader	claimed		inferred	fresh	runner	
+assumption	as:start.card.a1	claimed		inferred	fresh	runner	
+assumption	as:start.card.a2	claimed		inferred	fresh	runner	
+assumption	as:start.card.a3	claimed		inferred	fresh	runner	
+assumption	as:start.card.a4	claimed		inferred	fresh	runner	
+assumption	as:start.first_launch_check.a1	claimed		inferred	fresh	runner	
+assumption	as:start.first_launch_check.a2	claimed		inferred	fresh	runner	
+assumption	as:start.fresh_verse.a1	claimed		inferred	fresh	runner	
+assumption	as:start.fresh_verse.a2	claimed		inferred	fresh	runner	
+assumption	as:start.fresh_verse.a3	claimed		inferred	fresh	runner	
+assumption	as:start.menubar.a1	claimed		inferred	fresh	runner	
+assumption	as:start.menubar.a2	claimed		inferred	fresh	runner	
+assumption	as:start.menubar.a3	claimed		inferred	fresh	runner	
+assumption	as:start.menus.a1	claimed		inferred	fresh	runner	
+assumption	as:start.menus.a2	claimed		inferred	fresh	runner	
+assumption	as:start.menus.a3	claimed		inferred	fresh	runner	
+assumption	as:start.process.a1	claimed		inferred	fresh	runner	
+assumption	as:start.process.a2	claimed		inferred	fresh	runner	
+assumption	as:start.process.a3	claimed		inferred	fresh	runner	
+assumption	as:start.refresh_due.a1	claimed		inferred	fresh	runner	
+assumption	as:start.refresh_due.a2	claimed		inferred	fresh	runner	
+assumption	as:start.schedule.a1	claimed		inferred	fresh	runner	
+assumption	as:start.schedule.a2	claimed		inferred	fresh	runner	
+assumption	as:start.schedule.a3	claimed		inferred	fresh	runner	
+assumption	as:start.schedule.a4	claimed		inferred	fresh	runner	
+assumption	as:start.settings.a1	claimed		inferred	fresh	runner	
+assumption	as:start.settings.a2	claimed		inferred	fresh	runner	
+assumption	as:start.settings.a3	claimed		inferred	fresh	runner	
+assumption	as:start.settings.a4	claimed		inferred	fresh	runner	
+assumption	as:start.settings_backup.a1	claimed		inferred	fresh	runner	
+assumption	as:start.settings_backup.a2	claimed		inferred	fresh	runner	
+assumption	as:start.settings_backup.a3	claimed		inferred	fresh	runner	
+assumption	as:start.welcome.a1	claimed		inferred	fresh	runner	
+assumption	as:start.welcome.a2	claimed		inferred	fresh	runner	
+assumption	as:start.welcome.a3	claimed		inferred	fresh	runner	
+assumption	as:start.widget_reload.a1	claimed		inferred	fresh	runner	
+assumption	as:start.widget_reload.a2	claimed		inferred	fresh	runner	
+assumption	as:start.widget_reload.a3	claimed		inferred	fresh	runner	
+assumption	as:start.write_flag.a1	claimed		inferred	fresh	runner	
+assumption	as:start.write_flag.a2	claimed		inferred	fresh	runner	
+assumption	as:start.write_flag.a3	claimed		inferred	fresh	runner	
+assumption	as:start.write_flag.a4	claimed		inferred	fresh	runner	
+assumption	as:window.close.a1	claimed		inferred	fresh	runner	
+assumption	as:window.close.a2	claimed		inferred	fresh	runner	
+assumption	as:window.close_request.a1	claimed		inferred	fresh	runner	
+assumption	as:window.close_request.a2	claimed		inferred	fresh	runner	
+assumption	as:window.dock_hidden.a1	claimed		inferred	fresh	runner	
+assumption	as:window.dock_hidden.a2	claimed		inferred	fresh	runner	
+failure	fl:A.calls:step:login.open_login_items	claimed	open	inferred	fresh	runner	
+failure	fl:A.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:A.calls:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:A.calls:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:A.calls:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:A.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:A.calls:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:A.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:A.observes:step:reopen.request	claimed	open	inferred	fresh	runner	
+failure	fl:A.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:A.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:A.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:A.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:A.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:A.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:A.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:A.writes:step:start.write_flag	claimed	open	inferred	fresh	runner	
+failure	fl:C.applied_long:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:C.applied_long:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:login.choose	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:login.open_login_items	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:quit.terminate	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:reopen.request	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:login.choose	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:login.open_login_items	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:quit.terminate	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:reopen.request	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:quit.terminate	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:C.stopped_early:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:C.stopped_early:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:C.stopped_early:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:login.open_login_items	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:quit.terminate	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.calls:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:window.close	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:window.dock_hidden	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.takes_input:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.before.calls:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:G.before.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.before.shows:step:quit.terminate	claimed	open	inferred	fresh	runner	
+failure	fl:G.before.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.before.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.before.writes:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.calls:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.reads:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.takes_input:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.writes:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.writes:step:start.write_flag	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:login.choose	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.calls:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.calls:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.observes:step:reopen.request	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.registers:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.shows:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.takes_input:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.writes:step:start.write_flag	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.takes_input:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.calls:step:login.choose	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.calls:step:login.open_login_items	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.calls:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.calls:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.observes:step:reopen.request	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.reads:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.shows:step:quit.terminate	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.shows:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.shows:step:window.dock_hidden	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.takes_input:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.time:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.writes:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.writes:step:start.write_flag	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.calls:step:login.open_login_items	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.calls:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.calls:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.registers:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:window.dock_hidden	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.takes_input:step:quit.choose	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.takes_input:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.writes:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.calls:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.shows:step:quit.terminate	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.shows:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.time:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.calls:step:login.choose	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.calls:step:login.open_login_items	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.calls:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.calls:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.calls:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.reads:step:login.read_status	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.shows:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:login.register	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:T.repudiation:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:T.spoofing:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:T.spoofing:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:T.spoofing:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:T.spoofing:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:login.show_result	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.card	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.process	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.refresh_due	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:X.writer_reader:step:start.menus	claimed	open	inferred	fresh	runner	

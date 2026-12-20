@@ -1,0 +1,48 @@
+invariant	node	role	reason
+inv:start.verse_shown	step:start.process	none	nothing is shown yet
+inv:start.verse_shown	step:start.settings	preserves	
+inv:start.verse_shown	step:start.menus	none	draws no verse
+inv:start.verse_shown	step:start.first_verse	establishes	
+inv:start.verse_shown	step:start.fresh_verse	preserves	
+inv:start.verse_shown	step:start.schedule	preserves	
+inv:start.verse_shown	step:start.card	establishes	
+inv:start.verse_shown	step:start.menubar	establishes	
+inv:start.verse_shown	step:start.welcome	none	opens Settings, not a verse
+inv:start.keeps_settings	step:start.process	none	writes nothing
+inv:start.keeps_settings	step:start.settings	establishes	
+inv:start.keeps_settings	step:start.menus	none	writes nothing
+inv:start.keeps_settings	step:start.first_verse	none	reads the cache only
+inv:start.keeps_settings	step:start.fresh_verse	preserves	
+inv:start.keeps_settings	step:start.schedule	none	writes nothing
+inv:start.keeps_settings	step:start.card	preserves	
+inv:start.keeps_settings	step:start.menubar	none	reads the flag only
+inv:start.keeps_settings	step:start.welcome	preserves	
+inv:start.welcome_once	step:start.process	none	opens no window
+inv:start.welcome_once	step:start.settings	none	opens no window
+inv:start.welcome_once	step:start.menus	none	opens no window
+inv:start.welcome_once	step:start.first_verse	none	opens no window
+inv:start.welcome_once	step:start.fresh_verse	none	opens no window
+inv:start.welcome_once	step:start.schedule	none	opens no window
+inv:start.welcome_once	step:start.card	none	a card is not a window of its own accord when disabled; see card flow
+inv:start.welcome_once	step:start.menubar	preserves	
+inv:start.welcome_once	step:start.welcome	establishes	
+inv:start.findable	step:start.process	preserves	
+inv:start.findable	step:start.settings	none	no UI
+inv:start.findable	step:start.menus	none	no UI
+inv:start.findable	step:start.first_verse	none	no UI
+inv:start.findable	step:start.fresh_verse	none	no UI
+inv:start.findable	step:start.schedule	none	no UI
+inv:start.findable	step:start.card	none	the card is not the way to find or quit the app
+inv:start.findable	step:start.menubar	establishes	
+inv:start.findable	step:start.welcome	preserves	
+inv:start.offline	step:start.process	none	no outward effect declared
+inv:start.offline	step:start.settings	none	no outward effect declared
+inv:start.offline	step:start.menus	none	no outward effect declared
+inv:start.offline	step:start.first_verse	preserves	
+inv:start.offline	step:start.fresh_verse	preserves	
+inv:start.offline	step:start.schedule	preserves	
+inv:start.offline	step:start.card	none	no outward effect declared
+inv:start.offline	step:start.menubar	none	no outward effect declared
+inv:start.offline	step:start.welcome	none	no outward effect declared
+inv:login.opt_in	step:login.toggle	establishes	
+inv:login.opt_in	step:login.register	preserves	

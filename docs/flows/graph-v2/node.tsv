@@ -1,0 +1,57 @@
+id	kind	name	purpose	planned	reason
+actor:local_attacker	actor	Another process of the same user, not sandboxed	Rewrites the app's and the App Group's preferences between launches, or gets a crafted pool file opened (local attacker lens)	0	
+actor:os	actor	macOS	Starts, reopens, terminates, suspends and wakes the app (OS lens)	0	
+actor:other_process	actor	Widget extension	Reads the shared settings and verse on its own timeline (other process lens)	0	
+actor:person	actor	Person	The owner of the Mac and the app (user lens)	0	
+actor:stale_state	actor	Foreign or stale state	Preferences left by an older or newer build, an unsigned build, or another Mac via migration	0	
+actor:time	actor	Time	Clock changes, sleep and wake, a refresh interval passing (time lens)	0	
+party:app_group	party	macOS App Group access	Grants or refuses the shared App Group store when the app probes it at start	0	
+party:dock	party	macOS Dock	Shows the app's icon while one of its own windows is open	0	
+party:launchd	party	launchd and LaunchServices	Starts the app process when the person opens it or a .bibliadapool file, or at login from the login item; delivers the reopen event	0	
+party:login_item_service	party	macOS login item service	Registers or removes the app as a login item and reports its status (SMAppService.mainApp)	0	
+party:menu_bar	party	macOS menu bar	Holds the status item the person finds the app by and quits it from	0	
+party:network	party	Anything off the device	Every destination outside this Mac; starting must never reach it (no network entitlement)	0	draft-default: added as the subject of inv:start.offline; no step is meant to touch it
+party:screen_layout	party	Window server screen layout	The screens attached now, on which the desktop card must be kept	0	
+party:system_settings_login_items	party	System Settings, Login Items	Where the person approves or removes the login item; the planned button opens it	0	draft-default: not planned: the person can change Login Items there today; only the app opening it is planned (step:login.open_login_items)
+party:widgetkit	party	macOS widget service	Takes the app's request to reload the widget's timeline	0	
+resource:curated_verses	resource	Curated verse list	The verses a first verse is picked from at random when no verse is cached	0	shipped in the app bundle and read-only: chosen by the author, there must be a verse to show with no network and no stored data
+resource:translations	resource	Bible translations	The text of each translation the app offers, so a verse can be shown in the chosen one	0	draft-default: shipped in the app bundle and read-only, since the app has no network to fetch text (gap:2a.21)
+state:first_launch_flag	state	First-launch flag	Whether the app has run before; kept in the app's own preferences, apart from settings	0	
+state:login_item	state	Login item as macOS keeps it	Whether macOS will start Bibliada at the next login: enabled, needs approval or not registered	0	
+state:pools_app	state	Verse pools in the app's own copy	The person's verse pools and which one is active, in the app's own preferences when the App Group is not granted	0	
+state:pools_group	state	Verse pools in the App Group	The person's verse pools and which one is active, in the shared store	0	
+state:settings_app	state	Settings in the app's own copy	The same settings kept in the app's own preferences when the App Group is not granted; the widget cannot see them	0	draft-default: a second node because the widget reads only the group copy (end ok_on_app_copy); whether the two copies sync is gap:2a.16
+state:settings_group	state	Settings in the App Group	The person's settings (translation, refresh interval, card on and its place, and the rest) in the shared store the widget also sees	0	
+state:shuffle_bag_app	state	Shuffle bag in the app's own copy	The same shuffle bag in the app's own preferences when the App Group is not granted	0	
+state:shuffle_bag_group	state	Shuffle bag in the App Group	Which verses of the active pool were already drawn, so a draw does not repeat one until all were shown; shared store	0	
+state:unreadable_backup	state	Unreadable data set aside	Stored data the app could not read, kept untouched, and the fact that Settings must say so	1	draft-default: decided item 'left untouched in a backup ... and Settings says so'; backup and notice taken as one node (gap:2a.17)
+state:verse_cache_app	state	Verse cache in the app's own copy	The last verse drawn and when, in the app's own preferences when the App Group is not granted	0	draft-default: draw time folded in, as for the group copy (gap:2a.18)
+state:verse_cache_group	state	Verse cache in the App Group	The last verse drawn, in the shared store the widget shows from; the time it was drawn is taken to be part of it	0	draft-default: the draw time the decided keep-the-cached-verse rule needs is folded into this node (gap:2a.18)
+step:login.choose	step	Launch at login chosen	The person turns launch at login on or off with the Settings toggle, or turns it on with the first-launch window's button	0	draft-default: the first-launch button is planned (as:welcome_login_button); the toggle exists
+step:login.open_login_items	step	Login Items opened	On the person's click, open System Settings at Login Items	1	draft-default: decided item 'an Open Login Items... button sits beside the toggle', modelled as a planned step
+step:login.read_status	step	Login item status read	Ask macOS what it will do at the next login: enabled, needs approval, not registered	0	
+step:login.register	step	Login item registered	Ask macOS to register or remove the app as a login item	0	
+step:login.show_result	step	Toggle shows the result	Set the toggle to what macOS will do; when approval is needed show it off with an 'Open Login Items...' button; on failure show it off and say so	0	draft-default: the approval display is the decided item (planned); today the toggle shows on when approval is needed
+step:quit.choose	step	Quit chosen	The person chooses Quit from the menu bar item	0	draft-default: flow added from the previous pass 2 questions; where the control sits is a gap
+step:quit.terminate	step	App terminates	The app ends: the status item, the card and any window go away	0	
+step:reopen.open_settings	step	Settings opened on reopen	Open Settings, or bring it to the front if it is open, with a Dock icon while it is open	1	draft-default: decided item 'opening the app while it runs opens Settings', modelled as a planned step
+step:reopen.request	step	Reopen received	macOS tells the running app that the person opened it again	0	draft-default: added for the decided item 'opening the app while it runs opens Settings'
+step:start.card	step	Desktop card shown	If the card is on, show it at its stored place, kept on a screen	0	
+step:start.first_launch_check	step	First launch decided	Decide from the first-launch flag whether the app has run before	0	
+step:start.first_verse	step	First verse shown	Put the cached verse in the popover, else a random curated one	0	
+step:start.fresh_verse	step	Fresh verse drawn	Draw a verse from the active pool and store it as the cached verse	0	draft-default: runs only when a refresh is due, per the decided item; today it runs on every launch
+step:start.menubar	step	Menu bar item shown	Show the status item; either click opens the popover with the verse	0	
+step:start.menus	step	Menus and quit key	Build the main menu in the launch-time language and set Command-Q to close the front window instead of quitting	0	draft-default: purpose follows the decided Command-Q behaviour; today Command-Q is dropped by a local monitor
+step:start.pool_handoff	step	Pool file handed over	If a pool file opened the app, pass it to the pool import flow only after starting is finished	1	draft-default: decided item 'a launch by opening a pool file finishes starting before it imports', modelled as a planned step
+step:start.process	step	Process starts	The app process comes up without a Dock icon (accessory app, sandboxed), opened by hand, at login or by opening a pool file	0	
+step:start.refresh_due	step	Refresh due decided	Decide whether a new verse is due: no cached verse, or its refresh interval has passed	1	draft-default: decided item 'a launch keeps the cached verse until its refresh interval has passed'; today a verse is drawn on every launch
+step:start.schedule	step	Refresh schedule starts	Start the timer for the next refresh and the catch-up after wake	0	draft-default: under the decided item the next refresh follows the cached verse's interval; today the full interval runs from launch
+step:start.settings	step	Settings are opened	Decide where settings come from: the shared App Group store if the probe succeeds, else the app's own copy; then read them	0	
+step:start.settings_backup	step	Unreadable settings set aside	When stored settings cannot be read, leave them untouched in a backup, run on defaults and keep a notice for Settings to show	1	draft-default: decided item 'stored data the app cannot read is left untouched in a backup', modelled as a planned step
+step:start.welcome	step	First launch welcomed	On the first run, open Settings on About after 0.3 s with a Dock icon while it is open, offering an 'Open Bibliada at login' button	0	draft-default: the login button is the decided item, planned (as:welcome_login_button); the rest exists
+step:start.widget_reload	step	Widget reload requested	Ask macOS to reload the widget so it shows the new verse	0	
+step:start.write_flag	step	First-launch flag written	Store in the app's own defaults that the app has run	0	
+step:window.close	step	Window closes	The front window of the app closes; the app keeps running	0	
+step:window.close_request	step	Window close asked	A close arrives (close button, Command-W, or Command-Q under the decided behaviour); decide whether one of the app's own windows is in front	0	draft-default: flow added from the previous pass 2 questions; the Command-Q part is planned (as:cmdq_closes_window)
+step:window.dock_hidden	step	Dock icon removed	The Dock icon goes away; the app stays in the menu bar	0	
+step:window.last_check	step	Last window decided	Decide whether any of the app's own windows is still open	0	

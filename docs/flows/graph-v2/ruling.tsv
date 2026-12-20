@@ -1,0 +1,95 @@
+card	round	root_key	action	stance	option	answer_raw	covered_hash	by
+card:76c2b4	1	('close', 'the invariant already says unreadable stored data is kept, not overwritten; which steps set it aside is asked on step:start.settings_backup')	rule	keep	A	A	605fac1e1b15b32d	owner
+card:62a130	1	('gap', 'flow:app_start', 'gap:2a.01')	rule	keep	A	A	cf7b902268f75684	owner
+card:92eeb1	1	('gap', 'flow:quit', 'gap:2a.13')	rule	keep	B	B	35ec66019fca781b	owner
+card:2d570d	1	('gap', 'inv:login.opt_in', 'gap:2a.10')	rule	keep	A	A	ef8f1ba02a1e580e	owner
+card:a28fa4	1	('gap', 'inv:start.welcome_once', 'gap:2b.09')	rule	keep	A	A	88b25ef84d3dabac	owner
+card:09bbec	1	('gap', 'state:settings_group', 'gap:2a.22')	rule	keep	A	A	da08173d2aa63415	owner
+card:14ba7e	1	('gap', 'actor:other_process', 'gap:2a.20')	rule	keep	A	A	104691777985b55f	owner
+card:1e1f79	1	('gap', 'state:verse_cache_group', 'gap:2a.18')	rule	keep	A	A	9800ab413bb0abef	owner
+card:8ecfed	1	('gap', 'as:menu_language_live', 'gap:2a.15')	rule	keep	A	A	81913a03f7d76cea	owner
+card:a2ba10	1	('gap', 'resource:curated_verses', 'gap:2a.21')	rule	keep	A	A	9206ac95bc328162	owner
+card:faf615	1	('gap', 'state:unreadable_backup', 'gap:2a.17')	rule	keep	A	A	3c84e85b0f424560	owner
+card:f212aa	1	('uncovered_ref', 'inv:app.findable')	defer	defer	D	D don't quite get what you mean, and which promise you mean	a94dcfc2e4bc78aa	owner
+card:7e1c20	1	('gap', 'inv:start.verse_shown', 'gap:2a.07')	rule	keep	B	B WE MUST TEST IT FIRST, WHETHER IT IS REAL, AND THE ASSUMPTIONS WE MADE	e8ff831dc03125c6	owner
+card:0af040	1	('gap', 'state:settings_app', 'gap:2a.16')	rule	keep	B	B	08c54cee6dd7d24a	owner
+card:cd79f4	1	('uncovered_ref', 'inv:start.verse_shown', 'step:start.menubar')	change	change	C	C	e5e36658b0a0b250	owner
+card:41a44d	1	('uncovered_ref', 'inv:start.verse_shown', 'step:start.first_verse')	change	change	C	C	7a10728d85b22e77	owner
+card:3153e2	1	('uncovered_ref', 'inv:start.keeps_settings', 'step:start.settings_backup')	change	change	C	C	44a2e6fb9d07699c	owner
+card:ddfc98	1	('uncovered_ref', 'inv:start.verse_shown', 'step:start.card')	change	change	C	C	b827ce4893d172d5	owner
+card:5ee34f	1	('uncovered_ref', 'inv:app.findable', 'step:start.menubar')	change	change	C	C	5808520bda484706	owner
+card:e87239	1	('uncovered_ref', 'inv:start.welcome_once', 'step:start.welcome')	change	change	C	C	68bed1757f23c4a7	owner
+card:9e27ce	1	('uncovered_ref', 'inv:login.opt_in', 'step:login.choose')	change	change	C	C	0b910d8bc0912ba4	owner
+card:5ddfe2	1	('uncovered_ref', 'inv:login.opt_in', 'step:login.show_result')	change	change	C	C	a20a998e4980670a	owner
+card:23efac	1	('uncovered_ref', 'inv:login.opt_in', 'step:login.read_status')	change	change	C	C	39b2a83837e57370	owner
+card:052d1b	1	('uncovered_ref', 'inv:app.findable', 'step:window.dock_hidden')	change	change	C	C	94df522a55533295	owner
+card:5908df	1	('uncovered_ref', 'inv:app.findable', 'step:quit.choose')	change	change	C	C	be8c111205d7d55a	owner
+card:f026c6	1	('unproduced_input', 'flow:app_start', 'opened pool file')	change	change	B	B I believe that pool file must be created if not existing, but overall i think we should ship the translations with the app for now, so we can say that earlier action should provide it.	9d96106c1258cc67	owner
+card:609b78	1	('unproduced_input', 'flow:login_opt_in', 'login choice')	waive	keep	A	A	07e9c2c609fd5eba	owner
+card:105c90	1	('gap', 'step:start.write_flag', 'gap:2a.03')	rule	keep	B	B	39edd0a374407e9b	owner
+card:245ee5	1	('gap', 'step:start.settings_backup', 'gap:2b.03')	rule	keep	A	A	b9f80d21499204b3	owner
+card:25dc99	1	('gap', 'step:window.close_request', 'gap:2a.14')	rule	keep	A	A	eb48cc42d5e3d096	owner
+card:270e30	1	('gap', 'step:start.write_flag', 'gap:2a.02')	rule	keep	B	B	abaeabffc8631f2e	owner
+card:498b99	1	('gap', 'step:start.pool_handoff', 'gap:2a.09')	rule	keep	A	A	5274c8863b17a95c	owner
+card:5de48b	1	('gap', 'step:start.schedule', 'gap:2b.10')	rule	keep	A	A	c63be9015d14818d	owner
+card:636ab9	1	('gap', 'step:start.schedule', 'gap:2a.04')	rule	keep	A	A	8bde3ab71dc59d0b	owner
+card:bb62bf	1	('gap', 'step:start.refresh_due', 'gap:2a.06')	rule	keep	A	A	533c998d92661a8e	owner
+card:cb4213	1	('gap', 'step:quit.choose', 'gap:2a.12')	defer	defer	C	C both	b66ac5ef8f3fdec7	owner
+card:d0cc0b	1	('gap', 'step:login.show_result', 'gap:2a.11')	rule	keep	A	A	0d085411c393bcca	owner
+card:dd23fd	1	('gap', 'step:start.menus', 'gap:2a.19')	rule	keep	A	A	c24937f1c609361c	owner
+card:eb688f	1	('gap', 'step:start.fresh_verse', 'gap:2a.05')	rule	keep	A	A	2bd97c2e22505289	owner
+card:80085d	3	('close', 'the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing')	rule	keep	A	A	eeacd78659122c6e	owner
+card:8ea820	3	('close', 'register is not an establishing step of this invariant, so its row is no longer on the gate')	rule	keep	A	A	74db393258c99371	owner
+card:afd4fa	3	('close', 'the spec already lets a step count an input that an earlier step produced by reading the node, so no rule change or waiver is needed')	rule	keep	A	A	12347be0097e321c	owner
+card:cb4213	3	('gap', 'step:quit.choose', 'gap:2a.12')	rule	keep	A	A	b66ac5ef8f3fdec7	owner
+card:77a347	3	('failure', 'step:start.schedule', 'inv:missing')	change	change	A	A	44cdb54254262be5	owner
+card:7e61e0	3	('failure', 'step:start.refresh_due', 'inv:missing')	change	change	A	A	93c203e90731b4b9	owner
+card:dda8e6	3	('failure', 'step:start.fresh_verse', 'inv:missing')	change	change	A	A	2e28f7e760b8773a	owner
+card:698ce5	3	('failure', 'step:window.close_request', 'inv:missing')	change	change	A	A	3be29b460a0587b4	owner
+card:860d3a	3	('failure', 'step:start.widget_reload', 'inv:missing')	change	change	A	A	be8e50641c996820	owner
+card:ae4802	3	('failure', 'step:quit.terminate', 'inv:missing')	change	change	A	A	d553f8ccdd471d6f	owner
+card:fdd71d	3	('failure', 'step:start.menubar', 'inv:missing')	change	change	A	A	95609c78f1b628be	owner
+card:e2b00a	3	('failure', 'step:reopen.request', 'inv:missing')	change	change	A	A	21da7ef50ae4a7e9	owner
+card:6a3fb9	3	('failure', 'step:start.menus', 'inv:missing')	change	change	A	A	d1764d94fef62399	owner
+card:67ebe6	3	('failure', 'step:quit.choose', 'inv:missing')	change	change	A	A	e8f288343d6a86ce	owner
+card:3dbefa	3	('failure', 'step:reopen.open_settings', 'inv:missing')	change	change	A	A	be1728a87e7ecf77	owner
+card:5def04	3	('failure', 'step:login.choose', 'inv:missing')	change	change	A	A	438c36699d4010d8	owner
+card:9aa7d4	3	('failure', 'step:login.show_result', 'inv:missing')	change	change	A	A	9957798cd3c58e11	owner
+card:74172d	3	('failure', 'step:start.welcome', 'inv:missing')	change	change	A	A	a43795227916312c	owner
+card:29389e	3	('failure', 'step:start.menubar', 'inv:app.findable')	change	change	A	A	e72d3759d347fa5f	owner
+card:18e568	3	('failure', 'step:quit.choose', 'inv:app.findable')	change	change	A	A	bf797ff45706f3be	owner
+card:358f37	3	('failure', 'step:login.register', 'inv:app.findable')	change	change	A	A	9b88144e88e15dc0	owner
+card:cbcd3a	3	('failure', 'step:reopen.open_settings', 'inv:app.findable')	change	change	A	A	aa109f907581c2fb	owner
+card:744eca	3	('failure', 'step:window.dock_hidden', 'inv:app.findable')	change	change	A	A	dbb0485512b4f5e5	owner
+card:d26a88	3	('failure', 'step:login.read_status', 'inv:app.findable')	change	change	A	A	7ebb3a5b4fde3826	owner
+card:0ffbf9	3	('failure', 'step:login.show_result', 'inv:app.findable')	change	change	A	A	be6444cb97c0cc53	owner
+card:330332	3	('failure', 'step:start.process', 'inv:app.findable')	change	change	A	A	96632fdca6e75d62	owner
+card:5a0121	3	('failure', 'step:start.settings_backup', 'inv:app.findable')	change	change	A	A	31a0c64e45eae4ff	owner
+card:bb2588	3	('failure', 'step:login.choose', 'inv:app.findable')	change	change	A	A	bc138d8076d591de	owner
+card:c1909b	3	('failure', 'step:window.close', 'inv:app.findable')	change	change	A	A	3d6fbe903d29b7ef	owner
+card:f15065	3	('failure', 'step:window.close_request', 'inv:app.findable')	change	change	A	A	04554f5ae1d25d42	owner
+card:794e6d	3	('failure', 'step:start.settings_backup', 'inv:start.keeps_settings')	change	change	A	A	73cbb45354f74023	owner
+card:5707df	3	('failure', 'step:login.read_status', 'inv:login.opt_in')	change	change	A	A	4f9a7cac5d107106	owner
+card:cc2345	3	('failure', 'step:start.settings', 'inv:start.keeps_settings')	change	change	A	A	8cf70efb8b0ab725	owner
+card:5bff22	3	('failure', 'step:login.show_result', 'inv:login.opt_in')	change	change	A	A	cf2240fe628883f6	owner
+card:f8f87b	3	('failure', 'step:start.first_verse', 'inv:start.verse_shown')	change	change	A	A	ce8d9f1fa30a7066	owner
+card:a3a475	3	('failure', 'step:start.card', 'inv:start.keeps_settings')	change	change	A	A	1d943c5b1e896441	owner
+card:656b8b	3	('failure', 'step:start.menubar', 'inv:start.keeps_settings')	change	change	A	A	47402b4ac4db1fe4	owner
+card:598004	3	('failure', 'step:start.welcome', 'inv:start.welcome_once')	change	change	A	A	ca80f6a33c6a36ab	owner
+card:f6f9bc	3	('failure', 'step:start.card', 'inv:start.verse_shown')	change	change	A	A	0af0a631658a3766	owner
+card:799c2a	3	('failure', 'step:login.open_login_items', 'inv:login.opt_in')	change	change	A	A	35e813da41e778e4	owner
+card:8fe059	3	('failure', 'step:start.fresh_verse', 'inv:start.keeps_settings')	change	change	A	A	411221171081459e	owner
+card:a2b8e8	3	('failure', 'step:login.register', 'inv:login.opt_in')	change	change	A	A	4455ecd4f4bf9460	owner
+card:460fec	3	('failure', 'step:start.first_launch_check', 'inv:start.welcome_once')	change	change	A	A	f165571a1094aa00	owner
+card:5e301c	3	('failure', 'step:login.choose', 'inv:login.opt_in')	change	change	A	A	0e9d58c41cf82e5f	owner
+card:5ac459	3	('failure', 'step:start.process', 'inv:start.keeps_settings')	change	change	A	A	3bb4e32b9ef20a40	owner
+card:0d2b80	3	('failure', 'step:start.settings', 'inv:start.verse_shown')	change	change	A	A	b9cc1335d4da8063	owner
+card:3c8722	3	('failure', 'step:start.widget_reload', 'inv:start.keeps_settings')	change	change	A	A	9ee8db23c32754d5	owner
+card:091ec0	3	('failure', 'step:start.write_flag', 'inv:start.welcome_once')	change	change	A	A	331dff0847cf6ca2	owner
+card:a7b63f	3	('failure', 'step:start.card', 'inv:start.welcome_once')	change	change	A	A	6a97a8a10380b814	owner
+card:6e5810	3	('failure', 'step:start.first_verse', 'inv:start.keeps_settings')	change	change	A	A	027a8878a95d4462	owner
+card:0c802e	3	('failure', 'step:start.fresh_verse', 'inv:start.verse_shown')	change	change	A	A	9d91ab0a49667f3f	owner
+card:141367	3	('failure', 'step:start.process', 'inv:start.verse_shown')	change	change	A	A	c4198b6f1b590f6f	owner
+card:f71c8b	3	('failure', 'step:start.menubar', 'inv:start.verse_shown')	change	change	A	A	8a12e308198b4f8b	owner
+card:b3aafb	3	('failure', 'step:start.process', 'inv:start.welcome_once')	change	change	A	A	faaaa78fb2d4a6f6	owner
+card:6bc56c	3	('failure', 'step:start.write_flag', 'inv:start.keeps_settings')	change	change	A	A	e84efd855354ec56	owner

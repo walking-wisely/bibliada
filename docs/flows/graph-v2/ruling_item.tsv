@@ -1,0 +1,349 @@
+card	round	check	subject	sig
+card:76c2b4	1	gap	gap:2a.08	Is the shuffle bag something the person set (invariant 2)? If the stored bag cannot be read, may the draw overwrite it? Obsolete: the invariant already says unreadable stored data is kept, not overwritten; which steps set it aside is asked on step:start.settings_backup.
+card:62a130	1	gap	gap:2a.01	A start of the app can finish in two good ways at once, for example with default settings and with the app's own copy of the data. Is that fine? Options: A. Yes, leave them as you approved them. | B. No, describe them as one combined result. | C. Not decided yet Recommend: A Details: The approved ends ok_on_defaults and ok_on_app_copy sit on steps the walk passes through, and either can combine with first_launch_ok or later_launch_ok. Keeping them means a launch can reach two ends at once. Options: A. Keep both ends where they are, as you approved them | B. Replace them with combined ends on the last steps | C. Not decided yet Recommend: A
+card:92eeb1	1	gap	gap:2a.13	Can quitting the app ever be refused or delayed, for example during an import or with a sheet open? Options: A. No, Quit always works right away, as today. | B. Yes, it can be refused or delayed, and that case needs handling. | C. Not decided yet Recommend: A Details: The quit flow has one end. It matters whether a quit can be refused or delayed. Today Quit calls terminate directly and the app has no handler that can refuse or delay it. Options: A. A quit always succeeds: one end, as today | B. A quit can be refused or delayed (for example by an import or an open sheet): add an end | C. Not decided yet Recommend: A
+card:2d570d	1	gap	gap:2a.10	The welcome window is meant to offer a start-at-login button, but the login promise only covers the Settings toggle. Should it cover the welcome window too? Options: A. Yes, make the promise apply to both places (the button is not built yet in the app). | B. No, keep it for login only, and count the welcome window's button as part of login. | C. Not decided yet Recommend: A Details: The login invariant is scoped to the login flow, but the first-launch window (a step of the app-start flow) is also meant to offer the login button, so that step is outside it. Left alone, the invariant would not cover the second way in. Options: A. Make it a system-level invariant so it covers start.welcome too (not grounded in code; the button is not built) | B. Keep it on the login flow and move the login button's step into that flow | C. Not decided yet Recommend: A
+card:a28fa4	1	gap	gap:2b.09	When the welcome window opens, should it check by itself whether this is the first start, or leave that to the check made just before? Options: A. Leave it to the check made before; the welcome window just opens. | B. Let the welcome window own it, even though it never reads the first-start mark itself. | C. Not decided yet Recommend: A Details: welcome establishes the first-launch invariant but never reads the flag: it only runs on first_launch_check's 'first launch' branch, and first_launch_check already reads the flag. Left as it is, one row stays on the gate for welcome. Today the flag is read once, in the menu bar controller's setup, and drives both. Options: A. Change welcome's role to preserves, since first_launch_check establishes the invariant | B. Keep welcome as establishes and waive the row | C. Not decided yet Recommend: A
+card:09bbec	1	gap	gap:2a.22	Should the position of the desktop card be kept inside the settings, or in its own storage? Options: A. Inside the settings, as today. | B. In its own storage. | C. Not decided yet Recommend: A Details: Invariant 2 names the card's place apart from settings, but compatibility.md lists no separate store for it. Today the card's frame is a field inside the settings value, so it is one store. Options: A. The card's place is part of settings, as today and as the graph models it | B. Keep it in its own store | C. Not decided yet Recommend: A
+card:14ba7e	1	gap	gap:2a.20	The widget can write to the saved verse and the shuffle order at the same time as the app starts. Should the plan say so? Options: A. Yes, record that the widget writes both, as it does today. | B. No, leave the widget out of the plan. | C. Not decided yet Recommend: A Details: The widget shares the stores, so a widget write racing the start belongs in the graph, but no 'provides' row says what it writes. Today the widget's timeline draws a verse through the same provider, so it writes the verse cache and the shuffle bag, and only reads settings and pools. Options: A. Add provides rows for the widget on the verse cache and the shuffle bag, as the code does | B. Add nothing; leave widget writes out of the graph | C. Not decided yet Recommend: A
+card:1e1f79	1	gap	gap:2a.18	The app needs to know when the kept verse was picked. Should that time be stored with the verse or on its own? Options: A. With the verse, as today. | B. On its own, apart from the verse. | C. Not decided yet Recommend: A Details: The keep-the-cached-verse rule and the wake catch-up need the time the cached verse was drawn. Today the cache stores the verse together with that time (fetchedAt) in one value. Options: A. Stored with the verse, as today: no separate node | B. Stored apart from the verse, as its own state | C. Not decided yet Recommend: A
+card:8ecfed	1	gap	gap:2a.15	The main menu should change language at once when the person changes the app's language, but today it only changes after a restart. Should that be covered now? Options: A. Not now: leave it out and plan it separately later (not built yet in the app). | B. Yes, add the language change to this plan now. | C. Not decided yet Recommend: A Details: The decided item 'the main menu changes language at once' needs a language change while the app runs, which none of these five flows covers. Today the main menu is built once at launch in the language stored in settings, so it does not change until a relaunch. Options: A. Leave it out of this graph and give it its own flow later (not grounded in code; the item is not built) | B. Add a language-change flow to this graph now | C. Not decided yet Recommend: A
+card:a2ba10	1	gap	gap:2a.21	Is the built-in list of verses also a verse pool, and does every translation come with the app? Options: A. Yes: the built-in list is the default pool and the fallback, translations come with the app, and a single verse can be missing in some. | B. No: the built-in list is only the first verse shown when nothing else works. | C. Not decided yet Recommend: A Details: It is not clear whether the curated verse list is also a pool, and whether every translation's text ships in the app. Today the curated list is the built-in first pool, it is the default active pool and the fallback, and translation text is bundled, with single verses missing in some translations (those draws retry, then fall back). Options: A. The curated list is also the default pool and the fallback; translations are bundled and a single verse can be missing | B. The curated list is only the first-verse fallback | C. Not decided yet Recommend: A
+card:faf615	1	gap	gap:2a.17	When the app finds saved data it cannot read, where should it keep a safe copy of it? Options: A. Next to the data in the app's preferences, newest copy only, with a notice in Settings until the person dismisses it (not built yet in the app). | B. In one backup file in the app's support folder. | C. Not decided yet Recommend: A Details: Where the backup of unreadable data is kept is not decided, and the graph holds it as one planned node. It decides how many backups exist, what Settings reads for its notice and when the notice clears. There is no backup code today (docs/compatibility.md lists backups under 'Not yet met'). Options: A. One backup key per store, in the same preferences as the store, keeping only the newest; Settings' notice reads those keys and clears when the person dismisses it (not grounded in code; nothing is built) | B. One backup file in the app's support folder, written when data is found unreadable | C. Not decided yet Recommend: A
+card:f212aa	1	uncovered_ref	inv:app.findable|step:quit.choose|party:dock	
+card:f212aa	1	uncovered_ref	inv:app.findable|step:start.menubar|party:dock	
+card:f212aa	1	uncovered_ref	inv:app.findable|step:window.dock_hidden|party:menu_bar	
+card:7e1c20	1	gap	gap:2a.07	Starting the app should never ask the person a question, but macOS may ask for permission to use the data shared with the widget. Is that a problem? Options: A. No, accept it: the docs say macOS 15 will not ask with the current setup, though that has not been seen here. | B. Yes, treat a question as a failure and add something that prevents it. | C. Not decided yet Recommend: A Details: Invariant 1 says no question is asked, but macOS can ask about App Group data access when the app probes the group at start. Today every store (settings, pools, cache, bag) probes the group by a write and read back. The docs say a group name with the Team ID prefix needs no profile or prompt on macOS 15; that is not observed here. Options: A. Accept it: the settings step owns the probe and a prompt is not expected with the Team ID group name (from docs/publishing/CHECKLIST.md, not observed) | B. Treat a prompt as a failure to guard against: name the step that keeps it away | C. Not decided yet Recommend: A
+card:0af040	1	gap	gap:2a.16	The app and the widget can each keep a separate copy of settings and verse data. If the shared copy becomes usable later, the person may see data change between starts. What should happen? Options: A. Use whichever copy works and copy nothing between them, as today, and write down that data can differ between starts. | B. Copy the app's data into the shared copy the first time it works and is empty (not built yet in the app). | C. Not decided yet Recommend: A Details: The App Group copy and the app's own copy of settings, pools, cache and bag are separate. If the group becomes usable after launches on the app's copy (or the reverse), the person may see the data change between launches. Today each store picks the group when its probe works, else the app's copy, once at start, and never copies between them. Options: A. The usable store wins and nothing is copied, as today; document that the data can differ between launches | B. Copy the app's copy into the group when the group is first usable and empty (a change; not grounded in code) | C. Not decided yet Recommend: A
+card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|party:app_group	
+card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|party:screen_layout	
+card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|state:settings_app	
+card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|state:settings_group	
+card:41a44d	1	uncovered_ref	inv:start.verse_shown|step:start.first_verse|party:app_group	
+card:41a44d	1	uncovered_ref	inv:start.verse_shown|step:start.first_verse|party:menu_bar	
+card:41a44d	1	uncovered_ref	inv:start.verse_shown|step:start.first_verse|party:screen_layout	
+card:3153e2	1	uncovered_ref	inv:start.keeps_settings|step:start.settings_backup|state:pools_app	
+card:3153e2	1	uncovered_ref	inv:start.keeps_settings|step:start.settings_backup|state:pools_group	
+card:ddfc98	1	uncovered_ref	inv:start.verse_shown|step:start.card|party:app_group	
+card:ddfc98	1	uncovered_ref	inv:start.verse_shown|step:start.card|party:menu_bar	
+card:5ee34f	1	uncovered_ref	inv:app.findable|step:start.menubar|party:dock	
+card:e87239	1	uncovered_ref	inv:start.welcome_once|step:start.welcome|state:first_launch_flag	
+card:9e27ce	1	uncovered_ref	inv:login.opt_in|step:login.choose|party:login_item_service	
+card:9e27ce	1	uncovered_ref	inv:login.opt_in|step:login.choose|party:system_settings_login_items	
+card:9e27ce	1	uncovered_ref	inv:login.opt_in|step:login.choose|state:login_item	
+card:5ddfe2	1	uncovered_ref	inv:login.opt_in|step:login.show_result|party:login_item_service	
+card:5ddfe2	1	uncovered_ref	inv:login.opt_in|step:login.show_result|party:system_settings_login_items	
+card:23efac	1	uncovered_ref	inv:login.opt_in|step:login.read_status|party:system_settings_login_items	
+card:052d1b	1	uncovered_ref	inv:app.findable|step:window.dock_hidden|party:menu_bar	
+card:5908df	1	uncovered_ref	inv:app.findable|step:quit.choose|party:dock	
+card:f026c6	1	unproduced_input	flow:app_start|step:start.process|opened pool file	
+card:609b78	1	unproduced_input	flow:login_opt_in|step:login.choose|login choice	
+card:105c90	1	gap	gap:2a.03	On the very first start, should the app note that the welcome window was shown before it opens the window, or after? Options: A. Note it first, then open the window, as the app does today. | B. Open the window first, then note it; this would change the app. | C. Not decided yet Recommend: A Details: The walk writes the first-launch flag after the welcome window opens, but the app does the opposite today: it sets the flag first, then opens Settings 0.3 s later. The ends at write_flag depend on the order. Options: A. Write the flag first, then open the window, as the app does today; move write_flag before welcome in the walk | B. Open the window first, then write the flag: a change to the app | C. Not decided yet Recommend: A
+card:245ee5	1	gap	gap:2b.03	If the app cannot read some saved data, such as the verse lists, the saved verse or the shuffle order, should it set that data aside as it does for settings? Options: A. Yes, keep a copy of anything unreadable; today the verse lists are emptied and the saved verse and shuffle order are replaced. | B. No, only settings are set aside; the rest is rebuilt from defaults, as today. | C. Not decided yet Recommend: A Details: The decided rule keeps any stored data the app cannot read in a backup, but only settings has a branch to settings_backup. An unreadable pool, verse cache or shuffle bag has no such branch, so it would be overwritten. Today this is the case: unreadable pools become an empty list, an unreadable cache or bag is replaced on the next draw (docs/compatibility.md, 'Not yet met'). Options: A. The rule covers every stored item: add a set-aside branch for pools, cache and bag that leads to settings_backup | B. Only settings is set aside; the others are rebuilt from defaults | C. Not decided yet Recommend: A
+card:25dc99	1	gap	gap:2a.14	Should the verse card on the desktop count as one of the app's own windows? That decides whether it gets a Dock icon and whether Command-Q closes it. Options: A. No: it gets no Dock icon and is not closed by Command-Q, as today. | B. Yes, it counts as a window. | C. Not decided yet Recommend: A Details: Whether the desktop card counts as one of the app's own windows decides if Command-Q closes it and whether it brings a Dock icon (invariant 5). Today the card is a panel kept out of the Dock, the Windows menu and Cmd-Tab, and only Settings switches the app to show a Dock icon. Options: A. The card is not one of the app's own windows: no Dock icon, not closed by Command-Q | B. The card counts as a window | C. Not decided yet Recommend: A
+card:270e30	1	gap	gap:2a.02	If the app cannot save that the welcome window was already shown, the welcome window may show again on a later start. Is that acceptable? Options: A. Yes, accept it; the app works this way today. | B. No, the app should notice the failed save and avoid showing the welcome again. | C. Not decided yet Recommend: A Details: If storing the first-launch flag fails, the welcome window opens again on a later launch (end welcome_may_repeat). Invariant 3 says later launches open no window, so this is either accepted or a failure to handle. Today the flag is one write to the app's own preferences with no error check, and the README already accepts that a reset can show About again. Options: A. Accept it: welcome_may_repeat stays as an end, not a failure | B. Treat it as a failure: the start must detect the failed write and handle it | C. Not decided yet Recommend: A
+card:498b99	1	gap	gap:2a.09	When the app is opened by a verse-pool file, should it finish starting up first, or import the file first? Options: A. Finish starting up first (including the welcome window), then import the file (not built yet in the app). | B. Import the file before the first-start check, as the plan has it now. | C. Not decided yet Recommend: A Details: The pool-file hand-over could sit before or after the first-launch window in the walk. The decided rule says a launch from a pool file finishes starting before it imports. Today the import runs straight from the open-files callback with no ordering. The rule is not built, so this follows the decided wording. Options: A. After the first-launch window and flag write, as the last step of start (not grounded in code; follows the decided wording) | B. Before the first-launch check, as the walk has it now | C. Not decided yet Recommend: A
+card:5de48b	1	gap	gap:2b.10	When the Mac wakes from sleep, the app catches up on its verse. What should the plan say sets that off? Options: A. The wake-from-sleep notice from macOS, which is what the app listens to today. | B. A timer, as the plan says now. | C. Not decided yet Recommend: A Details: The wake catch-up observes a wake event, but no node stands for macOS's sleep and wake notifications, so the row names actor:time. Today the app listens to the workspace's wake notification (NSWorkspace.didWakeNotification), not to a timer. Options: A. Add a party for the workspace wake notification and use it as the source | B. Keep actor:time as the source | C. Not decided yet Recommend: A
+card:636ab9	1	gap	gap:2a.04	When the app starts and keeps the verse it already had, when should the next new verse appear? Options: A. When that verse's own time runs out, so no verse stays longer than one interval (not built yet in the app). | B. A full interval after the app starts, as today; a kept verse can then stay up to twice as long. | C. Not decided yet Recommend: A Details: Once a launch keeps the cached verse, the next refresh can come when that verse's interval runs out, or a full interval after launch. Today the timer always runs a full interval from launch, because every launch draws a new verse. Nothing in the code decides the new rule, so this is a design choice. Options: A. Next refresh when the cached verse's own interval runs out (the verse never stays longer than one interval; not grounded in code, the rule is not built) | B. Next refresh a full interval after launch, as today (a kept verse can then stay up to two intervals) | C. Not decided yet Recommend: A
+card:bb62bf	1	gap	gap:2a.06	If the person changed the Bible translation, and the verse kept from before is in the old one, what should the app show at the next start? Options: A. A new verse in the new translation right away, as the app does today while it runs. | B. Keep the old verse until its time runs out, then switch. | C. Not decided yet Recommend: A Details: Invariant 1 asks for a verse in the chosen translation, but the keep-the-cached-verse rule could keep a verse in a translation the person has since changed. Today a translation change while the app runs draws a new verse at once, and the code does not cover the case across a launch. Options: A. Treat a cached verse in another translation as due: draw a new one at launch (matches the live behaviour and invariant 1) | B. Keep it until its interval runs out, then switch | C. Not decided yet Recommend: A
+card:cb4213	1	gap	gap:2a.12	Where should the person find Quit on the menu bar icon? Options: A. As a button in the popover, as today (and in the main menu while the app is active). | B. In a menu on the icon itself; this would change the app. | C. Not decided yet Recommend: A Details: The graph does not say where Quit sits on the menu bar item. Today there is a Quit button in the popover that opens on either click of the status item, and Quit in the main menu while the app is active. Options: A. Quit is a button in the popover, as today (and in the main menu when active) | B. Add a menu on the status item | C. Not decided yet Recommend: A
+card:d0cc0b	1	gap	gap:2a.11	If the person changes Login Items in System Settings while Bibliada runs, the toggle in Settings can show an old state. Should the app refresh it? Options: A. Yes, check again whenever the app comes back to the front; this would change the app. | B. No, check only when the Settings tab opens, as today; the toggle may be out of date until then. | C. Not decided yet Recommend: A Details: If the person changes Login Items in System Settings while Bibliada runs, no step reads the status again, so the toggle can show a stale state (invariant 4). Today the status is re-read only when the General tab appears. Options: A. Also re-read the status when the app becomes active again (a change to the app) | B. Keep re-reading only when the tab appears, as today, and accept a stale toggle until then | C. Not decided yet Recommend: A
+card:dd23fd	1	gap	gap:2a.19	Which language should the main menu use when the app starts? Options: A. The app's own language setting, as today (it starts as the system language). | B. The language macOS has set for this app. | C. Not decided yet Recommend: A Details: The language of the main menu at launch could come from an app setting, macOS's per-app language, or the system language. Today the menu is built from the app's own language setting stored in settings (its default is the system language at first start). Options: A. It is the language setting kept in settings, as today: no new node | B. macOS's per-app language | C. Not decided yet Recommend: A
+card:eb688f	1	gap	gap:2a.05	If the app cannot pick a verse to show, because the verse list is empty or unreadable or the translation lacks the verse, what should it do? Options: A. Show a verse from the built-in verses instead, as the app does today. | B. Show an error and no verse. | C. Not decided yet Recommend: A Details: fresh_verse has no branch for a draw that cannot produce a verse: an empty or unreadable pool, or a translation missing the drawn verse. Without one the start could show no verse, against invariant 1. Today the app never shows nothing: an unknown or empty active pool becomes the curated pool, a missing verse is retried up to 6 times, then a random curated verse is shown. Options: A. Fall back to the built-in curated verses and show a verse, as the app does today; add that branch to fresh_verse | B. Stop the draw and show an error instead of a verse | C. Not decided yet Recommend: A
+card:80085d	3	gap	gap:2b.01	Nine steps preserve the offline invariant: settings, settings_backup, first_verse, fresh_verse, widget_reload, schedule, pool_handoff, first_launch_check, write_flag. None is meant to touch party:network, so uncovered_ref lists each of them against it. An edge would say the opposite of the intent. Waive the nine rows (a prohibition, as model.md describes) or change their role. Obsolete: the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing.
+card:80085d	3	gap	gap:2b.02	Steps keep settings, pools and set-aside data by not writing them: card (must not write a clamped place back), fresh_verse (writes only cache and bag), pool_handoff (the pool import flow writes pools, not this step), write_flag (the flag is stored apart), settings (reads settings, never pools or the backup) and settings_backup (writes only the backup and leaves the stores untouched). No effect on the other referred nodes follows from their purposes, so 25 uncovered_ref rows stay. Waive them as a prohibition, or say which of these steps should read a store it now gets as an input. Obsolete: the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing.
+card:80085d	3	gap	gap:2b.05	process, settings_backup, refresh_due, pool_handoff and welcome preserve the invariant by not delaying the verse or asking a question; they touch none of the ten referred nodes. Only settings probes party:app_group, only first_verse reads curated_verses, only card reads screen_layout, only menubar shows the menu bar item. The other pairs stay uncovered: waive as a prohibition, or narrow invariant_ref per step. Obsolete: the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing.
+card:80085d	3	gap	gap:2b.06	Steps that must not hide the status item or add a Dock icon without touching either: process (menu bar), menus (Dock), card (both; whether the card is an own window is gap:2a.14), menubar (Dock), welcome and reopen.open_settings (menu bar), window.close_request and window.last_check (both), window.dock_hidden (menu bar), quit.choose (Dock). Waive as a prohibition or change the roles. Obsolete: the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing.
+card:80085d	3	gap	gap:2b.07	login.choose only passes the person's choice on; login.show_result gets the status as an input from read_status; read_status and register reach System Settings' changes only through the service; open_login_items must not register anything. None of them touches the remaining referred nodes, so 11 uncovered_ref rows stay (register against state:login_item is gap:2b.08). Waive, or narrow the refs per step. Obsolete: the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing.
+card:8ea820	3	gap	gap:2b.08	register asks party:login_item_service to change the login item; state_home makes the service the owner of state:login_item and outside_use says the service provides it. So register has a calls edge and no writes edge, and uncovered_ref lists register against state:login_item. Should a step that asks a party to change a state carry writes on that state? Obsolete: register is not an establishing step of this invariant, so its row is no longer on the gate.
+card:afd4fa	3	gap	gap:2b.04	Settings and the verse reach later steps as inputs: settings outputs 'settings' and 'chosen store'; first_verse and fresh_verse output 'verse' and 'cached verse'; refresh_due, card and menubar take them as inputs. uncovered_ref counts effect edges only, so those steps show as not touching settings_* or verse_cache_*. Reading the stores again in each step would make a second source for the same fact. Waive these rows, or should uncovered_ref also accept an input that an earlier read in the walk produced? Obsolete: the spec already lets a step count an input that an earlier step produced by reading the node, so no rule change or waiver is needed.
+card:cb4213	3	gap	gap:2a.12	Where should the person find Quit on the menu bar icon? Options: A. As a button in the popover, as today (and in the main menu while the app is active). | B. In a menu on the icon itself; this would change the app. | C. Not decided yet Recommend: A Details: The graph does not say where Quit sits on the menu bar item. Today there is a Quit button in the popover that opens on either click of the status item, and Quit in the main menu while the app is active. Options: A. Quit is a button in the popover, as today (and in the main menu when active) | B. Add a menu on the status item | C. Not decided yet Recommend: A
+card:77a347	3	failure	fl:A.observes:step:start.schedule	
+card:77a347	3	failure	fl:A.time:step:start.schedule	
+card:77a347	3	failure	fl:G.after.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.as_well_as.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.as_well_as.time:step:start.schedule	
+card:77a347	3	failure	fl:G.early.time:step:start.schedule	
+card:77a347	3	failure	fl:G.late.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.less.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.less.time:step:start.schedule	
+card:77a347	3	failure	fl:G.more.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.none.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.none.time:step:start.schedule	
+card:77a347	3	failure	fl:G.other_than.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.other_than.time:step:start.schedule	
+card:77a347	3	failure	fl:G.part_of.observes:step:start.schedule	
+card:77a347	3	failure	fl:G.part_of.time:step:start.schedule	
+card:77a347	3	failure	fl:G.reverse.observes:step:start.schedule	
+card:7e61e0	3	failure	fl:A.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.after.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.as_well_as.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.early.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.more.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.none.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.other_than.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.part_of.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:G.reverse.time:step:start.refresh_due	
+card:7e61e0	3	failure	fl:T.tampering:step:start.refresh_due	
+card:dda8e6	3	failure	fl:A.writes:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.after.writes:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.as_well_as.writes:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.early.writes:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.late.reads:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.less.writes:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.more.writes:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.other_than.reads:step:start.fresh_verse	
+card:dda8e6	3	failure	fl:G.part_of.writes:step:start.fresh_verse	
+card:698ce5	3	failure	fl:A.takes_input:step:window.close_request	
+card:698ce5	3	failure	fl:C.belief:step:window.close_request	
+card:698ce5	3	failure	fl:C.not_provided:step:window.close_request	
+card:698ce5	3	failure	fl:C.provided_unsafe:step:window.close_request	
+card:698ce5	3	failure	fl:G.after.takes_input:step:window.close_request	
+card:698ce5	3	failure	fl:G.as_well_as.takes_input:step:window.close_request	
+card:698ce5	3	failure	fl:G.none.takes_input:step:window.close_request	
+card:698ce5	3	failure	fl:G.other_than.takes_input:step:window.close_request	
+card:698ce5	3	failure	fl:G.reverse.takes_input:step:window.close_request	
+card:860d3a	3	failure	fl:A.calls:step:start.widget_reload	
+card:860d3a	3	failure	fl:C.belief:step:start.widget_reload	
+card:860d3a	3	failure	fl:C.not_provided:step:start.widget_reload	
+card:860d3a	3	failure	fl:C.wrong_timing:step:start.widget_reload	
+card:860d3a	3	failure	fl:G.late.calls:step:start.widget_reload	
+card:860d3a	3	failure	fl:G.more.calls:step:start.widget_reload	
+card:860d3a	3	failure	fl:G.other_than.calls:step:start.widget_reload	
+card:860d3a	3	failure	fl:G.part_of.calls:step:start.widget_reload	
+card:ae4802	3	failure	fl:C.belief:step:quit.terminate	
+card:ae4802	3	failure	fl:C.not_provided:step:quit.terminate	
+card:ae4802	3	failure	fl:C.provided_unsafe:step:quit.terminate	
+card:ae4802	3	failure	fl:C.wrong_timing:step:quit.terminate	
+card:ae4802	3	failure	fl:G.before.shows:step:quit.terminate	
+card:ae4802	3	failure	fl:G.none.shows:step:quit.terminate	
+card:ae4802	3	failure	fl:G.part_of.shows:step:quit.terminate	
+card:fdd71d	3	failure	fl:A.calls:step:start.menubar	
+card:fdd71d	3	failure	fl:C.belief:step:start.menubar	
+card:fdd71d	3	failure	fl:G.as_well_as.takes_input:step:start.menubar	
+card:fdd71d	3	failure	fl:G.more.takes_input:step:start.menubar	
+card:fdd71d	3	failure	fl:G.none.calls:step:start.menubar	
+card:fdd71d	3	failure	fl:G.other_than.calls:step:start.menubar	
+card:fdd71d	3	failure	fl:G.part_of.calls:step:start.menubar	
+card:e2b00a	3	failure	fl:A.observes:step:reopen.request	
+card:e2b00a	3	failure	fl:C.belief:step:reopen.request	
+card:e2b00a	3	failure	fl:C.not_provided:step:reopen.request	
+card:e2b00a	3	failure	fl:G.less.observes:step:reopen.request	
+card:e2b00a	3	failure	fl:G.none.observes:step:reopen.request	
+card:6a3fb9	3	failure	fl:C.belief:step:start.menus	
+card:6a3fb9	3	failure	fl:C.not_provided:step:start.menus	
+card:6a3fb9	3	failure	fl:G.less.registers:step:start.menus	
+card:6a3fb9	3	failure	fl:G.other_than.registers:step:start.menus	
+card:6a3fb9	3	failure	fl:X.writer_reader:step:start.menus	
+card:67ebe6	3	failure	fl:C.provided_unsafe:step:quit.choose	
+card:67ebe6	3	failure	fl:C.wrong_timing:step:quit.choose	
+card:67ebe6	3	failure	fl:G.early.takes_input:step:quit.choose	
+card:3dbefa	3	failure	fl:G.before.shows:step:reopen.open_settings	
+card:3dbefa	3	failure	fl:G.late.shows:step:reopen.open_settings	
+card:3dbefa	3	failure	fl:G.none.shows:step:reopen.open_settings	
+card:5def04	3	failure	fl:C.not_provided:step:login.choose	
+card:9aa7d4	3	failure	fl:G.more.shows:step:login.show_result	
+card:74172d	3	failure	fl:G.as_well_as.shows:step:start.welcome	
+card:29389e	3	failure	fl:A.shows:step:start.menubar	
+card:29389e	3	failure	fl:C.not_provided:step:start.menubar	
+card:29389e	3	failure	fl:G.as_well_as.shows:step:start.menubar	
+card:29389e	3	failure	fl:G.less.shows:step:start.menubar	
+card:29389e	3	failure	fl:G.more.shows:step:start.menubar	
+card:29389e	3	failure	fl:G.none.shows:step:start.menubar	
+card:29389e	3	failure	fl:G.other_than.takes_input:step:start.menubar	
+card:18e568	3	failure	fl:A.shows:step:quit.choose	
+card:18e568	3	failure	fl:C.belief:step:quit.choose	
+card:18e568	3	failure	fl:C.not_provided:step:quit.choose	
+card:18e568	3	failure	fl:G.less.takes_input:step:quit.choose	
+card:18e568	3	failure	fl:G.none.takes_input:step:quit.choose	
+card:18e568	3	failure	fl:G.other_than.takes_input:step:quit.choose	
+card:358f37	3	failure	fl:A.calls:step:login.register	
+card:358f37	3	failure	fl:G.late.calls:step:login.register	
+card:358f37	3	failure	fl:T.denial_of_service:step:login.register	
+card:cbcd3a	3	failure	fl:G.other_than.shows:step:reopen.open_settings	
+card:cbcd3a	3	failure	fl:G.part_of.shows:step:reopen.open_settings	
+card:cbcd3a	3	failure	fl:G.reverse.shows:step:reopen.open_settings	
+card:744eca	3	failure	fl:G.as_well_as.shows:step:window.dock_hidden	
+card:744eca	3	failure	fl:G.none.shows:step:window.dock_hidden	
+card:744eca	3	failure	fl:G.other_than.shows:step:window.dock_hidden	
+card:d26a88	3	failure	fl:A.calls:step:login.read_status	
+card:d26a88	3	failure	fl:G.late.calls:step:login.read_status	
+card:0ffbf9	3	failure	fl:A.calls:step:login.show_result	
+card:0ffbf9	3	failure	fl:G.late.calls:step:login.show_result	
+card:330332	3	failure	fl:A.shows:step:start.process	
+card:330332	3	failure	fl:C.belief:step:start.process	
+card:5a0121	3	failure	fl:G.late.reads:step:start.settings_backup	
+card:5a0121	3	failure	fl:T.denial_of_service:step:start.settings_backup	
+card:bb2588	3	failure	fl:G.late.calls:step:login.choose	
+card:c1909b	3	failure	fl:G.as_well_as.shows:step:window.close	
+card:f15065	3	failure	fl:C.wrong_timing:step:window.close_request	
+card:794e6d	3	failure	fl:A.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:A.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.after.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.after.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.as_well_as.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.as_well_as.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.before.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.before.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.early.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.late.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.less.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.less.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.more.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.more.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.none.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.other_than.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.other_than.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.part_of.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.part_of.writes:step:start.settings_backup	
+card:794e6d	3	failure	fl:G.reverse.reads:step:start.settings_backup	
+card:794e6d	3	failure	fl:T.repudiation:step:start.settings_backup	
+card:794e6d	3	failure	fl:T.tampering:step:start.settings_backup	
+card:5707df	3	failure	fl:A.reads:step:login.read_status	
+card:5707df	3	failure	fl:C.applied_long:step:login.read_status	
+card:5707df	3	failure	fl:C.belief:step:login.read_status	
+card:5707df	3	failure	fl:C.not_provided:step:login.read_status	
+card:5707df	3	failure	fl:C.provided_unsafe:step:login.read_status	
+card:5707df	3	failure	fl:C.stopped_early:step:login.read_status	
+card:5707df	3	failure	fl:C.wrong_timing:step:login.read_status	
+card:5707df	3	failure	fl:G.after.calls:step:login.read_status	
+card:5707df	3	failure	fl:G.early.calls:step:login.read_status	
+card:5707df	3	failure	fl:G.early.reads:step:login.read_status	
+card:5707df	3	failure	fl:G.late.reads:step:login.read_status	
+card:5707df	3	failure	fl:G.less.calls:step:login.read_status	
+card:5707df	3	failure	fl:G.less.reads:step:login.read_status	
+card:5707df	3	failure	fl:G.none.calls:step:login.read_status	
+card:5707df	3	failure	fl:G.none.reads:step:login.read_status	
+card:5707df	3	failure	fl:G.other_than.calls:step:login.read_status	
+card:5707df	3	failure	fl:G.other_than.reads:step:login.read_status	
+card:5707df	3	failure	fl:G.reverse.calls:step:login.read_status	
+card:5707df	3	failure	fl:G.reverse.reads:step:login.read_status	
+card:cc2345	3	failure	fl:A.reads:step:start.settings	
+card:cc2345	3	failure	fl:C.belief:step:start.settings	
+card:cc2345	3	failure	fl:C.not_provided:step:start.settings	
+card:cc2345	3	failure	fl:C.provided_unsafe:step:start.settings	
+card:cc2345	3	failure	fl:C.wrong_timing:step:start.settings	
+card:cc2345	3	failure	fl:G.as_well_as.reads:step:start.settings	
+card:cc2345	3	failure	fl:G.early.calls:step:start.settings	
+card:cc2345	3	failure	fl:G.less.reads:step:start.settings	
+card:cc2345	3	failure	fl:G.more.reads:step:start.settings	
+card:cc2345	3	failure	fl:G.other_than.calls:step:start.settings	
+card:cc2345	3	failure	fl:G.other_than.reads:step:start.settings	
+card:cc2345	3	failure	fl:G.part_of.reads:step:start.settings	
+card:cc2345	3	failure	fl:G.reverse.calls:step:start.settings	
+card:cc2345	3	failure	fl:T.denial_of_service:step:start.settings	
+card:cc2345	3	failure	fl:T.spoofing:step:start.settings	
+card:cc2345	3	failure	fl:T.tampering:step:start.settings	
+card:5bff22	3	failure	fl:A.shows:step:login.show_result	
+card:5bff22	3	failure	fl:C.belief:step:login.show_result	
+card:5bff22	3	failure	fl:C.not_provided:step:login.show_result	
+card:5bff22	3	failure	fl:C.wrong_timing:step:login.show_result	
+card:5bff22	3	failure	fl:G.as_well_as.shows:step:login.show_result	
+card:5bff22	3	failure	fl:G.late.shows:step:login.show_result	
+card:5bff22	3	failure	fl:G.less.calls:step:login.show_result	
+card:5bff22	3	failure	fl:G.less.shows:step:login.show_result	
+card:5bff22	3	failure	fl:G.none.calls:step:login.show_result	
+card:5bff22	3	failure	fl:G.other_than.shows:step:login.show_result	
+card:5bff22	3	failure	fl:G.part_of.calls:step:login.show_result	
+card:5bff22	3	failure	fl:G.part_of.shows:step:login.show_result	
+card:5bff22	3	failure	fl:G.reverse.calls:step:login.show_result	
+card:5bff22	3	failure	fl:G.reverse.shows:step:login.show_result	
+card:5bff22	3	failure	fl:T.tampering:step:login.show_result	
+card:f8f87b	3	failure	fl:A.reads:step:start.first_verse	
+card:f8f87b	3	failure	fl:A.shows:step:start.first_verse	
+card:f8f87b	3	failure	fl:C.belief:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.as_well_as.reads:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.as_well_as.shows:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.late.calls:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.late.reads:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.late.shows:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.less.reads:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.less.shows:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.other_than.reads:step:start.first_verse	
+card:f8f87b	3	failure	fl:G.other_than.shows:step:start.first_verse	
+card:f8f87b	3	failure	fl:T.spoofing:step:start.first_verse	
+card:a3a475	3	failure	fl:A.calls:step:start.card	
+card:a3a475	3	failure	fl:C.belief:step:start.card	
+card:a3a475	3	failure	fl:C.stopped_early:step:start.card	
+card:a3a475	3	failure	fl:G.as_well_as.calls:step:start.card	
+card:a3a475	3	failure	fl:G.as_well_as.reads:step:start.card	
+card:a3a475	3	failure	fl:G.early.reads:step:start.card	
+card:a3a475	3	failure	fl:G.less.calls:step:start.card	
+card:a3a475	3	failure	fl:G.other_than.calls:step:start.card	
+card:a3a475	3	failure	fl:G.other_than.reads:step:start.card	
+card:a3a475	3	failure	fl:T.tampering:step:start.card	
+card:656b8b	3	failure	fl:A.reads:step:start.menubar	
+card:656b8b	3	failure	fl:G.as_well_as.calls:step:start.menubar	
+card:656b8b	3	failure	fl:G.as_well_as.reads:step:start.menubar	
+card:656b8b	3	failure	fl:G.less.reads:step:start.menubar	
+card:656b8b	3	failure	fl:G.other_than.reads:step:start.menubar	
+card:656b8b	3	failure	fl:G.part_of.reads:step:start.menubar	
+card:656b8b	3	failure	fl:T.denial_of_service:step:start.menubar	
+card:656b8b	3	failure	fl:T.spoofing:step:start.menubar	
+card:656b8b	3	failure	fl:T.tampering:step:start.menubar	
+card:598004	3	failure	fl:A.shows:step:start.welcome	
+card:598004	3	failure	fl:G.before.writes:step:start.welcome	
+card:598004	3	failure	fl:G.early.shows:step:start.welcome	
+card:598004	3	failure	fl:G.early.writes:step:start.welcome	
+card:598004	3	failure	fl:G.none.shows:step:start.welcome	
+card:598004	3	failure	fl:G.none.time:step:start.welcome	
+card:598004	3	failure	fl:G.none.writes:step:start.welcome	
+card:598004	3	failure	fl:G.other_than.writes:step:start.welcome	
+card:598004	3	failure	fl:G.part_of.shows:step:start.welcome	
+card:f6f9bc	3	failure	fl:A.reads:step:start.card	
+card:f6f9bc	3	failure	fl:A.shows:step:start.card	
+card:f6f9bc	3	failure	fl:G.as_well_as.shows:step:start.card	
+card:f6f9bc	3	failure	fl:G.late.reads:step:start.card	
+card:f6f9bc	3	failure	fl:G.less.shows:step:start.card	
+card:f6f9bc	3	failure	fl:G.none.reads:step:start.card	
+card:f6f9bc	3	failure	fl:G.none.shows:step:start.card	
+card:f6f9bc	3	failure	fl:G.reverse.shows:step:start.card	
+card:799c2a	3	failure	fl:A.calls:step:login.open_login_items	
+card:799c2a	3	failure	fl:C.belief:step:login.open_login_items	
+card:799c2a	3	failure	fl:C.not_provided:step:login.open_login_items	
+card:799c2a	3	failure	fl:C.wrong_timing:step:login.open_login_items	
+card:799c2a	3	failure	fl:G.none.calls:step:login.open_login_items	
+card:799c2a	3	failure	fl:G.other_than.calls:step:login.open_login_items	
+card:799c2a	3	failure	fl:G.reverse.calls:step:login.open_login_items	
+card:8fe059	3	failure	fl:A.reads:step:start.fresh_verse	
+card:8fe059	3	failure	fl:G.as_well_as.reads:step:start.fresh_verse	
+card:8fe059	3	failure	fl:G.other_than.writes:step:start.fresh_verse	
+card:8fe059	3	failure	fl:G.part_of.reads:step:start.fresh_verse	
+card:8fe059	3	failure	fl:T.denial_of_service:step:start.fresh_verse	
+card:8fe059	3	failure	fl:T.tampering:step:start.fresh_verse	
+card:a2b8e8	3	failure	fl:C.belief:step:login.register	
+card:a2b8e8	3	failure	fl:C.not_provided:step:login.register	
+card:a2b8e8	3	failure	fl:C.stopped_early:step:login.register	
+card:a2b8e8	3	failure	fl:G.before.calls:step:login.register	
+card:a2b8e8	3	failure	fl:G.reverse.calls:step:login.register	
+card:460fec	3	failure	fl:A.reads:step:start.first_launch_check	
+card:460fec	3	failure	fl:G.less.reads:step:start.first_launch_check	
+card:460fec	3	failure	fl:G.other_than.reads:step:start.first_launch_check	
+card:460fec	3	failure	fl:G.reverse.reads:step:start.first_launch_check	
+card:460fec	3	failure	fl:T.tampering:step:start.first_launch_check	
+card:5e301c	3	failure	fl:C.belief:step:login.choose	
+card:5e301c	3	failure	fl:G.none.calls:step:login.choose	
+card:5e301c	3	failure	fl:G.reverse.calls:step:login.choose	
+card:5ac459	3	failure	fl:C.provided_unsafe:step:start.process	
+card:5ac459	3	failure	fl:C.wrong_timing:step:start.process	
+card:5ac459	3	failure	fl:T.tampering:step:start.process	
+card:0d2b80	3	failure	fl:A.calls:step:start.settings	
+card:0d2b80	3	failure	fl:G.late.calls:step:start.settings	
+card:0d2b80	3	failure	fl:G.late.reads:step:start.settings	
+card:3c8722	3	failure	fl:C.provided_unsafe:step:start.widget_reload	
+card:3c8722	3	failure	fl:G.as_well_as.calls:step:start.widget_reload	
+card:3c8722	3	failure	fl:T.tampering:step:start.widget_reload	
+card:091ec0	3	failure	fl:G.early.writes:step:start.write_flag	
+card:091ec0	3	failure	fl:G.less.writes:step:start.write_flag	
+card:091ec0	3	failure	fl:G.none.writes:step:start.write_flag	
+card:a7b63f	3	failure	fl:G.none.calls:step:start.card	
+card:a7b63f	3	failure	fl:G.other_than.shows:step:start.card	
+card:6e5810	3	failure	fl:G.part_of.reads:step:start.first_verse	
+card:6e5810	3	failure	fl:T.tampering:step:start.first_verse	
+card:0c802e	3	failure	fl:G.less.reads:step:start.fresh_verse	
+card:0c802e	3	failure	fl:T.spoofing:step:start.fresh_verse	
+card:141367	3	failure	fl:C.applied_long:step:start.process	
+card:141367	3	failure	fl:T.denial_of_service:step:start.process	
+card:f71c8b	3	failure	fl:G.late.calls:step:start.menubar	
+card:b3aafb	3	failure	fl:G.part_of.shows:step:start.process	
+card:6bc56c	3	failure	fl:A.writes:step:start.write_flag	

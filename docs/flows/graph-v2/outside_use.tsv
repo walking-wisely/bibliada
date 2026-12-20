@@ -1,0 +1,11 @@
+state	dir	by	reason
+state:login_item	provides	party:login_item_service	macOS keeps the record; the app only asks it to change
+state:login_item	provides	party:system_settings_login_items	the person approves or removes the item there, also while the app runs
+state:login_item	reads	party:launchd	starts the app at login when the item is enabled
+state:pools_app	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
+state:pools_group	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
+state:settings_app	provides	actor:person	the person sets them in Settings, a flow outside these five
+state:settings_group	provides	actor:person	the person sets them in Settings, a flow outside these five
+state:settings_group	reads	actor:other_process	the widget shows the verse in the chosen translation from the shared settings
+state:unreadable_backup	reads	actor:person	draft-default: kept so the person, or a newer build, can recover the data; no reader is decided (gap:2a.17)
+state:verse_cache_group	reads	actor:other_process	the widget shows the shared verse

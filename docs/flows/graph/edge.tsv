@@ -1,0 +1,27 @@
+src	rel	dst	cond
+actor:person	starts	step:start.process	opens the app by hand
+actor:os	starts	step:start.process	login item fires
+party:launchd	calls	step:start.process	
+step:start.process	then	step:start.settings	
+step:start.settings	reads	state:settings	
+step:start.settings	then	step:start.menus	
+step:start.menus	then	step:start.first_verse	
+step:start.first_verse	reads	state:verse_cache	
+step:start.first_verse	then	step:start.fresh_verse	
+step:start.fresh_verse	reads	state:settings	
+step:start.fresh_verse	reads	state:shuffle_bag	
+step:start.fresh_verse	writes	state:shuffle_bag	
+step:start.fresh_verse	writes	state:verse_cache	
+step:start.fresh_verse	calls	party:widget	reload requested
+step:start.fresh_verse	then	step:start.schedule	
+step:start.schedule	then	step:start.card	
+step:start.card	reads	state:settings	
+step:start.card	then	step:start.menubar	
+step:start.menubar	reads	state:first_launch_flag	
+step:start.menubar	then	step:start.welcome	first launch
+step:start.welcome	writes	state:first_launch_flag	
+actor:person	starts	step:login.toggle	from the first-launch window or Settings
+step:login.toggle	reads	state:login_item	
+step:login.toggle	then	step:login.register	
+step:login.register	calls	party:login_service	
+step:login.register	writes	state:login_item	

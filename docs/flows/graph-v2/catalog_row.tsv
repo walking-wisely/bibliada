@@ -1,0 +1,139 @@
+id	per	applies_when	actor	kind	question
+A.calls	node	effect(calls)	any	assumption:calls	What must the other side do (reply, within what time, in what shape, how often)?
+A.deletes	node	effect(deletes)	any	assumption:deletes	What depends on the deleted state still existing?
+A.observes	node	effect(observes)	any	assumption:observes	Who posts it, on which source, how often, and can it arrive late, twice or never?
+A.reads	node	effect(reads)	any	assumption:reads	What must be true of the state when this node reads it (present, shape, age, who last wrote it)?
+A.registers	node	effect(registers)	any	assumption:registers	What must be true for the registration to take effect, and what undoes it?
+A.shows	node	effect(shows)	any	assumption:shows	What must be true of what the person sees (language, size, assistive technology, contrast)?
+A.takes_input	node	effect(takes_input)	any	assumption:takes_input	What range, shape and size of input does this node assume?
+A.time	node	effect(time)	any	assumption:time	What must hold about the clock (monotonic, time zone, adjustment)?
+A.writes	node	effect(writes)	any	assumption:writes	What must be true before writing (current value, no other writer, space, permission)? What must stay true after?
+C.applied_long	node	control	person	control:applied_long	Is the control action applied too long?
+C.belief	node	control	person	control:belief	What does the controller believe about the process it controls, and how can that belief be wrong?
+C.not_provided	node	control	person	control:not_provided	Is the control action not provided when it is needed?
+C.provided_unsafe	node	control	person	control:provided_unsafe	Is the control action provided when it should not be?
+C.stopped_early	node	control	person	control:stopped_early	Is the control action stopped too soon?
+C.wrong_timing	node	control	person	control:wrong_timing	Is the control action provided too early, too late, or out of order?
+G.after.calls	node	effect(calls)	any	guide:after:calls	What happens if the calls effect happens after what should have followed it?
+G.after.deletes	node	effect(deletes)	any	guide:after:deletes	What happens if the deletes effect happens after what should have followed it?
+G.after.observes	node	effect(observes)	any	guide:after:observes	What happens if the observes effect happens after what should have followed it?
+G.after.posts	node	effect(posts)	any	guide:after:posts	What happens if the posts effect happens after what should have followed it?
+G.after.reads	node	effect(reads)	any	guide:after:reads	What happens if the reads effect happens after what should have followed it?
+G.after.registers	node	effect(registers)	any	guide:after:registers	What happens if the registers effect happens after what should have followed it?
+G.after.shows	node	effect(shows)	any	guide:after:shows	What happens if the shows effect happens after what should have followed it?
+G.after.takes_input	node	effect(takes_input)	any	guide:after:takes_input	What happens if the takes_input effect happens after what should have followed it?
+G.after.time	node	effect(time)	any	guide:after:time	What happens if the time effect happens after what should have followed it?
+G.after.writes	node	effect(writes)	any	guide:after:writes	What happens if the writes effect happens after what should have followed it?
+G.as_well_as.calls	node	effect(calls)	any	guide:as well as:calls	What happens if the calls effect happens together with something that was not meant?
+G.as_well_as.deletes	node	effect(deletes)	any	guide:as well as:deletes	What happens if the deletes effect happens together with something that was not meant?
+G.as_well_as.observes	node	effect(observes)	any	guide:as well as:observes	What happens if the observes effect happens together with something that was not meant?
+G.as_well_as.posts	node	effect(posts)	any	guide:as well as:posts	What happens if the posts effect happens together with something that was not meant?
+G.as_well_as.reads	node	effect(reads)	any	guide:as well as:reads	What happens if the reads effect happens together with something that was not meant?
+G.as_well_as.registers	node	effect(registers)	any	guide:as well as:registers	What happens if the registers effect happens together with something that was not meant?
+G.as_well_as.shows	node	effect(shows)	any	guide:as well as:shows	What happens if the shows effect happens together with something that was not meant?
+G.as_well_as.takes_input	node	effect(takes_input)	any	guide:as well as:takes_input	What happens if the takes_input effect happens together with something that was not meant?
+G.as_well_as.time	node	effect(time)	any	guide:as well as:time	What happens if the time effect happens together with something that was not meant?
+G.as_well_as.writes	node	effect(writes)	any	guide:as well as:writes	What happens if the writes effect happens together with something that was not meant?
+G.before.calls	node	effect(calls)	any	guide:before:calls	What happens if the calls effect happens before what it needs?
+G.before.deletes	node	effect(deletes)	any	guide:before:deletes	What happens if the deletes effect happens before what it needs?
+G.before.observes	node	effect(observes)	any	guide:before:observes	What happens if the observes effect happens before what it needs?
+G.before.posts	node	effect(posts)	any	guide:before:posts	What happens if the posts effect happens before what it needs?
+G.before.reads	node	effect(reads)	any	guide:before:reads	What happens if the reads effect happens before what it needs?
+G.before.registers	node	effect(registers)	any	guide:before:registers	What happens if the registers effect happens before what it needs?
+G.before.shows	node	effect(shows)	any	guide:before:shows	What happens if the shows effect happens before what it needs?
+G.before.takes_input	node	effect(takes_input)	any	guide:before:takes_input	What happens if the takes_input effect happens before what it needs?
+G.before.time	node	effect(time)	any	guide:before:time	What happens if the time effect happens before what it needs?
+G.before.writes	node	effect(writes)	any	guide:before:writes	What happens if the writes effect happens before what it needs?
+G.early.calls	node	effect(calls)	any	guide:early:calls	What happens if the calls effect happens earlier than expected?
+G.early.deletes	node	effect(deletes)	any	guide:early:deletes	What happens if the deletes effect happens earlier than expected?
+G.early.observes	node	effect(observes)	any	guide:early:observes	What happens if the observes effect happens earlier than expected?
+G.early.posts	node	effect(posts)	any	guide:early:posts	What happens if the posts effect happens earlier than expected?
+G.early.reads	node	effect(reads)	any	guide:early:reads	What happens if the reads effect happens earlier than expected?
+G.early.registers	node	effect(registers)	any	guide:early:registers	What happens if the registers effect happens earlier than expected?
+G.early.shows	node	effect(shows)	any	guide:early:shows	What happens if the shows effect happens earlier than expected?
+G.early.takes_input	node	effect(takes_input)	any	guide:early:takes_input	What happens if the takes_input effect happens earlier than expected?
+G.early.time	node	effect(time)	any	guide:early:time	What happens if the time effect happens earlier than expected?
+G.early.writes	node	effect(writes)	any	guide:early:writes	What happens if the writes effect happens earlier than expected?
+G.late.calls	node	effect(calls)	any	guide:late:calls	What happens if the calls effect happens later than expected?
+G.late.deletes	node	effect(deletes)	any	guide:late:deletes	What happens if the deletes effect happens later than expected?
+G.late.observes	node	effect(observes)	any	guide:late:observes	What happens if the observes effect happens later than expected?
+G.late.posts	node	effect(posts)	any	guide:late:posts	What happens if the posts effect happens later than expected?
+G.late.reads	node	effect(reads)	any	guide:late:reads	What happens if the reads effect happens later than expected?
+G.late.registers	node	effect(registers)	any	guide:late:registers	What happens if the registers effect happens later than expected?
+G.late.shows	node	effect(shows)	any	guide:late:shows	What happens if the shows effect happens later than expected?
+G.late.takes_input	node	effect(takes_input)	any	guide:late:takes_input	What happens if the takes_input effect happens later than expected?
+G.late.time	node	effect(time)	any	guide:late:time	What happens if the time effect happens later than expected?
+G.late.writes	node	effect(writes)	any	guide:late:writes	What happens if the writes effect happens later than expected?
+G.less.calls	node	effect(calls)	any	guide:less:calls	What happens if the calls effect happens less often, or with less data, than expected?
+G.less.deletes	node	effect(deletes)	any	guide:less:deletes	What happens if the deletes effect happens less often, or with less data, than expected?
+G.less.observes	node	effect(observes)	any	guide:less:observes	What happens if the observes effect happens less often, or with less data, than expected?
+G.less.posts	node	effect(posts)	any	guide:less:posts	What happens if the posts effect happens less often, or with less data, than expected?
+G.less.reads	node	effect(reads)	any	guide:less:reads	What happens if the reads effect happens less often, or with less data, than expected?
+G.less.registers	node	effect(registers)	any	guide:less:registers	What happens if the registers effect happens less often, or with less data, than expected?
+G.less.shows	node	effect(shows)	any	guide:less:shows	What happens if the shows effect happens less often, or with less data, than expected?
+G.less.takes_input	node	effect(takes_input)	any	guide:less:takes_input	What happens if the takes_input effect happens less often, or with less data, than expected?
+G.less.time	node	effect(time)	any	guide:less:time	What happens if the time effect happens less often, or with less data, than expected?
+G.less.writes	node	effect(writes)	any	guide:less:writes	What happens if the writes effect happens less often, or with less data, than expected?
+G.more.calls	node	effect(calls)	any	guide:more:calls	What happens if the calls effect happens more often, or with more data, than expected?
+G.more.deletes	node	effect(deletes)	any	guide:more:deletes	What happens if the deletes effect happens more often, or with more data, than expected?
+G.more.observes	node	effect(observes)	any	guide:more:observes	What happens if the observes effect happens more often, or with more data, than expected?
+G.more.posts	node	effect(posts)	any	guide:more:posts	What happens if the posts effect happens more often, or with more data, than expected?
+G.more.reads	node	effect(reads)	any	guide:more:reads	What happens if the reads effect happens more often, or with more data, than expected?
+G.more.registers	node	effect(registers)	any	guide:more:registers	What happens if the registers effect happens more often, or with more data, than expected?
+G.more.shows	node	effect(shows)	any	guide:more:shows	What happens if the shows effect happens more often, or with more data, than expected?
+G.more.takes_input	node	effect(takes_input)	any	guide:more:takes_input	What happens if the takes_input effect happens more often, or with more data, than expected?
+G.more.time	node	effect(time)	any	guide:more:time	What happens if the time effect happens more often, or with more data, than expected?
+G.more.writes	node	effect(writes)	any	guide:more:writes	What happens if the writes effect happens more often, or with more data, than expected?
+G.none.calls	node	effect(calls)	any	guide:none:calls	What happens if the calls effect does not happen at all?
+G.none.deletes	node	effect(deletes)	any	guide:none:deletes	What happens if the deletes effect does not happen at all?
+G.none.observes	node	effect(observes)	any	guide:none:observes	What happens if the observes effect does not happen at all?
+G.none.posts	node	effect(posts)	any	guide:none:posts	What happens if the posts effect does not happen at all?
+G.none.reads	node	effect(reads)	any	guide:none:reads	What happens if the reads effect does not happen at all?
+G.none.registers	node	effect(registers)	any	guide:none:registers	What happens if the registers effect does not happen at all?
+G.none.shows	node	effect(shows)	any	guide:none:shows	What happens if the shows effect does not happen at all?
+G.none.takes_input	node	effect(takes_input)	any	guide:none:takes_input	What happens if the takes_input effect does not happen at all?
+G.none.time	node	effect(time)	any	guide:none:time	What happens if the time effect does not happen at all?
+G.none.writes	node	effect(writes)	any	guide:none:writes	What happens if the writes effect does not happen at all?
+G.other_than.calls	node	effect(calls)	any	guide:other than:calls	What happens if the calls effect does something other than what was meant?
+G.other_than.deletes	node	effect(deletes)	any	guide:other than:deletes	What happens if the deletes effect does something other than what was meant?
+G.other_than.observes	node	effect(observes)	any	guide:other than:observes	What happens if the observes effect does something other than what was meant?
+G.other_than.posts	node	effect(posts)	any	guide:other than:posts	What happens if the posts effect does something other than what was meant?
+G.other_than.reads	node	effect(reads)	any	guide:other than:reads	What happens if the reads effect does something other than what was meant?
+G.other_than.registers	node	effect(registers)	any	guide:other than:registers	What happens if the registers effect does something other than what was meant?
+G.other_than.shows	node	effect(shows)	any	guide:other than:shows	What happens if the shows effect does something other than what was meant?
+G.other_than.takes_input	node	effect(takes_input)	any	guide:other than:takes_input	What happens if the takes_input effect does something other than what was meant?
+G.other_than.time	node	effect(time)	any	guide:other than:time	What happens if the time effect does something other than what was meant?
+G.other_than.writes	node	effect(writes)	any	guide:other than:writes	What happens if the writes effect does something other than what was meant?
+G.part_of.calls	node	effect(calls)	any	guide:part of:calls	What happens if the calls effect only partly completes?
+G.part_of.deletes	node	effect(deletes)	any	guide:part of:deletes	What happens if the deletes effect only partly completes?
+G.part_of.observes	node	effect(observes)	any	guide:part of:observes	What happens if the observes effect only partly completes?
+G.part_of.posts	node	effect(posts)	any	guide:part of:posts	What happens if the posts effect only partly completes?
+G.part_of.reads	node	effect(reads)	any	guide:part of:reads	What happens if the reads effect only partly completes?
+G.part_of.registers	node	effect(registers)	any	guide:part of:registers	What happens if the registers effect only partly completes?
+G.part_of.shows	node	effect(shows)	any	guide:part of:shows	What happens if the shows effect only partly completes?
+G.part_of.takes_input	node	effect(takes_input)	any	guide:part of:takes_input	What happens if the takes_input effect only partly completes?
+G.part_of.time	node	effect(time)	any	guide:part of:time	What happens if the time effect only partly completes?
+G.part_of.writes	node	effect(writes)	any	guide:part of:writes	What happens if the writes effect only partly completes?
+G.reverse.calls	node	effect(calls)	any	guide:reverse:calls	What happens if the calls effect is undone, or runs in the opposite direction?
+G.reverse.deletes	node	effect(deletes)	any	guide:reverse:deletes	What happens if the deletes effect is undone, or runs in the opposite direction?
+G.reverse.observes	node	effect(observes)	any	guide:reverse:observes	What happens if the observes effect is undone, or runs in the opposite direction?
+G.reverse.posts	node	effect(posts)	any	guide:reverse:posts	What happens if the posts effect is undone, or runs in the opposite direction?
+G.reverse.reads	node	effect(reads)	any	guide:reverse:reads	What happens if the reads effect is undone, or runs in the opposite direction?
+G.reverse.registers	node	effect(registers)	any	guide:reverse:registers	What happens if the registers effect is undone, or runs in the opposite direction?
+G.reverse.shows	node	effect(shows)	any	guide:reverse:shows	What happens if the shows effect is undone, or runs in the opposite direction?
+G.reverse.takes_input	node	effect(takes_input)	any	guide:reverse:takes_input	What happens if the takes_input effect is undone, or runs in the opposite direction?
+G.reverse.time	node	effect(time)	any	guide:reverse:time	What happens if the time effect is undone, or runs in the opposite direction?
+G.reverse.writes	node	effect(writes)	any	guide:reverse:writes	What happens if the writes effect is undone, or runs in the opposite direction?
+S.values	state	has_readers and has_values	any	state:values	What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?
+T.denial_of_service	node	boundary or foreign_state	local_attacker	stride:denial_of_service	Can another party make this node slow, stuck or unable to run?
+T.elevation_of_privilege	node	boundary or foreign_state	local_attacker	stride:elevation_of_privilege	Can this node be made to do something its caller could not?
+T.information_disclosure	node	boundary or foreign_state	local_attacker	stride:information_disclosure	What does this node reveal, to whom, in logs, files or the UI?
+T.repudiation	node	boundary or foreign_state	local_attacker	stride:repudiation	Can an action here be denied afterwards, and does it matter?
+T.spoofing	node	boundary or foreign_state	local_attacker	stride:spoofing	Can another party pose as the one this node trusts?
+T.tampering	node	boundary or foreign_state	local_attacker	stride:tampering	Can the data in or out be changed in transit or at rest?
+X.after_teardown	node	races or effect(registers) or effect(context)	other_process	concurrency:after_teardown	What happens when a callback arrives after teardown?
+X.post_observer_order	node	races or effect(registers) or effect(context)	other_process	concurrency:post_observer_order	What happens when a post and its observer run in a different order?
+X.reentrancy	node	races or effect(registers) or effect(context)	other_process	concurrency:reentrancy	What happens when this node is entered again before it has finished?
+X.two_flows	node	races or effect(registers) or effect(context)	other_process	concurrency:two_flows	What happens when two flows interleave here?
+X.two_writers	node	races or effect(registers) or effect(context)	other_process	concurrency:two_writers	What happens when two writers touch the same state?
+X.writer_reader	node	races or effect(registers) or effect(context)	other_process	concurrency:writer_reader	What happens when a writer and a reader touch the same state?

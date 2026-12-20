@@ -1,0 +1,12 @@
+state	owner	stored_in
+state:first_launch_flag	step:start.write_flag	the app's own preferences (standard defaults), never the App Group
+state:login_item	party:login_item_service	macOS's login item records, reached through SMAppService.mainApp
+state:pools_app	actor:person	the app's own preferences (standard defaults), used when the App Group is not granted
+state:pools_group	actor:person	App Group preferences (the group's shared defaults suite)
+state:settings_app	actor:person	the app's own preferences (standard defaults), used when the App Group is not granted
+state:settings_group	actor:person	App Group preferences (the group's shared defaults suite)
+state:shuffle_bag_app	step:start.fresh_verse	the app's own preferences (standard defaults), used when the App Group is not granted
+state:shuffle_bag_group	step:start.fresh_verse	App Group preferences (the group's shared defaults suite)
+state:unreadable_backup	step:start.settings_backup	not decided (gap:2a.17)
+state:verse_cache_app	step:start.fresh_verse	the app's own preferences (standard defaults), used when the App Group is not granted
+state:verse_cache_group	step:start.fresh_verse	App Group preferences (the group's shared defaults suite)

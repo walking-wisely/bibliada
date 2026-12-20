@@ -1,0 +1,46 @@
+state	value	descr
+state:first_launch_flag	absent	the app never ran, or preferences were reset or the app reinstalled
+state:first_launch_flag	legacy	set by an older build, if its key or form ever changed (not known)
+state:first_launch_flag	undecodable	a value of the wrong type, written by another process
+state:first_launch_flag	valid	the app has run before
+state:login_item	absent	not registered
+state:login_item	other	registered but needs the person's approval in Login Items, or macOS reports it not found
+state:login_item	valid	enabled: macOS will start the app at the next login
+state:pools_app	absent	nothing stored: first launch, a reset, or the store never written
+state:pools_app	legacy	written by an older released build; migrated on read (compatibility.md)
+state:pools_app	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:pools_app	valid	as the current build writes it
+state:pools_group	absent	nothing stored: first launch, a reset, or the store never written
+state:pools_group	legacy	written by an older released build; migrated on read (compatibility.md)
+state:pools_group	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:pools_group	valid	as the current build writes it
+state:settings_app	absent	nothing stored: first launch, a reset, or the store never written
+state:settings_app	legacy	written by an older released build; migrated on read (compatibility.md)
+state:settings_app	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:settings_app	valid	as the current build writes it
+state:settings_group	absent	nothing stored: first launch, a reset, or the store never written
+state:settings_group	legacy	written by an older released build; migrated on read (compatibility.md)
+state:settings_group	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:settings_group	valid	as the current build writes it
+state:shuffle_bag_app	absent	no draw yet from the active pool
+state:shuffle_bag_app	legacy	written by an older released build; migrated on read (compatibility.md)
+state:shuffle_bag_app	other	draft-default: readable but for another pool or naming verses the active pool no longer holds
+state:shuffle_bag_app	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:shuffle_bag_app	valid	verses already drawn from the active pool
+state:shuffle_bag_group	absent	no draw yet from the active pool
+state:shuffle_bag_group	legacy	written by an older released build; migrated on read (compatibility.md)
+state:shuffle_bag_group	other	draft-default: readable but for another pool or naming verses the active pool no longer holds
+state:shuffle_bag_group	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:shuffle_bag_group	valid	verses already drawn from the active pool
+state:unreadable_backup	absent	nothing set aside
+state:unreadable_backup	valid	unreadable data kept as it was found; Settings says so
+state:verse_cache_app	absent	no verse drawn yet in this store
+state:verse_cache_app	legacy	written by an older released build; migrated on read (compatibility.md)
+state:verse_cache_app	other	readable but in a translation no longer chosen, or with no draw time (gap:2a.06, gap:2a.18)
+state:verse_cache_app	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:verse_cache_app	valid	a verse in the chosen translation with its draw time
+state:verse_cache_group	absent	no verse drawn yet in this store
+state:verse_cache_group	legacy	written by an older released build; migrated on read (compatibility.md)
+state:verse_cache_group	other	readable but in a translation no longer chosen, or with no draw time (gap:2a.06, gap:2a.18)
+state:verse_cache_group	undecodable	corrupt, rewritten by another process, or written by a newer build; kept in a backup under the decided rule
+state:verse_cache_group	valid	a verse in the chosen translation with its draw time
