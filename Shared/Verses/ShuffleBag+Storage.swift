@@ -10,6 +10,9 @@ import Foundation
 struct ShuffleBagStore {
     /// Defaults key of the bag JSON; released versions read it, so it must not change.
     private static let key = "versePoolShuffleBag.v1"
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
+    /// set just before a draw overwrites that value and never removed.
+    private static let unreadableKey = "versePoolShuffleBagUnreadable"
 
     /// Returns the defaults to use; called on every load and save.
     private let resolveDefaults: () -> UserDefaults
@@ -44,13 +47,23 @@ struct ShuffleBagStore {
 
     /// Decodes the stored bag, or `nil` if none is stored or it is unreadable.
     func load() -> ShuffleBagState? {
-        guard let data = resolveDefaults().data(forKey: Self.key) else { return nil }
-        return try? JSONDecoder().decode(ShuffleBagState.self, from: data)
+        guard let stored = resolveDefaults().object(forKey: Self.key) else { return nil }
+        return Self.decode(stored)
     }
 
-    /// Stores `state` as JSON.
+    /// Stores `state` as JSON, first moving an unreadable stored value to `unreadableKey`.
     func save(_ state: ShuffleBagState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
-        resolveDefaults().set(data, forKey: Self.key)
+        let defaults = resolveDefaults()
+        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+            defaults.set(stored, forKey: Self.unreadableKey)
+        }
+        defaults.set(data, forKey: Self.key)
+    }
+
+    /// Decodes a stored value, or `nil` if it is not bag JSON.
+    private static func decode(_ stored: Any) -> ShuffleBagState? {
+        guard let data = stored as? Data else { return nil }
+        return try? JSONDecoder().decode(ShuffleBagState.self, from: data)
     }
 }
