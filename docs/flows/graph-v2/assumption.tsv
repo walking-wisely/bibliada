@@ -19,3 +19,162 @@ as:start_visible	target	flow	flow:app_start	A verse is visible within 2 seconds 
 as:unreadable_backed_up	target	flow	flow:app_start	Stored data the app cannot read is left untouched in a backup, the app runs on defaults, and Settings says so	unbounded			1	draft-default
 as:welcome_login_button	target	flow	flow:app_start	The first-launch window has an 'Open Bibliada at login' button that turns it on directly; it is off until clicked and the person is not prompted again	unbounded			1	draft-default
 as:widget_sees_group_only	fact	system		The widget reads only the App Group store; it cannot see the app's own copy			reads,writes	0	draft-default
+as:login.choose.a1	target	node	step:login.choose	The app bundle sits in a location where macOS accepts the login item registration; the code does not check where the app is installed	unbounded			0	4a:step:login.choose
+as:login.choose.a2	target	node	step:login.choose	SMAppService register and unregister return promptly because they run on the main actor	unbounded			0	4a:step:login.choose
+as:login.choose.a3	target	node	step:login.choose	The person who sees the orange hint finds System Settings > General > Login Items and approves the item by hand	unbounded			0	4a:step:login.choose
+as:login.open_login_items.a1	target	node	step:login.open_login_items	The OS supports opening the Login Items pane from a sandboxed menu-bar app on every macOS version the app supports.	unbounded			0	4a:step:login.open_login_items
+as:login.open_login_items.a2	target	node	step:login.open_login_items	System Settings opens promptly after the click and the person returns to Bibliada afterwards.	unbounded			0	4a:step:login.open_login_items
+as:login.open_login_items.a3	target	node	step:login.open_login_items	Bibliada's login item stays visible in the Login Items list so the person can approve it.	unbounded			0	4a:step:login.open_login_items
+as:login.read_status.a1	target	node	step:login.read_status	SMAppService.mainApp.status answers immediately from the OS without blocking the main thread	unbounded			0	4a:step:login.read_status
+as:login.read_status.a2	target	node	step:login.read_status	The app bundle stays at a path macOS can find; if it is moved or run from a translocated or build folder, macOS may report notFound	unbounded			0	4a:step:login.read_status
+as:login.read_status.a3	target	node	step:login.read_status	The person who flips the toggle on will go to System Settings by themselves when approval is needed and then reopen Settings	unbounded			0	4a:step:login.read_status
+as:login.register.a1	target	node	step:login.register	macOS returns from register/unregister quickly on the main thread	unbounded			0	4a:step:login.register
+as:login.register.a2	target	node	step:login.register	The app stays at the path it was registered from	unbounded			0	4a:step:login.register
+as:login.register.a3	target	node	step:login.register	The person opens Settings again after approving in System Settings to see the true state	unbounded			0	4a:step:login.register
+as:login.show_result.a1	target	node	step:login.show_result	SMAppService status, register and unregister return within a short time on the main thread	unbounded			0	4a:step:login.show_result
+as:login.show_result.a2	target	node	step:login.show_result	The person finds General, Login Items in System Settings by hand and the item is listed under the name Bibliada	unbounded			0	4a:step:login.show_result
+as:quit.choose.a1	target	node	step:quit.choose	The status item stays visible in the menu bar (not hidden by menu bar overflow or a hiding tool) so the person can click it to open the popover.	unbounded			0	4a:step:quit.choose
+as:quit.choose.a2	target	node	step:quit.choose	The person knows to look for the icon since there is no Dock icon or Cmd-Q while Settings is closed.	unbounded			0	4a:step:quit.choose
+as:quit.terminate.a1	target	node	step:quit.terminate	UserDefaults writes made just before quit reach disk through the OS preferences daemon after the process ends	unbounded (OS dependent)			0	4a:step:quit.terminate
+as:quit.terminate.a2	target	node	step:quit.terminate	The person uses a pointer to reach a Quit item when Command-Q does nothing	unbounded			0	4a:step:quit.terminate
+as:reopen.open_settings.a1	target	node	step:reopen.open_settings	The OS delivers a reopen event or relaunch to the running app and something in the OS or the menu path ends in MenuBarController.openSettings	unbounded			0	4a:step:reopen.open_settings
+as:reopen.open_settings.a2	target	node	step:reopen.open_settings	The person can notice the Dock icon or a window appearing within a moment of reopening	about 1 second			0	4a:step:reopen.open_settings
+as:reopen.open_settings.a3	target	node	step:reopen.open_settings	Only Settings drives the Dock icon, so no other window needs the regular activation policy at the same time	unbounded			0	4a:step:reopen.open_settings
+as:reopen.request.a1	target	node	step:reopen.request	AppKit default reopen handling for an agent app with no visible windows does nothing, so no OS-provided window appears	unbounded			0	4a:step:reopen.request
+as:reopen.request.a2	target	node	step:reopen.request	The person who finds nothing happened will look for the menu bar icon to reach Settings	unbounded			0	4a:step:reopen.request
+as:row.A.calls	fact	system		What must the other side do (reply, within what time, in what shape, how often)?			calls	0	4b:q:A.calls:step:login.open_login_items
+as:row.A.observes	fact	system		Who posts it, on which source, how often, and can it arrive late, twice or never?			observes	0	4b:q:A.observes:step:reopen.request
+as:row.A.reads	fact	system		What must be true of the state when this node reads it (present, shape, age, who last wrote it)?			reads	0	4b:q:A.reads:step:login.read_status
+as:row.A.shows	fact	system		What must be true of what the person sees (language, size, assistive technology, contrast)?			shows	0	4b:q:A.shows:step:login.show_result
+as:row.A.takes_input	fact	system		What range, shape and size of input does this node assume?			takes_input	0	4b:q:A.takes_input:step:window.close_request
+as:row.A.time	fact	system		What must hold about the clock (monotonic, time zone, adjustment)?			time	0	4b:q:A.time:step:start.refresh_due
+as:row.A.writes	fact	system		What must be true before writing (current value, no other writer, space, permission)? What must stay true after?			writes	0	4b:q:A.writes:step:start.settings_backup
+as:row.C.applied_long	fact	system		Is the control action applied too long?			any	0	4b:q:C.applied_long:step:login.read_status
+as:row.C.belief	fact	system		What does the controller believe about the process it controls, and how can that belief be wrong?			any	0	4b:q:C.belief:step:login.choose
+as:row.C.not_provided	fact	system		Is the control action not provided when it is needed?			any	0	4b:q:C.not_provided:step:login.choose
+as:row.C.provided_unsafe	fact	system		Is the control action provided when it should not be?			any	0	4b:q:C.provided_unsafe:step:login.read_status
+as:row.C.stopped_early	fact	system		Is the control action stopped too soon?			any	0	4b:q:C.stopped_early:step:login.read_status
+as:row.C.wrong_timing	fact	system		Is the control action provided too early, too late, or out of order?			any	0	4b:q:C.wrong_timing:step:login.open_login_items
+as:row.G.after.calls	fact	system		What happens if the calls effect happens after what should have followed it?			calls	0	4b:q:G.after.calls:step:login.read_status
+as:row.G.after.observes	fact	system		What happens if the observes effect happens after what should have followed it?			observes	0	4b:q:G.after.observes:step:start.schedule
+as:row.G.after.reads	fact	system		What happens if the reads effect happens after what should have followed it?			reads	0	4b:q:G.after.reads:step:start.settings_backup
+as:row.G.after.takes_input	fact	system		What happens if the takes_input effect happens after what should have followed it?			takes_input	0	4b:q:G.after.takes_input:step:window.close_request
+as:row.G.after.time	fact	system		What happens if the time effect happens after what should have followed it?			time	0	4b:q:G.after.time:step:start.refresh_due
+as:row.G.after.writes	fact	system		What happens if the writes effect happens after what should have followed it?			writes	0	4b:q:G.after.writes:step:start.fresh_verse
+as:row.G.as_well_as.calls	fact	system		What happens if the calls effect happens together with something that was not meant?			calls	0	4b:q:G.as_well_as.calls:step:start.card
+as:row.G.as_well_as.observes	fact	system		What happens if the observes effect happens together with something that was not meant?			observes	0	4b:q:G.as_well_as.observes:step:start.schedule
+as:row.G.as_well_as.reads	fact	system		What happens if the reads effect happens together with something that was not meant?			reads	0	4b:q:G.as_well_as.reads:step:start.card
+as:row.G.as_well_as.shows	fact	system		What happens if the shows effect happens together with something that was not meant?			shows	0	4b:q:G.as_well_as.shows:step:login.show_result
+as:row.G.as_well_as.takes_input	fact	system		What happens if the takes_input effect happens together with something that was not meant?			takes_input	0	4b:q:G.as_well_as.takes_input:step:start.menubar
+as:row.G.as_well_as.time	fact	system		What happens if the time effect happens together with something that was not meant?			time	0	4b:q:G.as_well_as.time:step:start.refresh_due
+as:row.G.as_well_as.writes	fact	system		What happens if the writes effect happens together with something that was not meant?			writes	0	4b:q:G.as_well_as.writes:step:start.fresh_verse
+as:row.G.before.calls	fact	system		What happens if the calls effect happens before what it needs?			calls	0	4b:q:G.before.calls:step:login.register
+as:row.G.before.reads	fact	system		What happens if the reads effect happens before what it needs?			reads	0	4b:q:G.before.reads:step:start.settings_backup
+as:row.G.before.shows	fact	system		What happens if the shows effect happens before what it needs?			shows	0	4b:q:G.before.shows:step:quit.terminate
+as:row.G.before.writes	fact	system		What happens if the writes effect happens before what it needs?			writes	0	4b:q:G.before.writes:step:start.settings_backup
+as:row.G.early.calls	fact	system		What happens if the calls effect happens earlier than expected?			calls	0	4b:q:G.early.calls:step:login.read_status
+as:row.G.early.reads	fact	system		What happens if the reads effect happens earlier than expected?			reads	0	4b:q:G.early.reads:step:login.read_status
+as:row.G.early.shows	fact	system		What happens if the shows effect happens earlier than expected?			shows	0	4b:q:G.early.shows:step:start.welcome
+as:row.G.early.takes_input	fact	system		What happens if the takes_input effect happens earlier than expected?			takes_input	0	4b:q:G.early.takes_input:step:quit.choose
+as:row.G.early.time	fact	system		What happens if the time effect happens earlier than expected?			time	0	4b:q:G.early.time:step:start.refresh_due
+as:row.G.early.writes	fact	system		What happens if the writes effect happens earlier than expected?			writes	0	4b:q:G.early.writes:step:start.fresh_verse
+as:row.G.late.calls	fact	system		What happens if the calls effect happens later than expected?			calls	0	4b:q:G.late.calls:step:login.choose
+as:row.G.late.observes	fact	system		What happens if the observes effect happens later than expected?			observes	0	4b:q:G.late.observes:step:start.schedule
+as:row.G.late.reads	fact	system		What happens if the reads effect happens later than expected?			reads	0	4b:q:G.late.reads:step:login.read_status
+as:row.G.late.shows	fact	system		What happens if the shows effect happens later than expected?			shows	0	4b:q:G.late.shows:step:login.show_result
+as:row.G.late.time	fact	system		What happens if the time effect happens later than expected?			time	0	4b:q:G.late.time:step:start.schedule
+as:row.G.late.writes	fact	system		What happens if the writes effect happens later than expected?			writes	0	4b:q:G.late.writes:step:start.settings_backup
+as:row.G.less.calls	fact	system		What happens if the calls effect happens less often, or with less data, than expected?			calls	0	4b:q:G.less.calls:step:login.read_status
+as:row.G.less.observes	fact	system		What happens if the observes effect happens less often, or with less data, than expected?			observes	0	4b:q:G.less.observes:step:reopen.request
+as:row.G.less.reads	fact	system		What happens if the reads effect happens less often, or with less data, than expected?			reads	0	4b:q:G.less.reads:step:login.read_status
+as:row.G.less.registers	fact	system		What happens if the registers effect happens less often, or with less data, than expected?			registers	0	4b:q:G.less.registers:step:start.menus
+as:row.G.less.shows	fact	system		What happens if the shows effect happens less often, or with less data, than expected?			shows	0	4b:q:G.less.shows:step:login.show_result
+as:row.G.less.takes_input	fact	system		What happens if the takes_input effect happens less often, or with less data, than expected?			takes_input	0	4b:q:G.less.takes_input:step:quit.choose
+as:row.G.less.time	fact	system		What happens if the time effect happens less often, or with less data, than expected?			time	0	4b:q:G.less.time:step:start.schedule
+as:row.G.less.writes	fact	system		What happens if the writes effect happens less often, or with less data, than expected?			writes	0	4b:q:G.less.writes:step:start.fresh_verse
+as:row.G.more.calls	fact	system		What happens if the calls effect happens more often, or with more data, than expected?			calls	0	4b:q:G.more.calls:step:start.widget_reload
+as:row.G.more.observes	fact	system		What happens if the observes effect happens more often, or with more data, than expected?			observes	0	4b:q:G.more.observes:step:start.schedule
+as:row.G.more.reads	fact	system		What happens if the reads effect happens more often, or with more data, than expected?			reads	0	4b:q:G.more.reads:step:start.settings
+as:row.G.more.shows	fact	system		What happens if the shows effect happens more often, or with more data, than expected?			shows	0	4b:q:G.more.shows:step:login.show_result
+as:row.G.more.takes_input	fact	system		What happens if the takes_input effect happens more often, or with more data, than expected?			takes_input	0	4b:q:G.more.takes_input:step:start.menubar
+as:row.G.more.time	fact	system		What happens if the time effect happens more often, or with more data, than expected?			time	0	4b:q:G.more.time:step:start.refresh_due
+as:row.G.more.writes	fact	system		What happens if the writes effect happens more often, or with more data, than expected?			writes	0	4b:q:G.more.writes:step:start.fresh_verse
+as:row.G.none.calls	fact	system		What happens if the calls effect does not happen at all?			calls	0	4b:q:G.none.calls:step:login.choose
+as:row.G.none.observes	fact	system		What happens if the observes effect does not happen at all?			observes	0	4b:q:G.none.observes:step:reopen.request
+as:row.G.none.reads	fact	system		What happens if the reads effect does not happen at all?			reads	0	4b:q:G.none.reads:step:login.read_status
+as:row.G.none.shows	fact	system		What happens if the shows effect does not happen at all?			shows	0	4b:q:G.none.shows:step:quit.terminate
+as:row.G.none.takes_input	fact	system		What happens if the takes_input effect does not happen at all?			takes_input	0	4b:q:G.none.takes_input:step:quit.choose
+as:row.G.none.time	fact	system		What happens if the time effect does not happen at all?			time	0	4b:q:G.none.time:step:start.refresh_due
+as:row.G.none.writes	fact	system		What happens if the writes effect does not happen at all?			writes	0	4b:q:G.none.writes:step:start.settings_backup
+as:row.G.other_than.calls	fact	system		What happens if the calls effect does something other than what was meant?			calls	0	4b:q:G.other_than.calls:step:login.open_login_items
+as:row.G.other_than.observes	fact	system		What happens if the observes effect does something other than what was meant?			observes	0	4b:q:G.other_than.observes:step:start.schedule
+as:row.G.other_than.reads	fact	system		What happens if the reads effect does something other than what was meant?			reads	0	4b:q:G.other_than.reads:step:login.read_status
+as:row.G.other_than.registers	fact	system		What happens if the registers effect does something other than what was meant?			registers	0	4b:q:G.other_than.registers:step:start.menus
+as:row.G.other_than.shows	fact	system		What happens if the shows effect does something other than what was meant?			shows	0	4b:q:G.other_than.shows:step:login.show_result
+as:row.G.other_than.takes_input	fact	system		What happens if the takes_input effect does something other than what was meant?			takes_input	0	4b:q:G.other_than.takes_input:step:quit.choose
+as:row.G.other_than.time	fact	system		What happens if the time effect does something other than what was meant?			time	0	4b:q:G.other_than.time:step:start.refresh_due
+as:row.G.other_than.writes	fact	system		What happens if the writes effect does something other than what was meant?			writes	0	4b:q:G.other_than.writes:step:start.fresh_verse
+as:row.G.part_of.calls	fact	system		What happens if the calls effect only partly completes?			calls	0	4b:q:G.part_of.calls:step:login.show_result
+as:row.G.part_of.observes	fact	system		What happens if the observes effect only partly completes?			observes	0	4b:q:G.part_of.observes:step:start.schedule
+as:row.G.part_of.reads	fact	system		What happens if the reads effect only partly completes?			reads	0	4b:q:G.part_of.reads:step:start.first_verse
+as:row.G.part_of.shows	fact	system		What happens if the shows effect only partly completes?			shows	0	4b:q:G.part_of.shows:step:login.show_result
+as:row.G.part_of.time	fact	system		What happens if the time effect only partly completes?			time	0	4b:q:G.part_of.time:step:start.refresh_due
+as:row.G.part_of.writes	fact	system		What happens if the writes effect only partly completes?			writes	0	4b:q:G.part_of.writes:step:start.fresh_verse
+as:row.G.reverse.calls	fact	system		What happens if the calls effect is undone, or runs in the opposite direction?			calls	0	4b:q:G.reverse.calls:step:login.choose
+as:row.G.reverse.observes	fact	system		What happens if the observes effect is undone, or runs in the opposite direction?			observes	0	4b:q:G.reverse.observes:step:start.schedule
+as:row.G.reverse.reads	fact	system		What happens if the reads effect is undone, or runs in the opposite direction?			reads	0	4b:q:G.reverse.reads:step:login.read_status
+as:row.G.reverse.shows	fact	system		What happens if the shows effect is undone, or runs in the opposite direction?			shows	0	4b:q:G.reverse.shows:step:login.show_result
+as:row.G.reverse.takes_input	fact	system		What happens if the takes_input effect is undone, or runs in the opposite direction?			takes_input	0	4b:q:G.reverse.takes_input:step:window.close_request
+as:row.G.reverse.time	fact	system		What happens if the time effect is undone, or runs in the opposite direction?			time	0	4b:q:G.reverse.time:step:start.refresh_due
+as:row.T.denial_of_service	fact	system		Can another party make this node slow, stuck or unable to run?			any	0	4b:q:T.denial_of_service:step:login.register
+as:row.T.repudiation	fact	system		Can an action here be denied afterwards, and does it matter?			any	0	4b:q:T.repudiation:step:start.settings_backup
+as:row.T.spoofing	fact	system		Can another party pose as the one this node trusts?			any	0	4b:q:T.spoofing:step:start.first_verse
+as:row.T.tampering	fact	system		Can the data in or out be changed in transit or at rest?			any	0	4b:q:T.tampering:step:login.show_result
+as:row.X.writer_reader	fact	system		What happens when a writer and a reader touch the same state?			any	0	4b:q:X.writer_reader:step:start.menus
+as:start.card.a1	target	node	step:start.card	Displays are attached and reported by the OS by the time the controller reads the screen list at launch	within 2 seconds of launch			0	4a:step:start.card
+as:start.card.a2	target	node	step:start.card	The main thread is free so synchronous card creation finishes quickly	under 2 seconds			0	4a:step:start.card
+as:start.card.a3	target	node	step:start.card	The OS reports Dock activation so the card fade-out can be reversed	unbounded			0	4a:step:start.card
+as:start.card.a4	target	node	step:start.card	No other process rewrites the settings blob between read and card creation	unbounded			0	4a:step:start.card
+as:start.first_launch_check.a1	target	node	step:start.first_launch_check	The app's standard UserDefaults domain is readable synchronously at launch (preferences daemon and plist are available and not corrupt)	one read per launch			0	4a:step:start.first_launch_check
+as:start.first_launch_check.a2	target	node	step:start.first_launch_check	The person's only signal that the welcome was already shown is the single stored key hasLaunchedBefore; no other evidence of earlier runs is consulted	unbounded			0	4a:step:start.first_launch_check
+as:start.fresh_verse.a1	target	node	step:start.fresh_verse	The bundled translation JSON files decode and contain the curated pool's references; the final fallback depends on them.	unbounded			0	4a:step:start.fresh_verse
+as:start.fresh_verse.a2	target	node	step:start.fresh_verse	UserDefaults writes and the probe write and read-back are fast and succeed on every draw.	unbounded			0	4a:step:start.fresh_verse
+as:start.fresh_verse.a3	target	node	step:start.fresh_verse	The app's draw and the widget's draw do not overlap within the window of a load, advance and save.	unbounded			0	4a:step:start.fresh_verse
+as:start.menubar.a1	target	node	step:start.menubar	The main thread is not blocked by the preferences daemon during the probe and first read.	2 seconds			0	4a:step:start.menubar
+as:start.menubar.a2	target	node	step:start.menubar	The person can reach the status item with mouse or equivalent input, and the menu bar has room for a fixed-width item.	unbounded			0	4a:step:start.menubar
+as:start.menubar.a3	target	node	step:start.menubar	The system provides SF Symbol images on this OS version.	unbounded			0	4a:step:start.menubar
+as:start.menus.a1	target	node	step:start.menus	NSApp and the main run loop exist when applicationWillFinishLaunching runs, so setting mainMenu takes effect	unbounded			0	4a:step:start.menus
+as:start.menus.a2	target	node	step:start.menus	The local keyDown monitor stays installed for the whole process life and no other monitor or responder handles Command-Q first	unbounded			0	4a:step:start.menus
+as:start.menus.a3	target	node	step:start.menus	The launch-time language setting read from UserDefaults is the person's current choice at the moment of the single menu build	unbounded			0	4a:step:start.menus
+as:start.process.a1	target	node	step:start.process	The OS delivers the status item and system symbol reliably at launch	unbounded			0	4a:step:start.process
+as:start.process.a2	target	node	step:start.process	The first verse refresh completes without any timeout in AppState	unbounded			0	4a:step:start.process
+as:start.process.a3	target	node	step:start.process	Stored data stays decodable by the current build across versions	unbounded			0	4a:step:start.process
+as:start.refresh_due.a1	target	node	step:start.refresh_due	The stored fetchedAt comes from an honest, correctly set wall clock	unbounded			0	4a:step:start.refresh_due
+as:start.refresh_due.a2	target	node	step:start.refresh_due	The shared-defaults write/read/remove round trip on load completes quickly enough not to delay the first verse	2 seconds			0	4a:step:start.refresh_due
+as:start.schedule.a1	target	node	step:start.schedule	The wall clock moves forward steadily; no clock or time zone change while running	unbounded			0	4a:step:start.schedule
+as:start.schedule.a2	target	node	step:start.schedule	The OS delivers didWake to the registered observer after each sleep	1 per wake			0	4a:step:start.schedule
+as:start.schedule.a3	target	node	step:start.schedule	A scheduled refresh returns promptly because it uses only local data	unbounded			0	4a:step:start.schedule
+as:start.schedule.a4	target	node	step:start.schedule	The app process keeps running across sleep so the timer task survives	unbounded			0	4a:step:start.schedule
+as:start.settings.a1	target	node	step:start.settings	The preferences service answers the probe write and read-back quickly; the code has no timeout	unbounded			0	4a:step:start.settings
+as:start.settings.a2	target	node	step:start.settings	The probe key does not collide with a settings key and is removed after each probe	1 key per launch			0	4a:step:start.settings
+as:start.settings.a3	target	node	step:start.settings	The widget and app agree on one blob shape; no version field tells a build whether it can read a blob	unbounded			0	4a:step:start.settings
+as:start.settings.a4	target	node	step:start.settings	The group is available when the app starts at login, since the choice is never revisited	1 probe per process			0	4a:step:start.settings
+as:start.settings_backup.a1	target	node	step:start.settings_backup	The first change after a failed read happens only after the person could have been told; nothing delays or guards the first mutation, so the old blob survives until then	unbounded			0	4a:step:start.settings_backup
+as:start.settings_backup.a2	target	node	step:start.settings_backup	A missing key and an unreadable blob can be told apart at this step, so a first launch is not mistaken for data to back up	unbounded			0	4a:step:start.settings_backup
+as:start.settings_backup.a3	target	node	step:start.settings_backup	The widget process does not reload and write back defaults before the app has set the unreadable data aside	unbounded			0	4a:step:start.settings_backup
+as:start.welcome.a1	target	node	step:start.welcome	UserDefaults persists the Bool written in init without an explicit synchronize	unbounded			0	4a:step:start.welcome
+as:start.welcome.a2	target	node	step:start.welcome	Activation succeeds within 0.3 s of init on every supported macOS version and machine load	0.3 s			0	4a:step:start.welcome
+as:start.welcome.a3	target	node	step:start.welcome	The person does not quit the app or open the popover within the first 0.3 s	0.3 s			0	4a:step:start.welcome
+as:start.widget_reload.a1	target	node	step:start.widget_reload	macOS honours reloadTimelines for the widget kind and runs the widget extension soon enough that the new verse shows	unbounded (macOS budget roughly 40-70 reloads per day)			0	4a:step:start.widget_reload
+as:start.widget_reload.a2	target	node	step:start.widget_reload	The widget extension and the app read the same shared defaults group, so the widget can read what the app saved	unbounded			0	4a:step:start.widget_reload
+as:start.widget_reload.a3	target	node	step:start.widget_reload	The widget's own first verse is acceptable even though it differs from the menu bar verse	unbounded			0	4a:step:start.widget_reload
+as:start.write_flag.a1	target	node	step:start.write_flag	The OS flushes UserDefaults.standard to disk after the app exits normally, since no synchronize() is called	unbounded			0	4a:step:start.write_flag
+as:start.write_flag.a2	target	node	step:start.write_flag	The app's sandbox container for standard preferences exists and is writable	unbounded			0	4a:step:start.write_flag
+as:start.write_flag.a3	target	node	step:start.write_flag	Only one instance of the app runs at a time; two simultaneous first launches would both read false and both open About	1 instance			0	4a:step:start.write_flag
+as:start.write_flag.a4	target	node	step:start.write_flag	The app survives the 0.3 s between the flag write and the Settings window opening	0.3 s			0	4a:step:start.write_flag
+as:window.close.a1	target	node	step:window.close	AppKit keeps the app running when its last window closes, because the app delegate does not override the default (f17).	unbounded			0	4a:step:window.close
+as:window.close.a2	target	node	step:window.close	Removing the Dock icon by switching to .accessory does not hide or break the menu bar item.	unbounded			0	4a:step:window.close
+as:window.close_request.a1	target	node	step:window.close_request	The person has the Settings window or another own window open and key when a close arrives	unbounded			0	4a:step:window.close_request
+as:window.close_request.a2	target	node	step:window.close_request	The person can reach the popover Quit button or close button as the way out when Command-Q is dead	unbounded			0	4a:step:window.close_request
+as:window.dock_hidden.a1	target	node	step:window.dock_hidden	The OS accepts the switch to accessory and removes the Dock icon promptly	unbounded			0	4a:step:window.dock_hidden
+as:window.dock_hidden.a2	target	node	step:window.dock_hidden	Settings is the only window whose close should remove the Dock icon, and no other own window is open at that moment	unbounded			0	4a:step:window.dock_hidden
