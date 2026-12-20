@@ -7,7 +7,7 @@ related: [overview, desktop-overlay, widget]
 
 # Settings
 
-All settings live in one `AppSettings` value (`Shared/Model/AppSettings.swift`), persisted by
+All settings live in one `AppSettings` value (`Shared/Settings/AppSettings.swift`), persisted by
 `SettingsStore` and edited through a four-tab Settings window (`App/Settings/`).
 Every change is written through immediately — there is no Save button.
 
@@ -174,9 +174,9 @@ all four of** `StoredSettings`'s properties, `init(from:)`, `encode(to:)`, and t
 | Path | Role |
 |---|---|
 | `App/Settings/` | The window, one file per tab (`Tabs/`) and per control (`Controls/`), and `WidgetGrid/` |
-| `Shared/Model/AppSettings.swift` | `AppSettings`, `UpdateFrequency`, `FontChoice`, cadence helpers |
-| `Shared/Storage/SettingsStore.swift` | Persistence, App Group fallback, migration |
-| `Shared/Model/GradientTheme.swift` | `GradientTheme`, `RGBAColor`, the 8 presets |
+| `Shared/Settings/AppSettings.swift` | `AppSettings`, `UpdateFrequency`, `FontChoice`, cadence helpers |
+| `Shared/Settings/SettingsStore.swift` | Persistence, App Group fallback, migration |
+| `Shared/Settings/GradientTheme.swift` | `GradientTheme`, `RGBAColor`, the 8 presets |
 
 ## Things to know
 

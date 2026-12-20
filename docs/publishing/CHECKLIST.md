@@ -151,10 +151,10 @@ Store delivery, a Team-ID prefix, or profile authorization. Your current
       XcodeGen expands it at build time, so one spelling serves both channels and
       both builds share one container. Done in
       `App/Bibliada.entitlements` and `Widget/BibliadaWidget.entitlements`.
-- [x] Update `Shared/Storage/SettingsStore.swift` and `Shared/Storage/VerseCache.swift`. Since
+- [x] Update `Shared/Settings/SettingsStore.swift` and `Shared/Verses/VerseCache.swift`. Since
       `$(TeamIdentifierPrefix)` is only expanded by Xcode inside entitlements
       files (not by Swift at runtime), both now resolve the suite name through
-      a new `Shared/Storage/AppGroup.swift`, which reads the team identifier back from
+      a new `Shared/Platform/AppGroup.swift`, which reads the team identifier back from
       the running process's own code signature (`SecTaskCopyValueForEntitlement`)
       and falls back to the bare group name when unsigned.
 - [x] ~~**[unverified]** that App Store ingestion accepts a Team-ID-prefixed group.~~
@@ -402,7 +402,7 @@ leaves the device.
 - [x] **`NSApp.activate(ignoringOtherApps: true)`**, deprecated since macOS 14,
       was still used in the AppKit-controller rewrite (`ba48631`/`c5d1a75`).
       Both call sites now use the non-deprecated replacement:
-      `App/MenuBarController.swift` calls plain `NSApp.activate()` (sufficient
+      `App/MenuBar/MenuBarController.swift` calls plain `NSApp.activate()` (sufficient
       there since it always runs in response to a real click on the status
       item), and `App/Settings/SettingsWindowController.swift` uses `NSApp.activate()`
       plus `NSRunningApplication.current.activate(options:

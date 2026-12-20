@@ -38,7 +38,7 @@ every translation.
 
 ## Fetch behavior
 
-`VerseProvider.nextVerse(enabledTranslations:)` (an `actor`, in `Shared/Logic/VerseProvider.swift`):
+`VerseProvider.nextVerse(enabledTranslations:)` (an `actor`, in `Shared/Verses/VerseProvider.swift`):
 
 1. Picks a random translation from the caller-supplied `enabledTranslations` and a random
    reference from the curated pool, avoiding the reference currently in `VerseCache` when
@@ -64,7 +64,7 @@ or don't matter, so it defaults to `["WEB"]` when no list is supplied.
 
 ## Translation catalog loading
 
-`TranslationCatalog` (`Shared/Storage/TranslationCatalog.swift`) decodes each translation's JSON
+`TranslationCatalog` (`Shared/Verses/TranslationCatalog.swift`) decodes each translation's JSON
 lazily, on first access to that specific translation, and caches it behind a lock-protected
 box keyed by translation id — the same shape the old single-catalog `VerseProvider.catalog`
 used, generalized to multiple files. It also builds, at first load, a `(book, chapter,
@@ -95,7 +95,7 @@ three translations in full removes that entire category of risk — see
 
 ## The verse cache
 
-`VerseCache` (`Shared/Storage/VerseCache.swift`) stores the last shown verse and its fetch timestamp
+`VerseCache` (`Shared/Verses/VerseCache.swift`) stores the last shown verse and its fetch timestamp
 as `CachedVerse` in the same App Group container as settings, with the same
 `UserDefaults.standard` fallback. Unchanged from before: the app seeds its initial verse
 from it at launch, the widget's `snapshot` uses it to avoid recomputation, and `AppState`
@@ -105,11 +105,11 @@ uses `fetchedAt` to decide whether to refresh on wake.
 
 | Path | Role |
 |---|---|
-| `Shared/Logic/VerseProvider.swift` | `nextVerse(enabledTranslations:)`, `bundledRandom(enabledTranslations:)`, `curatedVerses(translationID:)` |
-| `Shared/Storage/TranslationCatalog.swift` | `TranslationDocument` decode/cache, `VerseReference`, curated-pool loading, verse resolution |
-| `Shared/Model/Translation.swift` | `TranslationDocument`/`TranslationBook`/`TranslationVerseEntry` models, `BundledTranslations` (hardcoded picker metadata) |
-| `Shared/Storage/VerseCache.swift` | `CachedVerse`, `load()`, `save(_:)` |
-| `Shared/Model/Verse.swift` | The `Verse` model (`reference`, `text`, `translation`) — unchanged |
+| `Shared/Verses/VerseProvider.swift` | `nextVerse(enabledTranslations:)`, `bundledRandom(enabledTranslations:)`, `curatedVerses(translationID:)` |
+| `Shared/Verses/TranslationCatalog.swift` | `TranslationDocument` decode/cache, `VerseReference`, curated-pool loading, verse resolution |
+| `Shared/Verses/Translation.swift` | `TranslationDocument`/`TranslationBook`/`TranslationVerseEntry` models, `BundledTranslations` (hardcoded picker metadata) |
+| `Shared/Verses/VerseCache.swift` | `CachedVerse`, `load()`, `save(_:)` |
+| `Shared/Verses/Verse.swift` | The `Verse` model (`reference`, `text`, `translation`) — unchanged |
 | `Shared/Resources/Translations/*.json` | The three full-corpus translation files |
 | `Shared/Resources/curated-references.json` | The translation-agnostic curated reference pool |
 | `scripts/generate_curated_references.py` | Regenerates the curated pool from the old 178-entry list + the three translation files |

@@ -44,7 +44,7 @@ def normalize_whitespace(text):
 def balance_quotes(text):
     """Strip a single dangling curly quote left over from single-verse extraction.
 
-    Mirrors the fix applied in Shared/Logic/VerseProvider.swift's normalize(), so the
+    Mirrors the fix applied in Shared/Verses/VerseProvider.swift's normalize(), so the
     bundled catalog and any live fetch produce identical text for the same verse.
     """
     opens = text.count("“")  # “
