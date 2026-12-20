@@ -67,6 +67,7 @@ before testing several real parts together.
 ```sh
 ./scripts/check-seams.sh     # layering rules
 ./scripts/smoke/run.sh       # pure Shared/ logic, no Xcode project needed
+xcodegen generate && xcodebuild test -project Bibliada.xcodeproj -scheme Bibliada -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO   # unit and integration tests
 ./build.sh --debug --no-install
 ```
 

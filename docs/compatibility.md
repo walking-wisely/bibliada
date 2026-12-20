@@ -29,7 +29,7 @@ Migrations already in the code for pre-release data stay.
 ## Samples
 
 Each release adds a sample of everything in the table as that version writes it, and
-`scripts/smoke/run.sh` must still read all of them. A sample is never edited afterwards.
+The unit tests (`BibliadaTests`) must still read all of them. A sample is never edited afterwards.
 
 ## Not yet met
 
