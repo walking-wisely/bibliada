@@ -12,7 +12,7 @@ Before changing anything the app or widget stores, or the `.bibliadapool` format
 
 | Folder | Holds |
 |---|---|
-| `Shared/Platform` | App Group access, `SharedDefaults` (the only place that opens a suite) |
+| `Shared/Platform` | App Group access, `SharedDefaults` (the only place that opens a suite), `JSONIngest` (the only place that reads JSON) |
 | `Shared/Localization` | Strings and `AppLanguage` |
 | `Shared/Settings` | `AppSettings`, themes, fonts, `StoredSettings` codec, `SettingsStore` |
 | `Shared/Translations` | `Translation`, `TranslationCatalog` |
@@ -46,6 +46,8 @@ screen needs it, and to `Shared/` only when the widget needs it too.
   (`SettingsStore.shared` and the like) are touched only by composition roots. `Date()` appears only in
   `AppDelegate` and the storage probe. Pass stores, clocks and generators in through initializers.
   `SharedDefaults.resolve()` blocks on defaults I/O, so no `@MainActor` initializer calls it (two stores are exempt until fixed).
+- **JSON.** `JSONDecoder`, `JSONSerialization` and `Data(contentsOf:)` appear only in `Shared/Platform/JSONIngest.swift`;
+  every other read names its use there. No `try?` sits directly on a decode in `Shared/`.
 - **Docs.** Every type and every property has a `///` comment (`CodingKeys` and SwiftUI `body` excepted).
 
 ## Comments

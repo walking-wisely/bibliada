@@ -36,7 +36,10 @@ Migrations already in the code for pre-release data stay.
 ## Malformed JSON
 
 Every place the app or widget reads JSON is one of four kinds, and each kind has one rule. A
-place that reads JSON declares its kind through the one ingest wrapper; nothing else may decode.
+place that reads JSON declares its use, and with it its kind, through the one ingest wrapper,
+`JSONIngest` in `Shared/Platform`; nothing else may decode, and `scripts/check-seams.sh` fails
+when anything else does. A conformance suite feeds every declared use inputs built from its
+samples, each with one thing wrong, and checks the rule of its kind.
 
 - Derived state (verse cache, shuffle bag): anything unreadable makes the whole value
   unreadable. It is kept unchanged in the backup and rebuilt, with no partial recovery.
