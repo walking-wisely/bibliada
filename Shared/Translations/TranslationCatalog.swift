@@ -158,25 +158,16 @@ enum TranslationCatalog {
 
         /// Decodes `<id>.json` from the bundle's `Translations` folder or its root.
         private static func load(id: String) -> TranslationDocument? {
-            let bundle = Bundle(for: BundleToken.self)
-            let filename = id.lowercased()
-            guard let url = bundle.url(forResource: filename, withExtension: "json", subdirectory: "Translations")
-                ?? bundle.url(forResource: filename, withExtension: "json") else {
-                return nil
-            }
-            guard let data = try? Data(contentsOf: url) else { return nil }
-            return try? JSONDecoder().decode(TranslationDocument.self, from: data)
+            JSONIngest.bundledResource(
+                .translation, named: id.lowercased(), in: Bundle(for: BundleToken.self), as: TranslationDocument.self
+            )
         }
 
         /// Decodes `curated-references.json`, skipping malformed keys.
         private static func loadCuratedReferences() -> [VerseReference]? {
-            let bundle = Bundle(for: BundleToken.self)
-            guard let url = bundle.url(forResource: "curated-references", withExtension: "json") else {
-                return nil
-            }
-            guard let data = try? Data(contentsOf: url) else { return nil }
-            guard let keys = try? JSONDecoder().decode([String].self, from: data) else { return nil }
-            return keys.compactMap(VerseReference.init(key:))
+            JSONIngest.bundledResource(
+                .curatedReferences, named: "curated-references", in: Bundle(for: BundleToken.self), as: [String].self
+            )?.compactMap(VerseReference.init(key:))
         }
     }
 

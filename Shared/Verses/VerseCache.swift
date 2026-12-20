@@ -62,13 +62,12 @@ struct VerseCache {
     /// now, or already moved to the backup key. Reading it writes nothing.
     var keepsUnreadableVerse: Bool {
         let defaults = resolveDefaults()
-        let stored = defaults.object(forKey: Self.key)
-        return (stored != nil && Self.decode(stored) == nil) || defaults.object(forKey: Self.unreadableKey) != nil
+        return Self.read(defaults.object(forKey: Self.key)).leftOut || defaults.object(forKey: Self.unreadableKey) != nil
     }
 
     /// Decodes the cached verse, or `nil` if none is stored or it is unreadable.
     func load() -> CachedVerse? {
-        Self.decode(resolveDefaults().object(forKey: Self.key))
+        Self.read(resolveDefaults().object(forKey: Self.key)).value
     }
 
     /// Stores `verse` with the current time, first copying a stored value a rewrite would lose to `unreadableKey`.
@@ -76,15 +75,14 @@ struct VerseCache {
         let cached = CachedVerse(verse: verse, fetchedAt: now())
         guard let data = try? JSONEncoder().encode(cached) else { return }
         let defaults = resolveDefaults()
-        if let stored = defaults.object(forKey: Self.key), !StoredJSON.survivesRewrite(stored, as: CachedVerse.self) {
+        if let stored = defaults.object(forKey: Self.key), Self.read(stored).rewriteLoses {
             defaults.set(stored, forKey: Self.unreadableKey)
         }
         defaults.set(data, forKey: Self.key)
     }
 
-    /// Decodes a stored value, or `nil` if it is absent or not a readable `CachedVerse`.
-    private static func decode(_ stored: Any?) -> CachedVerse? {
-        guard let data = stored as? Data else { return nil }
-        return try? JSONDecoder().decode(CachedVerse.self, from: data)
+    /// Reads a stored value through `JSONIngest` as the derived state it is.
+    private static func read(_ stored: Any?) -> JSONIngest.Read<CachedVerse> {
+        JSONIngest.derivedState(.verseCache, stored, as: CachedVerse.self)
     }
 }

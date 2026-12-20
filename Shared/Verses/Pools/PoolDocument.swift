@@ -71,10 +71,14 @@ extension PoolDocument: Codable {
         guard let container = try? decoder.container(keyedBy: CodingKeys.self) else {
             throw PoolDocumentError.notAnObject
         }
-        guard let name = try? container.decode(String.self, forKey: .name), !name.isEmpty else {
+        do {
+            name = try container.decode(String.self, forKey: .name)
+        } catch {
             throw PoolDocumentError.missingName
         }
-        self.name = name
+        guard !name.isEmpty else {
+            throw PoolDocumentError.missingName
+        }
         do {
             createdWith = try container.decodeIfPresent(String.self, forKey: .createdWith)
         } catch {
@@ -107,14 +111,10 @@ extension PoolDocument: Codable {
 
     /// Decodes file bytes, refusing them through `PoolFileBytes` first and any malformed JSON as `notAnObject`.
     static func decode(from data: Data) throws -> PoolDocument {
-        let text = try PoolFileBytes.text(from: data)
-        do {
-            return try JSONDecoder().decode(PoolDocument.self, from: Data(text.utf8))
-        } catch let error as PoolDocumentError {
-            throw error
-        } catch is DecodingError {
-            throw PoolDocumentError.notAnObject
-        }
+        try JSONIngest.importedFile(
+            .poolDocument, data, as: PoolDocument.self,
+            admittedBy: PoolFileBytes.text(from:), malformed: PoolDocumentError.notAnObject
+        )
     }
 
     /// Pretty-printed JSON for export, readable for hand editing.

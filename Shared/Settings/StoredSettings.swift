@@ -41,7 +41,7 @@ struct CodableRect: Codable {
 /// maps on purpose, such as an unknown font design to the default font, is not a fallback.
 ///
 /// Encoding writes the current keys only, and decoding its output gives back the same `AppSettings`.
-struct StoredSettings: Codable {
+struct StoredSettings: SalvagingCodable {
     /// Stored as `theme`; required.
     var theme: GradientTheme
     /// Stored as `refreshMinutes`; when absent it comes from the legacy `frequency` key, else the default.
@@ -74,6 +74,9 @@ struct StoredSettings: Codable {
     /// Whether a field could not be read and fell back when this value was decoded; false when
     /// built from `AppSettings`. Not stored.
     let fellBack: Bool
+
+    /// The same as `fellBack`.
+    var leftSomethingOut: Bool { fellBack }
 
     /// Decodes any released settings shape field by field, filling or migrating keys older versions lack.
     init(from decoder: any Decoder) throws {
@@ -181,13 +184,18 @@ struct StoredSettings: Codable {
 
     /// Decodes stored JSON, or `nil` if it is not a JSON object.
     static func decode(_ data: Data) -> AppSettings? {
-        try? JSONDecoder().decode(StoredSettings.self, from: data).settings
+        decodeReportingFallbacks(data)?.settings
     }
 
     /// Decodes stored JSON and whether a field fell back, or `nil` if it is not a JSON object.
     static func decodeReportingFallbacks(_ data: Data) -> (settings: AppSettings, fellBack: Bool)? {
-        guard let stored = try? JSONDecoder().decode(StoredSettings.self, from: data) else { return nil }
+        guard let stored = read(data).value else { return nil }
         return (stored.settings, stored.fellBack)
+    }
+
+    /// Reads a stored value through `JSONIngest` as the settings it is.
+    static func read(_ stored: Any?) -> JSONIngest.Read<StoredSettings> {
+        JSONIngest.personAuthored(.settings, stored, as: StoredSettings.self)
     }
 }
 

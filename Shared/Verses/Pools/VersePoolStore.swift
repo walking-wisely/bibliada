@@ -128,8 +128,7 @@ final class VersePoolStore {
     /// Writes the user pools as JSON, first copying a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
-        if let stored = defaults.object(forKey: Self.poolsKey),
-           !StoredJSON.survivesRewrite(stored, as: [VersePool].self) || Self.decode(stored)?.renamed == true {
+        if let stored = defaults.object(forKey: Self.poolsKey), Self.read(stored).rewriteLoses {
             defaults.set(stored, forKey: Self.unreadableKey)
             keepsUnreadablePools = true
         }
@@ -138,21 +137,38 @@ final class VersePoolStore {
 
     /// Reads the stored pools that can be read, and whether stored pools that cannot be read are kept.
     private static func read(from defaults: UserDefaults) -> (pools: [VersePool], keepsUnreadable: Bool) {
-        let stored = defaults.object(forKey: poolsKey)
-        let decoded = stored.flatMap(decode)
-        let leftOutNow = stored != nil && (decoded?.leftOut ?? true)
+        let loaded = read(defaults.object(forKey: poolsKey))
         let keptBefore = defaults.object(forKey: unreadableKey) != nil
-        return (decoded?.pools ?? [], leftOutNow || keptBefore)
+        return (loaded.value?.pools ?? [], loaded.leftOut || keptBefore)
     }
 
-    /// Decodes a stored list pool by pool, or `nil` if it is not a JSON list; `renamed` is whether a
-    /// pool got a new id because an earlier one had its id.
-    private static func decode(_ stored: Any) -> (pools: [VersePool], leftOut: Bool, renamed: Bool)? {
-        guard let data = stored as? Data,
-              let slots = try? JSONDecoder().decode([StoredPoolSlot].self, from: data) else { return nil }
+    /// Reads a stored value through `JSONIngest` as the pools the person made.
+    private static func read(_ stored: Any?) -> JSONIngest.Read<StoredPoolList> {
+        JSONIngest.personAuthored(.versePools, stored, as: StoredPoolList.self)
+    }
+}
+
+/// The stored pool list read pool by pool: every pool that can be read, in stored order, each with
+/// its own id, and whether a pool was left out. A pool whose id an earlier pool or the curated pool
+/// has gets a new id worked out from the list alone, so its rewrite does not survive and the list is
+/// kept. Encodes as the plain list of its pools.
+private struct StoredPoolList: SalvagingCodable {
+    /// The pools that could be read, in stored order, each with its own id.
+    let pools: [VersePool]
+    /// Whether a stored pool could not be read and was left out.
+    let leftSomethingOut: Bool
+
+    /// Decodes a JSON list pool by pool; throws only when it is not a list.
+    init(from decoder: any Decoder) throws {
+        let slots = try [StoredPoolSlot](from: decoder)
         let loaded = slots.compactMap(\.pool)
-        let pools = givingEachItsOwnID(loaded)
-        return (pools, loaded.count < slots.count, pools != loaded)
+        pools = Self.givingEachItsOwnID(loaded)
+        leftSomethingOut = loaded.count < slots.count
+    }
+
+    /// Encodes the plain list of `pools`.
+    func encode(to encoder: any Encoder) throws {
+        try pools.encode(to: encoder)
     }
 
     /// `pools` with each pool whose id an earlier pool or the curated pool has given a new id
@@ -195,6 +211,10 @@ private struct StoredPoolSlot: Decodable {
 
     /// Decodes the element as a pool, keeping `nil` instead of throwing.
     init(from decoder: any Decoder) {
-        pool = try? VersePool(from: decoder)
+        do {
+            pool = try VersePool(from: decoder)
+        } catch {
+            pool = nil
+        }
     }
 }

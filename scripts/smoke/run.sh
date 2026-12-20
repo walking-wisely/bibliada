@@ -15,6 +15,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 SOURCES=(
+  Shared/Platform/JSONIngest.swift
   Shared/Verses/BibleCanon.swift
   Shared/Verses/Pools/VersePool.swift
   Shared/Verses/Pools/VersePoolResolver.swift

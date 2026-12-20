@@ -53,29 +53,26 @@ struct ShuffleBagStore {
     /// or already moved to the backup key. Reading it writes nothing.
     var keepsUnreadableBag: Bool {
         let defaults = resolveDefaults()
-        let stored = defaults.object(forKey: Self.key)
-        return stored.map { Self.decode($0) == nil } == true || defaults.object(forKey: Self.unreadableKey) != nil
+        return Self.read(defaults.object(forKey: Self.key)).leftOut || defaults.object(forKey: Self.unreadableKey) != nil
     }
 
     /// Decodes the stored bag, or `nil` if none is stored or it is unreadable.
     func load() -> ShuffleBagState? {
-        guard let stored = resolveDefaults().object(forKey: Self.key) else { return nil }
-        return Self.decode(stored)
+        Self.read(resolveDefaults().object(forKey: Self.key)).value
     }
 
     /// Stores `state` as JSON, first copying a stored value a rewrite would lose to `unreadableKey`.
     func save(_ state: ShuffleBagState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
         let defaults = resolveDefaults()
-        if let stored = defaults.object(forKey: Self.key), !StoredJSON.survivesRewrite(stored, as: ShuffleBagState.self) {
+        if let stored = defaults.object(forKey: Self.key), Self.read(stored).rewriteLoses {
             defaults.set(stored, forKey: Self.unreadableKey)
         }
         defaults.set(data, forKey: Self.key)
     }
 
-    /// Decodes a stored value, or `nil` if it is not bag JSON.
-    private static func decode(_ stored: Any) -> ShuffleBagState? {
-        guard let data = stored as? Data else { return nil }
-        return try? JSONDecoder().decode(ShuffleBagState.self, from: data)
+    /// Reads a stored value through `JSONIngest` as the derived state it is.
+    private static func read(_ stored: Any?) -> JSONIngest.Read<ShuffleBagState> {
+        JSONIngest.derivedState(.shuffleBag, stored, as: ShuffleBagState.self)
     }
 }

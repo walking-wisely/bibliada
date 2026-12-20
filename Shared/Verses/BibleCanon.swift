@@ -37,6 +37,12 @@ struct CanonBook: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
+/// The bundled `canon.json` as decoded: every book in file order.
+struct CanonDocument: Codable, Sendable {
+    /// Every book as stored in `canon.json`, in file order.
+    let books: [CanonBook]
+}
+
 /// The book, chapter and verse skeleton shared by every bundled translation, loaded lazily
 /// from the small `canon.json` so enumerating scripture needs no full corpus.
 ///
@@ -111,21 +117,10 @@ enum BibleCanon {
             return books
         }
 
-        /// On-disk shape of `canon.json`.
-        private struct Document: Codable {
-            /// Every book as stored in `canon.json`, in file order.
-            let books: [CanonBook]
-        }
-
         /// Decodes `canon.json` from the bundle, sorted by order.
         private static func load() -> [CanonBook]? {
-            let bundle = Bundle(for: BundleToken.self)
-            guard let url = bundle.url(forResource: "canon", withExtension: "json"),
-                  let data = try? Data(contentsOf: url),
-                  let document = try? JSONDecoder().decode(Document.self, from: data) else {
-                return nil
-            }
-            return document.books.sorted { $0.order < $1.order }
+            JSONIngest.bundledResource(.canon, named: "canon", in: Bundle(for: BundleToken.self), as: CanonDocument.self)?
+                .books.sorted { $0.order < $1.order }
         }
     }
 

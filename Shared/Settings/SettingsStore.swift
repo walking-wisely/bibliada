@@ -75,9 +75,7 @@ final class SettingsStore {
     /// Writes the current settings, first copying a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = StoredSettings.encode(settings) else { return }
-        if let stored = defaults.object(forKey: Self.key),
-           !StoredJSON.survivesRewrite(stored, as: StoredSettings.self, migratedKeys: StoredSettings.migratedKeys)
-            || Self.decode(stored)?.fellBack == true {
+        if let stored = defaults.object(forKey: Self.key), StoredSettings.read(stored).rewriteLoses {
             defaults.set(stored, forKey: Self.unreadableKey)
             keepsUnreadableSettings = true
         }
@@ -86,15 +84,8 @@ final class SettingsStore {
 
     /// Reads stored settings, with defaults for whatever cannot be read, and whether unreadable ones are kept.
     private static func read(from defaults: UserDefaults) -> (settings: AppSettings, keepsUnreadable: Bool) {
-        let stored = defaults.object(forKey: key)
-        let decoded = stored.flatMap(decode)
-        let unreadableNow = stored != nil && (decoded?.fellBack ?? true)
+        let loaded = StoredSettings.read(defaults.object(forKey: key))
         let keptBefore = defaults.object(forKey: unreadableKey) != nil
-        return (decoded?.settings ?? .default, unreadableNow || keptBefore)
-    }
-
-    /// Decodes a stored value and whether a field fell back, or `nil` if it is not a settings JSON object.
-    private static func decode(_ stored: Any) -> (settings: AppSettings, fellBack: Bool)? {
-        (stored as? Data).flatMap(StoredSettings.decodeReportingFallbacks)
+        return (loaded.value?.settings ?? .default, loaded.leftOut || keptBefore)
     }
 }
