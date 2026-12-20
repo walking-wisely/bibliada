@@ -12,3 +12,32 @@ card:a2ba10	1	('gap', 'resource:curated_verses', 'gap:2a.21')	rule	keep	A	A	9206
 card:faf615	1	('gap', 'state:unreadable_backup', 'gap:2a.17')	rule	keep	A	A	3c84e85b0f424560	owner
 card:f212aa	1	('uncovered_ref', 'inv:app.findable')	defer	defer	D	D don't quite get what you mean, and which promise you mean	a94dcfc2e4bc78aa	owner
 card:7e1c20	1	('gap', 'inv:start.verse_shown', 'gap:2a.07')	rule	keep	B	B WE MUST TEST IT FIRST, WHETHER IT IS REAL, AND THE ASSUMPTIONS WE MADE	e8ff831dc03125c6	owner
+card:0af040	1	('gap', 'state:settings_app', 'gap:2a.16')	rule	keep	B	B	08c54cee6dd7d24a	owner
+card:cd79f4	1	('uncovered_ref', 'inv:start.verse_shown', 'step:start.menubar')	change	change	C	C	e5e36658b0a0b250	owner
+card:41a44d	1	('uncovered_ref', 'inv:start.verse_shown', 'step:start.first_verse')	change	change	C	C	7a10728d85b22e77	owner
+card:3153e2	1	('uncovered_ref', 'inv:start.keeps_settings', 'step:start.settings_backup')	change	change	C	C	44a2e6fb9d07699c	owner
+card:ddfc98	1	('uncovered_ref', 'inv:start.verse_shown', 'step:start.card')	change	change	C	C	b827ce4893d172d5	owner
+card:5ee34f	1	('uncovered_ref', 'inv:app.findable', 'step:start.menubar')	change	change	C	C	5808520bda484706	owner
+card:e87239	1	('uncovered_ref', 'inv:start.welcome_once', 'step:start.welcome')	change	change	C	C	68bed1757f23c4a7	owner
+card:9e27ce	1	('uncovered_ref', 'inv:login.opt_in', 'step:login.choose')	change	change	C	C	0b910d8bc0912ba4	owner
+card:5ddfe2	1	('uncovered_ref', 'inv:login.opt_in', 'step:login.show_result')	change	change	C	C	a20a998e4980670a	owner
+card:23efac	1	('uncovered_ref', 'inv:login.opt_in', 'step:login.read_status')	change	change	C	C	39b2a83837e57370	owner
+card:052d1b	1	('uncovered_ref', 'inv:app.findable', 'step:window.dock_hidden')	change	change	C	C	94df522a55533295	owner
+card:5908df	1	('uncovered_ref', 'inv:app.findable', 'step:quit.choose')	change	change	C	C	be8c111205d7d55a	owner
+card:f026c6	1	('unproduced_input', 'flow:app_start', 'opened pool file')	change	change	B	B I believe that pool file must be created if not existing, but overall i think we should ship the translations with the app for now, so we can say that earlier action should provide it.	9d96106c1258cc67	owner
+card:609b78	1	('unproduced_input', 'flow:login_opt_in', 'login choice')	waive	keep	A	A	07e9c2c609fd5eba	owner
+card:105c90	1	('gap', 'step:start.write_flag', 'gap:2a.03')	rule	keep	B	B	39edd0a374407e9b	owner
+card:245ee5	1	('gap', 'step:start.settings_backup', 'gap:2b.03')	rule	keep	A	A	b9f80d21499204b3	owner
+card:25dc99	1	('gap', 'step:window.close_request', 'gap:2a.14')	rule	keep	A	A	eb48cc42d5e3d096	owner
+card:270e30	1	('gap', 'step:start.write_flag', 'gap:2a.02')	rule	keep	B	B	abaeabffc8631f2e	owner
+card:498b99	1	('gap', 'step:start.pool_handoff', 'gap:2a.09')	rule	keep	A	A	5274c8863b17a95c	owner
+card:5de48b	1	('gap', 'step:start.schedule', 'gap:2b.10')	rule	keep	A	A	c63be9015d14818d	owner
+card:636ab9	1	('gap', 'step:start.schedule', 'gap:2a.04')	rule	keep	A	A	8bde3ab71dc59d0b	owner
+card:bb62bf	1	('gap', 'step:start.refresh_due', 'gap:2a.06')	rule	keep	A	A	533c998d92661a8e	owner
+card:cb4213	1	('gap', 'step:quit.choose', 'gap:2a.12')	defer	defer	C	C both	b66ac5ef8f3fdec7	owner
+card:d0cc0b	1	('gap', 'step:login.show_result', 'gap:2a.11')	rule	keep	A	A	0d085411c393bcca	owner
+card:dd23fd	1	('gap', 'step:start.menus', 'gap:2a.19')	rule	keep	A	A	c24937f1c609361c	owner
+card:eb688f	1	('gap', 'step:start.fresh_verse', 'gap:2a.05')	rule	keep	A	A	2bd97c2e22505289	owner
+card:80085d	3	('close', 'the spec now demands effects only from steps that establish an invariant; steps that preserve it are listed in preserve_effects and block nothing')	rule	keep	A	A	eeacd78659122c6e	owner
+card:8ea820	3	('close', 'register is not an establishing step of this invariant, so its row is no longer on the gate')	rule	keep	A	A	74db393258c99371	owner
+card:afd4fa	3	('close', 'the spec already lets a step count an input that an earlier step produced by reading the node, so no rule change or waiver is needed')	rule	keep	A	A	12347be0097e321c	owner

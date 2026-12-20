@@ -50,7 +50,6 @@ step:start.menubar	takes_input	actor:person
 step:start.menus	registers	party:menu_bar	
 step:start.pool_handoff	input	opened pool file	
 step:start.pool_handoff	output	pool file for import	
-step:start.process	input	opened pool file	
 step:start.process	output	opened pool file	
 step:start.process	shows	party:dock	
 step:start.refresh_due	input	cached verse	
@@ -79,3 +78,24 @@ step:window.close	shows	front own window closed
 step:window.close_request	output	front own window	
 step:window.close_request	takes_input	actor:person	
 step:window.dock_hidden	shows	party:dock	
+step:login.choose	calls	party:login_item_service	
+step:login.choose	calls	party:system_settings_login_items	
+step:login.choose	writes	state:login_item	
+step:login.read_status	calls	party:system_settings_login_items	
+step:login.show_result	calls	party:login_item_service	
+step:login.show_result	calls	party:system_settings_login_items	
+step:quit.choose	shows	party:dock	
+step:start.card	calls	party:app_group	
+step:start.card	shows	party:menu_bar	
+step:start.first_verse	calls	party:app_group	
+step:start.first_verse	shows	party:menu_bar	
+step:start.first_verse	shows	party:screen_layout	
+step:start.menubar	calls	party:app_group	
+step:start.menubar	shows	party:dock	
+step:start.menubar	shows	party:screen_layout	
+step:start.menubar	reads	state:settings_app	
+step:start.menubar	reads	state:settings_group	
+step:start.settings_backup	reads	state:pools_app	
+step:start.settings_backup	reads	state:pools_group	
+step:start.welcome	writes	state:first_launch_flag	
+step:window.dock_hidden	shows	party:menu_bar	
