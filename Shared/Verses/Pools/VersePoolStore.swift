@@ -125,18 +125,32 @@ final class VersePoolStore {
         defaults.set(data, forKey: Self.poolsKey)
     }
 
-    /// Reads stored pools, or none if nothing or nothing readable is stored, and whether unreadable ones are kept.
+    /// Reads the stored pools that can be read, and whether stored pools that cannot be read are kept.
     private static func read(from defaults: UserDefaults) -> (pools: [VersePool], keepsUnreadable: Bool) {
         let stored = defaults.object(forKey: poolsKey)
-        let pools = stored.flatMap(decode)
-        let unreadableNow = stored != nil && pools == nil
+        let decoded = stored.flatMap(decode)
+        let leftOutNow = stored != nil && (decoded?.leftOut ?? true)
         let keptBefore = defaults.object(forKey: unreadableKey) != nil
-        return (pools ?? [], unreadableNow || keptBefore)
+        return (decoded?.pools ?? [], leftOutNow || keptBefore)
     }
 
-    /// Decodes a stored value, or `nil` if it is not a readable pool list.
-    private static func decode(_ stored: Any) -> [VersePool]? {
-        guard let data = stored as? Data else { return nil }
-        return try? JSONDecoder().decode([VersePool].self, from: data)
+    /// Decodes a stored list pool by pool, or `nil` if it is not a JSON list.
+    private static func decode(_ stored: Any) -> (pools: [VersePool], leftOut: Bool)? {
+        guard let data = stored as? Data,
+              let slots = try? JSONDecoder().decode([StoredPoolSlot].self, from: data) else { return nil }
+        let pools = slots.compactMap(\.pool)
+        return (pools, pools.count < slots.count)
+    }
+}
+
+/// One element of the stored pool list, holding the pool when it decodes and `nil` when it does
+/// not, so one bad element does not fail the whole list.
+private struct StoredPoolSlot: Decodable {
+    /// The decoded pool, or `nil` when the element is not a readable pool.
+    let pool: VersePool?
+
+    /// Decodes the element as a pool, keeping `nil` instead of throwing.
+    init(from decoder: any Decoder) {
+        pool = try? VersePool(from: decoder)
     }
 }
