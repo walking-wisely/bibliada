@@ -96,14 +96,7 @@ struct WidgetGridPicker: View {
     }
 
     private func apply(_ value: DragGesture.Value, in size: CGSize) {
-        guard size.width > 0 else { return }
-        let scale = grid.screenFrame.width / size.width
-        let start = grid.cell(at: CGPoint(x: value.startLocation.x * scale, y: value.startLocation.y * scale))
-        let end = grid.cell(at: CGPoint(x: value.location.x * scale, y: value.location.y * scale))
-        let frame = grid.cardFrame(
-            columns: min(start.column, end.column)...max(start.column, end.column),
-            rows: min(start.row, end.row)...max(start.row, end.row)
-        )
+        guard let frame = grid.cardFrame(dragFrom: value.startLocation, to: value.location, pickerWidth: size.width) else { return }
         guard frame != lastWritten else { return }
         lastWritten = frame
         settings.overlayFrame = frame

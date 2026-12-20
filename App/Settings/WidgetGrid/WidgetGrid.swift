@@ -1,5 +1,5 @@
-import AppKit
-import SwiftUI
+import CoreGraphics
+import Foundation
 
 /// The desktop widget grid on one display: where it starts, how big its cells
 /// are, and how a span of cells maps to a card frame.
@@ -46,12 +46,6 @@ struct WidgetGrid {
     /// both in AppKit coordinates (origin bottom-left, y counting upward).
     let screenFrame: CGRect
     let visibleFrame: CGRect
-
-    init?(screen: NSScreen?) {
-        guard let screen else { return nil }
-        screenFrame = screen.frame
-        visibleFrame = screen.visibleFrame
-    }
 
     static func cardSize(columns: Int, rows: Int) -> CGSize {
         CGSize(
@@ -112,5 +106,19 @@ struct WidgetGrid {
         let column = Int(floor((point.x - originFromTopLeft.x) / Self.cell))
         let row = Int(floor((point.y - originFromTopLeft.y) / Self.cell))
         return (min(max(column, 0), columns - 1), min(max(row, 0), rows - 1))
+    }
+
+    /// The card frame covering every cell between where a drag across a picker
+    /// `pickerWidth` points wide started and where it is now, or nil while the
+    /// picker has no width.
+    func cardFrame(dragFrom start: CGPoint, to end: CGPoint, pickerWidth: CGFloat) -> CGRect? {
+        guard pickerWidth > 0 else { return nil }
+        let scale = screenFrame.width / pickerWidth
+        let startCell = cell(at: CGPoint(x: start.x * scale, y: start.y * scale))
+        let endCell = cell(at: CGPoint(x: end.x * scale, y: end.y * scale))
+        return cardFrame(
+            columns: min(startCell.column, endCell.column)...max(startCell.column, endCell.column),
+            rows: min(startCell.row, endCell.row)...max(startCell.row, endCell.row)
+        )
     }
 }
