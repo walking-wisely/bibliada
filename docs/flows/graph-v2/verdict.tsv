@@ -1179,7 +1179,7 @@ failure	fl:G.part_of.calls:step:login.show_result	claimed	open	inferred	fresh	ru
 failure	fl:G.part_of.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:G.part_of.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
 failure	fl:G.part_of.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
-failure	fl:G.part_of.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.reads:step:start.first_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.part_of.reads:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
 failure	fl:G.part_of.reads:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:G.part_of.reads:step:start.settings	claimed	open	inferred	fresh	runner	
@@ -1222,7 +1222,7 @@ failure	fl:T.spoofing:step:start.settings	claimed	open	inferred	fresh	runner
 failure	fl:T.tampering:step:login.show_result	claimed	open	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.card	claimed	open	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
-failure	fl:T.tampering:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:start.first_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.process	claimed	open	inferred	fresh	runner	
