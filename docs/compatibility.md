@@ -24,6 +24,10 @@ Migrations already in the code for pre-release data stay.
 - Data the app cannot read, whether corrupt or written by a newer version, is kept untouched
   in a backup. The app runs on defaults and says so in Settings. An older version need not
   understand newer data, but must not destroy it.
+- Things the person made, the verse pools, are read one by one: one that cannot be read is
+  left out and the others load, and the whole stored value goes to the backup before the next
+  change. Derived state, the verse cache and the shuffle bag, is read whole: if any of it cannot
+  be read, all of it is replaced, after the same backup, with no partial recovery.
 - The widget writes the same stores, so the same rules bind it.
 
 ## Samples
@@ -36,4 +40,4 @@ The unit tests (`BibliadaTests`) must still read all of them. A sample is never 
 Settings, pools, the verse cache and the shuffle bag keep data they cannot read, and readable data
 they would write back without some of its keys or values (such as keys a newer version added), in a
 backup before overwriting it, and each store reports that it keeps a copy, but Settings does not yet
-say so. The backup holds only the last such value. One unreadable pool makes the whole pool list unreadable.
+say so. The backup holds only the last such value.

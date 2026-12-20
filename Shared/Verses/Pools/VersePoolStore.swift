@@ -5,12 +5,15 @@ import Observation
 /// widget draws from the same pools as the app. The curated pool is never stored; it is rebuilt
 /// and listed first.
 ///
-/// `pools` is what is stored, or empty when nothing readable is stored. Reading, at init and in
-/// `reload()`, never writes. Stored pools it cannot read, corrupt or written by a newer version,
-/// are never lost: they are kept unchanged in a backup when the first change is saved, and
-/// `keepsUnreadablePools` says so. Stored pools it can read but would write back without some of
-/// their keys or values, such as keys a newer version added to a pool or a rule, are kept the same
-/// way before the first change replaces them. The storage keys and the JSON under `versePools.v1`
+/// Pools are the person's own work, so the stored list is read pool by pool, unlike derived state
+/// such as the verse cache and the shuffle bag, which is read and replaced whole. `pools` holds
+/// every stored pool that can be read, in stored order; a pool that cannot be read, corrupt or
+/// written by a newer version, is left out and the others still load. When the stored value is not
+/// a JSON list at all, nothing loads. Reading, at init and in `reload()`, never writes. Pools left
+/// out are never lost: the stored list is kept unchanged in a backup when the first change is
+/// saved, and `keepsUnreadablePools` says so. Stored pools it can read but would write back without
+/// some of their keys or values, such as keys a newer version added to a pool or a rule, are kept
+/// the same way before the first change replaces them. The storage keys and the JSON under `versePools.v1`
 /// are read by released versions and must not change; see `docs/compatibility.md`.
 @MainActor
 @Observable
@@ -29,9 +32,8 @@ final class VersePoolStore {
     /// The defaults pools are read from and written to.
     private let defaults: UserDefaults
 
-    /// Whether stored pools that could not be read are being kept: found under `poolsKey` at the
-    /// last read, or already moved to `unreadableKey`. When it was found at a read, `pools` started
-    /// empty. Main actor only.
+    /// Whether stored pools that could not be read are being kept: left out of `pools` at the last
+    /// read, or already moved to `unreadableKey`. Main actor only.
     private(set) var keepsUnreadablePools: Bool
 
     /// Set while `reload()` assigns `pools`, so a read does not write.
