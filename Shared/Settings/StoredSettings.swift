@@ -30,6 +30,9 @@ struct CodableRect: Codable {
 ///
 /// Released versions wrote this format, so decoding must accept every older shape: keys added
 /// later are optional, and the legacy `frequency` and `enabledTranslationIDs` keys still migrate.
+/// Keys it does not know are ignored. Data that is not a JSON object, or lacks a required key, or
+/// holds a value of the wrong type in one, decodes to `nil`, never to guessed values. Encoding
+/// writes the current keys only, and decoding its output gives back the same `AppSettings`.
 struct StoredSettings: Codable {
     /// Stored as `theme`; required.
     var theme: GradientTheme
