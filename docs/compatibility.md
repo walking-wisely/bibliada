@@ -33,6 +33,7 @@ Each release adds a sample of everything in the table as that version writes it,
 
 ## Not yet met
 
-Unreadable settings become defaults and are overwritten on the next change. Unreadable pools
-become an empty list, so adding one pool erases the others. There are no backups and no
-samples.
+Unreadable settings are kept in a backup and the store reports them, but Settings does not
+yet say so. Readable settings that carry keys from a newer version lose those keys on the
+next change. Unreadable pools become an empty list, so adding one pool erases the others.
+Pools have no backups, and there are no samples.

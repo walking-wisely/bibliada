@@ -3,8 +3,13 @@ import Observation
 
 /// Owns the current `AppSettings` and saves every change to the shared App Group defaults, so
 /// the app and widget see the same values. Without the App Group it uses standard defaults and
-/// the widget sees only `AppSettings.default`. The storage key is read by released versions and
-/// must not change.
+/// the widget sees only `AppSettings.default`.
+///
+/// `settings` is what is stored, or `AppSettings.default` when nothing readable is stored.
+/// Reading, at init and in `reload()`, never writes. Stored settings it cannot read, corrupt or
+/// written by a newer version, are never lost: they are kept unchanged in a backup when the
+/// first change is saved, and `keepsUnreadableSettings` says so. The storage keys are read by
+/// released versions and must not change.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -15,14 +20,25 @@ final class SettingsStore {
     private static let key = "appSettings"
     /// The App Group defaults, or standard defaults when the App Group is unusable.
     private let defaults: UserDefaults
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
+    /// set just before that value is overwritten and never removed.
+    private static let unreadableKey = "appSettingsUnreadable"
 
     /// Whether the App Group defaults passed the write probe.
     let isShared: Bool
 
+    /// Whether stored settings that could not be read are being kept: found under `key` at the
+    /// last read, or already moved to `unreadableKey`. When it was found at a read, `settings`
+    /// started from defaults. Main actor only.
+    private(set) var keepsUnreadableSettings = false
+
+    /// Set while `reload()` assigns `settings`, so a read does not write.
+    @ObservationIgnored private var isReading = false
+
     /// The current settings; every change is written to `defaults` at once. Main actor only.
     var settings: AppSettings {
         didSet {
-            persist()
+            if !isReading { persist() }
         }
     }
 
@@ -32,27 +48,45 @@ final class SettingsStore {
         self.init(defaults: resolved.defaults, isShared: resolved.isShared)
     }
 
-    /// Loads settings from `defaults`, or the defaults if none are stored.
+    /// Loads settings from `defaults`, or the defaults if none are readable; writes nothing.
     init(defaults: UserDefaults, isShared: Bool) {
         self.defaults = defaults
         self.isShared = isShared
-        settings = Self.read(from: defaults) ?? .default
+        let loaded = Self.read(from: defaults)
+        settings = loaded.settings
+        keepsUnreadableSettings = loaded.keepsUnreadable
     }
 
-    /// Re-reads stored settings, picking up changes the other process made.
+    /// Re-reads stored settings, picking up changes the other process made; writes nothing.
     func reload() {
-        settings = Self.read(from: defaults) ?? .default
+        let loaded = Self.read(from: defaults)
+        isReading = true
+        settings = loaded.settings
+        isReading = false
+        keepsUnreadableSettings = loaded.keepsUnreadable
     }
 
-    /// Writes the current settings.
+    /// Writes the current settings, first moving an unreadable stored value to `unreadableKey`.
     private func persist() {
         guard let data = StoredSettings.encode(settings) else { return }
+        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+            defaults.set(stored, forKey: Self.unreadableKey)
+            keepsUnreadableSettings = true
+        }
         defaults.set(data, forKey: Self.key)
     }
 
-    /// Reads stored settings, or `nil` if none or unreadable.
-    private static func read(from defaults: UserDefaults) -> AppSettings? {
-        guard let data = defaults.data(forKey: key) else { return nil }
-        return StoredSettings.decode(data)
+    /// Reads stored settings, or the defaults if none or unreadable, and whether unreadable ones are kept.
+    private static func read(from defaults: UserDefaults) -> (settings: AppSettings, keepsUnreadable: Bool) {
+        let stored = defaults.object(forKey: key)
+        let settings = stored.flatMap(decode)
+        let unreadableNow = stored != nil && settings == nil
+        let keptBefore = defaults.object(forKey: unreadableKey) != nil
+        return (settings ?? .default, unreadableNow || keptBefore)
+    }
+
+    /// Decodes a stored value, or `nil` if it is not readable settings JSON.
+    private static func decode(_ stored: Any) -> AppSettings? {
+        (stored as? Data).flatMap(StoredSettings.decode)
     }
 }
