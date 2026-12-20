@@ -53,6 +53,14 @@ Load the `bibliada-comments` skill before writing or editing any comment. In sho
 type, a `///` on every property saying what it is and its implicit limits, one `///` line on each
 method, nothing else except a short note on something tricky.
 
+## Tests
+
+Two kinds of promise stay apart. The product promise (invariants, flows, rulings) lives in `docs/flows/`.
+The code promise (what one piece does end to end) lives in the type's `///`, its property docs and
+`docs/compatibility.md`. Tests pin only the code promise, are named as one sentence of it, and never
+name a graph id. Load `bibliada-unit-tests` before testing one type and `bibliada-integration-tests`
+before testing several real parts together.
+
 ## Building and checking
 
 ```sh

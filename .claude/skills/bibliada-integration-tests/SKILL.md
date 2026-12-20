@@ -7,6 +7,12 @@ description: How to test several real Bibliada parts together through their own 
 
 Read `bibliada-unit-tests` first. Promise versus accident, the two questions, promise-named tests and the defect protocol all apply unchanged. This skill changes the scope: the subject is a **vertical slice**, everything inside it runs for real, and everything outside it is replaced at a seam we own.
 
+## What an integration test promises
+
+Two kinds of promise exist (see the table in `bibliada-unit-tests`): the product promise, held by the flow docs, and the code promise, held by the type docs. An integration test pins a **slice's** code promise: what the parts together do end to end for their callers. Write it in the `///` of the slice's entry type (for settings storage, `SettingsStore`) and name each test as one sentence of it.
+
+An integration test is not a flow test. It does not assert a flow step or an invariant from the graph, and it never names a graph id. A person-level flow is checked by the flow docs and the manual list below. The graph's failures serve only as the provocations listed under "Provoking failure".
+
 ## The slice
 
 A slice is the parts that together deliver one capability, usually one feature folder plus the `Shared/` types behind it:
@@ -48,7 +54,7 @@ Neighbouring slices are replaced at their seam and the test asserts only that th
 
 ## Provoking failure
 
-An integration test earns its place by provoking what the flow docs list as failures: a bad blob in the suite, a suite that is unusable, a write that is dropped, a draw while another draw is pending, a cancelled task, a file that is not UTF-8. Seed the failing state through the real storage, then assert the promise (nothing is lost, the person is told, the next change is correct).
+An integration test earns its place by provoking what the flow docs list as failures (the graph is the map of where to break a slice, not the source of what to assert): a bad blob in the suite, a suite that is unusable, a write that is dropped, a draw while another draw is pending, a cancelled task, a file that is not UTF-8. Seed the failing state through the real storage, then assert the promise (nothing is lost, the person is told, the next change is correct).
 
 ## Two stores, one suite
 
