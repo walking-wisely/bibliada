@@ -1119,7 +1119,7 @@ failure	fl:G.more.shows:step:login.show_result	claimed	open	inferred	fresh	runne
 failure	fl:G.more.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:G.more.takes_input:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:G.more.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
-failure	fl:G.more.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.writes:step:start.fresh_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.more.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
 failure	fl:G.none.calls:step:login.choose	claimed	open	inferred	fresh	runner	
 failure	fl:G.none.calls:step:login.open_login_items	claimed	open	inferred	fresh	runner	
