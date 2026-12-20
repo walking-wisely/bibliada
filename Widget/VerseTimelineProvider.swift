@@ -29,11 +29,24 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
     let settingsStore: @MainActor @Sendable () -> SettingsStore
     let cachedVerse: @Sendable () -> CachedVerse?
     let nextVerse: @Sendable (_ enabledTranslations: [String]) async -> Verse
+    let now: @Sendable () -> Date
+
+    init(
+        settingsStore: @escaping @MainActor @Sendable () -> SettingsStore,
+        cachedVerse: @escaping @Sendable () -> CachedVerse?,
+        nextVerse: @escaping @Sendable (_ enabledTranslations: [String]) async -> Verse,
+        now: @escaping @Sendable () -> Date = Date.init
+    ) {
+        self.settingsStore = settingsStore
+        self.cachedVerse = cachedVerse
+        self.nextVerse = nextVerse
+        self.now = now
+    }
 
     /// Fully offline and instant: no network, no shared-container reads. Used by
     /// the system for widget gallery previews and the redacted "loading" state.
     func placeholder(in context: Context) -> VerseEntry {
-        VerseEntry(date: Date(), verse: VerseProvider.bundledRandom(), settings: .default)
+        VerseEntry(date: now(), verse: VerseProvider.bundledRandom(), settings: .default)
     }
 
     /// A quick, non-network preview shown while the user is configuring the
@@ -44,7 +57,7 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         let settings = await effectiveSettings(for: configuration, reloadFirst: false)
         let verse = cachedVerse()?.verse
             ?? VerseProvider.bundledRandom(enabledTranslations: [settings.translationID])
-        return VerseEntry(date: Date(), verse: verse, settings: settings)
+        return VerseEntry(date: now(), verse: verse, settings: settings)
     }
 
     func timeline(for configuration: VerseWidgetConfigurationIntent, in context: Context) async -> Timeline<VerseEntry> {
@@ -68,8 +81,8 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         var pool = VerseProvider.curatedVerses(translationID: firstVerse.translation).filter { $0 != firstVerse }
         pool.shuffle()
 
-        var entries: [VerseEntry] = [VerseEntry(date: Date(), verse: firstVerse, settings: settings)]
-        var entryDate = Date()
+        var entries: [VerseEntry] = [VerseEntry(date: now(), verse: firstVerse, settings: settings)]
+        var entryDate = now()
         for offset in 1..<entryCount {
             entryDate = entryDate.addingTimeInterval(interval)
             let verse: Verse
