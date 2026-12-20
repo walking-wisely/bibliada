@@ -10,16 +10,13 @@ import SwiftUI
 final class OverlayWindowController: NSObject, NSWindowDelegate {
     private let panel: OverlayPanel
     private let hostingView: NSHostingView<OverlayCardView>
-    private var frameSaveWorkItem: DispatchWorkItem?
+    private let frameSaver: OverlayFrameSaver
+    private var missionControlObserver: MissionControlObserver?
 
     /// True only while a settings-driven frame is being pushed into the panel, so
     /// the resulting move/resize notifications aren't mistaken for the user
     /// moving the window. See `applySettingsChange`.
     private var isApplyingStoredFrame = false
-    /// `nonisolated(unsafe)` so `deinit` (which is not main-actor isolated) can
-    /// unregister them. Only ever mutated on the main actor during setup, and
-    /// read once at teardown when no other reference to `self` survives.
-    private nonisolated(unsafe) var spaceObservers: [NSObjectProtocol] = []
 
     /// Whether the user has the overlay switched on at all.
     private var isVisibleBySetting = false
@@ -53,78 +50,21 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
             defer: false
         )
         panel = newPanel
+        frameSaver = OverlayFrameSaver(currentFrame: { newPanel.frame })
 
         super.init()
 
-        configurePanel()
+        panel.configureAsDesktopOverlay()
         panel.contentView = hostingView
         panel.setFrame(initialFrame, display: false)
         panel.delegate = self
         panel.overlayController = self
 
-        observeMissionControl()
-    }
-
-    deinit {
-        let center = NSWorkspace.shared.notificationCenter
-        for observer in spaceObservers {
-            center.removeObserver(observer)
+        missionControlObserver = MissionControlObserver(
+            center: NSWorkspace.shared.notificationCenter
+        ) { [weak self] isSuppressed in
+            self?.isSuppressedByExpose = isSuppressed
         }
-    }
-
-    // MARK: - Panel configuration
-
-    private func configurePanel() {
-        // Fully transparent chrome: the card itself draws its own rounded rect,
-        // background, and shadow, so the window must contribute none of its own.
-        panel.isOpaque = false
-        panel.backgroundColor = .clear
-        panel.hasShadow = false
-        panel.isMovableByWindowBackground = true
-
-        // Desktop-icon level + 1: sits directly above the Finder desktop icons /
-        // wallpaper but below every ordinary app window (which start at
-        // `.normal`, well above this). We verified empirically that using
-        // `.desktopIconWindow + 1` (rather than `.normalWindow - 1`, which some
-        // window levels treat as clamped to `.normalWindow`) reliably stays
-        // beneath Finder windows and every regular app window across Spaces.
-        let level = Int(CGWindowLevelForKey(.desktopIconWindow)) + 1
-        panel.level = NSWindow.Level(rawValue: level)
-
-        // `.canJoinAllSpaces` so the card is present on every desktop, including
-        // ones created after launch — matching how real desktop widgets
-        // replicate. Deliberately WITHOUT `.stationary`: that flag lifts the
-        // window above the Space-switch animation, which is what made the card
-        // visibly float across sliding desktops.
-        //
-        // `.moveToActiveSpace` was tried instead and is wrong here — it binds
-        // the window to a single Space, so a newly created desktop shows
-        // nothing at all until you switch to it.
-        //
-        // The remaining transition artifact is handled by fading the card out
-        // during Mission Control / Exposé rather than by window flags.
-        //
-        // Keep it out of Mission Control's window list, Cmd-Tab (the App
-        // Switcher), and the Dock/Windows menu, since this is decorative
-        // desktop chrome, not a real window the user switches to.
-        panel.collectionBehavior = [
-            .canJoinAllSpaces,
-            .ignoresCycle,
-            .fullScreenAuxiliary
-        ]
-        panel.isExcludedFromWindowsMenu = true
-        panel.hidesOnDeactivate = false
-        panel.animationBehavior = .none
-
-        // Non-activating panel: clicking/dragging it must not steal key focus
-        // from whatever app the user is actually working in, or bring our own
-        // (invisible) menu-bar-only app to the foreground.
-        panel.becomesKeyOnlyIfNeeded = true
-        panel.worksWhenModal = false
-
-        // Mouse handling is decided by the position lock; see
-        // `applyPositionLock`.
-        panel.ignoresMouseEvents = false
     }
 
     // MARK: - Show/hide
@@ -139,54 +79,6 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     func hide() {
         isVisibleBySetting = false
         panel.orderOut(nil)
-    }
-
-    // MARK: - Mission Control / Exposé
-
-    /// macOS exposes no public API for "Mission Control is up". The reliable,
-    /// permission-free proxy is that invoking Mission Control, App Exposé, or
-    /// Launchpad activates the Dock (`com.apple.dock`) as the frontmost
-    /// application, and dismissing it activates something else. Real desktop
-    /// widgets fade out for the duration, so we mirror that.
-    ///
-    /// This is a heuristic, not a guarantee: it also fires when the user simply
-    /// clicks a Dock item, which fades the card briefly. That's a deliberate
-    /// trade-off — a stray fade is far less jarring than the card hanging over
-    /// Mission Control.
-    private func observeMissionControl() {
-        let center = NSWorkspace.shared.notificationCenter
-
-        spaceObservers.append(center.addObserver(
-            forName: NSWorkspace.didActivateApplicationNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] note in
-            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey]
-                as? NSRunningApplication
-            let isDock = app?.bundleIdentifier == "com.apple.dock"
-            MainActor.assumeIsolated {
-                self?.isSuppressedByExpose = isDock
-            }
-        })
-
-        // A completed Space switch means whatever was covering the desktop is
-        // gone, so make sure we're not left stuck hidden.
-        //
-        // Deliberately does NOT re-fade the card in. This notification fires
-        // *after* the switch animation, so forcing alpha to 0 and animating back
-        // up reads as a flicker on arrival, not as a graceful appearance. And
-        // there's nothing to mask: because the panel is on all Spaces at a fixed
-        // position, the outgoing and incoming desktops both show the card in the
-        // same place, exactly like per-desktop widgets do.
-        spaceObservers.append(center.addObserver(
-            forName: NSWorkspace.activeSpaceDidChangeNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated {
-                self?.isSuppressedByExpose = false
-            }
-        })
     }
 
     private func updateEffectiveVisibility(animated: Bool) {
@@ -229,8 +121,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
             // one. Anything pending is stale by definition once a newer stored
             // frame arrives, so it's dropped too.
             isApplyingStoredFrame = true
-            frameSaveWorkItem?.cancel()
-            frameSaveWorkItem = nil
+            frameSaver.cancelPendingSave()
             panel.setFrame(stored, display: true)
             DispatchQueue.main.async { [weak self] in
                 self?.isApplyingStoredFrame = false
@@ -255,41 +146,22 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         panel.ignoresMouseEvents = locked
     }
 
-    // MARK: - Frame persistence
-
-    /// Debounces frame writes so rapid drag-resize events don't spam
-    /// `SettingsStore` (which persists synchronously on every `didSet`).
-    private func scheduleFrameSave() {
-        frameSaveWorkItem?.cancel()
-        let work = DispatchWorkItem { [weak self] in
-            self?.persistFrameNow()
-        }
-        frameSaveWorkItem = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
-    }
-
     /// Writes the panel's current frame straight into settings, cancelling any
     /// pending debounced save. Called on drag/resize end.
     func persistFrameNow() {
-        frameSaveWorkItem?.cancel()
-        frameSaveWorkItem = nil
-        let frame = panel.frame
-        guard SettingsStore.shared.settings.overlayFrame != frame else { return }
-        var settings = SettingsStore.shared.settings
-        settings.overlayFrame = frame
-        SettingsStore.shared.settings = settings
+        frameSaver.saveNow()
     }
 
     // MARK: - NSWindowDelegate
 
     func windowDidMove(_ notification: Notification) {
         guard !isApplyingStoredFrame else { return }
-        scheduleFrameSave()
+        frameSaver.scheduleSave()
     }
 
     func windowDidResize(_ notification: Notification) {
         guard !isApplyingStoredFrame else { return }
-        scheduleFrameSave()
+        frameSaver.scheduleSave()
     }
 
     func windowDidEndLiveResize(_ notification: Notification) {
@@ -300,7 +172,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         let clamped = Self.clampedFrame(panel.frame, forFrameOf: panel.screen)
         if clamped != panel.frame {
             panel.setFrame(clamped, display: true)
-            scheduleFrameSave()
+            frameSaver.scheduleSave()
         }
     }
 
