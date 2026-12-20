@@ -22,6 +22,15 @@ hits=$(grep -rnE '\bDate\(\)' App Widget Shared --include='*.swift' \
   | grep -vE ':[0-9]+:\s*///' || true)
 [ -n "$hits" ] && fail "Date() outside the composition root and the storage probe" "$hits"
 
+ingest='^Shared/Platform/JSONIngest\.swift:'
+hits=$(grep -rnE '\bJSONDecoder\b|\bJSONSerialization\b|\bData\(contentsOf' App Widget Shared --include='*.swift' \
+  | grep -vE "$ingest" | grep -vE ':[0-9]+:\s*//' || true)
+[ -n "$hits" ] && fail "JSON or a file is read outside JSONIngest" "$hits"
+
+hits=$(grep -rnE 'try\?[[:space:]]+([^[:space:]]*\.(decode|decodeIfPresent)\(|[A-Z][A-Za-z0-9_.]*\(from:)' Shared --include='*.swift' \
+  | grep -vE "$ingest" | grep -vE ':[0-9]+:\s*//' || true)
+[ -n "$hits" ] && fail "try? swallows a decode failure; let the type salvage it with do-catch or go through JSONIngest" "$hits"
+
 # A main-actor initializer is an @MainActor init, or any init inside an @MainActor type.
 # Exempt until their stores resolve the domain off the main actor:
 resolve_on_main_exempt='^(Shared/Settings/SettingsStore\.swift|Shared/Verses/Pools/VersePoolStore\.swift):'
