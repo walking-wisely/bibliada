@@ -216,7 +216,7 @@ struct VersePoolStoreTests {
         #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.id) == [added.id])
     }
 
-    @Test(arguments: PoolBlob.unreadable)
+    @Test(arguments: PoolBlob.kept)
     func unreadableStoredPoolsSurviveAReloadAndTheNextChange(_ blob: PoolBlob) throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
@@ -230,7 +230,7 @@ struct VersePoolStoreTests {
         #expect(Self.storedValues(suite).contains { $0.isEqual(original) })
     }
 
-    @Test(arguments: PoolBlob.unreadable)
+    @Test(arguments: PoolBlob.kept)
     func unreadableStoredPoolsSurviveFurtherChanges(_ blob: PoolBlob) throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
@@ -255,7 +255,7 @@ struct VersePoolStoreTests {
         #expect(VersePoolStore(defaults: suite.defaults).pools.isEmpty)
     }
 
-    @Test(arguments: PoolBlob.unreadable)
+    @Test(arguments: PoolBlob.kept)
     func aStoreOverUnreadablePoolsSaysSoUntilTheyAreMovedToTheBackupAndAfter(_ blob: PoolBlob) throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
@@ -328,8 +328,11 @@ enum PoolBlob: CaseIterable, Sendable {
     /// A string where data belongs.
     case notData
 
-    /// The cases whose stored value cannot be read as pools.
-    static let unreadable: [PoolBlob] = [.corrupt, .newerShape, .oneBadPool, .notData]
+    /// The cases whose stored value cannot be read as a pool list at all, so no pool loads.
+    static let unreadable: [PoolBlob] = [.corrupt, .newerShape, .notData]
+
+    /// The cases with a stored pool that cannot be read, so the stored value is kept in the backup.
+    static let kept: [PoolBlob] = unreadable + [.oneBadPool]
 
     /// The value stored under the released key, or `nil` for `absent`.
     func stored() throws -> NSObject? {
