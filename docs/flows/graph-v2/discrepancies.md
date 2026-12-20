@@ -45,3 +45,32 @@ Also in code and recorded nowhere: pool-file import under `handleOpen` (Shared/P
 | R10 | wake observer | registered on the default center, not the workspace center; if workspace notifications arrive only on the latter, the wake catch-up never runs (not tested) |
 
 R1 to R5 are between flows and need the widget and timer flows modelled.
+
+## Pass 5: what the code shows for the sampled pass 4 failures
+
+Sample: 21 failures that break "verse shown" or "keeps settings", plus 6 planted false claims (all 6 refuted).
+Result of the 21 by the code-reading challengers: 8 confirmed, 8 refuted, 5 doubtful. The lines below were read
+by me in the worktree (the challengers' quotes all exist verbatim; 53 of 53).
+
+| # | Where | What the code does |
+|---|---|---|
+| C1 | `App/AppState.swift:32` | at start the cached verse is shown whatever its translation, then `start()` draws a new verse straight away: the person sees one verse, then another |
+| C2 | `Widget/VerseTimelineProvider.swift:55` | the widget draws its own verse through `nextVerse`; the popover's verse is not passed to it, so the two can differ |
+| C3 | `Shared/SettingsStore.swift:207` | one store is chosen (group if the probe passes, else standard); the other is never read or merged |
+| C4 | `Shared/SettingsStore.swift:214`, `:223` | settings that cannot be decoded become `.default`. In `reload()` that goes through `didSet`, so the defaults are written over the stored blob |
+| C5 | `Shared/VersePoolStore.swift:41`, `:48`, `:121` | pools that cannot be decoded (newer build, corrupt, partial) become `[]`, and `reload()` writes `[]` over the stored data through `didSet`; a newer build's pools are lost, not skipped |
+| C6 | `Shared/VerseProvider.swift:31`, `Shared/ShuffleBag.swift:120` | bag and cache are two separate writes with no lock or version; a denied group store drops the write silently |
+
+C4 and C5 are the same mechanism as R1 and are worse than it: a read that fails is turned into a write of the empty value.
+Neither was tested; both come from reading the lines.
+
+Refuted by the code: "no verse is shown" (every fallback path returns a verse); a wrong widget kind in the reload
+(the kind matches); the claim that the probe is a container-presence check (it is a write and read-back probe).
+
+Doubtful, because they depend on the OS: a slow or locked container stalling the menu build (no timeout in the code, but
+the OS behaviour is unknown); app and widget reading different stores when the group is denied once; two copies of the app
+starting (the code has no single-instance guard, LaunchServices normally refuses a second launch); another process planting
+the preferences domain; a pool-file open arriving during launch (the handler imports at once, no queue).
+
+Two things were not measured: the planted claims named things that do not exist, which is the easy case; and four of
+the six refutations came with no search evidence, so they rest on the agent's word and on my knowing they were false.
