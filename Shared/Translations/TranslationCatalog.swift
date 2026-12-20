@@ -1,7 +1,9 @@
 import Foundation
 
 /// Loads the bundled translation corpora and the curated reference list, each decoded and
-/// indexed once on first use and cached behind a lock.
+/// indexed once on first use and cached behind a lock. A translation's reference keys are exactly
+/// the keys of the references `verse(reference:translationID:)` finds in it, and empty for a
+/// translation that is not bundled.
 enum TranslationCatalog {
     /// The decoded translation, or `nil` if its file is missing or unreadable.
     static func document(id: String) -> TranslationDocument? {
@@ -41,6 +43,11 @@ enum TranslationCatalog {
     /// The verse in `translationID`, or `nil` if that translation lacks it.
     static func verse(reference: VerseReference, translationID: String) -> Verse? {
         storage.verse(reference: reference, translationID: translationID)
+    }
+
+    /// The `VerseReference.key` of every verse `translationID` has; empty if it is not bundled.
+    static func referenceKeys(translationID: String) -> Set<String> {
+        storage.referenceKeys(translationID: translationID)
     }
 
     /// Every curated verse in one translation.
@@ -86,6 +93,8 @@ enum TranslationCatalog {
         private var documents: [String: TranslationDocument] = [:]
         /// Per-translation verse index, built with `documents`; guarded by `lock`.
         private var verseIndexes: [String: [String: Int]] = [:] // translationID -> (VerseReference.key -> index into document.verses)
+        /// Per-translation set of the keys in `verseIndexes`, built on first request; guarded by `lock`.
+        private var referenceKeySets: [String: Set<String>] = [:]
         /// Per-translation book names, built with `documents`; guarded by `lock`.
         private var bookNames: [String: [String: String]] = [:] // translationID -> (book id -> display name)
         /// The curated list once loaded: `nil` until the first load, `.some(nil)` if it failed. Guarded by `lock`.
@@ -107,6 +116,17 @@ enum TranslationCatalog {
             let entry = doc.verses[index]
             let bookName = bookNames[translationID]?[entry.book] ?? entry.book
             return Verse(reference: "\(bookName) \(entry.chapter):\(entry.verse)", text: entry.text, translation: doc.id)
+        }
+
+        /// The keys of the translation's verse index, cached; empty if it does not load.
+        func referenceKeys(translationID: String) -> Set<String> {
+            lock.lock()
+            defer { lock.unlock() }
+            if let cached = referenceKeySets[translationID] { return cached }
+            guard documentLocked(id: translationID) != nil, let index = verseIndexes[translationID] else { return [] }
+            let keys = Set(index.keys)
+            referenceKeySets[translationID] = keys
+            return keys
         }
 
         /// The curated list, loaded once; a failed load is cached too.
