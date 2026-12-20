@@ -73,7 +73,7 @@ actor VerseProvider {
         return bundled.isEmpty ? [BundledTranslations.defaultID] : bundled
     }
 
-    /// Draws from the pool's shuffle bag, retrying on translation gaps, else a random curated verse.
+    /// Draws from the pool references some translation has, in one that has it, else a random curated verse.
     private static func pick(
         pool: VersePool,
         translations: [String],
@@ -82,23 +82,14 @@ actor VerseProvider {
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
         let translations = bundled(translations)
-        let resolved = VersePoolResolver.resolve(rules: pool.rules)
-        guard !resolved.isEmpty else {
-            return TranslationCatalog.randomVerse(
-                enabledTranslations: translations,
-                avoidingReference: avoidingReference,
-                using: &generator
-            )
+        let available = VersePoolResolver.resolve(rules: pool.rules).filter { reference in
+            translations.contains { TranslationCatalog.verse(reference: reference, translationID: $0) != nil }
         }
-
-        var attempts = 0
-        while attempts < 6 {
-            guard let translationID = translations.randomElement(using: &generator),
-                  let reference = shuffleBag.draw(pool: pool, resolved: resolved, using: &generator) else { break }
-            if let verse = TranslationCatalog.verse(reference: reference, translationID: translationID) {
-                return verse
-            }
-            attempts += 1
+        if let reference = shuffleBag.draw(pool: pool, resolved: available, using: &generator),
+           let verse = translations
+               .compactMap({ TranslationCatalog.verse(reference: reference, translationID: $0) })
+               .randomElement(using: &generator) {
+            return verse
         }
         return TranslationCatalog.randomVerse(
             enabledTranslations: translations,

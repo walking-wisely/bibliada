@@ -11,6 +11,25 @@ struct ShuffleBagState: Codable, Sendable, Equatable {
     /// Verse keys in "GEN.1.1" form not yet drawn, popped from the end; empty means the next draw
     /// reshuffles. Stored under the JSON name `remaining`.
     var remaining: [String]
+
+    init(fingerprint: String, remaining: [String]) {
+        self.fingerprint = fingerprint
+        self.remaining = remaining
+    }
+
+    /// Decodes the stored JSON, throwing if any `remaining` key does not parse.
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        fingerprint = try container.decode(String.self, forKey: .fingerprint)
+        remaining = try container.decode([String].self, forKey: .remaining)
+        guard remaining.allSatisfy({ VerseReference(key: $0) != nil }) else {
+            throw DecodingError.dataCorruptedError(forKey: .remaining, in: container, debugDescription: "A key does not parse")
+        }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case fingerprint, remaining
+    }
 }
 
 /// Exhaust-before-reshuffle verse selection, free of storage. Draws that carry the returned state
@@ -58,15 +77,17 @@ enum ShuffleBag {
     ) -> (VerseReference, ShuffleBagState)? {
         guard !resolved.isEmpty else { return nil }
         let fp = fingerprint(pool: pool, resolved: resolved)
+        let byKey = Dictionary(resolved.map { ($0.key, $0) }, uniquingKeysWith: { first, _ in first })
 
         var working: ShuffleBagState
-        if let state, state.fingerprint == fp, !state.remaining.isEmpty {
+        if let state, state.fingerprint == fp, !state.remaining.isEmpty,
+           state.remaining.allSatisfy({ byKey[$0] != nil }) {
             working = state
         } else {
             working = ShuffleBagState(fingerprint: fp, remaining: resolved.map(\.key).shuffled(using: &generator))
         }
 
-        guard let key = working.remaining.popLast(), let reference = VerseReference(key: key) else {
+        guard let key = working.remaining.popLast(), let reference = byKey[key] else {
             return nil
         }
         return (reference, working)
