@@ -11,7 +11,7 @@ The desktop overlay is the "fake widget": a borderless `NSPanel` hosting `VerseC
 pinned above the wallpaper and below ordinary app windows. It is what delivers the two
 things WidgetKit cannot — **arbitrary rectangular size** and **exact refresh timing**.
 
-Implemented in `App/OverlayWindowController.swift`. Enabled by
+Implemented in `App/Overlay/OverlayWindowController.swift`. Enabled by
 `AppSettings.overlayEnabled`, toggled from the menu bar ("Show on desktop") or Settings →
 General.
 
@@ -133,9 +133,9 @@ General shows an inline warning to this effect whenever the toggle is on.
 
 | Path | Role |
 |---|---|
-| `App/OverlayWindowController.swift` | Panel configuration, frame persistence, Exposé fading, screen clamping, `OverlayPanel` subclass |
-| `App/AppState.swift` | `applyOverlayState()` creates/shows/hides the controller; `observeSettings()` drives live updates |
-| `App/SettingsView.swift` | Size & Position tab, click-through toggle |
+| `App/Overlay/OverlayWindowController.swift` | Panel configuration, frame persistence, Exposé fading, screen clamping, `OverlayPanel` subclass |
+| `App/Overlay/OverlayHost.swift`, `App/Refresh/SettingsChangeObserver.swift` | Create, show and hide the controller; the observer drives live updates |
+| `App/Settings/SizePosition/SizePositionSettingsTab.swift` | Size & Position tab, click-through toggle |
 
 ## Related docs
 

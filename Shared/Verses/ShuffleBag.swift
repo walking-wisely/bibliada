@@ -1,0 +1,68 @@
+import Foundation
+
+/// Stored shuffle-bag state: the fingerprint it was built for and the verse keys not yet drawn,
+/// in reverse draw order. Its JSON is shared between app and widget and read by released versions.
+struct ShuffleBagState: Codable, Sendable, Equatable {
+    /// Hex FNV-1a hash of the pool id and resolved keys; a mismatch makes the next draw reshuffle.
+    /// Stored under the JSON name `fingerprint`.
+    let fingerprint: String
+    /// Verse keys in "GEN.1.1" form not yet drawn, popped from the end; empty means the next draw
+    /// reshuffles. Stored under the JSON name `remaining`.
+    var remaining: [String]
+}
+
+/// Exhaust-before-reshuffle verse selection: every reference in a pool is dealt once, in random
+/// order, before any repeats. The state lives in the App Group so the app and the widget draw
+/// from one bag.
+enum ShuffleBag {
+    // Kept free of storage so `scripts/smoke/run.sh` can compile it without the App Group.
+
+    /// FNV-1a over the pool id and resolved keys, so switching or editing a pool resets the bag.
+    static func fingerprint(pool: VersePool, resolved: [VerseReference]) -> String {
+        // Not `Hasher`: its seed differs per process and the app and widget compare this value.
+        var hash: UInt64 = 1469598103934665603 // FNV-1a offset basis
+        func fold(_ string: String) {
+            for byte in string.utf8 {
+                hash ^= UInt64(byte)
+                hash = hash &* 1099511628211 // FNV-1a prime
+            }
+            hash ^= 0xFF // separator between elements, so "AB","C" != "A","BC"
+        }
+        fold(pool.id.uuidString)
+        for reference in resolved { fold(reference.key) }
+        return String(hash, radix: 16)
+    }
+
+    /// Draws with the system generator; see `advance(_:pool:resolved:using:)`.
+    static func advance(
+        _ state: ShuffleBagState?,
+        pool: VersePool,
+        resolved: [VerseReference]
+    ) -> (VerseReference, ShuffleBagState)? {
+        var generator = SystemRandomNumberGenerator()
+        return advance(state, pool: pool, resolved: resolved, using: &generator)
+    }
+
+    /// Returns the next reference and new state, reshuffling on a new fingerprint or empty bag; `nil` if `resolved` is empty.
+    static func advance(
+        _ state: ShuffleBagState?,
+        pool: VersePool,
+        resolved: [VerseReference],
+        using generator: inout some RandomNumberGenerator
+    ) -> (VerseReference, ShuffleBagState)? {
+        guard !resolved.isEmpty else { return nil }
+        let fp = fingerprint(pool: pool, resolved: resolved)
+
+        var working: ShuffleBagState
+        if let state, state.fingerprint == fp, !state.remaining.isEmpty {
+            working = state
+        } else {
+            working = ShuffleBagState(fingerprint: fp, remaining: resolved.map(\.key).shuffled(using: &generator))
+        }
+
+        guard let key = working.remaining.popLast(), let reference = VerseReference(key: key) else {
+            return nil
+        }
+        return (reference, working)
+    }
+}

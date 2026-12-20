@@ -25,12 +25,12 @@ the current shape.
 
 | File | Provides |
 |---|---|
-| `Shared/BibleCanon.swift` | `CanonBook`, `BibleCanon.books/book(id:)/chapterCount/verseCount/contains/totalVerseCount`. Backed by generated `Shared/Resources/canon.json` (~22 KB, 66 books, 1,189 chapters). Enumerate scripture through this — never by decoding a 5 MB corpus. |
-| `Shared/VersePool.swift` | `VerseRange`, `PoolRule`, `VersePool`, `VersePool.curated`, `VersePool.curatedID`. |
-| `Shared/VersePoolResolver.swift` | `resolve(rules:)`, `count(rules:)`, `expand(_:)`, `missingReferences(in:rules:)`, `canonicalOrder(_:_:)`. |
-| `Shared/ReferenceParser.swift` | `parse(_:)`, `parseOne(_:)`, `bookID(matching:)`, `completions(for:limit:)`, `displayString(for:translationID:)`, plus `ParsedReference` / `ReferenceParseFailure` / `ReferenceParseResult`. |
-| `Shared/VersePoolStore.swift` | `@MainActor @Observable` store: `pools`, `allPools`, `pool(id:)`, `activePool(settings:)`, `add/update/delete/duplicate/append(rule:toPoolWithID:)`, `reload()`. App Group backed, same round-trip probe as `SettingsStore`. |
-| `Shared/LocalizedKeySet.swift` | The protocol that lets a feature keep its UI strings in its own file. See [Strings](#strings). |
+| `Shared/Verses/BibleCanon.swift` | `CanonBook`, `BibleCanon.books/book(id:)/chapterCount/verseCount/contains/totalVerseCount`. Backed by generated `Shared/Resources/canon.json` (~22 KB, 66 books, 1,189 chapters). Enumerate scripture through this — never by decoding a 5 MB corpus. |
+| `Shared/Pools/VersePool.swift` | `VerseRange`, `PoolRule`, `VersePool`, `VersePool.curated`, `VersePool.curatedID`. |
+| `Shared/Pools/VersePoolResolver.swift` | `resolve(rules:)`, `count(rules:)`, `expand(_:)`, `missingReferences(in:rules:)`, `canonicalOrder(_:_:)`. |
+| `Shared/Verses/ReferenceParser.swift` | `parse(_:)`, `parseOne(_:)`, `bookID(matching:)`, `completions(for:limit:)`, `displayString(for:translationID:)`, plus `ParsedReference` / `ReferenceParseFailure` / `ReferenceParseResult`. |
+| `Shared/Pools/VersePoolStore.swift` | `@MainActor @Observable` store: `pools`, `allPools`, `pool(id:)`, `activePool(settings:)`, `add/update/delete/duplicate/append(rule:toPoolWithID:)`, `reload()`. App Group backed, same round-trip probe as `SettingsStore`. |
+| `Shared/Localization/LocalizedKeySet.swift` | The protocol that lets a feature keep its UI strings in its own file. See [Strings](#strings). |
 | `AppSettings.activePoolID` | `UUID?`, persisted through `StoredSettings` with `decodeIfPresent`. nil = curated. |
 | `scripts/generate_canon.py` | Regenerates `canon.json` from the bundled translations. |
 | `scripts/smoke/run.sh` + `pool-smoke.swift` | Compiles the pure-logic half of `Shared/` into a CLI and asserts parser/resolver behaviour. Seconds to run, no signing needed. |
@@ -67,16 +67,16 @@ track's file is what turns three clean merges into one bad afternoon.
 
 Owns:
 
-- `App/VersesSettingsTab.swift` *(new)*
-- `App/PoolEditorWindowController.swift` *(new)*
-- `App/PoolEditorView.swift` *(new)* — including the **extension points** below
-- `App/ReferenceOmnibar.swift` *(new)*
-- `App/PoolRuleTable.swift` *(new)*
-- `Shared/PoolLoc.swift` *(new)* — its strings
+- `App/Settings/Tabs/VersesSettingsTab.swift` *(new)*
+- `App/Pools/PoolEditorWindowController.swift` *(new)*
+- `App/Pools/PoolEditorView.swift` *(new)* — including the **extension points** below
+- `App/Pools/ReferenceOmnibar.swift` *(new)*
+- `App/Pools/PoolRuleTable.swift` *(new)*
+- `Shared/Pools/PoolLoc.swift` *(new)* — its strings
 - `App/SettingsView.swift` *(edit)* — the `SettingsTab` enum case, its icon,
   its title, and the `selectedTabView` switch arm. **Track 1 alone edits this
   file.**
-- `Shared/Localization.swift` *(edit)* — only if a genuinely shared string is
+- `Shared/Localization/Localization.swift` *(edit)* — only if a genuinely shared string is
   needed. Prefer `PoolLoc`.
 
 Ships: a user who knows references can build any pool and select it.
@@ -85,27 +85,27 @@ Ships: a user who knows references can build any pool and select it.
 
 Owns:
 
-- `App/PoolBrowserView.swift` *(new)* — the Book/Chapter/Verse columns
-- `App/PoolSearchView.swift` *(new)*
-- `Shared/VerseSearch.swift` *(new)* — corpus full-text search
-- `Shared/ShuffleBag.swift` *(new)*
-- `Shared/PoolBrowserLoc.swift` *(new)*
-- `Shared/VerseProvider.swift` *(edit)* — pool-aware selection + shuffle bag.
+- `App/Pools/PoolBrowserView.swift` *(new)* — the Book/Chapter/Verse columns
+- `App/Pools/PoolSearchView.swift` *(new)*
+- `Shared/Verses/VerseSearch.swift` *(new)* — corpus full-text search
+- `Shared/Verses/ShuffleBag.swift` *(new)*
+- `Shared/Pools/PoolBrowserLoc.swift` *(new)*
+- `Shared/Verses/VerseProvider.swift` *(edit)* — pool-aware selection + shuffle bag.
   **Track 2 alone edits this file.**
-- `App/MenuBarController.swift`, `App/OverlayCardView.swift`,
-  `App/OverlayWindowController.swift` *(edit)* — the context-menu commands.
+- `App/MenuBar/MenuBarController.swift`, `App/Overlay/OverlayCardView.swift`,
+  `App/Overlay/OverlayWindowController.swift` *(edit)* — the context-menu commands.
   **Track 2 alone edits these.**
 
 ### Track 3 — import, export, document type, plain-text interchange
 
 Owns:
 
-- `Shared/PoolDocument.swift` *(new)* — the `.bibliadapool` file format,
+- `Shared/Pools/PoolDocument.swift` *(new)* — the `.bibliadapool` file format,
   encode/decode, validation report
-- `Shared/PoolTextFormat.swift` *(new)* — plain-text read/write over
+- `Shared/Pools/PoolTextFormat.swift` *(new)* — plain-text read/write over
   `ReferenceParser`
 - `App/PoolImportExport.swift` *(new)* — save/open panels, error presentation
-- `Shared/PoolIOLoc.swift` *(new)*
+- `Shared/Pools/PoolIOLoc.swift` *(new)*
 - `App/Info.plist` *(edit)* — `CFBundleDocumentTypes` / `UTExportedTypeDeclarations`.
   **Track 3 alone edits this file.**
 - `project.yml` *(edit)* — only if the document type needs build settings.
@@ -113,11 +113,11 @@ Owns:
 
 ### Nobody edits
 
-`Shared/VersePool.swift`, `Shared/VersePoolResolver.swift`,
-`Shared/ReferenceParser.swift`, `Shared/BibleCanon.swift`,
-`Shared/VersePoolStore.swift`, `Shared/LocalizedKeySet.swift`,
-`Shared/AppSettings.swift`, `Shared/SettingsStore.swift`,
-`Shared/TranslationCatalog.swift`.
+`Shared/Pools/VersePool.swift`, `Shared/Pools/VersePoolResolver.swift`,
+`Shared/Verses/ReferenceParser.swift`, `Shared/Verses/BibleCanon.swift`,
+`Shared/Pools/VersePoolStore.swift`, `Shared/Localization/LocalizedKeySet.swift`,
+`Shared/Settings/AppSettings.swift`, `Shared/Settings/SettingsStore.swift`,
+`Shared/Verses/TranslationCatalog.swift`.
 
 Two exceptions, and only these:
 
@@ -131,7 +131,7 @@ Tracks 2 and 3 have to appear inside Track 1's editor and tab without editing
 Track 1's files. Track 1 therefore commits these seams **first**, as no-op
 placeholders, before building anything else — the other tracks fill them in.
 
-In `App/PoolEditorView.swift`:
+In `App/Pools/PoolEditorView.swift`:
 
 ```swift
 /// Filled in by the browser/search track. Track 1 ships this returning
@@ -144,7 +144,7 @@ static func discoverySection(pool: Binding<VersePool>, translationID: String) ->
 func addRules(_ ranges: [VerseRange], isExclusion: Bool)
 ```
 
-In `App/VersesSettingsTab.swift`:
+In `App/Settings/Tabs/VersesSettingsTab.swift`:
 
 ```swift
 /// Filled in by the import/export track — the Import…/Export… buttons.

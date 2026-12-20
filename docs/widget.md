@@ -132,7 +132,7 @@ trusted as a diagnostic. A reliable check would have to be made from the widget 
 | `Widget/VerseTimelineProvider.swift` | Placeholder / snapshot / timeline, settings-vs-intent merging |
 | `Widget/VerseWidgetConfiguration.swift` | `ThemeEntity`, `ThemeEntityQuery`, `FrequencyOption`, the configuration intent |
 | `Widget/BibliadaWidget.entitlements` | Sandbox + App Group + network client |
-| `Shared/AppSettings.swift` | `widgetFrequency` mapping |
+| `Shared/Settings/AppSettings.swift` | `widgetFrequency` mapping |
 
 ## Things to know
 

@@ -1,0 +1,86 @@
+import SwiftUI
+import AppKit
+
+/// Owns the Settings window: creates it once, reuses it on every open and
+/// saves its frame across launches. Hand-rolled AppKit rather than a SwiftUI
+/// `Settings` scene, whose `showSettingsWindow:` action is a no-op when the
+/// app manages its own delegate and menu-bar popover. Switches the app to
+/// `.regular` activation while the window is open so it can come to the front.
+@MainActor
+final class SettingsWindowController: NSWindowController, NSWindowDelegate {
+    /// The name the window frame is saved under across launches.
+    private static let frameAutosaveName = "SettingsWindow"
+
+    /// The smallest window size, in points. AppKit resets `minSize`/`contentMinSize` after
+    /// the first layout pass, so `windowWillResize(_:to:)` clamps against this constant instead.
+    private static let minWindowSize = NSSize(width: 300, height: 500)
+
+    /// The settings store, read for the window title's language.
+    private let settingsStore: SettingsStore
+
+    /// Builds the window around `SettingsView` and restores its saved frame.
+    init(
+        settingsStore: SettingsStore,
+        poolStore: VersePoolStore,
+        search: @escaping PoolSearchModel.Search,
+        initialTab: SettingsTab = .appearance
+    ) {
+        let hostingController = NSHostingController(rootView: SettingsView(
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            search: search,
+            initialTab: initialTab
+        ))
+        // Default sizing options resize the window to content on every layout, fighting user drags.
+        hostingController.sizingOptions = []
+        let window = NSWindow(contentViewController: hostingController)
+        window.title = settingsStore.settings.language.t(.settingsWindowTitle)
+        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+        window.minSize = Self.minWindowSize
+        window.contentMinSize = Self.minWindowSize
+        // Without content sizing the window would otherwise open at zero size.
+        window.setContentSize(NSSize(width: 520, height: 560))
+        window.isReleasedWhenClosed = false
+        // A missing or degenerate saved frame falls back to the default size, centered.
+        let restored = window.setFrameUsingName(Self.frameAutosaveName)
+        if !restored || window.frame.width < Self.minWindowSize.width || window.frame.height < Self.minWindowSize.height {
+            window.setContentSize(NSSize(width: 520, height: 560))
+            window.center()
+        }
+        window.setFrameAutosaveName(Self.frameAutosaveName)
+        self.settingsStore = settingsStore
+        super.init(window: window)
+        window.delegate = self
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not supported")
+    }
+
+    /// Clamps a resize drag to `minWindowSize`.
+    func windowWillResize(_ sender: NSWindow, to frameSize: NSSize) -> NSSize {
+        NSSize(
+            width: max(frameSize.width, Self.minWindowSize.width),
+            height: max(frameSize.height, Self.minWindowSize.height)
+        )
+    }
+
+    /// Brings the window to the front, activating the app as a regular one.
+    func show() {
+        window?.title = settingsStore.settings.language.t(.settingsWindowTitle)
+        // macOS routinely declines to activate an `.accessory` app, and
+        // `NSApp.activate()` alone leaves it inactive; the `.regular` policy plus
+        // `NSRunningApplication.activate` is what actually brings it frontmost.
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate()
+        NSRunningApplication.current.activate(options: [.activateIgnoringOtherApps])
+        window?.makeKeyAndOrderFront(nil)
+        window?.orderFrontRegardless()
+    }
+
+    /// Returns the app to menu-bar-only activation.
+    func windowWillClose(_ notification: Notification) {
+        NSApp.setActivationPolicy(.accessory)
+    }
+}

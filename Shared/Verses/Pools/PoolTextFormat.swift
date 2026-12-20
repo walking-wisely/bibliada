@@ -1,0 +1,59 @@
+import Foundation
+
+/// Plain-text pool interchange: one reference per line, parsed by `ReferenceParser`. Reading
+/// tolerates blank lines, bullets and stray whitespace, and reports every bad line instead of
+/// dropping it.
+enum PoolTextFormat {
+    /// A fragment that did not parse, with its 1-based line number.
+    struct LineFailure: Hashable, Sendable {
+        /// 1-based line number in the text read.
+        let line: Int
+        /// The trimmed fragment that failed.
+        let text: String
+        /// Why the fragment failed.
+        let reason: ReferenceParseFailure.Reason
+    }
+
+    /// The ranges read and the fragments that failed.
+    struct ReadResult: Hashable, Sendable {
+        /// Ranges parsed, in input order, duplicates kept.
+        var ranges: [VerseRange]
+        /// Fragments that failed, in input order.
+        var failures: [LineFailure]
+
+        /// Whether the text held neither references nor failures, such as blank lines only.
+        var isEmpty: Bool { ranges.isEmpty && failures.isEmpty }
+    }
+
+    /// Parses each non-empty line, which may hold several references, recording failures by line.
+    static func read(_ text: String) -> ReadResult {
+        var ranges: [VerseRange] = []
+        var failures: [LineFailure] = []
+        for (offset, rawLine) in text.components(separatedBy: .newlines).enumerated() {
+            let line = strippingBullet(rawLine.trimmingCharacters(in: .whitespaces))
+            guard !line.isEmpty else { continue }
+            let parsed = ReferenceParser.parse(line)
+            ranges.append(contentsOf: parsed.references.map(\.range))
+            for failure in parsed.failures {
+                failures.append(LineFailure(line: offset + 1, text: failure.source, reason: failure.reason))
+            }
+        }
+        return ReadResult(ranges: ranges, failures: failures)
+    }
+
+    /// One reference per line, with book names from `translationID`; `read` parses any of them back.
+    static func write(_ ranges: [VerseRange], translationID: String) -> String {
+        ranges
+            .map { ReferenceParser.displayString(for: $0, translationID: translationID) }
+            .joined(separator: "\n")
+    }
+
+    /// Removes leading "-", "*" or "•" list markers and the space after them.
+    private static func strippingBullet(_ line: String) -> String {
+        var text = Substring(line)
+        while let first = text.first, first == "-" || first == "*" || first == "\u{2022}" {
+            text = text.dropFirst()
+        }
+        return text.trimmingCharacters(in: .whitespaces)
+    }
+}
