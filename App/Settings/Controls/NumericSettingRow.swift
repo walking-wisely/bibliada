@@ -30,7 +30,7 @@ struct NumericSettingRow: View {
         LabeledContent {
             HStack(alignment: .center, spacing: 8) {
                 if showsBounds {
-                    Text("\(Self.format(range.lowerBound, decimals: decimals))–\(Self.format(range.upperBound, decimals: decimals))\(suffix)")
+                    Text("\(NumericInput.format(range.lowerBound, decimals: decimals))–\(NumericInput.format(range.upperBound, decimals: decimals))\(suffix)")
                         .font(.caption2)
                         .monospacedDigit()
                         .foregroundStyle(.tertiary)
@@ -48,9 +48,5 @@ struct NumericSettingRow: View {
         } label: {
             Text(label)
         }
-    }
-
-    private static func format(_ value: Double, decimals: Int) -> String {
-        String(format: "%.\(decimals)f", value)
     }
 }

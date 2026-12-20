@@ -95,7 +95,7 @@ struct SliderSettingRow: View {
         Slider(
             value: Binding(
                 get: { value },
-                set: { value = Self.snap($0, to: step, in: range) }
+                set: { value = NumericInput.snap($0, to: step, in: range) }
             ),
             in: range
         )
@@ -103,20 +103,10 @@ struct SliderSettingRow: View {
     }
 
     private func hint(_ bound: Double, alignment: Alignment) -> some View {
-        Text(Self.format(bound, decimals: decimals) + suffix)
+        Text(NumericInput.format(bound, decimals: decimals) + suffix)
             .font(.caption2)
             .monospacedDigit()
             .foregroundStyle(.tertiary)
             .frame(width: hintWidth, alignment: alignment)
-    }
-
-    private static func snap(_ value: Double, to step: Double, in range: ClosedRange<Double>) -> Double {
-        guard step > 0 else { return value }
-        let stepped = (value / step).rounded() * step
-        return min(max(stepped, range.lowerBound), range.upperBound)
-    }
-
-    private static func format(_ value: Double, decimals: Int) -> String {
-        String(format: "%.\(decimals)f", value)
     }
 }

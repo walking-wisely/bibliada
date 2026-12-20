@@ -19,8 +19,8 @@ struct IntField: View {
     private var hasPendingEdit: Bool { text != displayedText }
 
     private var shownValue: Int {
-        guard hasPendingEdit, let parsed = Double(text.trimmingCharacters(in: .whitespaces)) else { return value }
-        return Int(parsed.rounded())
+        guard hasPendingEdit, let parsed = NumericInput.parseInt(text) else { return value }
+        return parsed
     }
 
     var body: some View {
@@ -61,17 +61,15 @@ struct IntField: View {
             display(value)
             return
         }
-        // Parsed as Double first: a typed "17.6" should round to 18 rather
-        // than being rejected outright just because `Int("17.6")` is nil.
-        guard let parsed = Double(text.trimmingCharacters(in: .whitespaces)) else {
+        guard let parsed = NumericInput.parseInt(text) else {
             display(value)
             return
         }
-        write(Int(parsed.rounded()))
+        write(parsed)
     }
 
     private func write(_ newValue: Int) {
-        value = min(max(newValue, range.lowerBound), range.upperBound)
+        value = NumericInput.clamp(newValue, to: range)
         // `value`'s owner may clamp further (e.g. forcing a non-zero total), so
         // re-read rather than echoing what we just wrote.
         display(value)

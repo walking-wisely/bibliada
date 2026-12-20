@@ -38,7 +38,7 @@ struct InlineNumericField: View {
     /// What the user can currently see, which is what the arrows must step from
     /// — typed-but-not-yet-committed text included.
     private var shownValue: Double {
-        guard hasPendingEdit, let parsed = Double(text.trimmingCharacters(in: .whitespaces)) else { return value }
+        guard hasPendingEdit, let parsed = NumericInput.parse(text) else { return value }
         return parsed
     }
 
@@ -114,7 +114,7 @@ struct InlineNumericField: View {
             display(value)
             return
         }
-        guard let parsed = Double(text.trimmingCharacters(in: .whitespaces)) else {
+        guard let parsed = NumericInput.parse(text) else {
             display(value) // unparseable: restore the live value
             return
         }
@@ -124,23 +124,13 @@ struct InlineNumericField: View {
     /// Rounds to the field's precision, clamps to its range, publishes, and
     /// re-displays — the single path by which this field changes anything.
     private func write(_ newValue: Double) {
-        let rounded = Self.round(newValue, decimals: decimals)
-        let clamped = min(max(rounded, range.lowerBound), range.upperBound)
+        let clamped = NumericInput.committed(newValue, decimals: decimals, in: range)
         value = clamped
         display(clamped)
     }
 
     private func display(_ newValue: Double) {
-        text = Self.format(newValue, decimals: decimals)
+        text = NumericInput.format(newValue, decimals: decimals)
         displayedText = text
-    }
-
-    private static func round(_ value: Double, decimals: Int) -> Double {
-        let factor = pow(10.0, Double(decimals))
-        return (value * factor).rounded() / factor
-    }
-
-    private static func format(_ value: Double, decimals: Int) -> String {
-        String(format: "%.\(decimals)f", value)
     }
 }
