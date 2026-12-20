@@ -10,20 +10,39 @@ struct CachedVerse: Codable, Sendable {
 /// Stores the last-shown verse in the shared App Group container (falling back
 /// to `UserDefaults.standard` when the App Group is unavailable), so both the
 /// app and the widget extension can read the same "current verse".
-enum VerseCache {
+struct VerseCache {
     private static let key = "cachedVerse"
-    private static var defaults: UserDefaults {
-        SharedDefaults.verseCache.resolve().defaults
+
+    private let resolveDefaults: () -> UserDefaults
+    private let now: () -> Date
+
+    init(defaults: UserDefaults, now: @escaping () -> Date = Date.init) {
+        resolveDefaults = { defaults }
+        self.now = now
+    }
+
+    /// Resolves the domain again on every read and write.
+    init(sharedDefaults: SharedDefaults = .verseCache, now: @escaping () -> Date = Date.init) {
+        resolveDefaults = { sharedDefaults.resolve().defaults }
+        self.now = now
     }
 
     static func load() -> CachedVerse? {
-        guard let data = defaults.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(CachedVerse.self, from: data)
+        VerseCache().load()
     }
 
     static func save(_ verse: Verse) {
-        let cached = CachedVerse(verse: verse, fetchedAt: Date())
+        VerseCache().save(verse)
+    }
+
+    func load() -> CachedVerse? {
+        guard let data = resolveDefaults().data(forKey: Self.key) else { return nil }
+        return try? JSONDecoder().decode(CachedVerse.self, from: data)
+    }
+
+    func save(_ verse: Verse) {
+        let cached = CachedVerse(verse: verse, fetchedAt: now())
         guard let data = try? JSONEncoder().encode(cached) else { return }
-        defaults.set(data, forKey: key)
+        resolveDefaults().set(data, forKey: Self.key)
     }
 }

@@ -23,8 +23,14 @@ final class SettingsStore {
         }
     }
 
-    private init() {
-        (defaults, isShared) = SharedDefaults.settings.resolve()
+    private convenience init() {
+        let resolved = SharedDefaults.settings.resolve()
+        self.init(defaults: resolved.defaults, isShared: resolved.isShared)
+    }
+
+    init(defaults: UserDefaults, isShared: Bool) {
+        self.defaults = defaults
+        self.isShared = isShared
         settings = Self.read(from: defaults) ?? .default
     }
 

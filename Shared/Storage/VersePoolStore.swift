@@ -30,8 +30,12 @@ final class VersePoolStore {
     /// Curated first, then the user's own.
     var allPools: [VersePool] { [VersePool.curated] + pools }
 
-    private init() {
-        defaults = SharedDefaults.versePools.resolve().defaults
+    private convenience init() {
+        self.init(defaults: SharedDefaults.versePools.resolve().defaults)
+    }
+
+    init(defaults: UserDefaults) {
+        self.defaults = defaults
         pools = Self.read(from: defaults) ?? []
     }
 

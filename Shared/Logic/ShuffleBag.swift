@@ -60,6 +60,16 @@ enum ShuffleBag {
         pool: VersePool,
         resolved: [VerseReference]
     ) -> (VerseReference, ShuffleBagState)? {
+        var generator = SystemRandomNumberGenerator()
+        return advance(state, pool: pool, resolved: resolved, using: &generator)
+    }
+
+    static func advance(
+        _ state: ShuffleBagState?,
+        pool: VersePool,
+        resolved: [VerseReference],
+        using generator: inout some RandomNumberGenerator
+    ) -> (VerseReference, ShuffleBagState)? {
         guard !resolved.isEmpty else { return nil }
         let fp = fingerprint(pool: pool, resolved: resolved)
 
@@ -67,7 +77,7 @@ enum ShuffleBag {
         if let state, state.fingerprint == fp, !state.remaining.isEmpty {
             working = state
         } else {
-            working = ShuffleBagState(fingerprint: fp, remaining: resolved.map(\.key).shuffled())
+            working = ShuffleBagState(fingerprint: fp, remaining: resolved.map(\.key).shuffled(using: &generator))
         }
 
         guard let key = working.remaining.popLast(), let reference = VerseReference(key: key) else {
