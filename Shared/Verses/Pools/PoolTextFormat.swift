@@ -2,7 +2,8 @@ import Foundation
 
 /// Plain-text pool interchange: one reference per line, parsed by `ReferenceParser`. Reading
 /// tolerates blank lines, bullets and stray whitespace, keeps references in input order with
-/// duplicates, and reports every bad fragment with its 1-based line instead of dropping it.
+/// duplicates, and reports every bad fragment with its 1-based line instead of dropping it,
+/// whichever line endings the text uses.
 /// `write` followed by `read` gives back the same ranges for any bundled translation.
 enum PoolTextFormat {
     /// A fragment that did not parse, with its 1-based line number.
@@ -30,7 +31,7 @@ enum PoolTextFormat {
     static func read(_ text: String) -> ReadResult {
         var ranges: [VerseRange] = []
         var failures: [LineFailure] = []
-        for (offset, rawLine) in text.components(separatedBy: .newlines).enumerated() {
+        for (offset, rawLine) in text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).enumerated() {
             let line = strippingBullet(rawLine.trimmingCharacters(in: .whitespaces))
             guard !line.isEmpty else { continue }
             let parsed = ReferenceParser.parse(line)
