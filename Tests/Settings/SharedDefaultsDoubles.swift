@@ -63,3 +63,53 @@ final class ThreadRecordingDefaults: UserDefaults {
         lock.withLock { records.append(onMain) }
     }
 }
+
+/// A real suite that counts every write of a value per key and, while `dropsWrites` is on, ignores writes and
+/// removals as an App Group without the entitlement does. It can run one action right after its next
+/// write, to stand in for another process acting mid-probe. Safe to use from any thread.
+final class ProbeSpyDefaults: UserDefaults {
+    /// Guards every stored property below.
+    private let lock = NSLock()
+    /// Number of `set` calls with a value per key since creation, dropped ones included. A `nil` value is
+    /// not counted, since `UserDefaults` removes a key through it.
+    private var writes: [String: Int] = [:]
+    /// Whether writes and removals are ignored; off at creation.
+    private var dropping = false
+    /// Runs once after the next write, then is cleared; `nil` when none is pending.
+    private var afterNextWrite: (() -> Void)?
+
+    /// Keys a value was written to since creation.
+    var writtenKeys: Set<String> { lock.withLock { Set(writes.keys) } }
+
+    /// Whether writes and removals are ignored; settable from any thread.
+    var dropsWrites: Bool {
+        get { lock.withLock { dropping } }
+        set { lock.withLock { dropping = newValue } }
+    }
+
+    /// Number of value writes to `key` since creation.
+    func writeCount(forKey key: String) -> Int {
+        lock.withLock { writes[key, default: 0] }
+    }
+
+    /// Runs `action` once, right after the next write.
+    func runAfterNextWrite(_ action: @escaping () -> Void) {
+        lock.withLock { afterNextWrite = action }
+    }
+
+    /// Counts the write, writes unless dropping, then runs a pending action.
+    override func set(_ value: Any?, forKey defaultName: String) {
+        let (drop, action) = lock.withLock {
+            if value != nil { writes[defaultName, default: 0] += 1 }
+            defer { afterNextWrite = nil }
+            return (dropping, afterNextWrite)
+        }
+        if !drop { super.set(value, forKey: defaultName) }
+        action?()
+    }
+
+    /// Removes unless dropping.
+    override func removeObject(forKey defaultName: String) {
+        if !dropsWrites { super.removeObject(forKey: defaultName) }
+    }
+}
