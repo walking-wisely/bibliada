@@ -9,7 +9,13 @@ import Foundation
 /// adds up if it ran on the caller's thread, so this hops off the main actor
 /// and caches the normalized corpus it built last time.
 actor VerseSearch {
-    static let shared = VerseSearch()
+    static let shared = VerseSearch(loadDocument: { TranslationCatalog.document(id: $0) })
+
+    private let loadDocument: @Sendable (_ translationID: String) -> TranslationDocument?
+
+    init(loadDocument: @escaping @Sendable (_ translationID: String) -> TranslationDocument?) {
+        self.loadDocument = loadDocument
+    }
 
     /// One match: the reference plus the untouched display text (never the
     /// normalized form — that's only for comparison).
@@ -27,7 +33,7 @@ actor VerseSearch {
     /// like "the" would otherwise return thousands of hits nobody scrolls to.
     func search(_ query: String, translationID: String, limit: Int = 500) -> [Hit] {
         let needle = Self.normalize(query)
-        guard !needle.isEmpty, let document = TranslationCatalog.document(id: translationID) else { return [] }
+        guard !needle.isEmpty, let document = loadDocument(translationID) else { return [] }
         let normalizedTexts = normalizedTexts(for: translationID, document: document)
 
         var hits: [Hit] = []
@@ -46,8 +52,8 @@ actor VerseSearch {
 
     /// translationID -> that translation's verses, normalized once and reused
     /// across every keystroke rather than re-folded on each call — the actual
-    /// cost this exists to avoid, since `TranslationCatalog.document` already
-    /// caches the decode.
+    /// cost this exists to avoid, since `loadDocument` already caches the
+    /// decode.
     private var normalizedCache: [String: [String]] = [:]
 
     private func normalizedTexts(for translationID: String, document: TranslationDocument) -> [String] {

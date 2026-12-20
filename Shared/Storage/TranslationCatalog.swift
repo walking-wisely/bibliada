@@ -25,14 +25,23 @@ enum TranslationCatalog {
     /// even that — or the curated pool — is unavailable, mirroring the old
     /// `VerseProvider.bundledRandom()` contract of never returning nothing.
     static func randomVerse(enabledTranslations: [String], avoidingReference: String?) -> Verse {
+        var generator = SystemRandomNumberGenerator()
+        return randomVerse(enabledTranslations: enabledTranslations, avoidingReference: avoidingReference, using: &generator)
+    }
+
+    static func randomVerse(
+        enabledTranslations: [String],
+        avoidingReference: String?,
+        using generator: inout some RandomNumberGenerator
+    ) -> Verse {
         let translations = enabledTranslations.isEmpty ? ["WEB"] : enabledTranslations
         let references = curatedReferences
         guard !references.isEmpty else { return Self.hardcodedFallback }
 
         var attempts = 0
-        var candidate = Self.pick(translations: translations, references: references)
+        var candidate = Self.pick(translations: translations, references: references, using: &generator)
         while candidate?.reference == avoidingReference, attempts < 10 {
-            candidate = Self.pick(translations: translations, references: references)
+            candidate = Self.pick(translations: translations, references: references, using: &generator)
             attempts += 1
         }
         return candidate ?? Self.hardcodedFallback
@@ -60,15 +69,20 @@ enum TranslationCatalog {
         translation: "WEB"
     )
 
-    private static func pick(translations: [String], references: [VerseReference]) -> Verse? {
-        guard let translationID = translations.randomElement(), let reference = references.randomElement() else {
+    private static func pick(
+        translations: [String],
+        references: [VerseReference],
+        using generator: inout some RandomNumberGenerator
+    ) -> Verse? {
+        guard let translationID = translations.randomElement(using: &generator),
+              let reference = references.randomElement(using: &generator) else {
             return nil
         }
         // A translation is allowed to be missing an individual reference (versification
         // gaps); retry a few times with fresh random picks before giving up on this call.
         var attempts = 0
         var result = storage.verse(reference: reference, translationID: translationID)
-        while result == nil, attempts < 5, let nextReference = references.randomElement() {
+        while result == nil, attempts < 5, let nextReference = references.randomElement(using: &generator) {
             result = storage.verse(reference: nextReference, translationID: translationID)
             attempts += 1
         }
