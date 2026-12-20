@@ -1,10 +1,14 @@
 import Foundation
 
-/// Why a `.bibliadapool` file was refused, specific enough to tell the person what to fix.
+/// Why a pool file was refused, specific enough to tell the person what to fix. `tooLarge` and
+/// `unreadableText` apply to plain-text files too; the rest to `.bibliadapool` documents.
 /// Carries no message text; `PoolIOLoc` words it.
 enum PoolDocumentError: Error, Hashable, Sendable {
+    case tooLarge
+    case unreadableText
     case notAnObject
     case missingName
+    case invalidCreatedWith
     case missingRules
     case noRules
     case invalidRange(String)
@@ -13,20 +17,22 @@ enum PoolDocumentError: Error, Hashable, Sendable {
 /// The `.bibliadapool` file: a JSON object `{name, createdWith, rules}` whose rules use
 /// `PoolRule`'s own form. Files from every released version must keep importing.
 ///
-/// Decoding ignores unknown keys, at the top and inside rules, and a missing `createdWith`. It keeps
-/// the rules in file order, duplicates included, and refuses what it cannot read faithfully, never
-/// dropping a rule: a missing or empty name, a missing or empty rules list, or a range that is not
-/// a range key throws a specific `PoolDocumentError`. A range key that is well formed but names
-/// nothing in the canon decodes, because judging it belongs to `PoolValidationReport`. Bytes that
-/// are empty, truncated or not a JSON object throw `notAnObject`; bytes that are not valid UTF-8
-/// and a rule of the wrong shape are refused too. A document carries no pool id, so importing one
+/// Decoding ignores unknown keys, at the top and inside rules, and a missing or null `createdWith`. It
+/// keeps the rules in file order, duplicates included, and refuses what it cannot read faithfully,
+/// never dropping a rule or a field: a missing or empty name, a `createdWith` that is not a string,
+/// a missing or empty rules list, or a range that is not a range key throws a specific
+/// `PoolDocumentError`. A range key that is well formed but names nothing in the canon decodes,
+/// because judging it belongs to `PoolValidationReport`. Bytes past `PoolFileBytes.maxByteCount`
+/// throw `tooLarge` before any parsing, and bytes that are not text `PoolFileBytes` reads throw
+/// `unreadableText`, wherever the bad bytes sit. Bytes that are empty, truncated or not a JSON
+/// object throw `notAnObject`, and a rule of the wrong shape is refused too. A document carries no pool id, so importing one
 /// cannot overwrite a pool. Encoding then decoding gives back the same name, `createdWith` and
 /// rules in order.
 struct PoolDocument: Hashable, Sendable {
     /// Pool name under the JSON key `name`; decoding refuses a missing or empty one.
     var name: String
     /// App and version that wrote the file, such as "Bibliada 1.2"; free text, never parsed.
-    /// Optional JSON key `createdWith`, omitted when `nil`.
+    /// Optional JSON key `createdWith`, omitted when `nil`; decoding refuses a value that is not a string.
     var createdWith: String?
     /// The pool's rules in order under the JSON key `rules`; decoding refuses a missing or empty list.
     var rules: [PoolRule]

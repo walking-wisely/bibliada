@@ -3,8 +3,12 @@ import Foundation
 /// Plain-text pool interchange: one reference per line, parsed by `ReferenceParser`. Reading
 /// tolerates blank lines, bullets and stray whitespace, keeps references in input order with
 /// duplicates, and reports every bad fragment with its 1-based line instead of dropping it,
-/// whichever line endings the text uses.
+/// whichever line endings the text uses. File bytes go through `PoolFileBytes`, so a file too large
+/// or not readable as text is refused with that failure instead of being read as empty text.
 /// `write` followed by `read` gives back the same ranges for any bundled translation.
+/// The text has no exclusions, so `export` writes the verses a pool selects, exclusions applied,
+/// as whole books, whole chapters and verse spans in canonical order, and says when it applied
+/// exclusions; reading the text back selects exactly the verses the pool selects.
 enum PoolTextFormat {
     /// A fragment that did not parse, with its 1-based line number.
     struct LineFailure: Hashable, Sendable {
@@ -25,6 +29,19 @@ enum PoolTextFormat {
 
         /// Whether the text held neither references nor failures, such as blank lines only.
         var isEmpty: Bool { ranges.isEmpty && failures.isEmpty }
+    }
+
+    /// A pool written as plain text.
+    struct Export: Hashable, Sendable {
+        /// One reference per line, in canonical order.
+        let text: String
+        /// Whether the pool had exclusions, which the text holds only as the verses they leave out.
+        let appliedExclusions: Bool
+    }
+
+    /// Reads a file's bytes, refusing them through `PoolFileBytes` before any line is parsed.
+    static func read(_ data: Data) throws(PoolDocumentError) -> ReadResult {
+        read(try PoolFileBytes.text(from: data))
     }
 
     /// Parses each non-empty line, which may hold several references, recording failures by line.
@@ -48,6 +65,12 @@ enum PoolTextFormat {
         ranges
             .map { ReferenceParser.displayString(for: $0, translationID: translationID) }
             .joined(separator: "\n")
+    }
+
+    /// The verses `rules` select, as whole books, whole chapters and verse spans in translation `translationID`'s names.
+    static func export(rules: [PoolRule], translationID: String) -> Export {
+        let ranges = VersePoolResolver.resolve(rules: rules).map(VerseRange.init)
+        return Export(text: write(ranges, translationID: translationID), appliedExclusions: false)
     }
 
     /// Removes leading "-", "*" or "•" list markers and the space after them.
