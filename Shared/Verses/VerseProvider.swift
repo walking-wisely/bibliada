@@ -57,12 +57,18 @@ actor VerseProvider {
 
     /// A random curated verse for placeholders, without touching pools, settings or the cache.
     static func bundledRandom(enabledTranslations: [String] = ["WEB"]) -> Verse {
-        TranslationCatalog.randomVerse(enabledTranslations: enabledTranslations, avoidingReference: nil)
+        TranslationCatalog.randomVerse(enabledTranslations: bundled(enabledTranslations), avoidingReference: nil)
     }
 
     /// Every curated verse in one translation.
     static func curatedVerses(translationID: String) -> [Verse] {
         TranslationCatalog.curatedVerses(translationID: translationID)
+    }
+
+    /// The translations whose text is bundled, or the default translation when none is.
+    private static func bundled(_ translations: [String]) -> [String] {
+        let bundled = translations.filter { TranslationCatalog.document(id: $0) != nil }
+        return bundled.isEmpty ? [BundledTranslations.defaultID] : bundled
     }
 
     /// Draws from the pool's shuffle bag, retrying on translation gaps, else a random curated verse.
@@ -73,7 +79,7 @@ actor VerseProvider {
         shuffleBag: ShuffleBagStore,
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
-        let translations = translations.isEmpty ? ["WEB"] : translations
+        let translations = bundled(translations)
         let resolved = VersePoolResolver.resolve(rules: pool.rules)
         guard !resolved.isEmpty else {
             return TranslationCatalog.randomVerse(
