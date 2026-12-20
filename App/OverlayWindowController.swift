@@ -15,24 +15,13 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     private let panel: OverlayPanel
     private let hostingView: NSHostingView<OverlayCardView>
     private let frameSaver: OverlayFrameSaver
+    private let visibility: OverlayVisibility
     private var missionControlObserver: MissionControlObserver?
 
     /// True only while a settings-driven frame is being pushed into the panel, so
     /// the resulting move/resize notifications aren't mistaken for the user
     /// moving the window. See `applySettingsChange`.
     private var isApplyingStoredFrame = false
-
-    /// Whether the user has the overlay switched on at all.
-    private var isVisibleBySetting = false
-
-    /// Whether Mission Control / Exposé / Launchpad is currently covering the
-    /// desktop, in which case the card fades out even though it's switched on.
-    private var isSuppressedByExpose = false {
-        didSet {
-            guard oldValue != isSuppressedByExpose else { return }
-            updateEffectiveVisibility(animated: true)
-        }
-    }
 
     init(
         settingsStore: SettingsStore,
@@ -72,6 +61,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         )
         panel = newPanel
         frameSaver = OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame })
+        visibility = OverlayVisibility(panel: newPanel)
 
         super.init()
 
@@ -83,8 +73,8 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
 
         missionControlObserver = MissionControlObserver(
             center: workspaceNotificationCenter
-        ) { [weak self] isSuppressed in
-            self?.isSuppressedByExpose = isSuppressed
+        ) { [weak visibility = self.visibility] isSuppressed in
+            visibility?.isSuppressedByExpose = isSuppressed
         }
     }
 
@@ -92,28 +82,11 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
 
     func show() {
         panel.applyPositionLock(settingsStore.settings.positionLocked)
-        isVisibleBySetting = true
-        panel.orderBack(nil)
-        updateEffectiveVisibility(animated: false)
+        visibility.show()
     }
 
     func hide() {
-        isVisibleBySetting = false
-        panel.orderOut(nil)
-    }
-
-    private func updateEffectiveVisibility(animated: Bool) {
-        let shouldShow = isVisibleBySetting && !isSuppressedByExpose
-        let target: CGFloat = shouldShow ? 1 : 0
-        guard panel.alphaValue != target else { return }
-        if animated {
-            NSAnimationContext.runAnimationGroup { context in
-                context.duration = shouldShow ? 0.25 : 0.12
-                panel.animator().alphaValue = target
-            }
-        } else {
-            panel.alphaValue = target
-        }
+        visibility.hide()
     }
 
     // MARK: - Live settings updates
