@@ -12,7 +12,8 @@ import Observation
 /// later than now counts as not due, and the schedule never lies more than one interval ahead,
 /// so a clock set back never shows another verse or brings a refresh sooner.
 ///
-/// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it.
+/// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it, and
+/// a catch-up at launch or wake fetches only if a refresh is still due when its turn comes.
 /// A fetch that has begun is applied even when the schedule is re-armed meanwhile: it shows the
 /// verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to the overlay and asks
 /// the widget to reload exactly once. A manual refresh replaced by a newer one shows nothing and

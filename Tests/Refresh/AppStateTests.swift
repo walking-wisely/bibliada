@@ -380,7 +380,7 @@ struct AppStateTests {
         #expect(h.state.lastFetchDate == h.clock.now)
     }
 
-    @Test func aWakeDuringAScheduledFetchWaitsForItAndKeepsItsVerse() async {
+    @Test func aWakeDuringAScheduledFetchWaitsForItAndFetchesNoSecondVerse() async {
         let h = RefreshHarness()
         defer { h.drop() }
         #expect(await h.startAndWaitForFirstRefresh())
@@ -389,16 +389,18 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.clock.fire(h.timer)
         #expect(await eventually { h.isFetchHeld })
+        let drawn = h.cache.load()?.verse
 
         h.postWake()
         await settle()
         h.releaseFetch()
 
-        #expect(await eventually { h.reloads.kinds.count == 3 })
+        #expect(await eventually { h.reloads.kinds.count == 2 })
         await settle()
-        #expect(h.reloads.kinds.count == 3)
+        #expect(h.reloads.kinds.count == 2)
         #expect(h.mostFetchesInFlight == 1)
-        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(h.state.verse == drawn)
+        #expect(h.state.lastFetchDate == h.clock.now)
     }
 
     @Test func aNewTranslationDuringAScheduledFetchWaitsForItThenShowsAVerseInIt() async {
@@ -468,8 +470,29 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.state.refreshNow()
         #expect(await eventually { h.isFetchHeld })
+        let drawn = h.cache.load()?.verse
 
         h.postWake()
+        await settle()
+        h.releaseFetch()
+
+        #expect(await eventually { h.reloads.kinds.count == 2 })
+        await settle()
+        #expect(h.reloads.kinds.count == 2)
+        #expect(h.mostFetchesInFlight == 1)
+        #expect(h.state.verse == drawn)
+    }
+
+    @Test func aManualRefreshDuringAWakeCatchUpLetsTheCatchUpFinish() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        h.holdsNextFetch = true
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval)
+        h.postWake()
+        #expect(await eventually { h.isFetchHeld })
+
+        h.state.refreshNow()
         await settle()
         h.releaseFetch()
 
