@@ -41,7 +41,7 @@ STRIDE = (
     "denial-of-service",
     "elevation-of-privilege",
 )
-PAGES = ("README.md", "states.md", "hops.md", "assumptions.md", "data.md", "security.md")
+PAGES = ("README.md", "states.md", "hops.md", "assumptions.md", "ux.md", "security.md")
 PARENT_SECTIONS = ("Invariants", "Attackers")
 SHARED = "shared"
 PENDING = "Not analysed yet"
@@ -59,7 +59,9 @@ FINDING_VALUES = {
 }
 FAILURE_FIELDS = ("Class", "Fails", "Handling", "Evidence", "Detection")
 SECURITY_FIELDS = ("Step", "Stride", "Attacker", "Handling", "Evidence", "Detection")
-PRIVACY_FIELDS = ("Step", "Handling", "Evidence", "Detection")
+UX_FIELDS = ("Step", "Breaks", "Observe", "Handling", "Evidence")
+TENETS = ("readable", "keeps-data", "quiet", "visible-failure", "accessible", "mac-like")
+_BREAKS = re.compile(r"^(tenet [1-6]|WCAG \d\.\d\.\d{1,2})$")
 HOP_FIELDS = ("Handling", "Evidence", "Detection")
 ASSUMPTION_STATUS = ("verified", "unverified", "does not hold")
 ASSUMPTION_VALUES = {"Status": ASSUMPTION_STATUS, "Verdict": VERDICTS}
@@ -181,6 +183,7 @@ def _grids(flow: Path) -> list[tuple[str, list[str], tuple[str, ...]]]:
         steps = _sections(phase)
         owed.append((f"{phase.stem}.failure.toml", steps, FAILURE_CLASSES))
         owed.append((f"{phase.stem}.security.toml", steps, STRIDE))
+        owed.append((f"{phase.stem}.ux.toml", steps, TENETS))
     hops = _sections(flow / "hops.md")
     if hops:
         owed.append(("hops.security.toml", hops, STRIDE))
@@ -348,7 +351,7 @@ def _check_test(root: Path, block: Block):
 def _findings(flow: Path) -> list[tuple[Block, tuple[str, ...]]]:
     found = [(b, FAILURE_FIELDS) for phase in _phases(flow) for b in _blocks(phase)]
     found += [(b, HOP_FIELDS) for b in _blocks(flow / "hops.md")]
-    for page, required in (("security.md", SECURITY_FIELDS), ("data.md", PRIVACY_FIELDS)):
+    for page, required in (("security.md", SECURITY_FIELDS), ("ux.md", UX_FIELDS)):
         found += [(b, required) for b in _blocks(flow / page) if b.section == "Findings"]
     return found
 
@@ -366,7 +369,7 @@ def _check_headings(flow: Path):
                 yield f"{page}: `{name}` is deeper than `###` and is not read"
     for block in _blocks(flow / "states.md"):
         yield f"{block.page}: `{block.name}`: findings do not go here"
-    for page in ("security.md", "data.md"):
+    for page in ("security.md", "ux.md"):
         for block in _blocks(flow / page):
             if block.section != "Findings":
                 yield f"{block.page}: `{block.name}` is outside `## Findings`"
@@ -395,10 +398,6 @@ def _check_flow(root: Path, flow: Path):
             yield f"{flow / 'hops.md'}: no hops"
         if not _blocks(flow / "assumptions.md"):
             yield f"{flow / 'assumptions.md'}: no assumptions"
-        data = flow / "data.md"
-        rows = data.read_text(encoding="utf-8").splitlines() if data.exists() else []
-        if sum(line.startswith("|") for line in rows) < 3:
-            yield f"{data}: no data table"
 
     yield from _check_headings(flow)
     for phase in _phases(flow):
@@ -422,6 +421,9 @@ def _check_flow(root: Path, flow: Path):
         yield from _check_fields(block, required, FINDING_VALUES)
         yield from _check_test(root, block)
         where = f"{block.page}: {block.name}"
+        breaks = block.fields.get("Breaks")
+        if block.page.name == "ux.md" and breaks and not _BREAKS.match(breaks):
+            yield f"{where}: Breaks `{breaks}` is not `tenet N` or `WCAG N.N.N`"
         if block.fields.get("Handling") != "handled" and not block.fields.get("Verdict"):
             yield f"{where}: no Verdict"
         step = block.fields.get("Step")
@@ -455,7 +457,10 @@ def _check_flow(root: Path, flow: Path):
             yield f"{path}: no phase or hops page owes this grid"
     needing_a_cell = [(b, "failure") for phase in _phases(flow) for b in _blocks(phase)]
     needing_a_cell += [
-        (b, "security") for b in _blocks(flow / "security.md") if b.section == "Findings"
+        (b, kind)
+        for kind, page in (("security", "security.md"), ("ux", "ux.md"))
+        for b in _blocks(flow / page)
+        if b.section == "Findings"
     ]
     for block, kind in needing_a_cell:
         if (kind, _place(block), block.name) not in named:
