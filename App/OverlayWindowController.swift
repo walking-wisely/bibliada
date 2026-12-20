@@ -91,7 +91,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     // MARK: - Show/hide
 
     func show() {
-        applyPositionLock(settingsStore.settings.positionLocked)
+        panel.applyPositionLock(settingsStore.settings.positionLocked)
         isVisibleBySetting = true
         panel.orderBack(nil)
         updateEffectiveVisibility(animated: false)
@@ -127,7 +127,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     /// timer would snap the window out from under the cursor mid-drag.
     func applySettingsChange(_ settings: AppSettings, applyFrame: Bool) {
         hostingView.rootView = makeCard(verse: currentVerse(), settings: settings)
-        applyPositionLock(settings.positionLocked)
+        panel.applyPositionLock(settings.positionLocked)
 
         guard applyFrame, !panel.isUserInteracting, !panel.inLiveResize else { return }
         let stored = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: panel.screen)
@@ -163,18 +163,6 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
             poolStore: poolStore,
             refreshNow: refreshNow
         )
-    }
-
-    /// Locking the card is implemented by having the panel ignore mouse events
-    /// outright: nothing can drag or resize what doesn't receive the drag, and
-    /// clicks land on whatever is behind it, which is what you want from
-    /// something meant to sit there like wallpaper.
-    ///
-    /// The side effect worth remembering: this also disables the card's own
-    /// right-click menu, so the unlock has to come from the menu-bar menu or
-    /// Settings.
-    private func applyPositionLock(_ locked: Bool) {
-        panel.ignoresMouseEvents = locked
     }
 
     /// Writes the panel's current frame straight into settings, cancelling any

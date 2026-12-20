@@ -81,7 +81,19 @@ extension OverlayPanel {
         worksWhenModal = false
 
         // Mouse handling is decided by the position lock; see
-        // `OverlayWindowController.applyPositionLock`.
+        // `applyPositionLock`.
         ignoresMouseEvents = false
+    }
+
+    /// Locking the card is implemented by having the panel ignore mouse events
+    /// outright: nothing can drag or resize what doesn't receive the drag, and
+    /// clicks land on whatever is behind it, which is what you want from
+    /// something meant to sit there like wallpaper.
+    ///
+    /// The side effect worth remembering: this also disables the card's own
+    /// right-click menu, so the unlock has to come from the menu-bar menu or
+    /// Settings.
+    func applyPositionLock(_ locked: Bool) {
+        ignoresMouseEvents = locked
     }
 }
