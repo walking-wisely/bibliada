@@ -3,17 +3,30 @@ import Foundation
 /// Chooses the `UserDefaults` domain a store uses. `resolve()` returns the App Group suite with
 /// `isShared` true only when a probe value written there reads back unchanged; in every other case,
 /// including a suite that cannot be opened, it returns standard defaults with `isShared` false, so
-/// `isShared` always says which of the two the caller got. The probe leaves its key absent afterwards,
-/// even if a value was stored under it, and touches no other key; each store domain probes under its
-/// own key. The probe is blocking defaults I/O on the calling thread, so a caller on the main actor
-/// pays for it there. It checks this process only: when one process falls back and the other does
-/// not, app and widget use different stores, which `isShared` reports but cannot prevent. Stored data
-/// rules are in `docs/compatibility.md`.
+/// `isShared` always says which of the two the caller got.
+///
+/// A shared result is remembered: later calls on this value or a copy of it, in the same process,
+/// return that suite without probing again, and a call made while a probe runs waits for it instead
+/// of probing too. A suite that stops accepting writes after that is therefore not noticed. A fallback
+/// is not remembered: every call probes again, so the first call after the suite becomes usable
+/// returns it shared, and a caller that keeps one result across calls may hold a different domain from
+/// a later call.
+///
+/// The probe writes only under `processProbeKey`, a key of its own process, so the app's and the
+/// widget's probes never touch each other's key. It leaves that key absent afterwards, even if a value
+/// was stored under it, and touches no other key; each store domain has its own `probeKey`. A probe is
+/// blocking defaults I/O on the calling thread, so the first call, and every call while falling back,
+/// blocks there, on the main actor too. It checks this process only: when one process falls back and
+/// the other does not, app and widget use different stores, which `isShared` reports but cannot
+/// prevent. Stored data rules are in `docs/compatibility.md`.
 struct SharedDefaults: Sendable {
     /// The App Group suite to try first.
     let suiteName: String
-    /// Defaults key the write probe uses; absent from the suite after each probe.
+    /// Base name of the probe key; each domain has its own. The probe never writes it as such.
     let probeKey: String
+    /// Key the probe writes in this process: `probeKey`, a dot and the process id. Absent from the
+    /// suite after each probe.
+    let processProbeKey: String
     /// Makes the value the probe writes and expects back.
     private let probeToken: @Sendable () -> String
     /// Opens the suite named `suiteName`; `nil` when it cannot be opened.
@@ -22,11 +35,13 @@ struct SharedDefaults: Sendable {
     init(
         suiteName: String = AppGroup.suiteName,
         probeKey: String,
+        processID: Int32 = ProcessInfo.processInfo.processIdentifier,
         probeToken: @escaping @Sendable () -> String = { UUID().uuidString },
         makeDefaults: @escaping @Sendable (String) -> UserDefaults? = { UserDefaults(suiteName: $0) }
     ) {
         self.suiteName = suiteName
         self.probeKey = probeKey
+        processProbeKey = probeKey
         self.probeToken = probeToken
         self.makeDefaults = makeDefaults
     }
@@ -44,9 +59,9 @@ struct SharedDefaults: Sendable {
         // `UserDefaults(suiteName:)` and `containerURL` succeed even without the entitlement; only a
         // round trip shows the write is dropped. It checks this process only, not the widget's access.
         let token = probeToken()
-        defaults.set(token, forKey: probeKey)
-        let readBack = defaults.string(forKey: probeKey)
-        defaults.removeObject(forKey: probeKey)
+        defaults.set(token, forKey: processProbeKey)
+        let readBack = defaults.string(forKey: processProbeKey)
+        defaults.removeObject(forKey: processProbeKey)
         return readBack == token
     }
 }
