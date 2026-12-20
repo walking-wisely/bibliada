@@ -1,0 +1,14 @@
+card	round	root_key	action	stance	option	answer_raw	covered_hash	by
+card:76c2b4	1	('close', 'the invariant already says unreadable stored data is kept, not overwritten; which steps set it aside is asked on step:start.settings_backup')	rule	keep	A	A	605fac1e1b15b32d	owner
+card:62a130	1	('gap', 'flow:app_start', 'gap:2a.01')	rule	keep	A	A	cf7b902268f75684	owner
+card:92eeb1	1	('gap', 'flow:quit', 'gap:2a.13')	rule	keep	B	B	35ec66019fca781b	owner
+card:2d570d	1	('gap', 'inv:login.opt_in', 'gap:2a.10')	rule	keep	A	A	ef8f1ba02a1e580e	owner
+card:a28fa4	1	('gap', 'inv:start.welcome_once', 'gap:2b.09')	rule	keep	A	A	88b25ef84d3dabac	owner
+card:09bbec	1	('gap', 'state:settings_group', 'gap:2a.22')	rule	keep	A	A	da08173d2aa63415	owner
+card:14ba7e	1	('gap', 'actor:other_process', 'gap:2a.20')	rule	keep	A	A	104691777985b55f	owner
+card:1e1f79	1	('gap', 'state:verse_cache_group', 'gap:2a.18')	rule	keep	A	A	9800ab413bb0abef	owner
+card:8ecfed	1	('gap', 'as:menu_language_live', 'gap:2a.15')	rule	keep	A	A	81913a03f7d76cea	owner
+card:a2ba10	1	('gap', 'resource:curated_verses', 'gap:2a.21')	rule	keep	A	A	9206ac95bc328162	owner
+card:faf615	1	('gap', 'state:unreadable_backup', 'gap:2a.17')	rule	keep	A	A	3c84e85b0f424560	owner
+card:f212aa	1	('uncovered_ref', 'inv:app.findable')	defer	defer	D	D don't quite get what you mean, and which promise you mean	a94dcfc2e4bc78aa	owner
+card:7e1c20	1	('gap', 'inv:start.verse_shown', 'gap:2a.07')	rule	keep	B	B WE MUST TEST IT FIRST, WHETHER IT IS REAL, AND THE ASSUMPTIONS WE MADE	e8ff831dc03125c6	owner

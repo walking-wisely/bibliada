@@ -1,0 +1,5 @@
+card	round	pos	action	text
+card:f212aa	1	1	waive	No, it does not need to deal with it; leave the plan as it is.
+card:f212aa	1	2	change	No, and the promise names too much; take that thing out of what the promise depends on.
+card:f212aa	1	3	change	Yes, it should deal with it; the plan gets the missing connection or an extra action.
+card:f212aa	1	4	defer	Not now; ask me again next round.
