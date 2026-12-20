@@ -20,10 +20,30 @@ final class AppState {
     @ObservationIgnored private let settings: () -> AppSettings
     @ObservationIgnored private let nextVerse: (_ enabledTranslations: [String]) async -> Verse
     @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private let sleep: (Duration) async throws -> Void
+    @ObservationIgnored private let notificationCenter: NotificationCenter
     @ObservationIgnored private let widgetReloader: WidgetReloader
-    @ObservationIgnored private var refreshScheduler: RefreshScheduler!
-    @ObservationIgnored private var settingsObserver: SettingsChangeObserver!
-    @ObservationIgnored private var overlayHost: OverlayHost!
+    @ObservationIgnored private let makeOverlayController: (AppState) -> OverlayWindowController
+
+    @ObservationIgnored private lazy var refreshScheduler = RefreshScheduler(
+        refreshInterval: { [settings] in settings().refreshInterval },
+        lastFetchDate: { [unowned self] in self.lastFetchDate },
+        now: now,
+        sleep: sleep,
+        notificationCenter: notificationCenter,
+        scheduledRefresh: { [unowned self] in await self.performRefresh() },
+        catchUp: { [unowned self] in self.refreshNow() }
+    )
+    @ObservationIgnored private lazy var settingsObserver = SettingsChangeObserver(
+        settings: settings,
+        sleep: sleep
+    ) { [unowned self] previous, current in
+        self.applySettingsChange(from: previous, to: current)
+    }
+    @ObservationIgnored private lazy var overlayHost = OverlayHost(
+        isEnabled: { [settings] in settings().overlayEnabled },
+        makeController: { [unowned self] in self.makeOverlayController(self) }
+    )
 
     init(
         settings: @escaping () -> AppSettings,
@@ -39,7 +59,10 @@ final class AppState {
         self.settings = settings
         self.nextVerse = nextVerse
         self.now = now
+        self.sleep = sleep
+        self.notificationCenter = notificationCenter
         self.widgetReloader = widgetReloader
+        self.makeOverlayController = makeOverlayController
 
         if let cached = cachedVerse() {
             verse = cached.verse
@@ -49,22 +72,8 @@ final class AppState {
             lastFetchDate = .distantPast
         }
 
-        refreshScheduler = RefreshScheduler(
-            refreshInterval: { settings().refreshInterval },
-            lastFetchDate: { [unowned self] in self.lastFetchDate },
-            now: now,
-            sleep: sleep,
-            notificationCenter: notificationCenter,
-            scheduledRefresh: { [unowned self] in await self.performRefresh() },
-            catchUp: { [unowned self] in self.refreshNow() }
-        )
-        settingsObserver = SettingsChangeObserver(settings: settings, sleep: sleep) { [unowned self] previous, current in
-            self.applySettingsChange(from: previous, to: current)
-        }
-        overlayHost = OverlayHost(
-            isEnabled: { settings().overlayEnabled },
-            makeController: { [unowned self] in makeOverlayController(self) }
-        )
+        // Constructing the scheduler registers it for wake notifications.
+        _ = refreshScheduler
     }
 
     /// Call once at launch to start the refresh loop, perform the
