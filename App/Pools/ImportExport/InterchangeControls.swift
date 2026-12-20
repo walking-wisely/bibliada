@@ -64,7 +64,7 @@ struct InterchangeControls: View {
 
     private func importFromFile() {
         guard let url = PoolIOPanels.chooseImportFile() else { return }
-        apply(interchange.importFile(at: url))
+        interchange.importFile(at: url, then: apply)
     }
 
     private func importFromClipboard() {

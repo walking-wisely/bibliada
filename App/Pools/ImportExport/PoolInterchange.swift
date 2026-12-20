@@ -12,13 +12,21 @@ enum PoolExportFormat {
 struct PoolInterchange {
     let translationID: String
     let language: AppLanguage
+    let accessFile: (URL, () -> Void) -> Void
     let readFile: (URL) -> Data?
     let writeFile: (Data, URL) throws -> Void
     let addPool: (VersePool) -> Void
 
     // MARK: - Import
 
-    func importFile(at url: URL) -> PoolImportOutcome {
+    /// `handle` runs inside the same file access as the read, so a caller
+    /// presenting the outcome modally keeps that access open until it is
+    /// dismissed.
+    func importFile(at url: URL, then handle: (PoolImportOutcome) -> Void) {
+        accessFile(url) { handle(importAccessibleFile(at: url)) }
+    }
+
+    private func importAccessibleFile(at url: URL) -> PoolImportOutcome {
         guard let data = readFile(url) else {
             return PoolImportOutcome(
                 alert: PoolIOAlert(title: language.t(PoolIOLoc.importFailedTitle), message: language.t(PoolIOLoc.errorUnreadable)),
