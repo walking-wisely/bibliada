@@ -33,6 +33,12 @@ struct PoolValidationReportTests {
         #expect(PoolDocumentTests.shape(report.overlappingRules) == ["+PSA.23.5-6", "+PSA"])
     }
 
+    @Test func aRepeatedInclusionIsListedAsADuplicateAndNotAlsoAsAnOverlap() {
+        let report = Self.report(Self.rules("PSA.23", "PSA.23"))
+        #expect(PoolDocumentTests.shape(report.duplicateRules) == ["+PSA.23"])
+        #expect(report.overlappingRules.isEmpty)
+    }
+
     @Test func addingBackAVerseAnExclusionRemovedIsNotAnOverlap() {
         let report = Self.report(Self.rules("PSA", "-PSA.137", "PSA.137.1"))
         #expect(report.overlappingRules.isEmpty)

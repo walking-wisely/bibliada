@@ -22,6 +22,6 @@ enum PoolFileBytes {
         guard data.count <= maxByteCount else { throw .tooLarge }
         let isUTF16 = data.starts(with: [0xFF, 0xFE]) || data.starts(with: [0xFE, 0xFF])
         guard let text = String(data: data, encoding: isUTF16 ? .utf16 : .utf8) else { throw .unreadableText }
-        return text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text
+        return text
     }
 }
