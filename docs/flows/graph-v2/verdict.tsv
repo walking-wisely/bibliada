@@ -1172,7 +1172,7 @@ failure	fl:G.other_than.takes_input:step:start.menubar	claimed	open	inferred	fre
 failure	fl:G.other_than.takes_input:step:window.close_request	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.time:step:start.refresh_due	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.time:step:start.schedule	claimed	open	inferred	fresh	runner	
-failure	fl:G.other_than.writes:step:start.fresh_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.writes:step:start.fresh_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.writes:step:start.welcome	claimed	open	inferred	fresh	runner	
 failure	fl:G.part_of.calls:step:login.show_result	claimed	open	inferred	fresh	runner	

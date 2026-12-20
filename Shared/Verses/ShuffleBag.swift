@@ -11,9 +11,11 @@ struct ShuffleBagState: Codable, Sendable, Equatable {
     var remaining: [String]
 }
 
-/// Exhaust-before-reshuffle verse selection: every reference in a pool is dealt once, in random
-/// order, before any repeats. The state lives in the App Group so the app and the widget draw
-/// from one bag.
+/// Exhaust-before-reshuffle verse selection, free of storage. Draws that carry the returned state
+/// forward deal every reference in `resolved` once, in an order that depends only on the generator,
+/// before any reference is dealt again. A different pool id or a change to what the pool resolves to
+/// starts a new bag, so a reference outside the new set is never dealt. `ShuffleBagStore` keeps the
+/// state between draws.
 enum ShuffleBag {
     // Kept free of storage so `scripts/smoke/run.sh` can compile it without the App Group.
 

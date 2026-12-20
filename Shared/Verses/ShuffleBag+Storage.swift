@@ -1,10 +1,18 @@
 import Foundation
 
-/// Loads and saves the shared `ShuffleBagState` and draws from it. The storage key is read by
-/// released versions and must not change.
+/// Keeps the `ShuffleBagState` in defaults and draws from it, so the app and the widget, each with
+/// a store over the same suite, deal from one bag: draws made one after another by either store
+/// never repeat a reference until every one has been dealt. Two draws at the same moment can both
+/// take the same entry; nothing prevents it. Loading never writes. A stored bag it cannot read,
+/// corrupt or written by a newer version, is never lost: it is kept unchanged under a backup key
+/// before a draw replaces it. The storage key and format are read by released versions and must
+/// not change; stored data rules are in `docs/compatibility.md`.
 struct ShuffleBagStore {
     /// Defaults key of the bag JSON; released versions read it, so it must not change.
     private static let key = "versePoolShuffleBag.v1"
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
+    /// set just before a draw overwrites that value and never removed.
+    private static let unreadableKey = "versePoolShuffleBagUnreadable"
 
     /// Returns the defaults to use; called on every load and save.
     private let resolveDefaults: () -> UserDefaults
@@ -39,13 +47,23 @@ struct ShuffleBagStore {
 
     /// Decodes the stored bag, or `nil` if none is stored or it is unreadable.
     func load() -> ShuffleBagState? {
-        guard let data = resolveDefaults().data(forKey: Self.key) else { return nil }
-        return try? JSONDecoder().decode(ShuffleBagState.self, from: data)
+        guard let stored = resolveDefaults().object(forKey: Self.key) else { return nil }
+        return Self.decode(stored)
     }
 
-    /// Stores `state` as JSON.
+    /// Stores `state` as JSON, first moving an unreadable stored value to `unreadableKey`.
     func save(_ state: ShuffleBagState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
-        resolveDefaults().set(data, forKey: Self.key)
+        let defaults = resolveDefaults()
+        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+            defaults.set(stored, forKey: Self.unreadableKey)
+        }
+        defaults.set(data, forKey: Self.key)
+    }
+
+    /// Decodes a stored value, or `nil` if it is not bag JSON.
+    private static func decode(_ stored: Any) -> ShuffleBagState? {
+        guard let data = stored as? Data else { return nil }
+        return try? JSONDecoder().decode(ShuffleBagState.self, from: data)
     }
 }
