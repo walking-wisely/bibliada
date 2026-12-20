@@ -136,4 +136,35 @@ struct ShuffleBagTests {
         #expect(Set(dealt) == Set(resolved.map(\.key)))
         #expect(dealt.count == 4)
     }
+
+    @Test(arguments: 0..<10 as Range<UInt64>)
+    func anAvoidedReferenceIsNotDealtFirstFromANewBagAndStillComesInTheRound(seed: UInt64) {
+        let pool = ShuffleBagFixtures.pool()
+        let resolved = ShuffleBagFixtures.psalm(4)
+        for avoided in resolved {
+            var generator = SeededGenerator(seed: seed)
+            var state: ShuffleBagState?
+            var dealt: [String] = []
+            for index in 0..<4 {
+                let avoid: (VerseReference) -> Bool = { index == 0 && $0 == avoided }
+                guard let (reference, next) = ShuffleBag.advance(state, pool: pool, resolved: resolved, avoiding: avoid, using: &generator) else { break }
+                dealt.append(reference.key)
+                state = next
+            }
+
+            #expect(dealt.first != avoided.key)
+            #expect(Set(dealt) == Set(resolved.map(\.key)))
+            #expect(dealt.count == 4)
+        }
+    }
+
+    @Test func aRoundsLastReferenceIsDealtEvenWhenAvoided() throws {
+        let pool = ShuffleBagFixtures.pool()
+        let resolved = ShuffleBagFixtures.references("PSA.23.1")
+        var generator = SeededGenerator(seed: 1)
+
+        let dealt = try #require(ShuffleBag.advance(nil, pool: pool, resolved: resolved, avoiding: { _ in true }, using: &generator))
+
+        #expect(dealt.0.key == "PSA.23.1")
+    }
 }

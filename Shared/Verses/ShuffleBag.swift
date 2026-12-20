@@ -38,7 +38,9 @@ struct ShuffleBagState: Codable, Sendable, Equatable {
 /// references it can show. A different pool id or a change to `resolved` changes the fingerprint,
 /// which just starts a new bag. A reference outside `resolved` is never dealt: a state whose
 /// fingerprint matches but that holds a key outside `resolved` is discarded whole and a new bag
-/// starts. `ShuffleBagStore` keeps the state between draws.
+/// starts. When the reference about to be dealt is one the caller avoids and another is left in the
+/// round, the other is dealt and the avoided one stays in the round, so the round still deals every
+/// reference once. `ShuffleBagStore` keeps the state between draws.
 enum ShuffleBag {
     // Kept free of storage so `scripts/smoke/run.sh` can compile it without the App Group.
 
@@ -73,6 +75,7 @@ enum ShuffleBag {
         _ state: ShuffleBagState?,
         pool: VersePool,
         resolved: [VerseReference],
+        avoiding: (VerseReference) -> Bool = { _ in false },
         using generator: inout some RandomNumberGenerator
     ) -> (VerseReference, ShuffleBagState)? {
         guard !resolved.isEmpty else { return nil }

@@ -177,4 +177,42 @@ struct VerseProviderTests {
 
         #expect(Set(drawn) == VerseProviderFixtures.verses(keys, in: "KULISH"))
     }
+
+    @Test(arguments: 0..<20 as Range<UInt64>)
+    func aDrawNeverDealsTheCachedReferenceInAnotherTranslation(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = ["GEN.1.1", "PSA.23.1"]
+        let cached = VerseProviderFixtures.verses(["GEN.1.1"], in: "WEB").first!
+        VerseCache(defaults: suite.defaults).save(cached)
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let verse = await provider.nextVerse(enabledTranslations: ["KULISH"])
+
+        #expect(VerseProviderFixtures.verses(["PSA.23.1"], in: "KULISH").contains(verse))
+    }
+
+    @Test(arguments: 0..<10 as Range<UInt64>)
+    func aPoolNeverDealsTheSameReferenceTwiceInARow(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = ["GEN.1.1", "PSA.23.1"]
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let drawn = await VerseProviderFixtures.draws(10, from: provider)
+
+        #expect(zip(drawn, drawn.dropFirst()).allSatisfy { $0 != $1 })
+    }
+
+    @Test(arguments: seeds)
+    func aOneVersePoolStillReturnsItsVerse(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(["GEN.1.1"]), seed: seed)
+
+        let drawn = await VerseProviderFixtures.draws(3, from: provider)
+
+        #expect(Set(drawn) == VerseProviderFixtures.verses(["GEN.1.1"], in: "WEB"))
+        #expect(drawn.count == 3)
+    }
 }

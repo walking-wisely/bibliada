@@ -8,8 +8,11 @@ import Foundation
 /// translation. The bag holds only the pool references some enabled translation has, so a
 /// reference no enabled translation has never spends a draw, and every pool verse they have comes
 /// once before any comes again. Each drawn verse comes in a random enabled translation that has it.
-/// Enabling translations that change this set starts a new bag. When no enabled translation has
-/// any pool reference, it returns a random curated verse in an enabled translation, other than the
+/// Enabling translations that change this set starts a new bag. A draw never deals the reference
+/// of the cached verse, in whatever translation that verse is, while another pool reference is left
+/// in the round, including the first draw of a new round; the avoided reference stays in the round
+/// and comes later. A one-verse pool still returns its verse. When no enabled translation has any
+/// pool reference, it returns a random curated verse in an enabled translation, other than the
 /// cached one when it can. Stored bag or cache data it cannot read never stops a draw and is
 /// never lost.
 actor VerseProvider {
@@ -22,7 +25,7 @@ actor VerseProvider {
 
     /// Returns the pool to draw from; runs on the main actor, where the pool store lives.
     private let activePool: @MainActor @Sendable () -> VersePool
-    /// Where each picked verse is saved; its current verse is the one a fallback avoids repeating.
+    /// Where each picked verse is saved; its current verse is the one the next draw avoids repeating.
     private let verseCache: VerseCache
     /// The shared bag draws come from.
     private let shuffleBag: ShuffleBagStore
