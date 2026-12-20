@@ -7,8 +7,12 @@ import Foundation
 /// translation. Encoded as its `key` string in stored pools and `.bibliadapool` files; released
 /// versions read that form.
 struct VerseRange: Codable, Hashable, Sendable {
+    /// Book id such as "PSA"; not checked against the canon here, and an unknown book resolves to nothing.
     let book: String
+    /// 1-based chapter, or `nil` for the whole book; parsing a key rejects values below 1.
     let chapter: Int?
+    /// Inclusive verse span within `chapter`, or `nil` for the whole chapter; always `nil` when `chapter`
+    /// is. Parsing a key rejects a lower bound below 1; resolving clips the span to the chapter end.
     let verses: ClosedRange<Int>?
 
     /// Creates a range, dropping `verses` when `chapter` is nil.
@@ -75,8 +79,11 @@ struct VerseRange: Codable, Hashable, Sendable {
 /// One line of a pool: a range added to it or, with `isExclusion`, removed from it. Stored as
 /// `range` plus an optional `exclude` flag; `id` is for SwiftUI only and is not stored.
 struct PoolRule: Codable, Hashable, Sendable, Identifiable {
+    /// SwiftUI identity only; not stored, and decoding assigns a fresh one.
     let id: UUID
+    /// The range added or removed; stored under the JSON key `range` as the range key string.
     var range: VerseRange
+    /// Whether the rule removes `range`; JSON key `exclude`, written only when true, false when absent.
     var isExclusion: Bool
 
     init(id: UUID = UUID(), range: VerseRange, isExclusion: Bool = false) {
@@ -108,11 +115,15 @@ struct PoolRule: Codable, Hashable, Sendable, Identifiable {
 /// A named, ordered list of rules defining which verses the app may show. Later rules win:
 /// `[+PSA, -PSA.137, +PSA.137.1]` is Psalms without Psalm 137 except its first verse.
 struct VersePool: Codable, Hashable, Sendable, Identifiable {
+    /// Stable pool identity that `activePoolID` in settings refers to; JSON key `id`.
     let id: UUID
+    /// Display name; JSON key `name`.
     var name: String
+    /// Rules in order, later ones winning; JSON key `rules`. May be empty, and a pool selecting no
+    /// verses makes selection fall back to the curated pool.
     var rules: [PoolRule]
 
-    // Set only on the curated pool, which can be duplicated but not edited or deleted.
+    /// True only on the curated pool, which can be duplicated but not edited or deleted; JSON key `isBuiltIn`.
     var isBuiltIn: Bool
 
     init(id: UUID = UUID(), name: String, rules: [PoolRule], isBuiltIn: Bool = false) {
@@ -126,7 +137,7 @@ struct VersePool: Codable, Hashable, Sendable, Identifiable {
         case id, name, rules, isBuiltIn
     }
 
-    // Stored as `activePoolID` in settings; must never change.
+    /// Fixed id of the curated pool; stored as `activePoolID` in settings, so it must never change.
     static let curatedID = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
 
     /// The built-in default pool, built from `curated-references.json` rather than stored.

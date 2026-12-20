@@ -8,11 +8,17 @@ import Observation
 final class PoolSearchModel {
     typealias Search = (_ query: String, _ translationID: String) async -> [VerseSearch.Hit]
 
+    /// The text in the search field, untrimmed.
     var query = ""
+    /// The results of the last finished search; empty for a blank query.
     private(set) var hits: [VerseSearch.Hit] = []
+    /// The hits checked for adding; cleared whenever a new search starts.
     private(set) var checked: Set<VerseReference> = []
+    /// Whether a search for the current query is pending or running.
     private(set) var isSearching = false
+    /// The pending debounced search; cancelled before the next one starts.
     @ObservationIgnored private var searchTask: Task<Void, Never>?
+    /// The function that finds hits for a query in a translation.
     @ObservationIgnored private let search: Search
 
     init(search: @escaping Search) {

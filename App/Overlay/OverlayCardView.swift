@@ -5,10 +5,15 @@ import SwiftUI
 /// A locked card ignores the mouse, so unlocking must also be offered by the
 /// menu-bar menu and Settings.
 struct OverlayCardView: View {
+    /// Verse shown on the card.
     let verse: Verse
+    /// Settings snapshot the card is drawn and localized with.
     let settings: AppSettings
+    /// Live store the lock toggle reads and writes.
     let settingsStore: SettingsStore
+    /// Pools offered by the add and exclude items.
     let poolStore: VersePoolStore
+    /// Fetches a new verse; run by the "New verse now" item.
     let refreshNow: () -> Void
 
     var body: some View {

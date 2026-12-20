@@ -3,8 +3,10 @@ import Foundation
 /// Loads and saves the shared `ShuffleBagState` and draws from it. The storage key is read by
 /// released versions and must not change.
 struct ShuffleBagStore {
+    /// Defaults key of the bag JSON; released versions read it, so it must not change.
     private static let key = "versePoolShuffleBag.v1"
 
+    /// Returns the defaults to use; called on every load and save.
     private let resolveDefaults: () -> UserDefaults
 
     init(defaults: UserDefaults) {

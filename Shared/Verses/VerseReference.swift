@@ -3,8 +3,11 @@ import Foundation
 /// A canonical verse reference (book id, chapter, verse), independent of translation and
 /// language; the join key across every bundled translation file.
 struct VerseReference: Hashable, Sendable {
+    /// Canon book id such as "GEN".
     let book: String
+    /// 1-based chapter number; not checked against the canon here.
     let chapter: Int
+    /// 1-based verse number within `chapter`; not checked against the canon here.
     let verse: Int
 
     /// The stored form, e.g. "GEN.1.1", as used in `curated-references.json`.

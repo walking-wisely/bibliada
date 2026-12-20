@@ -7,12 +7,19 @@ import SwiftUI
 /// Mission Control observer.
 @MainActor
 final class OverlayWindowController {
+    /// Live settings, read for the position lock and when redrawing for a new verse.
     private let settingsStore: SettingsStore
+    /// The desktop-level panel, alive as long as this controller.
     private let panel: OverlayPanel
+    /// Draws the card in the panel's content view.
     private let card: OverlayCardRenderer
+    /// The panel's window delegate, held here since `NSWindow.delegate` is weak.
     private let frameTracker: OverlayFrameTracker
+    /// Shows, hides and fades the panel.
     private let visibility: OverlayVisibility
+    /// Applies settings changes to the card and panel.
     private let settingsApplier: OverlaySettingsApplier
+    /// Fades the card while Mission Control covers the desktop; observes as long as it is held.
     private let missionControlObserver: MissionControlObserver
 
     init(

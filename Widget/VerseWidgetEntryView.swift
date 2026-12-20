@@ -7,6 +7,7 @@ import WidgetKit
 /// WidgetKit fixes the widget's size and shape, so `overlayFrame` and `cornerRadius` from
 /// `AppSettings` do not shape the widget itself.
 struct VerseWidgetEntryView: View {
+    /// The entry to render.
     let entry: VerseEntry
 
     var body: some View {
@@ -30,6 +31,7 @@ struct VerseWidgetEntryView: View {
 
 #if DEBUG
 extension Logger {
+    /// Debug-only logger for the widget's rendered size.
     static let widgetMetrics = Logger(subsystem: "com.bibliada.widget", category: "metrics")
 }
 #endif

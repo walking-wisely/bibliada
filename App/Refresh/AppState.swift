@@ -7,17 +7,28 @@ import Observation
 @MainActor
 @Observable
 final class AppState {
+    /// Verse shown in the popover, overlay and widget; starts from the cache, or a bundled verse without one.
     private(set) var verse: Verse
+    /// When `verse` was fetched; `.distantPast` for a bundled verse.
     private(set) var lastFetchDate: Date
+    /// Refresh started by `refreshNow()`, cancelled by the next one; nil before the first.
     @ObservationIgnored private var manualRefreshTask: Task<Void, Never>?
+    /// Reads the current settings.
     @ObservationIgnored private let settings: () -> AppSettings
+    /// Fetches the next verse for the given translation ids; called with the one selected id.
     @ObservationIgnored private let nextVerse: (_ enabledTranslations: [String]) async -> Verse
+    /// Clock used for fetch dates and the wake catch-up check.
     @ObservationIgnored private let now: () -> Date
+    /// Sleeps for a duration; throws when the task is cancelled.
     @ObservationIgnored private let sleep: (Duration) async throws -> Void
+    /// Center the scheduler observes for wake notifications.
     @ObservationIgnored private let notificationCenter: NotificationCenter
+    /// Reloads the widget's timelines after each refresh.
     @ObservationIgnored private let widgetReloader: WidgetReloader
+    /// Builds the overlay window for this state; run on the first enable.
     @ObservationIgnored private let makeOverlayController: (AppState) -> OverlayWindowController
 
+    /// Scheduled refreshes; created in init so wake notifications are observed from launch.
     @ObservationIgnored private lazy var refreshScheduler = RefreshScheduler(
         refreshInterval: { [settings] in settings().refreshInterval },
         lastFetchDate: { [unowned self] in self.lastFetchDate },
@@ -27,12 +38,14 @@ final class AppState {
         scheduledRefresh: { [unowned self] in await self.performRefresh() },
         catchUp: { [unowned self] in self.refreshNow() }
     )
+    /// Polls settings and applies each change; started by `start()`.
     @ObservationIgnored private lazy var settingsObserver = SettingsChangeObserver(
         settings: settings,
         sleep: sleep
     ) { [unowned self] previous, current in
         self.applySettingsChange(from: previous, to: current)
     }
+    /// The desktop overlay, created on its first enable.
     @ObservationIgnored private lazy var overlayHost = OverlayHost(
         isEnabled: { [settings] in settings().overlayEnabled },
         makeController: { [unowned self] in self.makeOverlayController(self) }

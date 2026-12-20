@@ -4,11 +4,16 @@ import SwiftUI
 /// delete selected rows. Rows stay in array order because later rules win in
 /// `VersePoolResolver.resolve`, so sorting would change what the pool selects.
 struct PoolRuleTable: View {
+    /// The pool whose rules are listed and edited, in array order.
     @Binding var pool: VersePool
+    /// The translation id used for displayed references.
     let translationID: String
+    /// The language of the table's labels.
     let language: AppLanguage
+    /// Whether editing and deleting are disabled.
     var isReadOnly: Bool = false
 
+    /// The ids of the selected rows.
     @State private var selection = Set<PoolRule.ID>()
 
     var body: some View {
@@ -21,6 +26,7 @@ struct PoolRuleTable: View {
         }
     }
 
+    /// A hint shown when the pool has no rules.
     private var emptyState: some View {
         Text(language.t(PoolLoc.ruleTableEmptyHint))
             .font(.callout)
@@ -29,6 +35,7 @@ struct PoolRuleTable: View {
             .multilineTextAlignment(.center)
     }
 
+    /// The rules with reference, verse count and include or exclude columns.
     private var table: some View {
         Table(pool.rules, selection: $selection) {
             TableColumn(language.t(PoolLoc.ruleTableReferenceColumn)) { rule in

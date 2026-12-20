@@ -3,7 +3,10 @@ import Foundation
 /// The last shown verse and when it was picked, stored as JSON so the widget can show it at once.
 /// Its encoded shape is read by released versions; keep it decodable.
 struct CachedVerse: Codable, Sendable {
+    /// The verse last shown; stored under the JSON name `verse`.
     let verse: Verse
+    /// When the verse was picked; stored under the JSON name `fetchedAt` with the default
+    /// `JSONEncoder` date strategy (seconds since 2001-01-01).
     let fetchedAt: Date
 }
 
@@ -11,9 +14,12 @@ struct CachedVerse: Codable, Sendable {
 /// group is unavailable, so the app and the widget see the same current verse. The storage key
 /// is read by released versions and must not change.
 struct VerseCache {
+    /// Defaults key of the cached verse JSON; released versions read it, so it must not change.
     private static let key = "cachedVerse"
 
+    /// Returns the defaults to use; called on every load and save.
     private let resolveDefaults: () -> UserDefaults
+    /// Clock that stamps `fetchedAt`; `Date.init` unless injected.
     private let now: () -> Date
 
     init(defaults: UserDefaults, now: @escaping () -> Date = Date.init) {

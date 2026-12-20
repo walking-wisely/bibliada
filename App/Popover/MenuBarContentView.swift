@@ -4,11 +4,16 @@ import AppKit
 /// The menu-bar popover's content: a live verse preview, the overlay and lock
 /// toggles, pool actions for the current verse, Settings and Quit.
 struct MenuBarContentView: View {
+    /// Source of the previewed verse and of manual refreshes.
     let appState: AppState
+    /// Live settings the toggles read and write.
     let settingsStore: SettingsStore
+    /// Pools offered by the add and exclude items.
     let poolStore: VersePoolStore
+    /// Closes the popover and opens the Settings window.
     let openSettings: () -> Void
 
+    /// Interface language from the current settings.
     private var language: AppLanguage { settingsStore.settings.language }
 
     var body: some View {

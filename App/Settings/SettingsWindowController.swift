@@ -8,12 +8,14 @@ import AppKit
 /// `.regular` activation while the window is open so it can come to the front.
 @MainActor
 final class SettingsWindowController: NSWindowController, NSWindowDelegate {
+    /// The name the window frame is saved under across launches.
     private static let frameAutosaveName = "SettingsWindow"
 
-    // AppKit resets `minSize`/`contentMinSize` after the first layout pass, so
-    // `windowWillResize(_:to:)` clamps against this constant instead.
+    /// The smallest window size, in points. AppKit resets `minSize`/`contentMinSize` after
+    /// the first layout pass, so `windowWillResize(_:to:)` clamps against this constant instead.
     private static let minWindowSize = NSSize(width: 300, height: 500)
 
+    /// The settings store, read for the window title's language.
     private let settingsStore: SettingsStore
 
     /// Builds the window around `SettingsView` and restores its saved frame.

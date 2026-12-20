@@ -3,11 +3,14 @@ import Foundation
 /// What import validation reports: how many verses a pool selects and which of them the target
 /// translation lacks, so the person learns about gaps instead of losing verses silently.
 struct PoolValidationReport: Hashable, Sendable {
+    /// The translation the rules were checked against.
     let translationID: String
+    /// Number of verses the rules select in the canon, whatever the translation holds.
     let verseCount: Int
+    /// Selected verses `translationID` lacks, in canonical order.
     let missingInTranslation: [VerseReference]
 
-    // An import that resolves to nothing must be refused, never saved as an empty pool.
+    /// Whether the rules select no verses; such an import must be refused, never saved as an empty pool.
     var resolvesToNothing: Bool { verseCount == 0 }
 
     /// Resolves `rules` and checks each verse against `translationID`.

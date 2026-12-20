@@ -6,15 +6,24 @@ import SwiftUI
 /// `LabeledContent` with fixed-width hints so tracks line up across rows, and
 /// the slider drops to its own line when the window is too narrow.
 struct SliderSettingRow: View {
+    /// The row's label.
     let label: String
+    /// The value in display units; the slider snaps it to `step` within `range`, and field
+    /// commits are rounded to `decimals` and clamped to `range`.
     @Binding var value: Double
+    /// The slider's span, shown as min and max hints beside it.
     let range: ClosedRange<Double>
+    /// The slider's snap interval and the stepper increment.
     let step: Double
+    /// Decimal places the value is rounded to and shown with.
     var decimals: Int = 0
+    /// Unit text after the value and the hints; empty for none.
     var suffix: String = ""
 
+    /// Width of each min and max hint, in points, so tracks line up across rows.
     private let hintWidth: CGFloat = 32
 
+    /// Narrowest slider track on the wide row, in points; below it the slider moves to its own line.
     private let minTrackWidth: CGFloat = 120
 
     var body: some View {

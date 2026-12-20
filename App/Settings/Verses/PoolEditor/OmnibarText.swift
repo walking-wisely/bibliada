@@ -4,6 +4,7 @@ import Foundation
 /// is being typed, how a picked suggestion rewrites the field, what stays in
 /// the field after a commit, and how a parse failure reads.
 enum OmnibarText {
+    /// Characters that split the field into separate reference fragments.
     private static let separators: Set<Character> = [";", "\n", "\r", ","]
 
     /// Books matching the last fragment's name part, the text before its first digit.

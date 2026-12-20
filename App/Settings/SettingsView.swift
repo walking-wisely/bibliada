@@ -4,10 +4,14 @@ import SwiftUI
 /// Every control writes straight through to `SettingsStore.settings`, so
 /// changes persist and apply live to a visible overlay.
 struct SettingsView: View {
+    /// The store every tab reads and writes settings through.
     private let settingsStore: SettingsStore
+    /// The verse pool store, passed to the Verses tab.
     private let poolStore: VersePoolStore
+    /// Verse search by query and translation id, passed to the Verses tab.
     private let search: PoolSearchModel.Search
 
+    /// The tab shown below the tab bar.
     @State private var selectedTab: SettingsTab
 
     /// Opens on `initialTab`, which is `.about` on the app's very first launch.
@@ -23,6 +27,7 @@ struct SettingsView: View {
         _selectedTab = State(initialValue: initialTab)
     }
 
+    /// The interface language the window's text is shown in.
     private var language: AppLanguage { settingsStore.settings.language }
 
     var body: some View {

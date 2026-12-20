@@ -3,14 +3,21 @@ import Foundation
 /// One book of the canon: id (e.g. "ROM"), order, testament, each translation's name for it,
 /// and the verse count of each chapter (`verseCounts[i]` is chapter `i + 1`).
 struct CanonBook: Codable, Hashable, Sendable, Identifiable {
+    /// Identity for SwiftUI lists; the same as `bookID`.
     var id: String { bookID }
 
+    /// Book id such as "ROM"; read from the `id` key of `canon.json`.
     let bookID: String
+    /// Canonical position, 1 to 66 in the bundled canon; books and references sort by it.
     let order: Int
+    /// "OT" or "NT" in the bundled canon.
     let testament: String
+    /// The book's name keyed by translation id such as "KJV"; a translation may be missing.
     let names: [String: String]
+    /// Verse count per chapter, index `i` being chapter `i + 1`; the union across translations.
     let verseCounts: [Int]
 
+    /// Number of chapters, the length of `verseCounts`.
     var chapterCount: Int { verseCounts.count }
 
     /// Verse count for a 1-based chapter number, or 0 if out of range.
@@ -61,12 +68,16 @@ enum BibleCanon {
     /// Total verses in the canon.
     static var totalVerseCount: Int { storage.totalVerseCount }
 
+    /// The lazily loaded canon behind every static accessor.
     private static let storage = CanonStorage()
 
     /// Loads the canon once and indexes it by id; a lock guards it, hence `@unchecked Sendable`.
     private final class CanonStorage: @unchecked Sendable {
+        /// Guards `loaded` and `index`; every access takes it.
         private let lock = NSLock()
+        /// Books sorted by `order`, `nil` until first use; empty if `canon.json` could not be read.
         private var loaded: [CanonBook]?
+        /// `loaded` keyed by book id; empty until first use.
         private var index: [String: CanonBook] = [:]
 
         /// The loaded books.
@@ -102,6 +113,7 @@ enum BibleCanon {
 
         /// On-disk shape of `canon.json`.
         private struct Document: Codable {
+            /// Every book as stored in `canon.json`, in file order.
             let books: [CanonBook]
         }
 

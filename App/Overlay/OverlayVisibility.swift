@@ -5,8 +5,10 @@ import AppKit
 /// panel's ordering and alpha.
 @MainActor
 final class OverlayVisibility {
+    /// Panel whose ordering and alpha this owns.
     private let panel: NSPanel
 
+    /// Whether the overlay is switched on, as last set by `show()` or `hide()`.
     private var isVisibleBySetting = false
 
     /// Fades the card out while Mission Control, Exposé or Launchpad covers the desktop.

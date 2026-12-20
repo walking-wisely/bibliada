@@ -3,8 +3,11 @@ import SwiftUI
 /// A gradient swatch with the preset's name that applies a theme preset,
 /// outlined when it is the current theme.
 struct ThemeSwatchButton: View {
+    /// The preset whose gradient and name the swatch shows.
     let preset: ThemePreset
+    /// Whether the preset's theme is the current one; outlines the swatch.
     let isSelected: Bool
+    /// Applies the preset.
     let action: () -> Void
 
     var body: some View {

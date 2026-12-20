@@ -7,9 +7,12 @@ import WidgetKit
 /// list. The `useAppSettings` sentinel, the default, means "use the app's current theme".
 /// The id is the preset name and is stored in each placed widget's configuration.
 struct ThemeEntity: AppEntity {
+    /// The parameter type's name in the configuration UI.
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Colours"
+    /// Lists the entities for the picker.
     static let defaultQuery = ThemeEntityQuery()
 
+    /// A preset name, or `useAppSettingsID`; stored in the widget's configuration.
     let id: String
 
     /// Shows "Match the app" for the sentinel, otherwise the preset name.
@@ -18,7 +21,9 @@ struct ThemeEntity: AppEntity {
         return DisplayRepresentation(title: "\(title)")
     }
 
+    /// Id of the sentinel that follows the app's theme; stored in widget configurations.
     static let useAppSettingsID = "__useAppSettings__"
+    /// The sentinel entity, the default choice.
     static let useAppSettings = ThemeEntity(id: useAppSettingsID)
 
     /// Returns the chosen preset, or `appTheme` for the sentinel or a preset that no longer exists.
@@ -65,8 +70,10 @@ enum FrequencyOption: String, AppEnum {
     case every12Hours
     case daily
 
+    /// The parameter type's name in the configuration UI.
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "How often the verse changes"
 
+    /// Each option's label in the configuration UI.
     static let caseDisplayRepresentations: [FrequencyOption: DisplayRepresentation] = [
         .useAppSettings: "Match the app",
         .hourly: "Every hour",
@@ -92,20 +99,26 @@ enum FrequencyOption: String, AppEnum {
 /// Per-widget configuration edited in "Edit Widget": theme, verse-change frequency and
 /// whether the reference is shown. Theme and frequency default to following the app.
 struct VerseWidgetConfigurationIntent: WidgetConfigurationIntent {
+    /// The intent's title in "Edit Widget".
     static let title: LocalizedStringResource = "Verse widget options"
+    /// The explanation shown in "Edit Widget".
     static let description = IntentDescription(
         "Choose the colours, how often the verse changes, and whether the reference is shown — for this widget only."
     )
 
+    /// The widget's theme, or the sentinel to follow the app.
     @Parameter(title: "Theme", default: ThemeEntity.useAppSettings)
     var theme: ThemeEntity
 
+    /// The widget's verse-change frequency, or the sentinel to follow the app.
     @Parameter(title: "Change verse every", default: .useAppSettings)
     var frequency: FrequencyOption
 
+    /// Whether this widget shows the verse reference; defaults to shown.
     @Parameter(title: "Show verse reference", default: true)
     var showReference: Bool
 
+    /// The sentence summarising the options in "Edit Widget".
     static var parameterSummary: some ParameterSummary {
         Summary("Show a verse in \(\.$theme), changing \(\.$frequency)") {
             \.$showReference

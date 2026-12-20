@@ -3,10 +3,14 @@ import SwiftUI
 /// The Verses tab's Import, Import from Clipboard and Export buttons. Shows
 /// each outcome in an alert and selects a newly imported pool.
 struct InterchangeControls: View {
+    /// The pool store that imported pools are added to and exports read from.
     let store: VersePoolStore
+    /// The pool highlighted in the Verses tab; nil exports the curated pool. Set to a newly imported pool.
     @Binding var selection: UUID?
 
+    /// Supplies the language and translation id the imports and exports use.
     private let settingsStore: SettingsStore
+    /// The outcome alert being shown; nil when none is.
     @State private var alert: PoolIOAlert?
 
     init(store: VersePoolStore, settingsStore: SettingsStore, selection: Binding<UUID?>) {
@@ -15,6 +19,7 @@ struct InterchangeControls: View {
         self._selection = selection
     }
 
+    /// The language the buttons and alerts are shown in.
     private var language: AppLanguage { settingsStore.settings.language }
 
     /// The selected pool, or the curated pool when nothing is selected.

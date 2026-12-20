@@ -5,10 +5,13 @@ import SwiftUI
 /// each drawn in its own typeface. The app is the only place that enumerates
 /// fonts; the widget resolves the stored name and falls back to the system font.
 struct FontPicker: View {
+    /// The chosen font, matched to the picker rows by its storage value.
     @Binding var selection: FontChoice
+    /// The interface language of the picker label.
     var language: AppLanguage = .en
 
-    // Enumerated once: hundreds of families that do not change while Settings is open.
+    /// Installed font family names, sorted, without private system faces. Enumerated once:
+    /// hundreds of families that do not change while Settings is open.
     private static let families: [String] = NSFontManager.shared
         .availableFontFamilies
         // Families starting with "." are private system faces.

@@ -43,6 +43,7 @@ enum PoolLoc: String, LocalizedKeySet {
     case previewRandomButton
     case previewRandomEmptyHint
 
+    /// English and Ukrainian text per key; a missing language falls back to English, then the raw key.
     static let table: [PoolLoc: [AppLanguage: String]] = [
         .tabVerses: [.en: "Verses", .uk: "Вірші"],
 

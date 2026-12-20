@@ -5,9 +5,13 @@ import Foundation
 /// plain class can hold outside SwiftUI.
 @MainActor
 final class SettingsChangeObserver {
+    /// Reads the current settings; polled every 500 ms.
     private let settings: () -> AppSettings
+    /// Sleeps between polls; errors are ignored and the loop checks cancellation itself.
     private let sleep: (Duration) async throws -> Void
+    /// Called on the main actor with the previous and current settings when they differ.
     private let onChange: (_ previous: AppSettings, _ current: AppSettings) -> Void
+    /// The polling loop; nil before `start()`.
     private var task: Task<Void, Never>?
 
     init(

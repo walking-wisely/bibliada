@@ -7,6 +7,7 @@ enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
     case en
     case uk
 
+    /// Identity for pickers; the raw value, also what settings store.
     var id: String { rawValue }
 
     /// The language's own name.

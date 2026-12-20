@@ -6,12 +6,17 @@ import SwiftUI
 /// The caller owns `selectedID`; the view is meant to sit inside a `Section`
 /// of another `Form`.
 struct TranslationPickerView: View {
+    /// The id of the chosen bundled translation, owned by the caller.
     @Binding var selectedID: String
+    /// The interface language of the filter menu.
     var language: AppLanguage = .en
 
+    /// The translation language name the list is limited to; nil shows all languages.
     @State private var languageFilter: String? = nil // nil = All
 
+    /// Height of each translation row, in points.
     private let rowHeight: CGFloat = 24
+    /// Fixed height of the scrolling list, in points.
     private let listHeight: CGFloat = 160
 
     /// Distinct translation language names in bundle order.
@@ -68,8 +73,11 @@ struct TranslationPickerView: View {
 
 /// One translation row: a radio mark, the name and its language.
 private struct TranslationRow: View {
+    /// The translation the row shows.
     let meta: TranslationMeta
+    /// Whether this is the chosen translation; fills the radio mark and highlights the row.
     let isSelected: Bool
+    /// Row height, in points.
     let height: CGFloat
 
     var body: some View {
@@ -102,6 +110,7 @@ private struct TranslationRow: View {
 
 /// Holds preview state for `TranslationPickerView`.
 private struct TranslationPickerPreviewContainer: View {
+    /// The selected translation id in the preview.
     @State private var selected: String = "WEB"
 
     var body: some View {

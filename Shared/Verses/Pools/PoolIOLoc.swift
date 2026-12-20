@@ -34,6 +34,8 @@ enum PoolIOLoc: String, LocalizedKeySet {
     case importedPoolDefaultName
     case pastedPoolDefaultName
 
+    /// English and Ukrainian text per key; a missing language falls back to English, then the raw key.
+    /// Entries with `%d` or `%@` are format strings filled in order.
     static let table: [PoolIOLoc: [AppLanguage: String]] = [
         .importEllipsis: [.en: "Import…", .uk: "Імпорт…"],
         .exportEllipsis: [.en: "Export…", .uk: "Експорт…"],

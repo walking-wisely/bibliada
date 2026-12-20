@@ -14,6 +14,7 @@ struct BibliadaWidgetBundle: WidgetBundle {
 /// and verse provider, and paints the configured theme as the widget background.
 /// The `kind` string identifies placed widgets, so changing it orphans existing ones.
 struct VerseWidget: Widget {
+    /// Identifies placed widgets; changing it orphans existing ones.
     let kind: String = "com.bibliada.verse-widget"
 
     /// Configures the widget's intent, timeline provider, families and themed background.

@@ -7,11 +7,15 @@ import SwiftUI
 /// card from the stored setting. Both corners come from the gesture itself
 /// on every update, because trackpad drags can end without `onEnded`.
 struct WidgetGridPicker: View {
+    /// The settings whose `overlayFrame` the picker draws and sets.
     @Binding var settings: AppSettings
+    /// The widget grid of the card's display.
     let grid: WidgetGrid
 
+    /// The frame last written during the current drag; nil between drags.
     @State private var lastWritten: CGRect?
 
+    /// Largest height of the miniature, in points.
     private let maxHeight: CGFloat = 190
 
     var body: some View {

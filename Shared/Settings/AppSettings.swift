@@ -10,6 +10,7 @@ enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
     case every12Hours
     case daily
 
+    /// Identity for pickers; the raw value.
     var id: String { rawValue }
 
     /// The cadence in seconds.
@@ -23,6 +24,7 @@ enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// The cadence's English label.
     var displayName: String { displayName(.en) }
 
     /// The cadence's label in `language`.
@@ -48,25 +50,36 @@ enum UpdateFrequency: String, Codable, CaseIterable, Identifiable, Sendable {
 /// `cornerRadius` 0...40, `opacity` 0.2...1.0; `overlayFrame` is in screen coordinates.
 /// `refreshMinutes` is free-form because the overlay honours it exactly.
 struct AppSettings: Codable, Sendable, Equatable {
+    /// Allowed `refreshMinutes`, in minutes: one minute to one day.
     static let refreshMinutesRange = 1...(24 * 60)
 
+    /// The card's gradient and text color; a widget may override it with its own theme.
     var theme: GradientTheme
+    /// Minutes between verse changes, set within `refreshMinutesRange`; the widget rounds it down to an `UpdateFrequency`.
     var refreshMinutes: Int
+    /// The typeface for verse text.
     var font: FontChoice
+    /// Whether the desktop card is shown.
     var overlayEnabled: Bool
+    /// The desktop card's frame in AppKit screen coordinates; the widget ignores it.
     var overlayFrame: CGRect
+    /// Multiplier on the card's text sizes, 0.6...2.0.
     var fontScale: Double
+    /// Whether the card shows the verse reference; a widget overrides it with its own choice.
     var showReference: Bool
-    // May name a translation that is not bundled; readers fall back to the default.
+    /// Id of the verse translation, such as "WEB". May name a translation that is not bundled; readers fall back to the default.
     var translationID: String
+    /// The interface language.
     var language: AppLanguage
-    // `nil` or a deleted pool's id means the curated pool; resolve via `VersePoolStore.activePool`.
+    /// Id of the active verse pool. `nil` or a deleted pool's id means the curated pool; resolve via `VersePoolStore.activePool`.
     var activePoolID: UUID?
+    /// Corner radius of the card in points, 0...40.
     var cornerRadius: Double
+    /// Opacity of the whole card, 0.2...1.0.
     var opacity: Double
-    // Locked, the card ignores the mouse and clicks pass through to what is beneath it.
+    /// Whether the card is locked: it ignores the mouse and clicks pass through to what is beneath it.
     var positionLocked: Bool
-    // Unused; kept so settings from released versions decode. Seeds `positionLocked` when absent.
+    /// Unused; kept so settings from released versions decode. Seeds `positionLocked` when that is absent.
     var clickThrough: Bool
 
     /// The overlay's refresh cadence in seconds, clamped to `refreshMinutesRange`.

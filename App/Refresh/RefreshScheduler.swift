@@ -5,14 +5,21 @@ import AppKit
 /// up at once if a refresh is overdue.
 @MainActor
 final class RefreshScheduler: NSObject {
+    /// Refresh interval in seconds, read on each arm and wake.
     private let refreshInterval: () -> TimeInterval
+    /// When the shown verse was fetched; compared against `now` on wake.
     private let lastFetchDate: () -> Date
+    /// Clock for the wake catch-up check.
     private let now: () -> Date
+    /// Sleeps for a duration; a throw is treated as cancellation.
     private let sleep: (Duration) async throws -> Void
+    /// Fetch run when the timer fires; the timer re-arms after it returns.
     private let scheduledRefresh: () async -> Void
+    /// Refresh started on wake when one is overdue.
     private let catchUp: () -> Void
 
-    // Separate from the manual-refresh task so "New verse now" never cancels the schedule.
+    /// The running sleep-then-refresh task; nil before the first `arm()`.
+    /// Separate from the manual-refresh task so "New verse now" never cancels the schedule.
     private var timerTask: Task<Void, Never>?
 
     init(

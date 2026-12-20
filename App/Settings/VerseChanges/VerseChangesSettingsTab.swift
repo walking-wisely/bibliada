@@ -4,8 +4,10 @@ import SwiftUI
 /// minutes, plus preset intervals. Keeps the total within
 /// `AppSettings.refreshMinutesRange`.
 struct VerseChangesSettingsTab: View {
+    /// The app settings; only `refreshMinutes` is written here, within `AppSettings.refreshMinutesRange`.
     @Binding var settings: AppSettings
 
+    /// The language the tab's text is shown in, from `settings`.
     private var language: AppLanguage { settings.language }
 
     var body: some View {

@@ -3,9 +3,13 @@ import CoreGraphics
 
 /// `CGRect` stored as four named `Double`s, independent of `CGRect`'s own Codable form.
 struct CodableRect: Codable {
+    /// Origin x.
     var x: Double
+    /// Origin y.
     var y: Double
+    /// Width.
     var width: Double
+    /// Height.
     var height: Double
 
     /// Copies `rect`'s origin and size.
@@ -27,19 +31,33 @@ struct CodableRect: Codable {
 /// Released versions wrote this format, so decoding must accept every older shape: keys added
 /// later are optional, and the legacy `frequency` and `enabledTranslationIDs` keys still migrate.
 struct StoredSettings: Codable {
+    /// Stored as `theme`; required.
     var theme: GradientTheme
+    /// Stored as `refreshMinutes`; when absent it comes from the legacy `frequency` key, else the default.
     var refreshMinutes: Int
+    /// Stored as `font`; `FontChoice.default` when absent.
     var font: FontChoice
+    /// Stored as `overlayEnabled`; required.
     var overlayEnabled: Bool
+    /// Stored as `overlayFrame`; required.
     var overlayFrame: CodableRect
+    /// Stored as `fontScale`; required.
     var fontScale: Double
+    /// Stored as `showReference`; required.
     var showReference: Bool
+    /// Stored as `translationID`; when absent it is the first sorted id of the legacy `enabledTranslationIDs`, else the default.
     var translationID: String
+    /// Stored as `language`; the system default when absent.
     var language: AppLanguage
+    /// Stored as `activePoolID`; omitted when `nil`, which means the curated pool.
     var activePoolID: UUID?
+    /// Stored as `cornerRadius`; required.
     var cornerRadius: Double
+    /// Stored as `opacity`; required.
     var opacity: Double
+    /// Stored as `positionLocked`; when absent it takes `clickThrough`.
     var positionLocked: Bool
+    /// Stored as `clickThrough`; required, so it is still written.
     var clickThrough: Bool
 
     /// Decodes any released settings shape, filling or migrating keys older versions lack.

@@ -5,9 +5,13 @@ import SwiftUI
 /// pool. Only one surface shows at a time so the rule table stays in view.
 /// Hidden for the read-only built-in pool.
 struct PoolDiscoverySection: View {
+    /// The pool that added rules are appended to.
     @Binding var pool: VersePool
+    /// The translation id used for names, text and search.
     let translationID: String
+    /// The language of the section's labels.
     let language: AppLanguage
+    /// The full-text search function passed to the search view.
     let search: PoolSearchModel.Search
 
     /// Which discovery view is showing: the browser or the search results.
@@ -16,8 +20,10 @@ struct PoolDiscoverySection: View {
         case search
     }
 
+    /// The discovery view currently showing.
     @State private var surface: Surface = .browse
 
+    /// Whether the pool is the built-in one, which hides the section.
     private var isReadOnly: Bool { pool.isBuiltIn }
 
     var body: some View {

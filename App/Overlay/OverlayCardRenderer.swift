@@ -4,9 +4,13 @@ import SwiftUI
 /// root whenever the verse or settings change.
 @MainActor
 struct OverlayCardRenderer {
+    /// View that draws the card; the panel's content view.
     let hostingView: NSHostingView<OverlayCardView>
+    /// Store the card's lock toggle reads and writes.
     private let settingsStore: SettingsStore
+    /// Pools the card's menu adds the verse to or excludes it from.
     private let poolStore: VersePoolStore
+    /// Fetches a new verse; run by the card's "New verse now" item.
     private let refreshNow: () -> Void
 
     init(

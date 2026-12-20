@@ -6,16 +6,22 @@ import Foundation
 enum PoolTextFormat {
     /// A fragment that did not parse, with its 1-based line number.
     struct LineFailure: Hashable, Sendable {
+        /// 1-based line number in the text read.
         let line: Int
+        /// The trimmed fragment that failed.
         let text: String
+        /// Why the fragment failed.
         let reason: ReferenceParseFailure.Reason
     }
 
     /// The ranges read and the fragments that failed.
     struct ReadResult: Hashable, Sendable {
+        /// Ranges parsed, in input order, duplicates kept.
         var ranges: [VerseRange]
+        /// Fragments that failed, in input order.
         var failures: [LineFailure]
 
+        /// Whether the text held neither references nor failures, such as blank lines only.
         var isEmpty: Bool { ranges.isEmpty && failures.isEmpty }
     }
 

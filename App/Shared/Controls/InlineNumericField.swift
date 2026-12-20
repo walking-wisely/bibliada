@@ -6,17 +6,26 @@ import SwiftUI
 /// are rounded to `decimals` and clamped to `range`; the stepper steps from
 /// the shown value, typed text included, and writes at once.
 struct InlineNumericField: View {
+    /// The bound value; written only rounded to `decimals` and clamped to `range`.
     @Binding var value: Double
+    /// The values commits are clamped to; the stepper stops at its bounds.
     let range: ClosedRange<Double>
+    /// Decimal places the value is rounded to and shown with.
     let decimals: Int
+    /// The stepper increment.
     let step: Double
+    /// Unit text after the field; empty hides it but keeps its space.
     var suffix: String = ""
+    /// Width of the text field, in points.
     var fieldWidth: CGFloat = 46
+    /// Width reserved for the suffix, in points.
     var suffixWidth: CGFloat = 10
 
+    /// The text in the field, including uncommitted typing.
     @State private var text: String = ""
-    // The last text the field displayed itself; differing `text` means an uncommitted edit.
+    /// The last text the field displayed itself; a differing `text` means an uncommitted edit.
     @State private var displayedText: String = ""
+    /// Whether the text field has focus; losing it commits the typed text.
     @FocusState private var isFocused: Bool
 
     /// Whether the user has typed text that is not yet committed.

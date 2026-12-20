@@ -15,6 +15,7 @@ enum FontChoice: Codable, Hashable, Sendable {
         case rounded
         case monospaced
 
+        /// Identity for pickers; the raw value.
         var id: String { rawValue }
 
         /// The design's name in the font picker.

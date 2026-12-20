@@ -5,8 +5,11 @@ import AppKit
 /// opens `.bibliadapool` files.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// The verse state; nil until launch finishes, then kept for the app's lifetime.
     private var appState: AppState?
+    /// The status item and its popover; nil until launch finishes.
     private var menuBarController: MenuBarController?
+    /// Token of the local key-down monitor that swallows ⌘Q; nil until launch finishes.
     private var quitShortcutMonitor: Any?
 
     /// Installs the main menu before launch completes.

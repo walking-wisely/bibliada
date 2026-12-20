@@ -4,9 +4,13 @@ import SwiftUI
 /// creates, duplicates and deletes them, and opens the pool editor. Holds the
 /// editor window controllers it opens so they stay alive.
 struct VersesSettingsTab: View {
+    /// The app settings; `activePoolID` is written here, nil meaning the curated pool.
     @Binding var settings: AppSettings
+    /// The store holding every pool.
     private let store: VersePoolStore
+    /// The settings store passed to the import and export controls.
     private let settingsStore: SettingsStore
+    /// The full-text search function handed to opened editors.
     private let search: PoolSearchModel.Search
 
     init(
@@ -21,12 +25,14 @@ struct VersesSettingsTab: View {
         self.search = search
     }
 
-    // The highlighted row that Edit, Duplicate and Delete act on; not the active pool.
+    /// The highlighted row that Edit, Duplicate and Delete act on; not the active pool.
     @State private var selectedPoolID: UUID?
+    /// The pool awaiting delete confirmation; nil when no dialog is shown.
     @State private var pendingDeleteID: UUID?
-    // The only strong references to open editor windows; never pruned on close.
+    /// The only strong references to open editor windows; never pruned on close.
     @State private var openEditors: [PoolEditorWindowController] = []
 
+    /// The language the tab's text is shown in, from `settings`.
     private var language: AppLanguage { settings.language }
 
     var body: some View {

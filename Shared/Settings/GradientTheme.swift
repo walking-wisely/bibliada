@@ -2,9 +2,13 @@ import Foundation
 
 /// An sRGB color with components in 0...1, Codable so themes can be stored in settings.
 struct RGBAColor: Codable, Hashable, Sendable {
+    /// Red component, 0...1.
     var red: Double
+    /// Green component, 0...1.
     var green: Double
+    /// Blue component, 0...1.
     var blue: Double
+    /// Alpha component, 0...1; 1 is opaque.
     var alpha: Double
 
     init(red: Double, green: Double, blue: Double, alpha: Double = 1) {
@@ -19,11 +23,16 @@ struct RGBAColor: Codable, Hashable, Sendable {
 /// `VerseCardView`. `angle` is in degrees, 0 meaning top to bottom, turning clockwise. Preset
 /// names are stored in widget configurations, so renaming one resets those widgets to the app theme.
 struct GradientTheme: Codable, Hashable, Sendable {
+    /// The gradient's first stop.
     var startColor: RGBAColor
+    /// The gradient's last stop.
     var endColor: RGBAColor
+    /// Gradient direction in degrees; 0 is top to bottom, turning clockwise.
     var angle: Double
+    /// Color of the verse and reference text.
     var textColor: RGBAColor
 
+    /// The built-in themes in picker order; the first is the default. Names are stored in widget configurations.
     static let presets: [ThemePreset] = [
         ThemePreset(
             name: "Indigo Dusk",
@@ -104,7 +113,10 @@ struct GradientTheme: Codable, Hashable, Sendable {
 
 /// A named built-in theme offered in the pickers.
 struct ThemePreset: Identifiable, Hashable, Sendable {
+    /// Identity for pickers; the preset name.
     var id: String { name }
+    /// The preset's display name, also its id in widget configurations; renaming it resets those widgets to the app theme.
     let name: String
+    /// The preset's colors.
     let theme: GradientTheme
 }

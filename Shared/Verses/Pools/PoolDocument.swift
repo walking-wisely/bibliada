@@ -16,9 +16,12 @@ enum PoolDocumentError: Error, Hashable, Sendable {
 /// Decoding ignores unknown keys and a missing `createdWith`, and refuses a missing name, a
 /// missing or empty rules list, or an invalid range with a specific `PoolDocumentError`.
 struct PoolDocument: Hashable, Sendable {
+    /// Pool name under the JSON key `name`; decoding refuses a missing or empty one.
     var name: String
-    // Free text, shown but never parsed.
+    /// App and version that wrote the file, such as "Bibliada 1.2"; free text, never parsed.
+    /// Optional JSON key `createdWith`, omitted when `nil`.
     var createdWith: String?
+    /// The pool's rules in order under the JSON key `rules`; decoding refuses a missing or empty list.
     var rules: [PoolRule]
 
     init(name: String, rules: [PoolRule], createdWith: String? = PoolDocument.currentCreatedWith) {

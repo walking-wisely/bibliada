@@ -4,9 +4,11 @@ import SwiftUI
 /// and card shape, under a pinned live preview of the verse card that stays
 /// in view while the controls scroll.
 struct AppearanceSettingsTab: View {
+    /// The settings being edited; writes go straight through to the store.
     @Binding var settings: AppSettings
 
-    // Held in state so the verse rerolls only on a translation change, not on every edit.
+    /// A random bundled verse from the selected translation, shown in the preview.
+    /// Held in state so it rerolls only on a translation change, not on every edit.
     @State private var previewVerse: Verse
 
     /// Picks a preview verse from the selected translation.
@@ -15,8 +17,10 @@ struct AppearanceSettingsTab: View {
         _previewVerse = State(initialValue: VerseProvider.bundledRandom(enabledTranslations: [settings.wrappedValue.translationID]))
     }
 
+    /// Height of the preview card, in points.
     private let previewHeight: CGFloat = 132
 
+    /// The interface language the tab's text is shown in.
     private var language: AppLanguage { settings.language }
 
     var body: some View {

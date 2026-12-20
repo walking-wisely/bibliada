@@ -6,11 +6,16 @@ import AppKit
 /// because only an `NSStatusItem` can open the popover on right click too.
 @MainActor
 final class MenuBarController: NSObject, NSPopoverDelegate {
+    /// Square menu-bar item; a left or right click toggles the popover.
     private let statusItem: NSStatusItem
+    /// Transient popover holding `MenuBarContentView`.
     private let popover: NSPopover
+    /// Hosts the popover content and measures it before each show.
     private let hostingController: NSHostingController<MenuBarContentView>
+    /// The Settings window; opens on the About tab on first launch, otherwise on Appearance.
     private let settingsWindowController: SettingsWindowController
 
+    /// Popover content width in points; matches the frame width `MenuBarContentView` sets.
     private static let contentWidth: CGFloat = 288
 
     init(

@@ -3,7 +3,9 @@ import SwiftUI
 /// Renders a verse on a gradient card for both the desktop overlay (up to about 1400x900) and
 /// the widget (down to about 150x150), so every size is derived from the available space.
 struct VerseCardView: View {
+    /// The verse to show.
     let verse: Verse
+    /// Look of the card: theme, font, font scale, corner radius, opacity and whether the reference shows.
     let settings: AppSettings
 
     init(verse: Verse, settings: AppSettings) {

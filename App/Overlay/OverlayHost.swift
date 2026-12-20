@@ -4,8 +4,11 @@ import Foundation
 /// enabled and forwarding verse and settings changes to it once it exists.
 @MainActor
 final class OverlayHost {
+    /// Reads the `overlayEnabled` setting.
     private let isEnabled: () -> Bool
+    /// Builds the overlay window; called at most once, on the first enable.
     private let makeController: () -> OverlayWindowController
+    /// The overlay window; nil until the overlay is first enabled, then kept while hidden.
     private var controller: OverlayWindowController?
 
     init(isEnabled: @escaping () -> Bool, makeController: @escaping () -> OverlayWindowController) {

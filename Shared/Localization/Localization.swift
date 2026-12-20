@@ -97,6 +97,7 @@ enum Loc: String {
     case aboutTranslationsCredit
     case aboutAcknowledgement
 
+    /// Every key's text by language; a missing language falls back to English, a missing key to its raw value.
     static let table: [Loc: [AppLanguage: String]] = [
         .newVerseNow: [.en: "New verse now", .uk: "Новий вірш зараз"],
         .showVerseOnDesktop: [.en: "Show verse on desktop", .uk: "Показувати вірш на робочому столі"],

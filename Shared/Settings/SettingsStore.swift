@@ -8,14 +8,18 @@ import Observation
 @MainActor
 @Observable
 final class SettingsStore {
+    /// The process-wide store on the resolved shared defaults.
     static let shared = SettingsStore()
 
+    /// Defaults key of the stored `StoredSettings` JSON; released versions read it.
     private static let key = "appSettings"
+    /// The App Group defaults, or standard defaults when the App Group is unusable.
     private let defaults: UserDefaults
 
     /// Whether the App Group defaults passed the write probe.
     let isShared: Bool
 
+    /// The current settings; every change is written to `defaults` at once. Main actor only.
     var settings: AppSettings {
         didSet {
             persist()

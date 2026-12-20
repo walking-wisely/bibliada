@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 /// declaring it in code lets the panels use it before Launch Services has
 /// scanned the plist.
 extension UTType {
+    /// The pool document type, identifier `com.bibliada.pool`, conforming to JSON.
     static let bibliadaPool = UTType(exportedAs: "com.bibliada.pool", conformingTo: .json)
 }
 

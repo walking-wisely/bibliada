@@ -6,8 +6,10 @@ import AppKit
 /// briefly. Owns its workspace observers and removes them on deinit.
 @MainActor
 final class MissionControlObserver {
+    /// Workspace notification center the observers are added to and removed from.
     private let center: NotificationCenter
-    // Unsafe so the nonisolated deinit can read it; only mutated on the main actor in init.
+    /// Tokens of the app-activation and Space-change observers, removed on deinit.
+    /// Unsafe so the nonisolated deinit can read it; only mutated on the main actor in init.
     private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
 
     init(center: NotificationCenter,

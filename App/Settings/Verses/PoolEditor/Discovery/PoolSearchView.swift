@@ -4,11 +4,16 @@ import SwiftUI
 /// individual hits or add every result, as inclusions or exclusions. Depends
 /// only on a translation id, a language, a search function and an add callback.
 struct PoolSearchView: View {
+    /// The translation id searched and used for displayed references.
     let translationID: String
+    /// The language of the view's labels.
     let language: AppLanguage
+    /// Receives the ranges to add and whether they are exclusions.
     let onAdd: ([VerseRange], _ isExclusion: Bool) -> Void
 
+    /// The query, hits and checked state, created once per view.
     @State private var model: PoolSearchModel
+    /// Whether added ranges become exclusion rules.
     @State private var isExclusion = false
 
     init(
@@ -53,6 +58,7 @@ struct PoolSearchView: View {
     }
 
     @ViewBuilder
+    /// A prompt when the query is blank or has no results, otherwise the hits with checkboxes.
     private var resultsList: some View {
         if !model.hasQuery {
             centeredPrompt(language.t(PoolBrowserLoc.searchNoQuery))

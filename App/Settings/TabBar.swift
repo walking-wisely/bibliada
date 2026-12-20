@@ -5,7 +5,9 @@ import SwiftUI
 /// not get. Falls back to an icon-only row when the labeled one does not fit,
 /// so the bar shrinks with the window instead of clipping.
 struct TabBar: View {
+    /// The tab shown, set by the buttons.
     @Binding var selectedTab: SettingsTab
+    /// The interface language of the tab titles.
     let language: AppLanguage
 
     var body: some View {
@@ -40,10 +42,15 @@ struct TabBar: View {
 /// selected. Keeps the title as tooltip and VoiceOver label when the label is
 /// hidden.
 private struct TabBarButton: View {
+    /// The tab's localized title; also the tooltip when hidden and the VoiceOver label.
     let title: String
+    /// SF Symbol name of the tab's icon.
     let systemImage: String
+    /// Whether the title shows under the icon; false makes the button icon-only.
     var showsLabel: Bool = true
+    /// Whether this is the selected tab; highlights the button.
     let isSelected: Bool
+    /// Selects the tab.
     let action: () -> Void
 
     var body: some View {

@@ -23,9 +23,9 @@ struct WidgetGrid {
         ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 26
     }
 
-    /// Full display bounds and the part of it not under the menu bar or Dock,
-    /// both in AppKit coordinates (origin bottom-left, y counting upward).
+    /// Full display bounds, in AppKit coordinates (origin bottom-left, y counting upward).
     let screenFrame: CGRect
+    /// The part of the display not under the menu bar or Dock, in the same coordinates.
     let visibleFrame: CGRect
 
     /// The card size for a span of `columns` by `rows` cells.

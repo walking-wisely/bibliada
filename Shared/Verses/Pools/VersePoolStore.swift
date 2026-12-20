@@ -7,12 +7,17 @@ import Observation
 @MainActor
 @Observable
 final class VersePoolStore {
+    /// The store over the shared App Group defaults, resolved when first used.
     static let shared = VersePoolStore()
 
+    /// Defaults key of the user pools' JSON array; released versions read it, so it must not change.
     private static let poolsKey = "versePools.v1"
 
+    /// The defaults pools are read from and written to.
     private let defaults: UserDefaults
 
+    /// The user's pools in order, without the curated one; every change is written to `defaults`
+    /// at once. Main actor.
     var pools: [VersePool] {
         didSet { persist() }
     }

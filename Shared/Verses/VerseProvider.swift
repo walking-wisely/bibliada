@@ -3,15 +3,21 @@ import Foundation
 /// Picks the next verse from the active pool through a shuffle bag, so a small pool does not
 /// repeat itself, and records it in the verse cache. Fully offline: all text is bundled.
 actor VerseProvider {
+    /// The instance that reads the shared pool store and settings and writes the shared cache and bag.
     static let shared = VerseProvider(
         activePool: { VersePoolStore.shared.activePool(settings: SettingsStore.shared.settings) },
         verseCache: VerseCache(),
         shuffleBag: ShuffleBagStore()
     )
 
+    /// Returns the pool to draw from; runs on the main actor, where the pool store lives.
     private let activePool: @MainActor @Sendable () -> VersePool
+    /// Where each picked verse is saved; its current verse is the one a fallback avoids repeating.
     private let verseCache: VerseCache
+    /// The shared bag draws come from.
     private let shuffleBag: ShuffleBagStore
+    /// Random source for the translation choice, draws and fallbacks; the system generator unless
+    /// injected. Owned by the actor.
     private var generator: any RandomNumberGenerator
 
     init(

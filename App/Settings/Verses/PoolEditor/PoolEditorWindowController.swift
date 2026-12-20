@@ -7,7 +7,9 @@ import SwiftUI
 /// same data.
 @MainActor
 final class PoolEditorWindowController: NSWindowController {
+    /// The window's content size when it opens, in points.
     private static let defaultSize = NSSize(width: 900, height: 560)
+    /// The smallest window and content size, in points.
     private static let minSize = NSSize(width: 640, height: 420)
 
     /// Builds a window hosting `PoolEditorView` with a binding that reads and writes the store.

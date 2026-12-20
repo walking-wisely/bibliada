@@ -5,9 +5,12 @@ import AppKit
 /// echoing them back into settings.
 @MainActor
 final class OverlayFrameTracker: NSObject, NSWindowDelegate {
+    /// Panel whose moves, resizes and screen changes are tracked.
     private let panel: NSPanel
+    /// Writes the panel's frame to settings.
     private let frameSaver: OverlayFrameSaver
 
+    /// True from applying a stored frame until the next main-queue turn; moves and resizes are not saved meanwhile.
     private var isApplyingStoredFrame = false
 
     init(panel: NSPanel, frameSaver: OverlayFrameSaver) {

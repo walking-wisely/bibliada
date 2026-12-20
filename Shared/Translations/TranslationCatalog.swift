@@ -48,6 +48,7 @@ enum TranslationCatalog {
         curatedReferences.compactMap { storage.verse(reference: $0, translationID: translationID) }
     }
 
+    /// The verse returned when the curated list is missing or no pick succeeds.
     private static let hardcodedFallback = Verse(
         reference: "John 3:16",
         text: "For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.",
@@ -73,15 +74,21 @@ enum TranslationCatalog {
         return result
     }
 
+    /// The process-wide cache behind every lookup.
     private static let storage = CatalogStorage()
 
     /// Caches decoded translations, their verse and book-name indexes, and the curated list; a
     /// lock guards it, hence `@unchecked Sendable`.
     private final class CatalogStorage: @unchecked Sendable {
+        /// Guards every field below.
         private let lock = NSLock()
+        /// Decoded translations by id, filled on first use; guarded by `lock`.
         private var documents: [String: TranslationDocument] = [:]
+        /// Per-translation verse index, built with `documents`; guarded by `lock`.
         private var verseIndexes: [String: [String: Int]] = [:] // translationID -> (VerseReference.key -> index into document.verses)
+        /// Per-translation book names, built with `documents`; guarded by `lock`.
         private var bookNames: [String: [String: String]] = [:] // translationID -> (book id -> display name)
+        /// The curated list once loaded: `nil` until the first load, `.some(nil)` if it failed. Guarded by `lock`.
         private var loadedCuratedReferences: [VerseReference]??
 
         /// The cached or freshly loaded translation.

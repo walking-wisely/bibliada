@@ -4,13 +4,21 @@ import SwiftUI
 /// stepper, for values that need finer steps than a slider allows, such as
 /// size and position in points. Lines up with `SliderSettingRow`.
 struct NumericSettingRow: View {
+    /// The row's label.
     let label: String
+    /// The value being edited; commits are rounded to `decimals` and clamped to `range`.
     @Binding var value: Double
+    /// The accepted values, shown as a hint when `showsBounds` is on.
     let range: ClosedRange<Double>
+    /// The stepper increment.
     var step: Double = 1
+    /// Decimal places the value is rounded to and shown with.
     var decimals: Int = 0
+    /// Unit text after the value and the range hint; empty for none.
     var suffix: String = ""
+    /// Width of the value field, in points.
     var fieldWidth: CGFloat = 62
+    /// Whether the range hint is shown.
     var showsBounds: Bool = true
 
     var body: some View {

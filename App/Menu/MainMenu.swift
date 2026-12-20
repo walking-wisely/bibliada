@@ -7,11 +7,13 @@ import AppKit
 enum MainMenu {
     /// Selector target that runs a closure for a menu item.
     private final class SettingsAction: NSObject {
+        /// Closure run when the Settings item is chosen.
         let handler: () -> Void
         init(_ handler: @escaping () -> Void) { self.handler = handler }
         @objc func run() { handler() }
     }
 
+    /// Target of the Settings item, kept alive here since `NSMenuItem.target` is weak; nil before `build` runs.
     private static var settingsAction: SettingsAction?
 
     /// Builds the main menu and registers its Window menu with `NSApp`.

@@ -5,13 +5,19 @@ import SwiftUI
 /// toggles, translation choice and Quit. Offers to switch the translation
 /// when the interface language changes to one a bundled translation is in.
 struct GeneralSettingsTab: View {
+    /// The settings being edited; writes go straight through to the store.
     @Binding var settings: AppSettings
+    /// The settings store, read only for whether the App Group defaults are shared.
     let settingsStore: SettingsStore
 
+    /// A bundled translation in the newly chosen interface language to offer switching to;
+    /// nil when no offer is shown.
     @State private var suggestedTranslation: TranslationMeta?
 
+    /// The login item's state, re-read each time the tab appears.
     @State private var launchAtLogin = LaunchAtLogin()
 
+    /// The interface language the tab's text is shown in.
     private var language: AppLanguage { settings.language }
 
     var body: some View {

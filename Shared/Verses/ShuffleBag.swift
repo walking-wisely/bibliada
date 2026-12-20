@@ -3,7 +3,11 @@ import Foundation
 /// Stored shuffle-bag state: the fingerprint it was built for and the verse keys not yet drawn,
 /// in reverse draw order. Its JSON is shared between app and widget and read by released versions.
 struct ShuffleBagState: Codable, Sendable, Equatable {
+    /// Hex FNV-1a hash of the pool id and resolved keys; a mismatch makes the next draw reshuffle.
+    /// Stored under the JSON name `fingerprint`.
     let fingerprint: String
+    /// Verse keys in "GEN.1.1" form not yet drawn, popped from the end; empty means the next draw
+    /// reshuffles. Stored under the JSON name `remaining`.
     var remaining: [String]
 }
 

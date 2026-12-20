@@ -5,6 +5,7 @@ import Foundation
 /// Lets each feature keep its strings in its own enum and file. Lookups fall back to English,
 /// then to the raw key.
 protocol LocalizedKeySet: RawRepresentable, Hashable where RawValue == String {
+    /// Every key's text by language; a missing language falls back to English, a missing key to its raw value.
     static var table: [Self: [AppLanguage: String]] { get }
 }
 

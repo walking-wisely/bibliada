@@ -6,17 +6,20 @@ import SwiftUI
 /// usable area of the display the card is on, matching what the panel clamps
 /// to, and are re-read when displays change.
 struct SizePositionSettingsTab: View {
+    /// The settings being edited; writes go straight through to the store.
     @Binding var settings: AppSettings
 
-    // Must match the overlay panel's minimum, or accepted values get clamped.
+    /// Smallest card width and height, in points. Must match the overlay panel's minimum,
+    /// or accepted values get clamped.
     private static let minSide: Double = 150
 
-    // Used only when there is no display to measure.
+    /// Largest card side in points, used only when there is no display to measure.
     private static let fallbackMaxSide: Double = 6000
 
+    /// Accepted x and y of the card's origin, in points in AppKit screen coordinates.
     private static let positionRange: ClosedRange<Double> = -20000...20000
 
-    // Never read: bumping it re-runs `body`, which re-reads the screens.
+    /// Counts display changes. Never read: bumping it re-runs `body`, which re-reads the screens.
     @State private var screenChangeTick = 0
 
     /// The display the card is on, chosen as `OverlayScreen.clampedFrame` chooses it.
@@ -45,6 +48,7 @@ struct SizePositionSettingsTab: View {
         Self.minSide...max(Self.minSide, maxCardSize.height)
     }
 
+    /// The interface language the tab's text is shown in.
     private var language: AppLanguage { settings.language }
 
     var body: some View {

@@ -3,8 +3,11 @@ import Foundation
 /// Chooses the `UserDefaults` domain a store uses: the App Group suite when a probe write round
 /// trips there, otherwise standard defaults.
 struct SharedDefaults: Sendable {
+    /// The App Group suite to try first.
     let suiteName: String
+    /// Defaults key the write probe uses; removed after each probe.
     let probeKey: String
+    /// Makes the value the probe writes and expects back.
     private let probeToken: @Sendable () -> String
 
     init(
@@ -38,11 +41,15 @@ struct SharedDefaults: Sendable {
 }
 
 extension SharedDefaults {
+    /// Domain of `SettingsStore`.
     static let settings = SharedDefaults(
         probeKey: "sharedDomainProbe",
         probeToken: { "\(ProcessInfo.processInfo.processIdentifier)-\(Date().timeIntervalSince1970)" }
     )
+    /// Domain of the verse cache.
     static let verseCache = SharedDefaults(probeKey: "verseCacheDomainProbe", probeToken: { "verseCacheProbe" })
+    /// Domain of the shuffle-bag state.
     static let shuffleBag = SharedDefaults(probeKey: "shuffleBagDomainProbe")
+    /// Domain of the verse pools.
     static let versePools = SharedDefaults(probeKey: "versePoolsDomainProbe")
 }

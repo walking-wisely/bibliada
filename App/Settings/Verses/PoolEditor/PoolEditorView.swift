@@ -5,18 +5,28 @@ import SwiftUI
 /// Every control is read-only for the built-in pool, which the store refuses
 /// to update.
 struct PoolEditorView: View {
+    /// The pool being edited; writes to the built-in pool are refused by the store.
     @Binding var pool: VersePool
+    /// The translation id used for names, text, search and preview.
     let translationID: String
+    /// The language of the editor's labels.
     let language: AppLanguage
+    /// The full-text search function for the discovery section.
     let search: PoolSearchModel.Search
 
+    /// The text in the reference omnibar.
     @State private var omnibarText: String = ""
+    /// Whether omnibar commits add exclusion rules.
     @State private var omnibarExcludes: Bool = false
+    /// Incremented by ⌘F to focus the omnibar; only changes matter, not the value.
     @State private var omnibarFocusToken = 0
+    /// The verse on the preview card; nil until drawn or when the draw found none.
     @State private var previewVerse: Verse?
 
+    /// Whether the pool is the built-in one, which disables every control.
     private var isReadOnly: Bool { pool.isBuiltIn }
 
+    /// The number of verses the pool's rules select.
     private var resolvedCount: Int { VersePoolResolver.count(rules: pool.rules) }
 
     var body: some View {
@@ -47,6 +57,7 @@ struct PoolEditorView: View {
         )
     }
 
+    /// The pool name field and, for the built-in pool, the read-only hint.
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
             TextField(
@@ -66,6 +77,7 @@ struct PoolEditorView: View {
         .padding(16)
     }
 
+    /// The reference omnibar and its exclude toggle.
     private var omnibarSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             ReferenceOmnibar(
@@ -85,11 +97,13 @@ struct PoolEditorView: View {
         }
     }
 
+    /// The rule table.
     private var ruleSection: some View {
         PoolRuleTable(pool: $pool, translationID: translationID, language: language, isReadOnly: isReadOnly)
             .frame(minHeight: 220)
     }
 
+    /// The verse count, small-pool warnings, the Random button and the preview card.
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
@@ -117,6 +131,7 @@ struct PoolEditorView: View {
     }
 
     @ViewBuilder
+    /// The preview verse, or a hint when the pool is empty.
     private var previewCard: some View {
         if let previewVerse {
             VStack(alignment: .leading, spacing: 4) {

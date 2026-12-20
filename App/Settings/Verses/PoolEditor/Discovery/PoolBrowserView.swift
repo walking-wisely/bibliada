@@ -5,15 +5,23 @@ import SwiftUI
 /// a whole chapter through `onAdd`, all as inclusions or all as exclusions.
 /// Depends only on a translation id, a language and the callback.
 struct PoolBrowserView: View {
+    /// The translation id used for book names and verse text.
     let translationID: String
+    /// The language of the browser's labels.
     let language: AppLanguage
+    /// Receives the ranges to add and whether they are exclusions.
     let onAdd: ([VerseRange], _ isExclusion: Bool) -> Void
 
+    /// The `BibleCanon` id of the selected book; nil when none is. Changing it clears the chapter and verses.
     @State private var selectedBookID: String?
+    /// The selected chapter number, from 1; nil when none is. Changing it clears the verses.
     @State private var selectedChapter: Int?
+    /// The selected verse numbers in the selected chapter; empty when none are.
     @State private var selectedVerses: Set<Int> = []
+    /// Whether added ranges become exclusion rules.
     @State private var isExclusion = false
 
+    /// The canon book for `selectedBookID`; nil when nothing is selected or the id is unknown.
     private var selectedBook: CanonBook? {
         selectedBookID.flatMap(BibleCanon.book(id:))
     }
@@ -65,6 +73,7 @@ struct PoolBrowserView: View {
         }
     }
 
+    /// The list of every canon book, named in the current translation.
     private var bookList: some View {
         List(BibleCanon.books, selection: $selectedBookID) { book in
             Text(book.name(translationID: translationID))

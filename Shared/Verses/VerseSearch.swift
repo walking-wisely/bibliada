@@ -3,8 +3,10 @@ import Foundation
 /// Offline full-text search over a bundled translation for the pool editor. An actor so the
 /// scan runs off the main actor; it caches each translation's case- and diacritic-folded text.
 actor VerseSearch {
+    /// The instance that searches the bundled translations from `TranslationCatalog`.
     static let shared = VerseSearch(loadDocument: { TranslationCatalog.document(id: $0) })
 
+    /// Loads a translation by id; `nil` makes the search return no hits.
     private let loadDocument: @Sendable (_ translationID: String) -> TranslationDocument?
 
     init(loadDocument: @escaping @Sendable (_ translationID: String) -> TranslationDocument?) {
@@ -13,7 +15,9 @@ actor VerseSearch {
 
     /// One match: the reference and its original, unfolded text.
     struct Hit: Hashable, Sendable {
+        /// Where the match is.
         let reference: VerseReference
+        /// The verse text as the translation stores it, not folded.
         let text: String
     }
 
@@ -35,6 +39,8 @@ actor VerseSearch {
         return hits.sorted { VersePoolResolver.canonicalOrder($0.reference, $1.reference) }
     }
 
+    /// Folded verse texts keyed by translation id, index-aligned with that document's `verses`.
+    /// Filled on first search of a translation and never evicted; isolated to the actor.
     private var normalizedCache: [String: [String]] = [:]
 
     /// The translation's folded verse texts, built once and cached.

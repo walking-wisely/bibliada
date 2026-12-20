@@ -4,8 +4,11 @@ import WidgetKit
 /// One moment in the widget's timeline: a verse and the app settings with this widget's
 /// configuration applied.
 struct VerseEntry: TimelineEntry {
+    /// When WidgetKit shows this entry.
     let date: Date
+    /// The verse to show.
     let verse: Verse
+    /// App settings with this widget's theme, frequency and reference choice applied.
     let settings: AppSettings
 }
 
@@ -19,9 +22,13 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
     typealias Entry = VerseEntry
     typealias Intent = VerseWidgetConfigurationIntent
 
+    /// Returns the settings store; called on the main actor.
     let settingsStore: @MainActor @Sendable () -> SettingsStore
+    /// Returns the last cached verse, or `nil` if none.
     let cachedVerse: @Sendable () -> CachedVerse?
+    /// Advances the shuffle and returns the next verse in one of the given translations.
     let nextVerse: @Sendable (_ enabledTranslations: [String]) async -> Verse
+    /// Source of the current time.
     let now: @Sendable () -> Date
 
     init(

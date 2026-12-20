@@ -11,11 +11,17 @@ enum PoolExportFormat {
 /// closures it is given; `PoolInterchange.live` wires the production ones.
 @MainActor
 struct PoolInterchange {
+    /// The translation id that references are validated against and displayed in.
     let translationID: String
+    /// The language of alert titles and messages.
     let language: AppLanguage
+    /// Runs a closure with access to a file URL; the read and the outcome handler run inside it.
     let accessFile: (URL, () -> Void) -> Void
+    /// Reads a file's bytes; nil when it cannot be read.
     let readFile: (URL) -> Data?
+    /// Writes bytes to a URL; a thrown error is ignored by `export`.
     let writeFile: (Data, URL) throws -> Void
+    /// Stores an imported pool; not called when validation finds the pool resolves to nothing.
     let addPool: (VersePool) -> Void
 
     /// Imports the file at `url`; `handle` runs inside the file access, so a modal report keeps it open.

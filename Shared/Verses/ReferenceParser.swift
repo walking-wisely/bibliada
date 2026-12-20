@@ -2,7 +2,9 @@ import Foundation
 
 /// A parsed reference with the text it came from, so a token can be labelled as typed.
 struct ParsedReference: Hashable, Sendable {
+    /// The trimmed fragment as typed.
     let source: String
+    /// The range it names, checked against the canon, with a verse span past the chapter end clipped.
     let range: VerseRange
 }
 
@@ -15,15 +17,20 @@ struct ReferenceParseFailure: Hashable, Sendable {
         case outOfRange
     }
 
+    /// The trimmed fragment that failed.
     let source: String
+    /// Why it failed.
     let reason: Reason
 }
 
 /// Everything one input produced: parsed references and failed fragments, in input order.
 struct ReferenceParseResult: Hashable, Sendable {
+    /// Parsed references in input order.
     var references: [ParsedReference]
+    /// Fragments that failed, in input order.
     var failures: [ReferenceParseFailure]
 
+    /// Whether the input held no fragments, such as only separators or whitespace.
     var isEmpty: Bool { references.isEmpty && failures.isEmpty }
 }
 
@@ -194,6 +201,8 @@ enum ReferenceParser {
 
     /// Normalized book-name strings mapped to book ids.
     private struct Lookup {
+        /// Book id per normalized id, translation name and alias; on a clash the later entry wins,
+        /// aliases last.
         var exact: [String: String] = [:]
     }
 

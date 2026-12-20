@@ -7,8 +7,12 @@ import ServiceManagement
 @MainActor
 @Observable
 final class LaunchAtLogin {
+    /// The login item service; the main app by default.
     @ObservationIgnored private let service: SMAppService
+    /// The service status as last read; re-read after every register or unregister.
     private(set) var status: SMAppService.Status
+    /// The localized message of the last failed register or unregister; nil when the
+    /// last attempt succeeded or none was made.
     private(set) var lastError: String?
 
     init(service: SMAppService = .mainApp) {
@@ -18,6 +22,7 @@ final class LaunchAtLogin {
 
     /// On when registered or waiting for the user's approval.
     var isEnabled: Bool { status == .enabled || status == .requiresApproval }
+    /// Whether the login item waits for the user's approval in System Settings.
     var needsApproval: Bool { status == .requiresApproval }
 
     /// Re-reads the service status.

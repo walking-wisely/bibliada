@@ -4,13 +4,17 @@ import AppKit
 /// become key so drag and resize work, and it reports when a user drag or
 /// resize is in progress so programmatic frame updates stay out of the way.
 final class OverlayPanel: NSPanel {
+    /// Controller that persists the frame after a user drag or resize; weak, since it owns the panel.
     weak var overlayController: OverlayWindowController?
 
-    // Background drags run in a nested tracking loop inside `super.mouseDown`,
-    // and main-queue work such as the settings poll still runs during it.
+    /// True while a user drag or resize runs inside `mouseDown`.
+    /// Background drags run in a nested tracking loop inside `super.mouseDown`,
+    /// and main-queue work such as the settings poll still runs during it.
     private(set) var isUserInteracting = false
 
+    /// Always true, so drag and resize work on the borderless panel.
     override var canBecomeKey: Bool { true }
+    /// Always false; the panel never becomes the main window.
     override var canBecomeMain: Bool { false }
 
     /// Marks the drag or resize in progress, then persists the final frame at once.

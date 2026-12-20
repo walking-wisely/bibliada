@@ -4,8 +4,11 @@ import AppKit
 /// events because `SettingsStore` persists synchronously on every write.
 @MainActor
 final class OverlayFrameSaver {
+    /// Store the frame is written to as `overlayFrame`; each write persists synchronously.
     private let settingsStore: SettingsStore
+    /// Reads the panel's current frame in screen coordinates.
     private let currentFrame: () -> CGRect
+    /// Save due 0.4 s after the last move or resize; nil when none is pending.
     private var pendingSave: DispatchWorkItem?
 
     init(settingsStore: SettingsStore, currentFrame: @escaping () -> CGRect) {

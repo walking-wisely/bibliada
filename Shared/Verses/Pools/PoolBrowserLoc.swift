@@ -25,6 +25,7 @@ enum PoolBrowserLoc: String, LocalizedKeySet {
     case menuExcludeThisVerse
     case menuNoPoolsYet
 
+    /// English and Ukrainian text per key; a missing language falls back to English, then the raw key.
     static let table: [PoolBrowserLoc: [AppLanguage: String]] = [
         .discoveryBrowseTab: [.en: "Browse", .uk: "Огляд"],
         .discoverySearchTab: [.en: "Search", .uk: "Пошук"],

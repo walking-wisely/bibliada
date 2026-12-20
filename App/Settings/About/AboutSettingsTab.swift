@@ -3,6 +3,7 @@ import SwiftUI
 /// The About settings tab: what the app is, links to the privacy policy,
 /// support and source, and acknowledgements.
 struct AboutSettingsTab: View {
+    /// The language the tab's text is shown in.
     let language: AppLanguage
 
     var body: some View {
