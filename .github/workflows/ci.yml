@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Layer checks and smoke
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Layer and injection rules
+        run: ./scripts/check-seams.sh
+      - name: Smoke tests for the pure Shared logic
+        run: ./scripts/smoke/run.sh
+
+  build:
+    name: Unsigned Debug build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen generate
+      - name: Build
+        run: >
+          xcodebuild -project Bibliada.xcodeproj -scheme Bibliada -configuration Debug
+          -derivedDataPath .build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build

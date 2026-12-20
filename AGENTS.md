@@ -62,3 +62,7 @@ method, nothing else except a short note on something tricky.
 ```
 
 Every change to Swift sources needs a real build; reading the diff is not enough.
+
+Before every commit and before every push, run `./scripts/check-seams.sh` and `./scripts/smoke/run.sh`, and
+the build for any Swift change. Do not push when one fails. The same three run in CI (`.github/workflows/ci.yml`)
+on pull requests into `main` and `dev`.
