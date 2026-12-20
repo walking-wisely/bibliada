@@ -63,6 +63,7 @@ final class RefreshScheduler: NSObject {
             }
             guard !Task.isCancelled else { return }
             await self.scheduledRefresh()
+            guard !Task.isCancelled else { return }
             self.arm()
         }
     }
