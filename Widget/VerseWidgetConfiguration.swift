@@ -33,14 +33,13 @@ struct ThemeEntity: AppEntity {
     /// `GradientTheme` itself is a struct (not something `AppEntity` can vend
     /// directly): for the sentinel entity, or for a preset name that no longer
     /// exists (e.g. presets changed across an app update), it falls back to
-    /// whatever theme is currently in `SettingsStore.shared.settings`.
-    @MainActor
-    func resolvedTheme() -> GradientTheme {
+    /// `appTheme`.
+    func resolvedTheme(appTheme: GradientTheme) -> GradientTheme {
         guard id != Self.useAppSettingsID else {
-            return SettingsStore.shared.settings.theme
+            return appTheme
         }
         return GradientTheme.presets.first(where: { $0.name == id })?.theme
-            ?? SettingsStore.shared.settings.theme
+            ?? appTheme
     }
 }
 

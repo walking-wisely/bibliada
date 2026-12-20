@@ -16,7 +16,11 @@ struct VerseWidget: Widget {
         AppIntentConfiguration(
             kind: kind,
             intent: VerseWidgetConfigurationIntent.self,
-            provider: VerseTimelineProvider()
+            provider: VerseTimelineProvider(
+                settingsStore: { .shared },
+                cachedVerse: { VerseCache.load() },
+                nextVerse: { await VerseProvider.shared.nextVerse(enabledTranslations: $0) }
+            )
         ) { entry in
             VerseWidgetEntryView(entry: entry)
                 .containerBackground(for: .widget) {
