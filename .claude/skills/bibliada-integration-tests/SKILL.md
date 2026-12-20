@@ -40,6 +40,8 @@ Mock where our code ends, and nowhere earlier. At that edge we build a small sea
 | Screens | `OverlayScreen` | fixed frames |
 | App Group availability | `SharedDefaults(makeDefaults:)` | a suite that is unusable on purpose |
 
+Some of these exist (`now` and `sleep` on `AppState`, `WidgetReloader`, `OverlayScreen`, the pool panels). The login-item closure, the wake source and `SharedDefaults(makeDefaults:)` do not yet; add each in the slice that first needs it, with the failing test that asks for it.
+
 Why our own seam and not a mock of the OS type: the seam states the promise we need from the OS in a few words, it keeps the OS type out of the slice, and the same seam is what the manual and VoiceOver checks use. Seams are wired only in composition roots; `scripts/check-seams.sh` fails when a singleton, `Date()` or `UserDefaults(suiteName:)` appears elsewhere.
 
 Neighbouring slices are replaced at their seam and the test asserts only that the slice handed them the right data. Do not run the neighbour for real: it makes this suite fail for the neighbour's changes.
