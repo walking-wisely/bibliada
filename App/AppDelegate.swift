@@ -2,16 +2,45 @@ import AppKit
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var appState: AppState?
     private var menuBarController: MenuBarController?
     private var quitShortcutMonitor: Any?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
-        NSApp.mainMenu = MainMenu.build(openSettings: { [weak self] in self?.menuBarController?.openSettings() })
+        NSApp.mainMenu = MainMenu.build(
+            language: SettingsStore.shared.settings.language,
+            openSettings: { [weak self] in self?.menuBarController?.openSettings() }
+        )
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        AppState.shared.start()
-        menuBarController = MenuBarController()
+        let settingsStore = SettingsStore.shared
+        let appState = AppState(
+            settings: { settingsStore.settings },
+            cachedVerse: { VerseCache.load() },
+            bundledVerse: { VerseProvider.bundledRandom(enabledTranslations: $0) },
+            nextVerse: { await VerseProvider.shared.nextVerse(enabledTranslations: $0) },
+            now: { Date() },
+            sleep: { try await Task.sleep(for: $0) },
+            notificationCenter: .default,
+            widgetReloader: WidgetReloader(),
+            makeOverlayController: { appState in
+                OverlayWindowController(
+                    settingsStore: settingsStore,
+                    poolStore: VersePoolStore.shared,
+                    workspaceNotificationCenter: NSWorkspace.shared.notificationCenter,
+                    currentVerse: { [unowned appState] in appState.verse },
+                    refreshNow: { [unowned appState] in appState.refreshNow() }
+                )
+            }
+        )
+        self.appState = appState
+        appState.start()
+        menuBarController = MenuBarController(
+            appState: appState,
+            settingsStore: settingsStore,
+            poolStore: VersePoolStore.shared
+        )
         quitShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             let isCommandQ = event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command
                 && event.charactersIgnoringModifiers?.lowercased() == "q"

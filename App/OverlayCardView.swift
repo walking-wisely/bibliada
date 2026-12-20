@@ -13,13 +13,16 @@ import SwiftUI
 struct OverlayCardView: View {
     let verse: Verse
     let settings: AppSettings
+    let settingsStore: SettingsStore
+    let poolStore: VersePoolStore
+    let refreshNow: () -> Void
 
     var body: some View {
         VerseCardView(verse: verse, settings: settings)
             .contextMenu {
-                Toggle(settings.language.t(.lockPosition), isOn: Self.positionLockedBinding)
+                Toggle(settings.language.t(.lockPosition), isOn: Self.positionLockedBinding(settingsStore))
                 Button(settings.language.t(.newVerseNow)) {
-                    AppState.shared.refreshNow()
+                    refreshNow()
                 }
 
                 Divider()
@@ -38,7 +41,7 @@ struct OverlayCardView: View {
     /// nothing.
     @ViewBuilder
     private var addToPoolMenu: some View {
-        let pools = VersePoolStore.shared.pools
+        let pools = poolStore.pools
         Menu(settings.language.t(PoolBrowserLoc.menuAddCurrentVerseTo)) {
             if pools.isEmpty {
                 Text(settings.language.t(PoolBrowserLoc.menuNoPoolsYet))
@@ -57,7 +60,7 @@ struct OverlayCardView: View {
     /// one (no pool selected yet), which can't be mutated, so the menu item
     /// disables instead of silently doing nothing.
     private var excludeTargetPool: VersePool? {
-        let pool = VersePoolStore.shared.activePool(settings: settings)
+        let pool = poolStore.activePool(settings: settings)
         return pool.isBuiltIn ? nil : pool
     }
 
@@ -71,24 +74,24 @@ struct OverlayCardView: View {
 
     private func addCurrentVerse(toPoolWithID id: UUID) {
         guard let range = currentRange() else { return }
-        VersePoolStore.shared.append(rule: PoolRule(range: range), toPoolWithID: id)
+        poolStore.append(rule: PoolRule(range: range), toPoolWithID: id)
     }
 
     private func excludeCurrentVerse() {
         guard let pool = excludeTargetPool, let range = currentRange() else { return }
-        VersePoolStore.shared.append(rule: PoolRule(range: range, isExclusion: true), toPoolWithID: pool.id)
+        poolStore.append(rule: PoolRule(range: range, isExclusion: true), toPoolWithID: pool.id)
     }
 
     /// Reads and writes the live store rather than a passed-in binding: this view
     /// is handed to an `NSHostingView` and rebuilt whenever settings change, so a
     /// captured binding would be a snapshot.
-    static var positionLockedBinding: Binding<Bool> {
+    static func positionLockedBinding(_ store: SettingsStore) -> Binding<Bool> {
         Binding(
-            get: { SettingsStore.shared.settings.positionLocked },
+            get: { store.settings.positionLocked },
             set: { newValue in
-                var settings = SettingsStore.shared.settings
+                var settings = store.settings
                 settings.positionLocked = newValue
-                SettingsStore.shared.settings = settings
+                store.settings = settings
             }
         )
     }

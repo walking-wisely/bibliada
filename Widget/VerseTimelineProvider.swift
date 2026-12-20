@@ -26,6 +26,10 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
     typealias Entry = VerseEntry
     typealias Intent = VerseWidgetConfigurationIntent
 
+    let settingsStore: @MainActor @Sendable () -> SettingsStore
+    let cachedVerse: @Sendable () -> CachedVerse?
+    let nextVerse: @Sendable (_ enabledTranslations: [String]) async -> Verse
+
     /// Fully offline and instant: no network, no shared-container reads. Used by
     /// the system for widget gallery previews and the redacted "loading" state.
     func placeholder(in context: Context) -> VerseEntry {
@@ -38,14 +42,14 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
     /// Deliberately never hits the network here.
     func snapshot(for configuration: VerseWidgetConfigurationIntent, in context: Context) async -> VerseEntry {
         let settings = await effectiveSettings(for: configuration, reloadFirst: false)
-        let verse = VerseCache.load()?.verse
+        let verse = cachedVerse()?.verse
             ?? VerseProvider.bundledRandom(enabledTranslations: [settings.translationID])
         return VerseEntry(date: Date(), verse: verse, settings: settings)
     }
 
     func timeline(for configuration: VerseWidgetConfigurationIntent, in context: Context) async -> Timeline<VerseEntry> {
         // Pick up whatever the main app most recently wrote to the shared
-        // container before reading `SettingsStore.shared.settings` below.
+        // container before reading settings below.
         let settings = await effectiveSettings(for: configuration, reloadFirst: true)
         let interval = max(settings.widgetFrequency.interval, 60) // guard against a degenerate 0/negative interval
 
@@ -56,7 +60,7 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         // `nextVerse()` never throws — it's a pure offline lookup against the
         // bundled catalog (and always writes `VerseCache`) — so there's no
         // empty-timeline case to guard against here.
-        let firstVerse = await VerseProvider.shared.nextVerse(enabledTranslations: [settings.translationID])
+        let firstVerse = await nextVerse([settings.translationID])
 
         // Build a shuffled pool of *other* curated verses, in the same
         // translation as the entry anchoring this timeline, so subsequent
@@ -86,11 +90,12 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
     /// behaves exactly like "use app settings" for every field.
     @MainActor
     private func effectiveSettings(for configuration: VerseWidgetConfigurationIntent, reloadFirst: Bool) -> AppSettings {
+        let store = settingsStore()
         if reloadFirst {
-            SettingsStore.shared.reload()
+            store.reload()
         }
-        var settings = SettingsStore.shared.settings
-        settings.theme = configuration.theme.resolvedTheme()
+        var settings = store.settings
+        settings.theme = configuration.theme.resolvedTheme(appTheme: settings.theme)
         settings.showReference = configuration.showReference
         if let frequency = configuration.frequency.updateFrequency {
             settings.refreshMinutes = Int(frequency.interval / 60)
