@@ -10,9 +10,16 @@ struct CachedVerse: Codable, Sendable {
     let fetchedAt: Date
 }
 
-/// Stores the last shown verse in the shared App Group defaults, or standard defaults when the
-/// group is unavailable, so the app and the widget see the same current verse. The storage key
-/// is read by released versions and must not change.
+/// Keeps the current verse, the one last saved, in the shared App Group defaults, or standard
+/// defaults when the group is unusable, so the app and the widget see the same verse.
+///
+/// `load()` returns the verse last saved with the time its save stamped, in whatever translation it
+/// was saved; it never judges whether that verse is stale or in the chosen translation, which is
+/// the caller's call. It returns `nil` when nothing is stored or the stored value cannot be read.
+/// Loading never changes what is stored. A stored value it cannot read, corrupt or written by a
+/// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it.
+/// The storage key and the `CachedVerse` shape are read by released versions and must not change;
+/// stored data rules are in `docs/compatibility.md`.
 struct VerseCache {
     /// Defaults key of the cached verse JSON; released versions read it, so it must not change.
     private static let key = "cachedVerse"
