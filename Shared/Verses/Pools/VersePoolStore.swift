@@ -8,8 +8,10 @@ import Observation
 /// `pools` is what is stored, or empty when nothing readable is stored. Reading, at init and in
 /// `reload()`, never writes. Stored pools it cannot read, corrupt or written by a newer version,
 /// are never lost: they are kept unchanged in a backup when the first change is saved, and
-/// `keepsUnreadablePools` says so. The storage keys and the JSON under `versePools.v1` are read
-/// by released versions and must not change; see `docs/compatibility.md`.
+/// `keepsUnreadablePools` says so. Stored pools it can read but would write back without some of
+/// their keys or values, such as keys a newer version added to a pool or a rule, are kept the same
+/// way before the first change replaces them. The storage keys and the JSON under `versePools.v1`
+/// are read by released versions and must not change; see `docs/compatibility.md`.
 @MainActor
 @Observable
 final class VersePoolStore {
@@ -19,8 +21,9 @@ final class VersePoolStore {
     /// Defaults key of the user pools' JSON array; released versions read it, so it must not change.
     private static let poolsKey = "versePools.v1"
 
-    /// Defaults key holding, unchanged, the last value under `poolsKey` that could not be read; it is
-    /// set just before that value is overwritten and never removed.
+    /// Defaults key holding, unchanged, the last value under `poolsKey` that could not be read or
+    /// would be written back without some of its data; it is set just before that value is
+    /// overwritten and never removed.
     private static let unreadableKey = "versePoolsUnreadable"
 
     /// The defaults pools are read from and written to.
@@ -110,10 +113,10 @@ final class VersePoolStore {
         pools[index].rules.append(rule)
     }
 
-    /// Writes the user pools as JSON, first moving an unreadable stored value to `unreadableKey`.
+    /// Writes the user pools as JSON, first copying a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
-        if let stored = defaults.object(forKey: Self.poolsKey), Self.decode(stored) == nil {
+        if let stored = defaults.object(forKey: Self.poolsKey), !StoredJSON.survivesRewrite(stored, as: [VersePool].self) {
             defaults.set(stored, forKey: Self.unreadableKey)
             keepsUnreadablePools = true
         }

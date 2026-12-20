@@ -17,14 +17,18 @@ struct CachedVerse: Codable, Sendable {
 /// was saved; it never judges whether that verse is stale or in the chosen translation, which is
 /// the caller's call. It returns `nil` when nothing is stored or the stored value cannot be read.
 /// Loading never changes what is stored. A stored value it cannot read, corrupt or written by a
-/// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it.
+/// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it,
+/// and `keepsUnreadableVerse` says so from then on, as it does for one still under the cache key.
+/// A stored value it can read but would write back without some of its keys or values, such as keys
+/// a newer version added, is kept the same way before a save replaces it.
 /// The storage key and the `CachedVerse` shape are read by released versions and must not change;
 /// stored data rules are in `docs/compatibility.md`.
 struct VerseCache {
     /// Defaults key of the cached verse JSON; released versions read it, so it must not change.
     private static let key = "cachedVerse"
-    /// Defaults key holding, unchanged, the last value under `key` that could not be read; it is
-    /// set just before that value is overwritten and never removed.
+    /// Defaults key holding, unchanged, the last value under `key` that could not be read or would
+    /// be written back without some of its data; it is set just before that value is overwritten and
+    /// never removed.
     private static let unreadableKey = "verseCacheUnreadable"
 
     /// Returns the defaults to use; called on every load and save.
@@ -54,17 +58,25 @@ struct VerseCache {
         VerseCache().save(verse)
     }
 
+    /// Whether a stored value is being kept that this version could not read: under the cache key
+    /// now, or already moved to the backup key. Reading it writes nothing.
+    var keepsUnreadableVerse: Bool {
+        let defaults = resolveDefaults()
+        let stored = defaults.object(forKey: Self.key)
+        return (stored != nil && Self.decode(stored) == nil) || defaults.object(forKey: Self.unreadableKey) != nil
+    }
+
     /// Decodes the cached verse, or `nil` if none is stored or it is unreadable.
     func load() -> CachedVerse? {
         Self.decode(resolveDefaults().object(forKey: Self.key))
     }
 
-    /// Stores `verse` with the current time, first moving an unreadable stored value to `unreadableKey`.
+    /// Stores `verse` with the current time, first copying a stored value a rewrite would lose to `unreadableKey`.
     func save(_ verse: Verse) {
         let cached = CachedVerse(verse: verse, fetchedAt: now())
         guard let data = try? JSONEncoder().encode(cached) else { return }
         let defaults = resolveDefaults()
-        if let stored = defaults.object(forKey: Self.key), Self.decode(stored) == nil {
+        if let stored = defaults.object(forKey: Self.key), !StoredJSON.survivesRewrite(stored, as: CachedVerse.self) {
             defaults.set(stored, forKey: Self.unreadableKey)
         }
         defaults.set(data, forKey: Self.key)

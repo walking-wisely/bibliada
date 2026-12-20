@@ -123,6 +123,9 @@ struct StoredSettings: Codable {
         try container.encode(clickThrough, forKey: .clickThrough)
     }
 
+    /// The legacy keys decoding migrates and encoding drops on purpose.
+    static let migratedKeys: Set<String> = [CodingKeys.frequency.stringValue, CodingKeys.enabledTranslationIDs.stringValue]
+
     private enum CodingKeys: String, CodingKey {
         case theme, refreshMinutes, font, overlayEnabled, overlayFrame
         case fontScale, showReference, translationID, language, activePoolID, cornerRadius, opacity, positionLocked, clickThrough

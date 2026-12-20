@@ -33,6 +33,7 @@ The unit tests (`BibliadaTests`) must still read all of them. A sample is never 
 
 ## Not yet met
 
-Unreadable settings and unreadable pools are kept in a backup and their stores report them, but
-Settings does not yet say so. Readable settings that carry keys from a newer version lose those keys on the
-next change. One unreadable pool makes the whole pool list unreadable.
+Settings, pools, the verse cache and the shuffle bag keep data they cannot read, and readable data
+they would write back without some of its keys or values (such as keys a newer version added), in a
+backup before overwriting it, and each store reports that it keeps a copy, but Settings does not yet
+say so. The backup holds only the last such value. One unreadable pool makes the whole pool list unreadable.
