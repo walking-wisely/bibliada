@@ -45,15 +45,42 @@ struct VerseProviderTests {
     }
 
     @Test(arguments: seeds)
-    func aReferenceTheTranslationLacksIsSkippedForOneItHas(seed: UInt64) async {
+    func aReferenceTheTranslationLacksNeverSpendsADraw(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = VerseProviderFixtures.manyMissingFromKulish + ["GEN.1.1"]
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+
+        let drawn = await VerseProviderFixtures.draws(keys.count, from: provider, translations: ["KULISH"])
+
+        #expect(Set(drawn) == VerseProviderFixtures.verses(["GEN.1.1"], in: "KULISH"))
+    }
+
+    @Test(arguments: 0..<20 as Range<UInt64>)
+    func aVerseOnlyOneEnabledTranslationHasComesInThatTranslation(seed: UInt64) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let keys = VerseProviderFixtures.missingFromKulish + ["GEN.1.1"]
         let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
 
-        let drawn = await VerseProviderFixtures.draws(4, from: provider, translations: ["KULISH"])
+        let drawn = Set(await VerseProviderFixtures.draws(3, from: provider, translations: ["WEB", "KULISH"]))
 
-        #expect(Set(drawn) == VerseProviderFixtures.verses(["GEN.1.1"], in: "KULISH"))
+        let common = VerseProviderFixtures.verses(["GEN.1.1"], in: "WEB").union(VerseProviderFixtures.verses(["GEN.1.1"], in: "KULISH"))
+        #expect(VerseProviderFixtures.verses(VerseProviderFixtures.missingFromKulish, in: "WEB").isSubset(of: drawn))
+        #expect(drawn.intersection(common).count == 1)
+    }
+
+    @Test(arguments: seeds)
+    func aTranslationThatHasMorePoolReferencesStartsANewBagWithThem(seed: UInt64) async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let keys = ["ROM.14.22", "ROM.14.23", "ROM.14.24"]
+        let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
+        _ = await provider.nextVerse(enabledTranslations: ["KJV"])
+
+        let drawn = await VerseProviderFixtures.draws(3, from: provider, translations: ["WEB"])
+
+        #expect(Set(drawn) == VerseProviderFixtures.verses(keys, in: "WEB"))
     }
 
     @Test(arguments: seeds)

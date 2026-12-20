@@ -2,6 +2,8 @@ import Foundation
 
 /// Stored shuffle-bag state: the fingerprint it was built for and the verse keys not yet drawn,
 /// in reverse draw order. Its JSON is shared between app and widget and read by released versions.
+/// Decoding throws when any `remaining` key is not in "GEN.1.1" form, so such a stored bag counts
+/// as unreadable as a whole and none of it is used.
 struct ShuffleBagState: Codable, Sendable, Equatable {
     /// Hex FNV-1a hash of the pool id and resolved keys; a mismatch makes the next draw reshuffle.
     /// Stored under the JSON name `fingerprint`.
@@ -13,9 +15,11 @@ struct ShuffleBagState: Codable, Sendable, Equatable {
 
 /// Exhaust-before-reshuffle verse selection, free of storage. Draws that carry the returned state
 /// forward deal every reference in `resolved` once, in an order that depends only on the generator,
-/// before any reference is dealt again. A different pool id or a change to what the pool resolves to
-/// starts a new bag, so a reference outside the new set is never dealt. `ShuffleBagStore` keeps the
-/// state between draws.
+/// before any reference is dealt again. `resolved` is what a draw may deal: the caller passes only
+/// references it can show. A different pool id or a change to `resolved` changes the fingerprint,
+/// which just starts a new bag. A reference outside `resolved` is never dealt: a state whose
+/// fingerprint matches but that holds a key outside `resolved` is discarded whole and a new bag
+/// starts. `ShuffleBagStore` keeps the state between draws.
 enum ShuffleBag {
     // Kept free of storage so `scripts/smoke/run.sh` can compile it without the App Group.
 

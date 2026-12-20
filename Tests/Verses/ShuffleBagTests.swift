@@ -110,4 +110,30 @@ struct ShuffleBagTests {
         #expect(ShuffleBag.advance(nil, pool: ShuffleBagFixtures.pool(), resolved: [], using: &generator) == nil)
         #expect(ShuffleBag.advance(stored, pool: ShuffleBagFixtures.pool(), resolved: [], using: &generator) == nil)
     }
+
+    @Test func aBagHoldingAReferenceOutsideTheSelectionNeverDealsIt() {
+        let pool = ShuffleBagFixtures.pool()
+        let resolved = ShuffleBagFixtures.psalm(5)
+        let fingerprint = ShuffleBag.fingerprint(pool: pool, resolved: resolved)
+        let stored = ShuffleBagState(fingerprint: fingerprint, remaining: ["PSA.119.1", "JHN.3.16", "PSA.119.2"])
+        var generator = SeededGenerator(seed: 4)
+
+        let dealt = Self.deal(5, from: stored, pool: pool, resolved: resolved, using: &generator).keys
+
+        #expect(Set(dealt) == Set(resolved.map(\.key)))
+        #expect(dealt.count == 5)
+    }
+
+    @Test func aBagHoldingAKeyThatDoesNotParseStartsANewBag() {
+        let pool = ShuffleBagFixtures.pool()
+        let resolved = ShuffleBagFixtures.psalm(4)
+        let fingerprint = ShuffleBag.fingerprint(pool: pool, resolved: resolved)
+        let stored = ShuffleBagState(fingerprint: fingerprint, remaining: ["PSA.119.1", "PSA 119 2"])
+        var generator = SeededGenerator(seed: 7)
+
+        let dealt = Self.deal(4, from: stored, pool: pool, resolved: resolved, using: &generator).keys
+
+        #expect(Set(dealt) == Set(resolved.map(\.key)))
+        #expect(dealt.count == 4)
+    }
 }

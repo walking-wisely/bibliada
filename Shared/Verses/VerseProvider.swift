@@ -3,11 +3,13 @@ import Foundation
 /// Answers "which verse now?" for the app and the widget, fully offline from bundled text.
 ///
 /// `nextVerse` always returns a verse and saves it as the verse cache's current verse. It draws
-/// from the active pool through the shuffle bag, so every pool verse comes once before any comes
-/// again, and providers over the same storage share one bag. Enabled translations that are not
-/// bundled are ignored; with none left it uses the default translation. A drawn reference the
-/// translation lacks is skipped. When the pool selects nothing, or no drawn reference is in the
-/// translation, it returns a random curated verse in an enabled translation, other than the
+/// from the active pool through the shuffle bag, and providers over the same storage share one bag.
+/// Enabled translations that are not bundled are ignored; with none left it uses the default
+/// translation. The bag holds only the pool references some enabled translation has, so a
+/// reference no enabled translation has never spends a draw, and every pool verse they have comes
+/// once before any comes again. Each drawn verse comes in a random enabled translation that has it.
+/// Enabling translations that change this set starts a new bag. When no enabled translation has
+/// any pool reference, it returns a random curated verse in an enabled translation, other than the
 /// cached one when it can. Stored bag or cache data it cannot read never stops a draw and is
 /// never lost.
 actor VerseProvider {
