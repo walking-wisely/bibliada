@@ -6,11 +6,23 @@ import Observation
 /// widget. Lives for the lifetime of the process.
 ///
 /// It shows the cached verse from init, or a bundled verse in the selected translation when
-/// nothing is cached. `start()` fetches a verse and arms the schedule. A refresh that completes
-/// shows the verse it fetched, stamps `lastFetchDate` from `now` and asks the widget to reload
-/// exactly once; a manual refresh replaced by a newer one shows nothing and does not reload.
-/// When polled settings change, a new frequency re-arms the schedule and a new translation
-/// fetches a verse at once.
+/// nothing is cached. `start()` fetches a verse only when one is due, that is when nothing is
+/// cached or the cached verse is at least one refresh interval old; otherwise it keeps the
+/// cached verse and the next refresh comes one interval after the cached verse's date. A date
+/// later than now counts as not due, and the schedule never lies more than one interval ahead,
+/// so a clock set back never shows another verse or brings a refresh sooner.
+///
+/// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it, and
+/// a catch-up at launch or wake fetches only if a refresh is still due when its turn comes.
+/// A fetch that has begun is applied even when the schedule is re-armed meanwhile: it shows the
+/// verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to the overlay and asks
+/// the widget to reload exactly once. A manual refresh replaced by a newer one shows nothing and
+/// does not reload. When polled settings change, a new frequency re-arms the schedule and a new
+/// translation fetches a verse; no other change reloads the widget.
+///
+/// The overlay is built on its first enable and shown or hidden as `overlayEnabled` says, at
+/// `start()` and whenever that setting changes. Each polled settings change is handed to it,
+/// with the saved frame applied only when the frame changed.
 @MainActor
 @Observable
 final class AppState {
@@ -20,6 +32,8 @@ final class AppState {
     private(set) var lastFetchDate: Date
     /// Refresh started by `refreshNow()`, cancelled by the next one; nil before the first.
     @ObservationIgnored private var manualRefreshTask: Task<Void, Never>?
+    /// The refresh asked for last; each refresh waits for the one before it, so one fetch runs at a time.
+    @ObservationIgnored private var lastQueuedRefresh: Task<Void, Never>?
     /// Reads the current settings.
     @ObservationIgnored private let settings: () -> AppSettings
     /// Fetches the next verse for the given translation ids; called with the one selected id.
@@ -33,7 +47,7 @@ final class AppState {
     /// Reloads the widget's timelines after each refresh.
     @ObservationIgnored private let widgetReloader: WidgetReloader
     /// Builds the overlay window for this state; run on the first enable.
-    @ObservationIgnored private let makeOverlayController: (AppState) -> OverlayWindowController
+    @ObservationIgnored private let makeOverlayController: (AppState) -> any OverlayPresenting
 
     /// Scheduled refreshes; created in init so wake notifications are observed from launch.
     @ObservationIgnored private lazy var refreshScheduler = RefreshScheduler(
@@ -42,8 +56,8 @@ final class AppState {
         now: now,
         sleep: sleep,
         notificationCenter: notificationCenter,
-        scheduledRefresh: { [unowned self] in await self.performRefresh() },
-        catchUp: { [unowned self] in self.refreshNow() }
+        scheduledRefresh: { [unowned self] in await self.queueRefresh().value },
+        catchUp: { [unowned self] in _ = self.queueRefresh(onlyIfDue: true) }
     )
     /// Polls settings and applies each change; started by `start()`.
     @ObservationIgnored private lazy var settingsObserver = SettingsChangeObserver(
@@ -68,7 +82,7 @@ final class AppState {
         sleep: @escaping (Duration) async throws -> Void,
         notificationCenter: NotificationCenter,
         widgetReloader: WidgetReloader,
-        makeOverlayController: @escaping (AppState) -> OverlayWindowController
+        makeOverlayController: @escaping (AppState) -> any OverlayPresenting
     ) {
         self.settings = settings
         self.nextVerse = nextVerse
@@ -90,20 +104,30 @@ final class AppState {
         _ = refreshScheduler
     }
 
-    /// Call once at launch: fetches a verse, arms the schedule, shows the overlay and starts polling settings.
+    /// Call once at launch: fetches a verse if one is due, arms the schedule, shows the overlay and starts polling settings.
     func start() {
-        refreshNow()
-        refreshScheduler.arm()
+        refreshScheduler.resume()
         overlayHost.applyEnabledState()
         settingsObserver.start()
     }
 
-    /// Fetches a new verse now, replacing any refresh already in flight.
+    /// Fetches a new verse once any fetch in flight is done, replacing an earlier manual refresh.
     func refreshNow() {
         manualRefreshTask?.cancel()
-        manualRefreshTask = Task {
+        manualRefreshTask = queueRefresh()
+    }
+
+    /// Queues a refresh behind the last one asked for; cancelling it before its fetch begins skips the fetch.
+    private func queueRefresh(onlyIfDue: Bool = false) -> Task<Void, Never> {
+        let previous = lastQueuedRefresh
+        let refresh = Task {
+            await previous?.value
+            guard !Task.isCancelled else { return }
+            guard !onlyIfDue || self.refreshScheduler.isRefreshDue else { return }
             await self.performRefresh()
         }
+        lastQueuedRefresh = refresh
+        return refresh
     }
 
     /// Fetches the next verse and pushes it to the overlay and widget unless cancelled.
@@ -131,7 +155,7 @@ final class AppState {
             overlayHost.applyEnabledState()
         }
         if translationChanged {
-            refreshNow()
+            _ = queueRefresh()
         }
         overlayHost.applySettingsChange(current, applyFrame: frameChanged)
     }
