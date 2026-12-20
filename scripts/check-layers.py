@@ -42,6 +42,33 @@ TYPE_DECL = re.compile(
     r"(?:struct|class|enum|protocol|actor)\s+(\w+)"
 )
 
+PROPERTY_DECL = re.compile(
+    r"^\s*(?:@[\w.]+(?:\([^)]*\))?\s+)*(?:(?:public|private(?:\(set\))?|fileprivate|internal|final|static|lazy|nonisolated(?:\(unsafe\))?|weak|unowned|override)\s+)*(?:let|var)\s+(\w+)"
+)
+TYPE_OPEN = re.compile(r"^\s*(?:@[\w.]+(?:\([^)]*\))?\s+)*(?:(?:public|private|fileprivate|internal|final|indirect|nonisolated)\s+)*(?:struct|class|enum|protocol|actor|extension)\b")
+PROPERTY_EXEMPT = {"body"}
+
+
+def member_properties(lines):
+    """Yields (index, name) of properties declared directly in a type body."""
+    stack = []
+    pending = None
+    for i, raw in enumerate(lines):
+        line = re.sub(r"//.*", "", raw)
+        line = re.sub(r'"(?:[^"\\]|\\.)*"', '""', line)
+        kind = "type" if TYPE_OPEN.match(line) else "other"
+        if stack and stack[-1] == "type":
+            m = PROPERTY_DECL.match(line)
+            if m:
+                yield i, m.group(1)
+        for ch in line:
+            if ch == "{":
+                stack.append(kind)
+                kind = "other"
+            elif ch == "}":
+                if stack:
+                    stack.pop()
+
 
 def unit(path):
     parts = path.split("/")
@@ -120,6 +147,17 @@ def main():
                     j -= 1
                 if j < 0 or not lines[j].lstrip().startswith("///"):
                     failures.append(f"doc rule: {f}:{i + 1} type has no /// doc comment")
+
+    for f in files:
+        lines = open(f).read().split("\n")
+        for i, name in member_properties(lines):
+            if name in PROPERTY_EXEMPT:
+                continue
+            j = i - 1
+            while j >= 0 and re.match(r"^\s*@[\w.]+", lines[j]):
+                j -= 1
+            if j < 0 or not lines[j].lstrip().startswith("///"):
+                failures.append(f"doc rule: {f}:{i + 1} property {name} has no /// doc comment")
 
     if failures:
         print("layer check failed:")

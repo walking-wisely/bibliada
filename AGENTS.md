@@ -45,12 +45,13 @@ screen needs it, and to `Shared/` only when the widget needs it too.
 - **Injection.** `UserDefaults(suiteName:)` appears only in `SharedDefaults`. The store singletons
   (`SettingsStore.shared` and the like) are touched only by composition roots. `Date()` appears only in
   `AppDelegate` and the storage probe. Pass stores, clocks and generators in through initializers.
-- **Docs.** Every type has a `///` comment (`CodingKeys` excepted).
+- **Docs.** Every type and every property has a `///` comment (`CodingKeys` and SwiftUI `body` excepted).
 
 ## Comments
 
 Load the `bibliada-comments` skill before writing or editing any comment. In short: a full doc on every
-type, one `///` line on each method, nothing else except a short note on something tricky.
+type, a `///` on every property saying what it is and its implicit limits, one `///` line on each
+method, nothing else except a short note on something tricky.
 
 ## Building and checking
 
