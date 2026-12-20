@@ -45,7 +45,7 @@ struct SettingsView: View {
         case .appearance: AppearanceSettingsTab(settings: settingsBinding)
         case .sizePosition: SizePositionSettingsTab(settings: settingsBinding)
         case .verses: VersesSettingsTab(settings: settingsBinding, store: poolStore, settingsStore: settingsStore, search: search)
-        case .verseChanges: UpdatesSettingsTab(settings: settingsBinding)
+        case .verseChanges: VerseChangesSettingsTab(settings: settingsBinding)
         case .general: GeneralSettingsTab(settings: settingsBinding, settingsStore: settingsStore)
         case .about: AboutSettingsTab(language: language)
         }

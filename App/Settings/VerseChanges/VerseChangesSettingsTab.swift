@@ -3,7 +3,7 @@ import SwiftUI
 /// The Verse changes settings tab: the refresh interval as hours and
 /// minutes, plus preset intervals. Keeps the total within
 /// `AppSettings.refreshMinutesRange`.
-struct UpdatesSettingsTab: View {
+struct VerseChangesSettingsTab: View {
     @Binding var settings: AppSettings
 
     private var language: AppLanguage { settings.language }
