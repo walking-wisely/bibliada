@@ -61,14 +61,19 @@ final class RefreshScheduler: NSObject {
         arm(after: refreshInterval())
     }
 
-    /// Catches up at once when a full interval has passed since the last fetch, otherwise arms for when it falls due.
+    /// Whether a full interval has passed since the last fetch; never when the last fetch is dated after now.
+    var isRefreshDue: Bool {
+        now().timeIntervalSince(lastFetchDate()) >= refreshInterval()
+    }
+
+    /// Catches up at once when a refresh is due, otherwise arms for when the last fetch falls due.
     func resume() {
         let interval = refreshInterval()
-        let elapsed = now().timeIntervalSince(lastFetchDate())
-        if elapsed >= interval {
+        if isRefreshDue {
             catchUp()
             arm(after: interval)
         } else {
+            let elapsed = now().timeIntervalSince(lastFetchDate())
             arm(after: interval - max(elapsed, 0))
         }
     }

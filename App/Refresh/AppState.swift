@@ -57,7 +57,7 @@ final class AppState {
         sleep: sleep,
         notificationCenter: notificationCenter,
         scheduledRefresh: { [unowned self] in await self.queueRefresh().value },
-        catchUp: { [unowned self] in _ = self.queueRefresh() }
+        catchUp: { [unowned self] in _ = self.queueRefresh(onlyIfDue: true) }
     )
     /// Polls settings and applies each change; started by `start()`.
     @ObservationIgnored private lazy var settingsObserver = SettingsChangeObserver(
@@ -118,11 +118,12 @@ final class AppState {
     }
 
     /// Queues a refresh behind the last one asked for; cancelling it before its fetch begins skips the fetch.
-    private func queueRefresh() -> Task<Void, Never> {
+    private func queueRefresh(onlyIfDue: Bool = false) -> Task<Void, Never> {
         let previous = lastQueuedRefresh
         let refresh = Task {
             await previous?.value
             guard !Task.isCancelled else { return }
+            guard !onlyIfDue || self.refreshScheduler.isRefreshDue else { return }
             await self.performRefresh()
         }
         lastQueuedRefresh = refresh
