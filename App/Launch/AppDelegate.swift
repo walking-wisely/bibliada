@@ -30,7 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             nextVerse: { await VerseProvider.shared.nextVerse(enabledTranslations: $0) },
             now: { Date() },
             sleep: { try await Task.sleep(for: $0) },
-            notificationCenter: .default,
+            notificationCenter: NSWorkspace.shared.notificationCenter,
             widgetReloader: WidgetReloader(),
             makeOverlayController: { appState in
                 OverlayWindowController(
