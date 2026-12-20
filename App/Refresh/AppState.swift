@@ -27,6 +27,8 @@ final class AppState {
     private(set) var lastFetchDate: Date
     /// Refresh started by `refreshNow()`, cancelled by the next one; nil before the first.
     @ObservationIgnored private var manualRefreshTask: Task<Void, Never>?
+    /// The refresh asked for last; each refresh waits for the one before it, so one fetch runs at a time.
+    @ObservationIgnored private var lastQueuedRefresh: Task<Void, Never>?
     /// Reads the current settings.
     @ObservationIgnored private let settings: () -> AppSettings
     /// Fetches the next verse for the given translation ids; called with the one selected id.
@@ -49,8 +51,8 @@ final class AppState {
         now: now,
         sleep: sleep,
         notificationCenter: notificationCenter,
-        scheduledRefresh: { [unowned self] in await self.performRefresh() },
-        catchUp: { [unowned self] in self.refreshNow() }
+        scheduledRefresh: { [unowned self] in await self.queueRefresh().value },
+        catchUp: { [unowned self] in _ = self.queueRefresh() }
     )
     /// Polls settings and applies each change; started by `start()`.
     @ObservationIgnored private lazy var settingsObserver = SettingsChangeObserver(
@@ -99,18 +101,27 @@ final class AppState {
 
     /// Call once at launch: fetches a verse if one is due, arms the schedule, shows the overlay and starts polling settings.
     func start() {
-        refreshNow()
-        refreshScheduler.arm()
+        refreshScheduler.resume()
         overlayHost.applyEnabledState()
         settingsObserver.start()
     }
 
-    /// Fetches a new verse now, replacing any refresh already in flight.
+    /// Fetches a new verse once any fetch in flight is done, replacing an earlier manual refresh.
     func refreshNow() {
         manualRefreshTask?.cancel()
-        manualRefreshTask = Task {
+        manualRefreshTask = queueRefresh()
+    }
+
+    /// Queues a refresh behind the last one asked for; cancelling it before its fetch begins skips the fetch.
+    private func queueRefresh() -> Task<Void, Never> {
+        let previous = lastQueuedRefresh
+        let refresh = Task {
+            await previous?.value
+            guard !Task.isCancelled else { return }
             await self.performRefresh()
         }
+        lastQueuedRefresh = refresh
+        return refresh
     }
 
     /// Fetches the next verse and pushes it to the overlay and widget unless cancelled.
@@ -138,7 +149,7 @@ final class AppState {
             overlayHost.applyEnabledState()
         }
         if translationChanged {
-            refreshNow()
+            _ = queueRefresh()
         }
         overlayHost.applySettingsChange(current, applyFrame: frameChanged)
     }

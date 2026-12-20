@@ -13,17 +13,17 @@ import AppKit
 /// than one interval from now.
 @MainActor
 final class RefreshScheduler: NSObject {
-    /// Refresh interval in seconds, read on each arm and wake.
+    /// Refresh interval in seconds, read on each arm and resume.
     private let refreshInterval: () -> TimeInterval
-    /// When the shown verse was fetched; compared against `now` on wake.
+    /// When the shown verse was fetched; compared against `now` by `resume()`.
     private let lastFetchDate: () -> Date
-    /// Clock for the wake catch-up check.
+    /// Clock for the due check in `resume()`.
     private let now: () -> Date
     /// Sleeps for a duration; a throw is treated as cancellation.
     private let sleep: (Duration) async throws -> Void
     /// Fetch run when the timer fires; the timer re-arms after it returns.
     private let scheduledRefresh: () async -> Void
-    /// Refresh started on wake when one is overdue.
+    /// Refresh started by `resume()` when one is due.
     private let catchUp: () -> Void
 
     /// The running sleep-then-refresh task; nil before the first `arm()`.
@@ -58,11 +58,27 @@ final class RefreshScheduler: NSObject {
 
     /// Re-arms the timer to fire one refresh interval from now.
     func arm() {
+        arm(after: refreshInterval())
+    }
+
+    /// Catches up at once when a full interval has passed since the last fetch, otherwise arms for when it falls due.
+    func resume() {
         let interval = refreshInterval()
+        let elapsed = now().timeIntervalSince(lastFetchDate())
+        if elapsed >= interval {
+            catchUp()
+            arm(after: interval)
+        } else {
+            arm(after: interval - max(elapsed, 0))
+        }
+    }
+
+    /// Replaces the timer with one that fires after `delay` seconds.
+    private func arm(after delay: TimeInterval) {
         timerTask?.cancel()
         timerTask = Task {
             do {
-                try await self.sleep(.seconds(interval))
+                try await self.sleep(.seconds(delay))
             } catch {
                 return // cancelled (e.g. settings changed, re-arming)
             }
@@ -73,16 +89,11 @@ final class RefreshScheduler: NSObject {
         }
     }
 
-    /// Catches up if a refresh came due during sleep, then re-arms from now.
+    /// Applies the due rule after a wake.
     @objc
     private func handleWake() {
         Task { @MainActor in
-            let interval = self.refreshInterval()
-            let elapsed = self.now().timeIntervalSince(self.lastFetchDate())
-            if elapsed >= interval {
-                self.catchUp()
-            }
-            self.arm()
+            self.resume()
         }
     }
 }
