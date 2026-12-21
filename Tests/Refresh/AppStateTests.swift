@@ -133,10 +133,13 @@ final class RefreshHarness {
         center.post(name: NSWorkspace.didWakeNotification, object: nil)
     }
 
-    /// Starts the state and waits until its first refresh has reached the widget.
+    /// Starts the state and waits until its first refresh has reached the widget and the timer it replaced is gone.
     func startAndWaitForFirstRefresh() async -> Bool {
         state.start()
-        return await eventually { self.reloads.kinds.count == 1 }
+        let refreshed = await eventually { self.reloads.kinds.count == 1 }
+        // The fetch re-arms the timer, and a replaced sleep leaves the test clock only after a hop.
+        await settle()
+        return refreshed
     }
 
     /// Deletes the suite.
