@@ -221,6 +221,36 @@ struct SharedDefaultsTests {
     }
 
     @MainActor
+    @Test func resolvingDetachedFromTheMainActorKeepsEveryProbeCallOffTheMainThread() async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let spy = ThreadRecordingDefaults(suiteName: suite.name)!
+        _ = await Self.domain(suite.name, open: Self.opening(spy, as: suite.name)).resolveDetached()
+        #expect(!spy.callsOnMainThread.isEmpty)
+        #expect(spy.callsOnMainThread.allSatisfy { !$0 })
+    }
+
+    @MainActor
+    @Test func resolvingDetachedGivesTheSuiteAndReportsItShared() async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let defaults = suite.defaults
+        let resolved = await Self.domain(suite.name, open: Self.opening(defaults, as: suite.name)).resolveDetached()
+        #expect(resolved.defaults === defaults)
+        #expect(resolved.isShared)
+    }
+
+    @MainActor
+    @Test func resolvingDetachedFallsBackToStandardDefaultsLikeResolve() async {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let dropping = DroppingDefaults(suiteName: suite.name)!
+        let resolved = await Self.domain(suite.name, open: Self.opening(dropping, as: suite.name)).resolveDetached()
+        #expect(resolved.defaults === UserDefaults.standard)
+        #expect(!resolved.isShared)
+    }
+
+    @MainActor
     @Test func resolvingOnTheMainActorDoesItsProbeCallsOnTheMainThread() {
         let suite = DefaultsSuite()
         defer { suite.drop() }

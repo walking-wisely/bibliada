@@ -16,7 +16,8 @@ import Foundation
 /// widget's probes never touch each other's key. It leaves that key absent afterwards, even if a value
 /// was stored under it, and touches no other key; each store domain has its own `probeKey`. A probe is
 /// blocking defaults I/O on the calling thread, so the first call, and every call while falling back,
-/// blocks there, on the main actor too. It checks this process only: when one process falls back and
+/// blocks there, on the main actor too; `resolveDetached()` gives the same result from a detached
+/// task, so its probe never runs on the caller's actor. It checks this process only: when one process falls back and
 /// the other does not, app and widget use different stores, which `isShared` reports but cannot
 /// prevent. Stored data rules are in `docs/compatibility.md`.
 struct SharedDefaults: Sendable {
@@ -58,6 +59,12 @@ struct SharedDefaults: Sendable {
         return (shared, true)
     }
 
+    /// What `resolve()` gives, worked out in a detached task so the probe never runs on the caller's actor.
+    func resolveDetached() async -> (defaults: UserDefaults, isShared: Bool) {
+        let resolved = await Task.detached { ResolvedDomain(resolve()) }.value
+        return (resolved.defaults, resolved.isShared)
+    }
+
     /// Whether a probe value written to `defaults` reads back, then removes it.
     func isUsable(_ defaults: UserDefaults) -> Bool {
         // `UserDefaults(suiteName:)` and `containerURL` succeed even without the entitlement; only a
@@ -67,6 +74,21 @@ struct SharedDefaults: Sendable {
         let readBack = defaults.string(forKey: processProbeKey)
         defaults.removeObject(forKey: processProbeKey)
         return readBack == token
+    }
+}
+
+/// A `resolve()` result carried out of the detached task. `UserDefaults` is thread-safe but not
+/// marked `Sendable`.
+private struct ResolvedDomain: @unchecked Sendable {
+    /// The defaults resolved.
+    let defaults: UserDefaults
+    /// Whether they are the App Group suite.
+    let isShared: Bool
+
+    /// Wraps a `resolve()` result.
+    init(_ resolved: (defaults: UserDefaults, isShared: Bool)) {
+        defaults = resolved.defaults
+        isShared = resolved.isShared
     }
 }
 

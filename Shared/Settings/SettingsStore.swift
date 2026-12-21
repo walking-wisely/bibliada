@@ -15,12 +15,12 @@ import Observation
 /// version added, are kept the same way before the first change replaces them, and from then on
 /// `keepsUnreadableSettings` says so; the legacy keys `StoredSettings` migrates do not count. The
 /// storage keys are read by released versions and must not change.
+///
+/// It has no shared instance: a composition root resolves the defaults once, off the main actor
+/// with `SharedDefaults.resolveDetached()`, and builds the store over them.
 @MainActor
 @Observable
 final class SettingsStore {
-    /// The process-wide store on the resolved shared defaults.
-    static let shared = SettingsStore()
-
     /// Defaults key of the stored `StoredSettings` JSON; released versions read it.
     private static let key = "appSettings"
     /// The App Group defaults, or standard defaults when the App Group is unusable.
@@ -46,12 +46,6 @@ final class SettingsStore {
         didSet {
             if !isReading { persist() }
         }
-    }
-
-    /// Uses the shared defaults resolved at launch.
-    private convenience init() {
-        let resolved = SharedDefaults.settings.resolve()
-        self.init(defaults: resolved.defaults, isShared: resolved.isShared)
     }
 
     /// Loads settings from `defaults`, or the defaults if none are readable; writes nothing.

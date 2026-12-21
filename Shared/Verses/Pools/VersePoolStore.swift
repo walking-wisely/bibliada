@@ -26,14 +26,14 @@ import Observation
 /// worked out the same way, so it depends only on the list and the pool, and `add(_:)` returns the
 /// pool as stored; callers take its id from there.
 ///
+/// It has no shared instance: a composition root resolves the defaults once, off the main actor
+/// with `SharedDefaults.resolveDetached()`, and builds the store over them.
+///
 /// The storage keys and the JSON under `versePools.v1` are read by released versions and must not
 /// change; see `docs/compatibility.md`.
 @MainActor
 @Observable
 final class VersePoolStore {
-    /// The store over the shared App Group defaults, resolved when first used.
-    static let shared = VersePoolStore()
-
     /// Defaults key of the user pools' JSON array; released versions read it, so it must not change.
     private static let poolsKey = "versePools.v1"
 
@@ -62,11 +62,6 @@ final class VersePoolStore {
 
     /// The curated pool followed by the user's pools.
     var allPools: [VersePool] { [VersePool.curated] + pools }
-
-    /// Uses the shared defaults resolved at launch.
-    private convenience init() {
-        self.init(defaults: SharedDefaults.versePools.resolve().defaults)
-    }
 
     /// Loads pools from `defaults`, or none if nothing readable is stored; writes nothing.
     init(defaults: UserDefaults) {
