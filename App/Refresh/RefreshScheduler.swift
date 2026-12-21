@@ -1,16 +1,18 @@
 import AppKit
 
-/// Drives scheduled refreshes with a re-armed sleep task. One refresh interval after
-/// `arm()` it runs one scheduled refresh, then arms itself again. Arming replaces the
-/// previous schedule: a replaced timer neither refreshes nor arms again, so at most one
-/// timer is live.
+/// Decides every refresh from the date of the last fetch, never from the clock alone. A refresh
+/// is due when the time since the last fetch is at least one interval. `schedule()` applies that
+/// rule at launch, after each fetch, when the interval changes and on each wake from the injected
+/// center (macOS suspends timers across sleep): when due it starts a catch-up and arms one
+/// interval from now; otherwise it arms for what is left of the interval since the last fetch. A
+/// clock moved forward therefore brings a refresh, as time passing would.
 ///
-/// `resume()` applies the due rule, at launch and, since macOS suspends timers across sleep,
-/// on each wake notification from the injected center. A refresh is due when a full interval
-/// has passed since the last fetch: it then catches up at once and arms one interval from now.
-/// Otherwise it arms for when the last fetch falls due. Elapsed time below zero, from a clock
-/// set back or a fetch dated in the future, counts as not due, and the timer never lies more
-/// than one interval from now.
+/// Time since the last fetch below zero, from a clock set back or a fetch dated in the future, is
+/// detected as a clock behind the last fetch: it starts no catch-up and the timer is armed one
+/// interval from now, never further. When the timer fires it runs one scheduled refresh, then
+/// schedules again; the refresh asks `isScheduledRefreshDue`, which also holds while the clock is
+/// behind, so the next verse comes one interval later. Each `schedule()` replaces the timer: a
+/// replaced timer neither refreshes nor schedules again, so at most one timer is live.
 @MainActor
 final class RefreshScheduler: NSObject {
     /// Refresh interval in seconds, read on each arm and resume.
