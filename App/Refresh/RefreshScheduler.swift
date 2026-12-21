@@ -15,24 +15,24 @@ import AppKit
 /// replaced timer neither refreshes nor schedules again, so at most one timer is live.
 @MainActor
 final class RefreshScheduler: NSObject {
-    /// Refresh interval in seconds, read on each arm and resume.
+    /// Refresh interval in seconds, read on each schedule and due check.
     private let refreshInterval: () -> TimeInterval
-    /// When the shown verse was fetched; compared against `now` by `resume()`.
+    /// When the shown verse was fetched; every due check and arm counts from it.
     private let lastFetchDate: () -> Date
-    /// Clock for the due check in `resume()`.
+    /// Clock compared against `lastFetchDate`.
     private let now: () -> Date
     /// Sleeps for a duration; a throw is treated as cancellation.
     private let sleep: (Duration) async throws -> Void
-    /// Fetch run when the timer fires; the timer re-arms after it returns.
+    /// Refresh run when the timer fires; the timer schedules again after it returns.
     private let scheduledRefresh: () async -> Void
-    /// Refresh started by `resume()` when one is due.
+    /// Refresh started by `schedule()` when one is due.
     private let catchUp: () -> Void
 
-    /// The running sleep-then-refresh task; nil before the first `arm()`.
+    /// The running sleep-then-refresh task; nil before the first `schedule()`.
     /// Separate from the manual-refresh task so "New verse now" never cancels the schedule.
     private var timerTask: Task<Void, Never>?
 
-    /// Observes wake notifications on `notificationCenter` from now on; nothing is armed until `arm()`.
+    /// Observes wake notifications on `notificationCenter` from now on; nothing is armed until `schedule()`.
     init(
         refreshInterval: @escaping () -> TimeInterval,
         lastFetchDate: @escaping () -> Date,
@@ -58,25 +58,37 @@ final class RefreshScheduler: NSObject {
         )
     }
 
-    /// Re-arms the timer to fire one refresh interval from now.
-    func arm() {
-        arm(after: refreshInterval())
+    /// Seconds from the last fetch to now; negative when the clock is behind the last fetch.
+    private var elapsed: TimeInterval {
+        now().timeIntervalSince(lastFetchDate())
     }
 
-    /// Whether a full interval has passed since the last fetch; never when the last fetch is dated after now.
+    /// Whether at least one interval has passed since the last fetch.
     var isRefreshDue: Bool {
-        now().timeIntervalSince(lastFetchDate()) >= refreshInterval()
+        elapsed >= refreshInterval()
     }
 
-    /// Catches up at once when a refresh is due, otherwise arms for when the last fetch falls due.
-    func resume() {
+    /// Whether now is earlier than the last fetch, from a clock set back or a fetch dated in the future.
+    var isClockBehindLastFetch: Bool {
+        elapsed < 0
+    }
+
+    /// Whether a timer refresh should fetch: a refresh is due, or the clock is behind the last fetch.
+    var isScheduledRefreshDue: Bool {
+        isRefreshDue || isClockBehindLastFetch
+    }
+
+    /// Catches up at once when a refresh is due, otherwise arms for what is left of the interval since the last fetch.
+    func schedule() {
         let interval = refreshInterval()
-        if isRefreshDue {
+        let elapsed = self.elapsed
+        if elapsed < 0 {
+            arm(after: interval)
+        } else if elapsed >= interval {
             catchUp()
             arm(after: interval)
         } else {
-            let elapsed = now().timeIntervalSince(lastFetchDate())
-            arm(after: interval - max(elapsed, 0))
+            arm(after: interval - elapsed)
         }
     }
 
@@ -92,7 +104,7 @@ final class RefreshScheduler: NSObject {
             guard !Task.isCancelled else { return }
             await self.scheduledRefresh()
             guard !Task.isCancelled else { return }
-            self.arm()
+            self.schedule()
         }
     }
 
@@ -100,7 +112,7 @@ final class RefreshScheduler: NSObject {
     @objc
     private func handleWake() {
         Task { @MainActor in
-            self.resume()
+            self.schedule()
         }
     }
 }

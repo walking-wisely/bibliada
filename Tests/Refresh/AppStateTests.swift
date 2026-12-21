@@ -554,7 +554,7 @@ struct AppStateTests {
 
         h.settingsStore.settings.refreshMinutes += 5
         h.poll()
-        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        #expect(await eventually { h.clock.pendingIDs(of: .seconds(300)).count == 1 })
         h.releaseFetch()
 
         #expect(await eventually { h.reloads.kinds.count == 2 })
@@ -562,6 +562,7 @@ struct AppStateTests {
         #expect(h.reloads.kinds.count == 2)
         #expect(h.state.verse == drawn)
         #expect(h.state.lastFetchDate == h.clock.now)
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
     }
 
     @Test func aWakeDuringAScheduledFetchWaitsForItAndFetchesNoSecondVerse() async {
