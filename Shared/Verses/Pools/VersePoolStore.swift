@@ -8,7 +8,7 @@ import Observation
 /// Pools are the person's own work, so the stored list is read pool by pool, unlike derived state
 /// such as the verse cache and the shuffle bag, which is read and replaced whole. `pools` holds
 /// every stored pool that can be read, in stored order; a pool that cannot be read, corrupt or
-/// written by a newer version, is left out and the others still load. When the stored value is not
+/// written by a newer version, or holding a byte that is not UTF-8, is left out and the others still load. When the stored value is not
 /// a JSON list at all, nothing loads. Reading, at init and in `reload()`, never writes. Pools left
 /// out are never lost: the stored list is kept unchanged in a backup when the first change is
 /// saved, and `keepsUnreadablePools` says so. Stored pools it can read but would write back without

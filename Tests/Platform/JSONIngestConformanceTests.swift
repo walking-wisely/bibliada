@@ -110,6 +110,7 @@ struct JSONIngestConformanceTests {
 
         switch storeCase.input.fault {
         case .none, .unknownKeyAdded: #expect(loaded != nil)
+        case .byteOrderMark: #expect(loaded == base)
         default: break
         }
         if let loaded {
@@ -131,6 +132,10 @@ struct JSONIngestConformanceTests {
         if case .unknownKeyAdded = fault {
             #expect(got == base)
         }
+        if fault == .byteOrderMark {
+            #expect(got == base)
+            #expect(keepsCopy == Self.load(subject, from: storeCase.sample).keepsCopy)
+        }
         switch (fault.unit, base, got) {
         case (.key(let key)?, .object, .object?):
             let mayChange = (subject.feeds[key] ?? []).union([key])
@@ -141,9 +146,9 @@ struct JSONIngestConformanceTests {
             if gotItems.count < baseItems.count { #expect(keepsCopy) }
             if case .retyped = fault, got != base { #expect(keepsCopy) }
         case (nil, .array(let baseItems), .array(let gotItems)?) where fault == .invalidUTF8:
-            // JSONDecoder reads strings lazily, so a bad byte inside one item fails only that item.
-            #expect(got == nothing || Self.differInAtMostOneItem(gotItems, baseItems))
-            if got != base { #expect(keepsCopy) }
+            #expect(gotItems.count == baseItems.count - 1)
+            #expect(Self.differInAtMostOneItem(gotItems, baseItems))
+            #expect(keepsCopy)
         case (nil, _, _):
             #expect(got == base || got == nothing)
             if got != base { #expect(keepsCopy) }
@@ -165,7 +170,7 @@ struct JSONIngestConformanceTests {
             #expect(decoded.keeps(stored, knownBy: base, omitted: subject.omitted))
         } catch {
             switch importCase.input.fault {
-            case .none, .unknownKeyAdded: Issue.record("refused: \(error)")
+            case .none, .unknownKeyAdded, .byteOrderMark: Issue.record("refused: \(error)")
             default: break
             }
             #expect(subject.isTypedFailure(error))

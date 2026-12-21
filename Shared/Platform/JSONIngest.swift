@@ -14,7 +14,8 @@ import Foundation
 ///   ends too soon. Nothing is returned in part.
 /// - `BundledResource` decodes whole, or is `nil` when missing or unreadable; tests decode each one.
 ///
-/// Reading never writes. The stored kinds take the value as stored and return a `Read`: what loaded,
+/// A UTF-8 byte-order mark before the JSON is read past for every kind, and the value loads as it
+/// would without it. Reading never writes. The stored kinds take the value as stored and return a `Read`: what loaded,
 /// whether part of what was stored was left out or replaced, and whether writing the loaded value
 /// back would lose any stored key or value, by `StoredJSON`'s comparison, so a store knows when to
 /// keep a copy first. Keys a type does not know are never an error.
