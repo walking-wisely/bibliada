@@ -1,7 +1,7 @@
 id	level	subject	statement	class	bound	prohibition
 inv:app.findable	system		While the app runs, the person can always find it in the menu bar and quit it from there; a Dock icon appears only while one of its own windows is open	safety		0
 inv:login.opt_in	flow	flow:login_opt_in	Bibliada starts at login only after the person has turned that on, from the first-launch window or from Settings, and the toggle shows what macOS will do at the next login	safety		0
-inv:start.clock_moves_nothing	flow	flow:app_start	Setting the system clock back, or a verse dated later than now, never changes which verse is shown and never brings the next refresh sooner; the next refresh is never more than one interval away	safety		0
+inv:start.clock_moves_nothing	flow	flow:app_start	The next refresh is due when the time since the last fetch is at least one interval, never by the clock alone. A clock moved forward therefore brings a new verse, as time passing would. A clock moved back, so that the time since the last fetch is negative, is detected: it changes no verse and the next refresh is never armed more than one interval away	safety		0
 inv:start.keeps_settings	flow	flow:app_start	Starting never changes what the person set: settings, pools and the card's place stay as they were left, and stored data the app cannot read is kept, not overwritten	safety		0
 inv:start.offline	flow	flow:app_start	Starting sends nothing off the device	safety		1
 inv:start.verse_shown	flow	flow:app_start	After any launch, by hand or at login, a verse in the person's chosen translation is in the menu bar popover and, when the card is on, on the desktop, with no network and no question asked	safety		0

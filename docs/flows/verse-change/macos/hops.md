@@ -5,7 +5,7 @@
 | Contract | Who relies on it | Who guarantees it | Test |
 | -------- | ---------------- | ----------------- | ---- |
 | `nextVerse` always returns a verse, never throws or blocks on the network | `AppState.performRefresh`, the widget's timeline | `VerseProvider.pick` fallback chain, `TranslationCatalog.hardcodedFallback` | none |
-| A cancelled manual draw does not replace a newer one | `AppState.refreshNow` | `Task.isCancelled` check after the await; the cancelled draw has still moved the bag and the cache | none |
+| A second "New verse now" while one waits or fetches joins it, so one verse is drawn, shown and reloaded | `AppState.refreshNow` | `isManualRefreshPending`; no refresh is cancelled, and every draw that begins is applied | `AppStateTests` |
 
 ## VerseProvider actor to main actor (pool lookup)
 
@@ -26,7 +26,7 @@
 
 | Contract | Who relies on it | Who guarantees it | Test |
 | -------- | ---------------- | ----------------- | ---- |
-| After a change, the widget shows the new verse | the person, comparing menu bar and widget | nobody: the widget draws its own next verse, and WidgetKit budgets reloads | none |
+| After a change, the widget shows the new verse | the person, comparing menu bar and widget | the widget keeps the cached verse while it is not due and is in the chosen translation (`RefreshTiming.needsNewVerse`); WidgetKit still budgets reloads | `RefreshTimingTests` |
 
 ## Code to bundled resources
 
@@ -39,4 +39,4 @@
 
 | Contract | Who relies on it | Who guarantees it | Test |
 | -------- | ---------------- | ----------------- | ---- |
-| An overdue interval is caught up on wake | Wake catch-up | `handleWake` against the in-memory `lastFetchDate` | none |
+| An overdue interval is caught up on wake, and otherwise the timer is armed for what is left since the last fetch | Wake catch-up | `RefreshScheduler.schedule` against the in-memory `lastFetchDate` | `RefreshSchedulerTests`, `AppStateTests` |

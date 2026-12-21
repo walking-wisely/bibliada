@@ -18,6 +18,12 @@ struct VerseEntry: TimelineEntry {
 /// frequency is only approximate. Each timeline therefore carries up to 24 entries with
 /// different verses, about a day's worth at the resolved interval, for WidgetKit to step
 /// through between reloads.
+///
+/// Its timing follows the last fetch date, by `RefreshTiming`, as the app's schedule does. The
+/// first entry, dated now, shows the cached verse unless that is missing, in another translation
+/// or due, and only then draws a new one. Each later entry comes at the next refresh after it, one
+/// interval apart and counted from the last fetch, so a reload asked for right after the app's
+/// fetch shows the app's verse and draws nothing.
 struct VerseTimelineProvider: AppIntentTimelineProvider {
     typealias Entry = VerseEntry
     typealias Intent = VerseWidgetConfigurationIntent
@@ -56,7 +62,7 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         return VerseEntry(date: now(), verse: verse, settings: settings)
     }
 
-    /// Builds a day of entries: the next verse first, then other curated verses in its translation.
+    /// Builds a day of entries from the last fetch: the cached verse, or a new one when needed, then other curated verses in its translation.
     func timeline(for configuration: VerseWidgetConfigurationIntent, in context: Context) async -> Timeline<VerseEntry> {
         let settings = await effectiveSettings(for: configuration, reloadFirst: true)
         let interval = max(settings.widgetFrequency.interval, 60) // guard against a degenerate 0/negative interval
@@ -64,25 +70,25 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         let dayInSeconds: TimeInterval = 24 * 60 * 60
         let entryCount = max(1, min(24, Int(dayInSeconds / interval)))
 
-        let firstVerse = await nextVerse([settings.translationID])
+        let cached = cachedVerse()
+        let timing = RefreshTiming(lastFetch: cached?.fetchedAt ?? .distantPast, now: now(), interval: interval)
+        let firstVerse: Verse
+        if let cached, !timing.needsNewVerse(cached: cached, translationID: settings.translationID) {
+            firstVerse = cached.verse
+        } else {
+            firstVerse = await nextVerse([settings.translationID])
+        }
 
         var pool = VerseProvider.curatedVerses(translationID: firstVerse.translation).filter { $0 != firstVerse }
         pool.shuffle()
 
-        var entries: [VerseEntry] = [VerseEntry(date: now(), verse: firstVerse, settings: settings)]
-        var entryDate = now()
-        for offset in 1..<entryCount {
-            entryDate = entryDate.addingTimeInterval(interval)
-            let verse: Verse
-            if pool.isEmpty {
-                verse = firstVerse
-            } else {
-                verse = pool[(offset - 1) % pool.count]
-            }
-            entries.append(VerseEntry(date: entryDate, verse: verse, settings: settings))
+        let dates = timing.entryDates(count: entryCount)
+        let entries = dates.enumerated().map { offset, date in
+            let verse = offset == 0 || pool.isEmpty ? firstVerse : pool[(offset - 1) % pool.count]
+            return VerseEntry(date: date, verse: verse, settings: settings)
         }
 
-        return Timeline(entries: entries, policy: .after(entryDate))
+        return Timeline(entries: entries, policy: .after(dates[dates.count - 1]))
     }
 
     /// Returns the app settings with this widget's theme, frequency and reference choices applied.

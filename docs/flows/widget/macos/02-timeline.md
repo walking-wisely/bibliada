@@ -37,15 +37,15 @@ covers:
 ## First verse drawn
 
 - Comes after: Settings resolved.
-- Does: `VerseProvider.nextVerse` reads the last cached reference, takes the active pool from `VersePoolStore.shared` (not reloaded here; loaded once per process), draws a reference from the shared shuffle bag, resolves it in the settings translation, falls back to a random curated verse after six gaps, and saves it to `VerseCache`.
+- Does: keeps the cached verse when it is in the settings translation and less than one interval old by `RefreshTiming` (also when the clock is behind its fetch); otherwise `VerseProvider.nextVerse` reads the last cached reference, takes the active pool from `VersePoolStore.shared` (not reloaded here; loaded once per process), draws a reference from the shared shuffle bag, resolves it in the settings translation, falls back to a random curated verse after six gaps, and saves it to `VerseCache`.
 - Runs as: widget extension, `VerseProvider` actor plus main actor for the pool store.
 - Reads / writes: reads pools and shuffle bag; writes shuffle bag state and `VerseCache` in the App Group (or extension-local defaults).
-- State move: the bag's round deals one more entry (or a new round starts); cached verse becomes this one.
+- State move: none when the cached verse is kept; otherwise the bag's round deals one more entry (or a new round starts) and the cached verse becomes this one.
 
 ## Rotation filled
 
 - Comes after: First verse drawn.
-- Does: builds up to 24 entries, `max(1, min(24, 86400 / interval))`, spaced by the interval from now. Entries after the first come from the curated set in the first verse's translation, shuffled in memory, minus the first verse; not from the active pool and not through the shuffle bag.
+- Does: builds up to 24 entries, `max(1, min(24, 86400 / interval))`, the first dated now and the rest at each refresh after it, counted from the last fetch: one interval after a draw made now, what is left of the interval after a kept verse, one interval from now when the clock is behind. Entries after the first come from the curated set in the first verse's translation, shuffled in memory, minus the first verse; not from the active pool and not through the shuffle bag.
 - Runs as: widget extension.
 - Reads / writes: bundled translation file and `curated-references.json`.
 - State move: none persisted.

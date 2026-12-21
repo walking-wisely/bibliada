@@ -6,19 +6,21 @@ import Observation
 /// widget. Lives for the lifetime of the process.
 ///
 /// It shows the cached verse from init, or a bundled verse in the selected translation when
-/// nothing is cached. `start()` fetches a verse only when one is due, that is when nothing is
-/// cached or the cached verse is at least one refresh interval old; otherwise it keeps the
-/// cached verse and the next refresh comes one interval after the cached verse's date. A date
-/// later than now counts as not due, and the schedule never lies more than one interval ahead,
-/// so a clock set back never shows another verse or brings a refresh sooner.
+/// nothing is cached. Every refresh decision follows the date of the last fetch, as the scheduler
+/// states: `start()` fetches only when nothing is cached or the cached verse is at least one
+/// interval old, and otherwise keeps it. After every fetch, on wake and when the refresh frequency
+/// changes, the next refresh is armed for what is left of the interval since the last fetch, and
+/// comes at once, queued like any refresh, when nothing is left. A clock moved forward counts as
+/// time passed; a clock behind the last fetch changes no verse, and the next refresh is never more
+/// than one interval away.
 ///
-/// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it, and
-/// a catch-up at launch or wake fetches only if a refresh is still due when its turn comes.
-/// A fetch that has begun is applied even when the schedule is re-armed meanwhile: it shows the
-/// verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to the overlay and asks
-/// the widget to reload exactly once. A manual refresh replaced by a newer one shows nothing and
-/// does not reload. When polled settings change, a new frequency re-arms the schedule and a new
-/// translation fetches a verse; no other change reloads the widget.
+/// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it. A
+/// catch-up, and a timer refresh unless the clock is behind the last fetch, fetches only if a
+/// refresh is still due when its turn comes. "New verse now" asked again while an earlier one
+/// waits or fetches joins it: one verse is drawn, shown and reloaded. Every fetch that begins is
+/// applied: it shows the verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to
+/// the overlay and asks the widget to reload exactly once. When polled settings change, a new
+/// translation fetches a verse and a new frequency re-arms the schedule; no other change fetches.
 ///
 /// The overlay is built on its first enable and shown or hidden as `overlayEnabled` says, at
 /// `start()` and whenever that setting changes. Each polled settings change is handed to it,
@@ -30,15 +32,15 @@ final class AppState {
     private(set) var verse: Verse
     /// When `verse` was fetched; `.distantPast` for a bundled verse.
     private(set) var lastFetchDate: Date
-    /// Refresh started by `refreshNow()`, cancelled by the next one; nil before the first.
-    @ObservationIgnored private var manualRefreshTask: Task<Void, Never>?
+    /// Whether a "New verse now" refresh is waiting or fetching; a further one joins it while true.
+    @ObservationIgnored private var isManualRefreshPending = false
     /// The refresh asked for last; each refresh waits for the one before it, so one fetch runs at a time.
     @ObservationIgnored private var lastQueuedRefresh: Task<Void, Never>?
     /// Reads the current settings.
     @ObservationIgnored private let settings: () -> AppSettings
     /// Fetches the next verse for the given translation ids; called with the one selected id.
     @ObservationIgnored private let nextVerse: (_ enabledTranslations: [String]) async -> Verse
-    /// Clock used for fetch dates and the wake catch-up check.
+    /// Clock used for fetch dates and every due check.
     @ObservationIgnored private let now: () -> Date
     /// Sleeps for a duration; throws when the task is cancelled.
     @ObservationIgnored private let sleep: (Duration) async throws -> Void
@@ -56,8 +58,10 @@ final class AppState {
         now: now,
         sleep: sleep,
         notificationCenter: notificationCenter,
-        scheduledRefresh: { [unowned self] in await self.queueRefresh().value },
-        catchUp: { [unowned self] in _ = self.queueRefresh(onlyIfDue: true) }
+        scheduledRefresh: { [unowned self] in
+            await self.queueRefresh(if: { $0.isScheduledRefreshDue }).value
+        },
+        catchUp: { [unowned self] in _ = self.queueRefresh(if: { $0.isRefreshDue }) }
     )
     /// Polls settings and applies each change; started by `start()`.
     @ObservationIgnored private lazy var settingsObserver = SettingsChangeObserver(
@@ -106,38 +110,45 @@ final class AppState {
 
     /// Call once at launch: fetches a verse if one is due, arms the schedule, shows the overlay and starts polling settings.
     func start() {
-        refreshScheduler.resume()
+        refreshScheduler.schedule()
         overlayHost.applyEnabledState()
         settingsObserver.start()
     }
 
-    /// Fetches a new verse once any fetch in flight is done, replacing an earlier manual refresh.
+    /// Fetches a new verse once any fetch in flight is done, or joins the "New verse now" refresh already pending.
     func refreshNow() {
-        manualRefreshTask?.cancel()
-        manualRefreshTask = queueRefresh()
+        guard !isManualRefreshPending else { return }
+        isManualRefreshPending = true
+        _ = queueRefresh(endsManualRefresh: true)
     }
 
-    /// Queues a refresh behind the last one asked for; cancelling it before its fetch begins skips the fetch.
-    private func queueRefresh(onlyIfDue: Bool = false) -> Task<Void, Never> {
+    /// Queues a refresh behind the last one asked for; it fetches only if `isWanted` holds when its turn comes.
+    private func queueRefresh(
+        if isWanted: @escaping (RefreshScheduler) -> Bool = { _ in true },
+        endsManualRefresh: Bool = false
+    ) -> Task<Void, Never> {
         let previous = lastQueuedRefresh
         let refresh = Task {
             await previous?.value
-            guard !Task.isCancelled else { return }
-            guard !onlyIfDue || self.refreshScheduler.isRefreshDue else { return }
-            await self.performRefresh()
+            if isWanted(self.refreshScheduler) {
+                await self.performRefresh()
+            }
+            if endsManualRefresh {
+                self.isManualRefreshPending = false
+            }
         }
         lastQueuedRefresh = refresh
         return refresh
     }
 
-    /// Fetches the next verse and pushes it to the overlay and widget unless cancelled.
+    /// Fetches the next verse, pushes it to the overlay and widget, and arms the next refresh from its date.
     private func performRefresh() async {
         let next = await nextVerse([settings().translationID])
-        guard !Task.isCancelled else { return }
         verse = next
         lastFetchDate = now()
         overlayHost.applyVerseChange(next)
         widgetReloader.reload()
+        refreshScheduler.schedule()
     }
 
     /// Re-arms, toggles the overlay, refetches or restyles according to what changed.
@@ -149,7 +160,7 @@ final class AppState {
         let translationChanged = current.translationID != previous.translationID
 
         if frequencyChanged {
-            refreshScheduler.arm()
+            refreshScheduler.schedule()
         }
         if overlayEnabledChanged {
             overlayHost.applyEnabledState()
