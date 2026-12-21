@@ -13,8 +13,10 @@ import Observation
 /// first change is saved, and `keepsUnreadableSettings` says so from the read on. Stored settings
 /// it can read but would write back without some of their keys or values, such as keys a newer
 /// version added, are kept the same way before the first change replaces them, and from then on
-/// `keepsUnreadableSettings` says so; the legacy keys `StoredSettings` migrates do not count. The
-/// storage keys are read by released versions and must not change.
+/// `keepsUnreadableSettings` says so; the legacy keys `StoredSettings` migrates do not count.
+/// `keptUnreadableSettings` hands over that copy as stored, and `discardUnreadableSettings()` is the
+/// only way it is removed: it deletes the backup, and writes the current settings over a stored
+/// value that did not all load. The storage keys are read by released versions and must not change.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -61,6 +63,19 @@ final class SettingsStore {
         let loaded = Self.read(from: defaults)
         settings = loaded.settings
         keepsUnreadableSettings = loaded.keepsUnreadable
+    }
+
+    /// The settings being kept, as they are stored now, or `nil` when none are; reading it writes nothing.
+    var keptUnreadableSettings: KeptCopy? {
+        KeptCopy.find(in: defaults, key: Self.key, backupKey: Self.unreadableKey) { StoredSettings.read($0) }
+    }
+
+    /// Removes the kept settings, writing the current settings over a stored value that did not all load.
+    func discardUnreadableSettings() {
+        KeptCopy.discard(in: defaults, key: Self.key, backupKey: Self.unreadableKey, read: { StoredSettings.read($0) }) {
+            if let data = StoredSettings.encode(settings) { defaults.set(data, forKey: Self.key) }
+        }
+        keepsUnreadableSettings = keptUnreadableSettings != nil
     }
 
     /// Re-reads stored settings, picking up changes the other process made; writes nothing.

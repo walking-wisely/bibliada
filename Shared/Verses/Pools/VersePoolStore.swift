@@ -13,7 +13,9 @@ import Observation
 /// out are never lost: the stored list is kept unchanged in a backup when the first change is
 /// saved, and `keepsUnreadablePools` says so. Stored pools it can read but would write back without
 /// some of their keys or values, such as keys a newer version added to a pool or a rule, are kept
-/// the same way before the first change replaces them.
+/// the same way before the first change replaces them. `keptUnreadablePools` hands over that copy as
+/// stored, and `discardUnreadablePools()` is the only way it is removed: it deletes the backup, and
+/// writes the loaded pools over a stored list that did not all load.
 ///
 /// Every pool in `allPools` has its own id, so `pool(id:)`, `update(_:)` and `delete(id:)` reach each
 /// one. When stored pools share an id, all of them load: the first keeps the id, so a selection naming
@@ -71,6 +73,19 @@ final class VersePoolStore {
         let loaded = Self.read(from: defaults)
         pools = loaded.pools
         keepsUnreadablePools = loaded.keepsUnreadable
+    }
+
+    /// The stored pools being kept, as they are stored now, or `nil` when none are; reading it writes nothing.
+    var keptUnreadablePools: KeptCopy? {
+        KeptCopy.find(in: defaults, key: Self.poolsKey, backupKey: Self.unreadableKey) { Self.read($0) }
+    }
+
+    /// Removes the kept pools, writing the loaded pools over a stored list that did not all load.
+    func discardUnreadablePools() {
+        KeptCopy.discard(in: defaults, key: Self.poolsKey, backupKey: Self.unreadableKey, read: { Self.read($0) }) {
+            if let data = try? JSONEncoder().encode(pools) { defaults.set(data, forKey: Self.poolsKey) }
+        }
+        keepsUnreadablePools = keptUnreadablePools != nil
     }
 
     /// Re-reads stored pools, picking up changes the other process made; writes nothing.

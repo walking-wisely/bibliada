@@ -8,7 +8,9 @@ import Foundation
 /// before a draw replaces it, and `keepsUnreadableBag` says so from then on, as it does for one still
 /// under the bag key. A stored bag it can read but would write back without some of its keys or
 /// values, such as keys a newer version added, is kept the same way before a draw replaces it.
-/// The storage key and format are read by released versions and must not change;
+/// `keptUnreadableBag` hands over that copy as stored, and `discardUnreadableBag()` is the only way it
+/// is removed: it deletes the backup, and removes a stored bag that cannot be read, so the next draw
+/// shuffles afresh. The storage key and format are read by released versions and must not change;
 /// stored data rules are in `docs/compatibility.md`.
 struct ShuffleBagStore {
     /// Defaults key of the bag JSON; released versions read it, so it must not change.
@@ -54,6 +56,19 @@ struct ShuffleBagStore {
     var keepsUnreadableBag: Bool {
         let defaults = resolveDefaults()
         return Self.read(defaults.object(forKey: Self.key)).leftOut || defaults.object(forKey: Self.unreadableKey) != nil
+    }
+
+    /// The stored bag being kept, as it is stored now, or `nil` when none is; reading it writes nothing.
+    var keptUnreadableBag: KeptCopy? {
+        KeptCopy.find(in: resolveDefaults(), key: Self.key, backupKey: Self.unreadableKey) { Self.read($0) }
+    }
+
+    /// Removes the kept bag, and a stored bag that cannot be read with it.
+    func discardUnreadableBag() {
+        let defaults = resolveDefaults()
+        KeptCopy.discard(in: defaults, key: Self.key, backupKey: Self.unreadableKey, read: { Self.read($0) }) {
+            defaults.removeObject(forKey: Self.key)
+        }
     }
 
     /// Decodes the stored bag, or `nil` if none is stored or it is unreadable.

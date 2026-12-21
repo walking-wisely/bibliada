@@ -102,6 +102,95 @@ struct JSONIngestConformanceTests {
         }
     }
 
+    @Test(arguments: StoreCase.all)
+    func theKeptCopyIsThereExactlyWhenTheStoreSaysSoAndHoldsTheStoredValueUnchanged(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let original = storeCase.input.value
+        let suite = Self.seeded(subject, with: original.object)
+        defer { suite.drop() }
+
+        for moment in ["read", "rewrite"] {
+            if moment == "rewrite" { subject.rewrite(suite.defaults) }
+            let kept = subject.keptCopy(suite.defaults)
+            #expect((kept != nil) == subject.keepsCopy(suite.defaults), "after \(moment)")
+            guard let kept else { continue }
+            #expect((kept.stored as AnyObject).isEqual(original.object), "after \(moment)")
+            switch original {
+            case .data(let bytes):
+                #expect(kept.bytes == bytes)
+                #expect(kept.isStoredBytes)
+            case .string(let text):
+                let plist = try? PropertyListSerialization.propertyList(from: kept.bytes ?? Data(), format: nil)
+                #expect(plist as? String == text)
+                #expect(!kept.isStoredBytes)
+            }
+        }
+    }
+
+    @Test(arguments: StoreCase.all)
+    func takingTheKeptCopyWritesNothing(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let suite = Self.seeded(subject, with: storeCase.input.value.object)
+        defer { suite.drop() }
+        subject.rewrite(suite.defaults)
+        let before = Self.domain(suite)
+
+        _ = subject.keptCopy(suite.defaults)
+
+        #expect(Self.domain(suite) == before)
+    }
+
+    @Test(arguments: StoreCase.all)
+    func aKeptCopyOfWhichNothingLoadsSaysSo(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let suite = Self.seeded(subject, with: storeCase.input.value.object)
+        defer { suite.drop() }
+        subject.rewrite(suite.defaults)
+        let kept = subject.keptCopy(suite.defaults)
+
+        switch storeCase.input.fault {
+        case .empty, .null, .wrongTopLevel, .notData:
+            #expect(kept?.extent == .nothing)
+        case .none, .byteOrderMark:
+            #expect(kept.map { $0.extent != .nothing } ?? true)
+        default:
+            break
+        }
+        if let kept, case .derived = storeCase.use {
+            #expect(kept.extent != .part)
+        }
+    }
+
+    @Test(arguments: StoreCase.all)
+    func discardingRemovesTheKeptCopyAndLeavesWhatTheStoreReadInPlace(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        for rewriteFirst in [false, true] {
+            let suite = Self.seeded(subject, with: storeCase.input.value.object)
+            defer { suite.drop() }
+            if rewriteFirst { subject.rewrite(suite.defaults) }
+            let loaded = subject.load(suite.defaults)
+
+            subject.discard(suite.defaults)
+
+            #expect(subject.keptCopy(suite.defaults) == nil, "rewrite first: \(rewriteFirst)")
+            #expect(!subject.keepsCopy(suite.defaults), "rewrite first: \(rewriteFirst)")
+            #expect(subject.load(suite.defaults) == loaded, "rewrite first: \(rewriteFirst)")
+        }
+    }
+
+    @Test(arguments: StoreCase.all)
+    func discardingWhenNoCopyIsKeptWritesNothing(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let suite = Self.seeded(subject, with: storeCase.input.value.object)
+        defer { suite.drop() }
+        guard subject.keptCopy(suite.defaults) == nil else { return }
+        let before = Self.domain(suite)
+
+        subject.discard(suite.defaults)
+
+        #expect(Self.domain(suite) == before)
+    }
+
     @Test(arguments: StoreCase.derived)
     func derivedStateLoadsWholeOrNotAtAllUnknownKeysAside(storeCase: StoreCase) throws {
         let subject = storeCase.use.subject
