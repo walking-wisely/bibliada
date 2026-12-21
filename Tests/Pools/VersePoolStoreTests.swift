@@ -110,6 +110,58 @@ struct VersePoolStoreTests {
         #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.id) == [original.id, copy.id])
     }
 
+    @Test func addingAPoolWhoseIDIsTakenStoresItUnderANewIDAndReturnsIt() {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let store = VersePoolStore(defaults: suite.defaults)
+        let first = Self.pool("Comfort", "PSA.23")
+        store.add(first)
+        let clash = VersePool(id: first.id, name: "Hope", rules: [PoolRule(range: VerseRange(key: "ROM.8")!)])
+
+        let added = store.add(clash)
+
+        #expect(added.id != first.id)
+        #expect(added.name == "Hope")
+        #expect(added.rules.map(\.range) == clash.rules.map(\.range))
+        #expect(Self.summary(store.pools) == Self.summary([first, added]))
+        #expect(Self.summary(VersePoolStore(defaults: suite.defaults).pools) == Self.summary([first, added]))
+    }
+
+    @Test func addingAPoolWithTheCuratedIDStoresItUnderANewID() {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let store = VersePoolStore(defaults: suite.defaults)
+
+        let added = store.add(VersePool(id: VersePool.curatedID, name: "Mine", rules: [PoolRule(range: VerseRange(key: "PSA.23")!)]))
+
+        #expect(added.id != VersePool.curatedID)
+        #expect(store.pool(id: VersePool.curatedID)?.name == VersePool.curated.name)
+        #expect(store.pools.map(\.id) == [added.id])
+    }
+
+    @Test func aPoolWhoseIDIsFreeIsAddedUnderItsOwnID() {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let store = VersePoolStore(defaults: suite.defaults)
+        let pool = Self.pool("Comfort", "PSA.23")
+
+        #expect(store.add(pool).id == pool.id)
+        #expect(store.pools.map(\.id) == [pool.id])
+    }
+
+    @Test func theNewIDOfAnAddedPoolDependsOnlyOnTheListAndThePool() {
+        let pool = Self.pool("Comfort", "PSA.23")
+        let ids = (0..<2).map { _ in
+            let suite = DefaultsSuite()
+            defer { suite.drop() }
+            let store = VersePoolStore(defaults: suite.defaults)
+            store.add(pool)
+            return store.add(pool).id
+        }
+        #expect(ids[0] == ids[1])
+        #expect(ids[0] != pool.id)
+    }
+
     @Test func theCuratedPoolCanBeDuplicatedIntoAnEditablePool() {
         let suite = DefaultsSuite()
         defer { suite.drop() }

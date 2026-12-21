@@ -124,9 +124,7 @@ struct VersesSettingsTab: View {
 
     /// Adds an empty pool and selects it.
     private func createPool() {
-        let pool = VersePool(name: language.t(PoolLoc.newPoolDefaultName), rules: [])
-        store.add(pool)
-        selectedPoolID = pool.id
+        selectedPoolID = store.add(VersePool(name: language.t(PoolLoc.newPoolDefaultName), rules: [])).id
     }
 
     /// Copies the selected pool and selects the copy.

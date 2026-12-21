@@ -15,8 +15,9 @@ struct PoolInterchange {
     let readFile: (URL) -> Data?
     /// Writes bytes to a URL; `export` reports a thrown error to the person.
     let writeFile: (Data, URL) throws -> Void
-    /// Stores an imported pool; not called when validation finds the pool resolves to nothing.
-    let addPool: (VersePool) -> Void
+    /// Stores an imported pool and returns it as stored, which may carry a new id; not called when
+    /// validation finds the pool resolves to nothing.
+    let addPool: (VersePool) -> VersePool
 
     /// Imports the file at `url`; `handle` runs inside the file access, so a modal report keeps it open.
     func importFile(at url: URL, then handle: (PoolImportOutcome) -> Void) {
@@ -81,7 +82,7 @@ struct PoolInterchange {
             ), importedPoolID: nil)
         }
 
-        addPool(pool)
+        let pool = addPool(pool)
 
         var lines = [language.t(PoolIOLoc.importSucceededMessage, pool.name, report.verseCount)]
         if !report.missingInTranslation.isEmpty {
