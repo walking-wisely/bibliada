@@ -11,7 +11,8 @@ import Foundation
 /// - `ImportedFile` passes the caller's gate, which checks size and encoding and throws the caller's
 ///   typed failure, then decodes whole; a decoding failure that is not already the caller's failure
 ///   becomes `malformed`. Nothing is returned in part.
-/// - `BundledResource` decodes whole, or is `nil` when missing or unreadable; tests decode each one.
+/// - `BundledResource` decodes `<name>.json` from the bundle root whole, or is `nil` when missing or
+///   unreadable; tests decode each one.
 ///
 /// Reading never writes. The stored kinds take the value as stored and return a `Read`: what loaded,
 /// whether part of what was stored was left out or replaced, and whether writing the loaded value
@@ -36,11 +37,6 @@ enum JSONIngest {
     /// Uses whose JSON ships signed in the bundle; no runtime handling beyond reading `nil`.
     enum BundledResource: CaseIterable, Sendable {
         case canon, curatedReferences, translation
-
-        /// The bundle folder looked in before the bundle root, or `nil` for the root only.
-        var subdirectory: String? {
-            self == .translation ? "Translations" : nil
-        }
     }
 
     /// What reading one stored value gave.
@@ -103,11 +99,9 @@ enum JSONIngest {
         }
     }
 
-    /// Decodes `<name>.json` from `bundle`, looking in the use's subdirectory first, or `nil`.
+    /// Decodes `<name>.json` from the root of `bundle`, or `nil`.
     static func bundledResource<T: Decodable>(_ use: BundledResource, named name: String, in bundle: Bundle, as type: T.Type) -> T? {
-        let url = use.subdirectory.flatMap { bundle.url(forResource: name, withExtension: "json", subdirectory: $0) }
-            ?? bundle.url(forResource: name, withExtension: "json")
-        guard let url, let data = try? Data(contentsOf: url) else { return nil }
+        guard let url = bundle.url(forResource: name, withExtension: "json"), let data = try? Data(contentsOf: url) else { return nil }
         return bundledResource(use, data, as: type)
     }
 

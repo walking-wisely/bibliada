@@ -156,7 +156,7 @@ enum TranslationCatalog {
             return doc
         }
 
-        /// Decodes `<id>.json` from the bundle's `Translations` folder or its root.
+        /// Decodes `<id>.json` from the bundle root.
         private static func load(id: String) -> TranslationDocument? {
             JSONIngest.bundledResource(
                 .translation, named: id.lowercased(), in: Bundle(for: BundleToken.self), as: TranslationDocument.self
