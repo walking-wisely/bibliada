@@ -87,8 +87,9 @@ part of it did not load.
   rebuilds it (current verse, shuffle order). The backup holds only the last such value, so a later
   value that cannot be read replaces an earlier copy; nothing else touches it.
 - The saved marks sit in app preferences under `keptCopiesSaved`, a dictionary from the kind
-  (`settings`, `pools`, `verse`, `shuffleOrder`) to the length and FNV-1a hash of the saved bytes. A
-  mark that cannot be read counts as not saved, so the person is told again.
+  (`settings`, `pools`, `verse`, `shuffleOrder`) to the length and 64-bit FNV-1a hash of the saved
+  bytes. A mark goes when its copy does. Marks that cannot be read count as none, so the person is
+  told again, and are never written over.
 
 ## Samples
 

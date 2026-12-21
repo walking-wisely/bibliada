@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The Verses settings tab: lists the pools with the active one checked,
+/// The Verses settings tab: kept copies of pools, the current verse or the shuffle order that could
+/// not be read, then lists the pools with the active one checked,
 /// creates, duplicates and deletes them, and opens the pool editor. Holds the
 /// editor window controllers it opens so they stay alive.
 struct VersesSettingsTab: View {
@@ -10,6 +11,8 @@ struct VersesSettingsTab: View {
     private let store: VersePoolStore
     /// The settings store passed to the import and export controls.
     private let settingsStore: SettingsStore
+    /// The kept copies; this tab tells of the pools, current verse and shuffle order ones.
+    private let keptCopies: KeptCopies
     /// The full-text search function handed to opened editors.
     private let search: PoolSearchModel.Search
 
@@ -17,11 +20,13 @@ struct VersesSettingsTab: View {
         settings: Binding<AppSettings>,
         store: VersePoolStore,
         settingsStore: SettingsStore,
+        keptCopies: KeptCopies,
         search: @escaping PoolSearchModel.Search
     ) {
         _settings = settings
         self.store = store
         self.settingsStore = settingsStore
+        self.keptCopies = keptCopies
         self.search = search
     }
 
@@ -37,6 +42,8 @@ struct VersesSettingsTab: View {
 
     var body: some View {
         Form {
+            KeptCopySection(model: keptCopies, kinds: [.pools, .verse, .shuffleOrder], language: language)
+
             Section {
                 List(store.allPools, selection: $selectedPoolID) { pool in
                     row(for: pool)

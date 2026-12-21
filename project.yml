@@ -97,6 +97,7 @@ targets:
       - path: Shared
       - path: App/Refresh
       - path: App/Overlay
+      - path: App/Shared/KeptCopies
       - path: Tests
     settings:
       base:

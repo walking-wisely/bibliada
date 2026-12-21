@@ -11,6 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var menuBarController: MenuBarController?
     /// Token of the local key-down monitor that swallows ⌘Q; nil until launch finishes.
     private var quitShortcutMonitor: Any?
+    /// The kept copies of data the stores could not read; nil until launch finishes.
+    private var keptCopies: KeptCopies?
 
     /// Installs the main menu before launch completes.
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -43,19 +45,50 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         )
         self.appState = appState
+        let keptCopies = Self.makeKeptCopies(settingsStore: settingsStore, poolStore: VersePoolStore.shared)
+        self.keptCopies = keptCopies
         appState.start()
         menuBarController = MenuBarController(
             appState: appState,
             settingsStore: settingsStore,
             poolStore: VersePoolStore.shared,
-            search: { await VerseSearch.shared.search($0, translationID: $1) },
+            makeSettingsWindow: { initialTab in
+                SettingsWindowController(
+                    settingsStore: settingsStore,
+                    poolStore: VersePoolStore.shared,
+                    keptCopies: keptCopies,
+                    search: { await VerseSearch.shared.search($0, translationID: $1) },
+                    initialTab: initialTab
+                )
+            },
             firstLaunchFlag: FirstLaunchFlag()
         )
+        // Activation silently no-ops this early in launch, so the alerts wait as the first-launch window does.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            KeptCopyPanels.presentLaunchAlerts(of: keptCopies, language: settingsStore.settings.language)
+        }
         quitShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             let isCommandQ = event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command
                 && event.charactersIgnoringModifiers?.lowercased() == "q"
             return isCommandQ ? nil : event
         }
+    }
+
+    /// The kept copies of the four stores, saved through the save panel and marked in standard defaults.
+    private static func makeKeptCopies(settingsStore: SettingsStore, poolStore: VersePoolStore) -> KeptCopies {
+        let verseCache = VerseCache()
+        let shuffleBag = ShuffleBagStore()
+        return KeptCopies(
+            sources: [
+                KeptCopySource(kind: .settings, copy: { settingsStore.keptUnreadableSettings }, discard: { settingsStore.discardUnreadableSettings() }),
+                KeptCopySource(kind: .pools, copy: { poolStore.keptUnreadablePools }, discard: { poolStore.discardUnreadablePools() }),
+                KeptCopySource(kind: .verse, copy: { verseCache.keptUnreadableVerse }, discard: { verseCache.discardUnreadableVerse() }),
+                KeptCopySource(kind: .shuffleOrder, copy: { shuffleBag.keptUnreadableBag }, discard: { shuffleBag.discardUnreadableBag() }),
+            ],
+            marks: .standard,
+            chooseDestination: { KeptCopyPanels.chooseDestination(suggestedName: $0) },
+            write: { try KeptCopyPanels.write($0, to: $1) }
+        )
     }
 
     /// Imports pool files opened with the app.
