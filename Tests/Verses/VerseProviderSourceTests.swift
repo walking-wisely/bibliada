@@ -20,7 +20,7 @@ struct VerseProviderSourceTests {
     static func provider(_ suite: DefaultsSuite, box: ActivePoolBox, seed: UInt64) -> VerseProvider {
         let defaults = UserDefaults(suiteName: suite.name)!
         return VerseProvider(
-            activePool: { box.pool },
+            activePool: { await box.pool },
             verseCache: VerseCache(defaults: defaults),
             shuffleBag: ShuffleBagStore(defaults: defaults),
             generator: VerseProviderSeededGenerator(state: seed)

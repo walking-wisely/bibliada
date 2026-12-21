@@ -17,17 +17,21 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     /// The settings store, read for the window title's language.
     private let settingsStore: SettingsStore
+    /// The kept copies the tabs tell of, read again each time the window is shown.
+    private let keptCopies: KeptCopies
 
     /// Builds the window around `SettingsView` and restores its saved frame.
     init(
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
+        keptCopies: KeptCopies,
         search: @escaping PoolSearchModel.Search,
         initialTab: SettingsTab = .appearance
     ) {
         let hostingController = NSHostingController(rootView: SettingsView(
             settingsStore: settingsStore,
             poolStore: poolStore,
+            keptCopies: keptCopies,
             search: search,
             initialTab: initialTab
         ))
@@ -49,6 +53,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         }
         window.setFrameAutosaveName(Self.frameAutosaveName)
         self.settingsStore = settingsStore
+        self.keptCopies = keptCopies
         super.init(window: window)
         window.delegate = self
     }
@@ -69,6 +74,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     /// Brings the window to the front, activating the app as a regular one.
     func show() {
         window?.title = settingsStore.settings.language.t(.settingsWindowTitle)
+        keptCopies.refresh()
         // macOS routinely declines to activate an `.accessory` app, and
         // `NSApp.activate()` alone leaves it inactive; the `.regular` policy plus
         // `NSRunningApplication.activate` is what actually brings it frontmost.

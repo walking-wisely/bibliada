@@ -13,14 +13,16 @@ import Observation
 /// first change is saved, and `keepsUnreadableSettings` says so from the read on. Stored settings
 /// it can read but would write back without some of their keys or values, such as keys a newer
 /// version added, are kept the same way before the first change replaces them, and from then on
-/// `keepsUnreadableSettings` says so; the legacy keys `StoredSettings` migrates do not count. The
-/// storage keys are read by released versions and must not change.
+/// `keepsUnreadableSettings` says so; the legacy keys `StoredSettings` migrates do not count.
+/// `keptUnreadableSettings` hands over that copy as stored, and `discardUnreadableSettings()` is the
+/// only way it is removed: it deletes the backup, and writes the current settings over a stored
+/// value that did not all load. The storage keys are read by released versions and must not change.
+///
+/// It has no shared instance: a composition root resolves the defaults once, off the main actor
+/// with `SharedDefaults.resolveDetached()`, and builds the store over them.
 @MainActor
 @Observable
 final class SettingsStore {
-    /// The process-wide store on the resolved shared defaults.
-    static let shared = SettingsStore()
-
     /// Defaults key of the stored `StoredSettings` JSON; released versions read it.
     private static let key = "appSettings"
     /// The App Group defaults, or standard defaults when the App Group is unusable.
@@ -48,12 +50,6 @@ final class SettingsStore {
         }
     }
 
-    /// Uses the shared defaults resolved at launch.
-    private convenience init() {
-        let resolved = SharedDefaults.settings.resolve()
-        self.init(defaults: resolved.defaults, isShared: resolved.isShared)
-    }
-
     /// Loads settings from `defaults`, or the defaults if none are readable; writes nothing.
     init(defaults: UserDefaults, isShared: Bool) {
         self.defaults = defaults
@@ -61,6 +57,19 @@ final class SettingsStore {
         let loaded = Self.read(from: defaults)
         settings = loaded.settings
         keepsUnreadableSettings = loaded.keepsUnreadable
+    }
+
+    /// The settings being kept, as they are stored now, or `nil` when none are; reading it writes nothing.
+    var keptUnreadableSettings: KeptCopy? {
+        KeptCopy.find(in: defaults, key: Self.key, backupKey: Self.unreadableKey) { StoredSettings.read($0) }
+    }
+
+    /// Removes the kept settings, writing the current settings over a stored value that did not all load.
+    func discardUnreadableSettings() {
+        KeptCopy.discard(in: defaults, key: Self.key, backupKey: Self.unreadableKey, read: { StoredSettings.read($0) }) {
+            if let data = StoredSettings.encode(settings) { defaults.set(data, forKey: Self.key) }
+        }
+        keepsUnreadableSettings = keptUnreadableSettings != nil
     }
 
     /// Re-reads stored settings, picking up changes the other process made; writes nothing.

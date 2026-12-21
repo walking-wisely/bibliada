@@ -20,6 +20,7 @@ enum PoolIOLoc: String, LocalizedKeySet {
     case importSucceededMessage
     case importMissingInTranslation
     case importLinesFailed
+    case importLineFailure
     case importRulesNamingNothing
     case importDuplicateRules
     case importOverlappingRules
@@ -29,12 +30,19 @@ enum PoolIOLoc: String, LocalizedKeySet {
     case importRefusedEmptyTitle
     case importRefusedEmptyMessage
     case errorTooLarge
+    case errorPastedTooLarge
     case errorUnreadableText
+    case errorInvalidJSON
     case errorNotAnObject
     case errorMissingName
+    case errorWrongType
     case errorInvalidCreatedWith
     case errorMissingRules
+    case errorRulesNotAList
     case errorNoRules
+    case errorRuleNotAnObject
+    case errorRuleMissingField
+    case errorRuleFieldOfWrongType
     case errorInvalidRange
     case errorUnreadable
 
@@ -66,6 +74,7 @@ enum PoolIOLoc: String, LocalizedKeySet {
             .uk: "%d посилання відсутні в %@:",
         ],
         .importLinesFailed: [.en: "%d line(s) couldn't be read:", .uk: "%d рядок(ків) не вдалося прочитати:"],
+        .importLineFailure: [.en: "Line %d: %@", .uk: "Рядок %d: %@"],
         .importRulesNamingNothing: [
             .en: "%d rule(s) name no verses in the Bible:",
             .uk: "%d правил(о) не називають жодного вірша Біблії:",
@@ -92,22 +101,53 @@ enum PoolIOLoc: String, LocalizedKeySet {
             .en: "That file is larger than %d MB, so it wasn't read.",
             .uk: "Цей файл більший за %d МБ, тому його не прочитано.",
         ],
+        .errorPastedTooLarge: [
+            .en: "That text is larger than %d MB, so it wasn't read.",
+            .uk: "Цей текст більший за %d МБ, тому його не прочитано.",
+        ],
         .errorUnreadableText: [
-            .en: "That file's text isn't UTF-8, so it couldn't be read.",
-            .uk: "Текст цього файлу не в кодуванні UTF-8, тому його не вдалося прочитати.",
+            .en: "Line %d of that file isn't UTF-8 text, so the file couldn't be read.",
+            .uk: "Рядок %d цього файлу не є текстом UTF-8, тому файл не вдалося прочитати.",
+        ],
+        .errorInvalidJSON: [
+            .en: "That file isn't valid JSON: reading stopped on line %d.",
+            .uk: "Цей файл не є дійсним JSON: читання зупинилося на рядку %d.",
         ],
         .errorNotAnObject: [
-            .en: "That file isn't a valid .bibliadapool document.",
-            .uk: "Цей файл не є дійсним документом .bibliadapool.",
+            .en: "That file's top level isn't an object holding \"name\" and \"rules\", so it isn't a .bibliadapool document.",
+            .uk: "Верхній рівень цього файлу не є об’єктом із полями «name» і «rules», тому це не документ .bibliadapool.",
         ],
-        .errorMissingName: [.en: "The pool file is missing its \"name\".", .uk: "У файлі пулу відсутнє поле «name»."],
+        .errorMissingName: [
+            .en: "The pool file's \"name\" is missing or empty.",
+            .uk: "Поле «name» у файлі пулу відсутнє або порожнє.",
+        ],
+        .errorWrongType: [
+            .en: "The pool file's \"%@\" has the wrong type.",
+            .uk: "Поле «%@» у файлі пулу має неправильний тип.",
+        ],
         .errorInvalidCreatedWith: [
             .en: "The pool file's \"createdWith\" isn't text.",
             .uk: "Поле «createdWith» у файлі пулу не є текстом.",
         ],
         .errorMissingRules: [.en: "The pool file is missing its \"rules\" list.", .uk: "У файлі пулу відсутній список «rules»."],
+        .errorRulesNotAList: [.en: "The pool file's \"rules\" isn't a list.", .uk: "Поле «rules» у файлі пулу не є списком."],
         .errorNoRules: [.en: "The pool file's \"rules\" list is empty.", .uk: "Список «rules» у файлі пулу порожній."],
-        .errorInvalidRange: [.en: "\"%@\" isn't a valid verse range.", .uk: "«%@» не є дійсним діапазоном віршів."],
+        .errorRuleNotAnObject: [
+            .en: "Rule %d in \"rules\" isn't an object with a \"range\".",
+            .uk: "Правило %d у «rules» не є об’єктом із полем «range».",
+        ],
+        .errorRuleMissingField: [
+            .en: "Rule %d in \"rules\" has no \"%@\".",
+            .uk: "У правилі %d у «rules» немає поля «%@».",
+        ],
+        .errorRuleFieldOfWrongType: [
+            .en: "Rule %d in \"rules\" has a \"%@\" of the wrong type: \"range\" must be text and \"exclude\" true or false.",
+            .uk: "У правилі %d у «rules» поле «%@» має хибний тип: «range» має бути текстом, а «exclude» — true або false.",
+        ],
+        .errorInvalidRange: [
+            .en: "Rule %d in \"rules\": \"%@\" isn't a valid verse range.",
+            .uk: "Правило %d у «rules»: «%@» не є дійсним діапазоном віршів.",
+        ],
         .errorUnreadable: [.en: "That file couldn't be read.", .uk: "Не вдалося прочитати цей файл."],
 
         .exportFailedTitle: [.en: "Couldn't Export Pool", .uk: "Не вдалося експортувати пул"],
@@ -122,4 +162,40 @@ enum PoolIOLoc: String, LocalizedKeySet {
         .importedPoolDefaultName: [.en: "Imported pool", .uk: "Імпортований пул"],
         .pastedPoolDefaultName: [.en: "Pasted verses", .uk: "Вставлені вірші"],
     ]
+}
+
+extension PoolDocumentError {
+    /// The refusal worded in `language`, naming the line, field or rule it stopped at where there is
+    /// one; `pasted` words `tooLarge` for pasted text instead of a file.
+    func message(in language: AppLanguage, pasted: Bool = false) -> String {
+        let megabytes = PoolFileBytes.maxByteCount / (1024 * 1024)
+        return switch self {
+        case .tooLarge: language.t(pasted ? PoolIOLoc.errorPastedTooLarge : PoolIOLoc.errorTooLarge, megabytes)
+        case .unreadableText(let line): language.t(PoolIOLoc.errorUnreadableText, line)
+        case .invalidJSON(let line): language.t(PoolIOLoc.errorInvalidJSON, line)
+        case .notAnObject: language.t(PoolIOLoc.errorNotAnObject)
+        case .missingName: language.t(PoolIOLoc.errorMissingName)
+        case .wrongType(let field): language.t(PoolIOLoc.errorWrongType, field)
+        case .invalidCreatedWith: language.t(PoolIOLoc.errorInvalidCreatedWith)
+        case .missingRules: language.t(PoolIOLoc.errorMissingRules)
+        case .rulesNotAList: language.t(PoolIOLoc.errorRulesNotAList)
+        case .noRules: language.t(PoolIOLoc.errorNoRules)
+        case .ruleNotAnObject(let rule): language.t(PoolIOLoc.errorRuleNotAnObject, rule)
+        case .ruleMissingField(let rule, let field): language.t(PoolIOLoc.errorRuleMissingField, rule, field)
+        case .ruleFieldOfWrongType(let rule, let field): language.t(PoolIOLoc.errorRuleFieldOfWrongType, rule, field)
+        case .invalidRange(let key, let rule): language.t(PoolIOLoc.errorInvalidRange, rule, key)
+        }
+    }
+}
+
+extension PoolTextFormat.LineFailure {
+    /// The failure in `language`: its line number, the fragment and why it did not read.
+    func message(in language: AppLanguage) -> String {
+        let reason = switch self.reason {
+        case .unknownBook: language.t(PoolLoc.omnibarParseFailureUnknownBook, text)
+        case .malformed: language.t(PoolLoc.omnibarParseFailureMalformed, text)
+        case .outOfRange: language.t(PoolLoc.omnibarParseFailureOutOfRange, text)
+        }
+        return language.t(PoolIOLoc.importLineFailure, line, reason)
+    }
 }

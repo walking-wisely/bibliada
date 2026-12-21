@@ -119,4 +119,39 @@ struct ShuffleBagStoreKeptCopyTests {
         #expect(ShuffleBagStoreTests.suite(suite, holds: original))
         #expect(store.keepsUnreadableBag)
     }
+
+    @Test(arguments: [false, true])
+    func discardingAKeptReleasedBagLeavesItInPlaceAndStopsReportingIt(drawFirst: Bool) throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let original = try ShuffleBagFixtures.sample(Self.newerSample)
+        suite.defaults.set(original, forKey: ShuffleBagFixtures.key)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+        if drawFirst { Self.draw(store) }
+        #expect((store.keptUnreadableBag?.stored as? Data) == original)
+
+        store.discardUnreadableBag()
+
+        #expect(store.keptUnreadableBag == nil)
+        #expect(!store.keepsUnreadableBag)
+        #expect(suite.defaults.data(forKey: ShuffleBagFixtures.key) == original)
+    }
+
+    @Test(arguments: ShuffleBagFixtures.unreadable)
+    func aDrawAfterDiscardingAKeptReleasedBagDealsANewRound(bag: UnreadableBag) {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        suite.defaults.set(bag.value, forKey: ShuffleBagFixtures.key)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+        store.discardUnreadableBag()
+        var generator = SeededGenerator(seed: 5)
+        let resolved = ShuffleBagFixtures.psalm(3)
+        let pool = ShuffleBagFixtures.pool()
+
+        let dealt = (0..<3).compactMap { _ in store.draw(pool: pool, resolved: resolved, using: &generator)?.key }
+
+        #expect(Set(dealt) == Set(resolved.map(\.key)))
+        #expect(!store.keepsUnreadableBag)
+        #expect(ShuffleBagStoreTests.suite(suite, holds: bag.value))
+    }
 }

@@ -101,6 +101,10 @@ struct StoreSubject {
     let keepsCopy: (UserDefaults) -> Bool
     /// Writes back what the store loaded, unchanged where it can.
     let rewrite: (UserDefaults) -> Void
+    /// The copy the store keeps, as it hands it over.
+    let keptCopy: (UserDefaults) -> KeptCopy?
+    /// Discards the copy the store keeps.
+    let discard: (UserDefaults) -> Void
 
     /// `VerseCache`.
     static let verseCache = StoreSubject(
@@ -117,7 +121,9 @@ struct StoreSubject {
             let cached = VerseCache(defaults: defaults).load()
                 ?? CachedVerse(verse: VerseCacheTests.verse(), fetchedAt: Date(timeIntervalSinceReferenceDate: 0))
             VerseCache(defaults: defaults, now: { cached.fetchedAt }).save(cached.verse)
-        }
+        },
+        keptCopy: { VerseCache(defaults: $0).keptUnreadableVerse },
+        discard: { VerseCache(defaults: $0).discardUnreadableVerse() }
     )
 
     /// `ShuffleBagStore` over the bag released versions store, which it reads and never writes.
@@ -135,7 +141,9 @@ struct StoreSubject {
             let store = ShuffleBagStore(defaults: defaults)
             var generator = SeededGenerator(seed: 1)
             _ = store.draw(pool: ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID), resolved: ShuffleBagFixtures.sampleResolved, using: &generator)
-        }
+        },
+        keptCopy: { ShuffleBagStore(defaults: $0).keptUnreadableBag },
+        discard: { ShuffleBagStore(defaults: $0).discardUnreadableBag() }
     )
 
     /// `ShuffleBagStore` over the round it stores.
@@ -152,7 +160,9 @@ struct StoreSubject {
         rewrite: { defaults in
             let store = ShuffleBagStore(defaults: defaults)
             store.save(store.load() ?? ShuffleBagRound(fingerprint: "0", order: []))
-        }
+        },
+        keptCopy: { ShuffleBagStore(defaults: $0).keptUnreadableBag },
+        discard: { ShuffleBagStore(defaults: $0).discardUnreadableBag() }
     )
 
     /// `SettingsStore`.
@@ -174,7 +184,9 @@ struct StoreSubject {
         rewrite: { defaults in
             let store = SettingsStore(defaults: defaults, isShared: true)
             store.settings = store.settings
-        }
+        },
+        keptCopy: { SettingsStore(defaults: $0, isShared: true).keptUnreadableSettings },
+        discard: { SettingsStore(defaults: $0, isShared: true).discardUnreadableSettings() }
     )
 
     /// `VersePoolStore`.
@@ -192,7 +204,9 @@ struct StoreSubject {
         rewrite: { defaults in
             let store = VersePoolStore(defaults: defaults)
             store.pools = store.pools
-        }
+        },
+        keptCopy: { VersePoolStore(defaults: $0).keptUnreadablePools },
+        discard: { VersePoolStore(defaults: $0).discardUnreadablePools() }
     )
 }
 
@@ -288,9 +302,7 @@ struct BundledSubject {
     /// The bytes of `name` in the test bundle.
     static func bytes(_ use: JSONIngest.BundledResource, _ name: String) -> Data? {
         let bundle = Bundle(for: BundledSubjectMarker.self)
-        let url = use.subdirectory.flatMap { bundle.url(forResource: name, withExtension: "json", subdirectory: $0) }
-            ?? bundle.url(forResource: name, withExtension: "json")
-        return url.flatMap { try? Data(contentsOf: $0) }
+        return bundle.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }
     }
 }
 
