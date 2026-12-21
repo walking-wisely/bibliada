@@ -157,7 +157,7 @@ expectError("empty rules", #"{"name": "X", "rules": []}"#, .noRules)
 // resolves to zero verses rather than failing to parse. What actually fails
 // to decode is a key the string grammar itself rejects: an empty chapter
 // field.
-expectError("bad range", #"{"name": "X", "rules": [{"range": "PSA..1"}]}"#, .invalidRange("PSA..1"))
+expectError("bad range", #"{"name": "X", "rules": [{"range": "PSA..1"}]}"#, .invalidRange("PSA..1", rule: 1))
 expectError("not an object", #"[1, 2, 3]"#, .notAnObject)
 
 // WEB's Textus-Receptus-only gaps (docs/translation-json-schema.md) are

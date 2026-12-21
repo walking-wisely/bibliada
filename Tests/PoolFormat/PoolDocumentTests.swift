@@ -70,9 +70,10 @@ struct PoolDocumentTests {
         #expect(Self.shape(document.rules) == ["+PSA.23", "+GEN.1", "+PSA.23", "-GEN.1"])
     }
 
-    @Test func aFileWithoutAnOrAnEmptyNameIsRefusedAsMissingName() {
+    @Test func aFileWithoutAnEmptyOrANonTextNameIsRefusedAsMissingName() {
         #expect(Self.refusal(Data(#"{"rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
         #expect(Self.refusal(Data(#"{"name":"","rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
+        #expect(Self.refusal(Data(#"{"name":7,"rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
     }
 
     @Test func aFileWithoutARulesListIsRefusedAsMissingRules() {
@@ -83,10 +84,10 @@ struct PoolDocumentTests {
         #expect(Self.refusal(Data(#"{"name":"X","rules":[]}"#.utf8)) == .noRules)
     }
 
-    @Test func aMalformedRangeIsRefusedNamingTheOffendingKey() {
+    @Test func aMalformedRangeIsRefusedNamingTheOffendingKeyAndItsRuleNumber() {
         for key in ["PSA..1", "PSA.0", "PSA.23.0", "PSA.23.9-3", "PSA.x", "PSA.1.2.3", ".23", ""] {
             let json = #"{"name":"X","rules":[{"range":"GEN.1"},{"range":"\#(key)"}]}"#
-            #expect(Self.refusal(Data(json.utf8)) == .invalidRange(key), "key \(key)")
+            #expect(Self.refusal(Data(json.utf8)) == .invalidRange(key, rule: 2), "key \(key)")
         }
     }
 
@@ -96,19 +97,39 @@ struct PoolDocumentTests {
         }
     }
 
-    @Test func anEmptyFileIsRefusedAsNotAnObject() {
-        #expect(Self.refusal(Data()) == .notAnObject)
+    @Test func anEmptyFileIsRefusedAsInvalidJSONOnItsFirstLine() {
+        #expect(Self.refusal(Data()) == .invalidJSON(line: 1))
+    }
+
+    @Test func jsonThatDoesNotParseIsRefusedNamingTheLineWhereReadingStopped() {
+        #expect(Self.refusal(Data("{\n\"name\": \"X\",\n\"rules\": [ , ]\n}".utf8)) == .invalidJSON(line: 3))
+        #expect(Self.refusal(Data("{\r\n\"name\": \"X\",\r\n\"rules\": [ , ]\r\n}".utf8)) == .invalidJSON(line: 3))
+        #expect(Self.refusal(Data("{\n\"name\": \"X\",\n\"rules\": [\n".utf8)) == .invalidJSON(line: 4))
+    }
+
+    @Test func aFileWithAUTF8ByteOrderMarkDecodesAsWithoutIt() throws {
+        let document = try PoolDocument.decode(from: Data([0xEF, 0xBB, 0xBF]) + PoolSamples.data("exported-by-1.0"))
+        #expect(document.name == "Morning readings")
+        #expect(Self.shape(document.rules) == ["+PSA.23", "+ROM.8.28-39", "-PSA.137", "+JHN.3.16", "+GEN"])
+    }
+
+    @Test func bytesThatAreNotTextAreRefusedNamingTheLineOfTheFirstBadByte() {
+        let bad = Data([0xC3, 0x28])
+        #expect(Self.refusal(Data("{\n\"name\": \"X\",\n\"note\": \"".utf8) + bad + Data("\"\n}".utf8)) == .unreadableText(line: 3))
+        #expect(Self.refusal(Data("{\r\n\r\n\"name\": \"".utf8) + bad + Data("\"}".utf8)) == .unreadableText(line: 3))
+        #expect(Self.refusal(Data([0xFF, 0xFE]) + "{\n\n".data(using: .utf16LittleEndian)! + Data([0x00, 0xDC])) == .unreadableText(line: 3))
+        #expect(Self.refusal(Data([0xFE, 0xFF]) + "{\n".data(using: .utf16BigEndian)! + Data([0xDC, 0x00])) == .unreadableText(line: 2))
     }
 
     @Test func bytesThatAreNotUTF8TextAreRefusedAsUnreadableTextWhereverTheySit() {
-        #expect(Self.refusal(Data([0x80, 0x81, 0xFE, 0xFF, 0xC3, 0x28])) == .unreadableText)
+        #expect(Self.refusal(Data([0x80, 0x81, 0xFE, 0xFF, 0xC3, 0x28])) == .unreadableText(line: 1))
         let invalid = Data([0xC3, 0x28])
         let inTheName = Data(#"{"name":""#.utf8) + invalid + Data(#"","rules":[{"range":"GEN.1"}]}"#.utf8)
         let inARange = Data(#"{"name":"X","rules":[{"range":"GEN.1"#.utf8) + invalid + Data(#""}]}"#.utf8)
         let inAnUnknownKey = Data(#"{"name":"X","note":""#.utf8) + invalid + Data(#"","rules":[{"range":"GEN.1"}]}"#.utf8)
-        #expect(Self.refusal(inTheName) == .unreadableText)
-        #expect(Self.refusal(inARange) == .unreadableText)
-        #expect(Self.refusal(inAnUnknownKey) == .unreadableText)
+        #expect(Self.refusal(inTheName) == .unreadableText(line: 1))
+        #expect(Self.refusal(inARange) == .unreadableText(line: 1))
+        #expect(Self.refusal(inAnUnknownKey) == .unreadableText(line: 1))
     }
 
     @Test func aFileOfUTF16TextWithAByteOrderMarkDecodes() throws {
@@ -142,24 +163,28 @@ struct PoolDocumentTests {
         #expect(try Self.decode(#"{"name":"X","createdWith":null,"rules":[{"range":"GEN.1"}]}"#).createdWith == nil)
     }
 
-    @Test func everyTruncationOfAValidFileIsRefusedAsNotAnObject() throws {
+    @Test func everyTruncationOfAValidFileIsRefusedAsInvalidJSONOnItsLastLine() throws {
         let whole = try PoolSamples.data("exported-by-1.0")
         for length in 0..<whole.count {
-            #expect(Self.refusal(whole.prefix(length)) == .notAnObject, "length \(length)")
+            let lines = whole.prefix(length).filter { $0 == 0x0A }.count + 1
+            #expect(Self.refusal(whole.prefix(length)) == .invalidJSON(line: lines), "length \(length)")
         }
     }
 
-    @Test func aRuleThatIsNotAWellFormedRuleIsRefusedInsteadOfDropped() {
-        let malformedRules = [
-            #"{"name":"X","rules":"PSA.23"}"#,
-            #"{"name":"X","rules":[1]}"#,
-            #"{"name":"X","rules":[{}]}"#,
-            #"{"name":"X","rules":[{"range":"GEN.1"},{"exclude":true}]}"#,
-            #"{"name":"X","rules":[{"range":7}]}"#,
-            #"{"name":"X","rules":[{"range":"GEN.1","exclude":"yes"}]}"#,
+    @Test func aRuleThatIsNotAWellFormedRuleIsRefusedNamingItsNumberAndField() {
+        let malformedRules: [(String, PoolDocumentError)] = [
+            (#"{"name":"X","rules":"PSA.23"}"#, .rulesNotAList),
+            (#"{"name":"X","rules":{"range":"PSA.23"}}"#, .rulesNotAList),
+            (#"{"name":"X","rules":[1]}"#, .ruleNotAnObject(rule: 1)),
+            (#"{"name":"X","rules":[{"range":"GEN.1"},null]}"#, .ruleNotAnObject(rule: 2)),
+            (#"{"name":"X","rules":[{}]}"#, .ruleMissingField(rule: 1, field: "range")),
+            (#"{"name":"X","rules":[{"range":"GEN.1"},{"exclude":true}]}"#, .ruleMissingField(rule: 2, field: "range")),
+            (#"{"name":"X","rules":[{"range":null}]}"#, .ruleMissingField(rule: 1, field: "range")),
+            (#"{"name":"X","rules":[{"range":7}]}"#, .ruleFieldOfWrongType(rule: 1, field: "range")),
+            (#"{"name":"X","rules":[{"range":"GEN.1"},{"range":"GEN.2"},{"range":"GEN.1","exclude":"yes"}]}"#, .ruleFieldOfWrongType(rule: 3, field: "exclude")),
         ]
-        for json in malformedRules {
-            #expect(throws: (any Error).self, "json \(json)") { try Self.decode(json) }
+        for (json, expected) in malformedRules {
+            #expect(Self.refusal(Data(json.utf8)) == expected, "json \(json)")
         }
     }
 

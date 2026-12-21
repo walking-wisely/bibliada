@@ -10,7 +10,8 @@ import Foundation
 ///   reports what it left out or replaced; a top level the type cannot open loads nothing.
 /// - `ImportedFile` passes the caller's gate, which checks size and encoding and throws the caller's
 ///   typed failure, then decodes whole; a decoding failure that is not already the caller's failure
-///   becomes `malformed`. Nothing is returned in part.
+///   becomes `malformed` with the 1-based line reading stopped on, the last line when the text
+///   ends too soon. Nothing is returned in part.
 /// - `BundledResource` decodes whole, or is `nil` when missing or unreadable; tests decode each one.
 ///
 /// Reading never writes. The stored kinds take the value as stored and return a `Read`: what loaded,
@@ -91,16 +92,33 @@ enum JSONIngest {
         _ data: Data,
         as type: T.Type,
         admittedBy admit: (Data) throws(Failure) -> String,
-        malformed: Failure
+        malformed: (_ line: Int) -> Failure
     ) throws(Failure) -> T {
         let text = try admit(data)
+        let utf8 = Data(text.utf8)
         do {
-            return try JSONDecoder().decode(type, from: Data(text.utf8))
+            return try JSONDecoder().decode(type, from: utf8)
         } catch let failure as Failure {
             throw failure
         } catch {
-            throw malformed
+            throw malformed(lineWhereReadingStopped(in: utf8, error))
         }
+    }
+
+    /// The 1-based line of `data` holding the byte `error` names, else the last line; CR, LF and CRLF each end a line.
+    private static func lineWhereReadingStopped(in data: Data, _ error: any Error) -> Int {
+        var offset = data.count
+        if case DecodingError.dataCorrupted(let context) = error,
+           let index = (context.underlyingError as NSError?)?.userInfo["NSJSONSerializationErrorIndex"] as? Int {
+            offset = min(max(index, 0), data.count)
+        }
+        var line = 1
+        var previous: UInt8 = 0
+        for byte in data.prefix(offset) {
+            if byte == 0x0D || (byte == 0x0A && previous != 0x0D) { line += 1 }
+            previous = byte
+        }
+        return line
     }
 
     /// Decodes `<name>.json` from `bundle`, looking in the use's subdirectory first, or `nil`.

@@ -106,10 +106,17 @@ struct PoolTextFormatTests {
         }
     }
 
-    @Test func fileBytesThatAreNotUTF8AreRefusedAsUnreadableTextInsteadOfReadingAsEmpty() {
+    @Test func fileBytesThatAreNotUTF8AreRefusedNamingTheLineOfTheFirstBadByteInsteadOfReadingAsEmpty() {
         let bytes = Data("Ps 23\nJn 3:16\n".utf8) + Data([0xC3, 0x28]) + Data("\nGen 1".utf8)
-        #expect(throws: PoolDocumentError.unreadableText) { try PoolTextFormat.read(bytes) }
-        #expect(throws: PoolDocumentError.unreadableText) { try PoolTextFormat.read(Data([0xFF, 0xFF, 0x00, 0x80])) }
+        #expect(throws: PoolDocumentError.unreadableText(line: 3)) { try PoolTextFormat.read(bytes) }
+        #expect(throws: PoolDocumentError.unreadableText(line: 1)) { try PoolTextFormat.read(Data([0xFF, 0xFF, 0x00, 0x80])) }
+    }
+
+    @Test func fileBytesWithAUTF8ByteOrderMarkReadAsWithoutIt() throws {
+        let bytes = Data([0xEF, 0xBB, 0xBF]) + Data("Ps 23\nJn 3:16".utf8)
+        let result = try PoolTextFormat.read(bytes)
+        #expect(Self.keys(result) == ["PSA.23", "JHN.3.16"])
+        #expect(result.failures.isEmpty)
     }
 
     @Test func fileBytesOfUTF8OrOfUTF16WithAByteOrderMarkReadAsText() throws {
