@@ -10,10 +10,13 @@ import Foundation
 ///   reports what it left out or replaced; a top level the type cannot open loads nothing.
 /// - `ImportedFile` passes the caller's gate, which checks size and encoding and throws the caller's
 ///   typed failure, then decodes whole; a decoding failure that is not already the caller's failure
-///   becomes `malformed`. Nothing is returned in part.
-/// - `BundledResource` decodes whole, or is `nil` when missing or unreadable; tests decode each one.
+///   becomes `malformed` with the 1-based line reading stopped on, the last line when the text
+///   ends too soon. Nothing is returned in part.
+/// - `BundledResource` decodes `<name>.json` from the bundle root whole, or is `nil` when missing or
+///   unreadable; tests decode each one.
 ///
-/// Reading never writes. The stored kinds take the value as stored and return a `Read`: what loaded,
+/// A UTF-8 byte-order mark before the JSON is read past for every kind, and the value loads as it
+/// would without it. Reading never writes. The stored kinds take the value as stored and return a `Read`: what loaded,
 /// whether part of what was stored was left out or replaced, and whether writing the loaded value
 /// back would lose any stored key or value, by `StoredJSON`'s comparison, so a store knows when to
 /// keep a copy first. Keys a type does not know are never an error.
@@ -36,11 +39,6 @@ enum JSONIngest {
     /// Uses whose JSON ships signed in the bundle; no runtime handling beyond reading `nil`.
     enum BundledResource: CaseIterable, Sendable {
         case canon, curatedReferences, translation
-
-        /// The bundle folder looked in before the bundle root, or `nil` for the root only.
-        var subdirectory: String? {
-            self == .translation ? "Translations" : nil
-        }
     }
 
     /// What reading one stored value gave.
@@ -91,23 +89,38 @@ enum JSONIngest {
         _ data: Data,
         as type: T.Type,
         admittedBy admit: (Data) throws(Failure) -> String,
-        malformed: Failure
+        malformed: (_ line: Int) -> Failure
     ) throws(Failure) -> T {
         let text = try admit(data)
+        let utf8 = Data(text.utf8)
         do {
-            return try JSONDecoder().decode(type, from: Data(text.utf8))
+            return try JSONDecoder().decode(type, from: utf8)
         } catch let failure as Failure {
             throw failure
         } catch {
-            throw malformed
+            throw malformed(lineWhereReadingStopped(in: utf8, error))
         }
     }
 
-    /// Decodes `<name>.json` from `bundle`, looking in the use's subdirectory first, or `nil`.
+    /// The 1-based line of `data` holding the byte `error` names, else the last line; CR, LF and CRLF each end a line.
+    private static func lineWhereReadingStopped(in data: Data, _ error: any Error) -> Int {
+        var offset = data.count
+        if case DecodingError.dataCorrupted(let context) = error,
+           let index = (context.underlyingError as NSError?)?.userInfo["NSJSONSerializationErrorIndex"] as? Int {
+            offset = min(max(index, 0), data.count)
+        }
+        var line = 1
+        var previous: UInt8 = 0
+        for byte in data.prefix(offset) {
+            if byte == 0x0D || (byte == 0x0A && previous != 0x0D) { line += 1 }
+            previous = byte
+        }
+        return line
+    }
+
+    /// Decodes `<name>.json` from the root of `bundle`, or `nil`.
     static func bundledResource<T: Decodable>(_ use: BundledResource, named name: String, in bundle: Bundle, as type: T.Type) -> T? {
-        let url = use.subdirectory.flatMap { bundle.url(forResource: name, withExtension: "json", subdirectory: $0) }
-            ?? bundle.url(forResource: name, withExtension: "json")
-        guard let url, let data = try? Data(contentsOf: url) else { return nil }
+        guard let url = bundle.url(forResource: name, withExtension: "json"), let data = try? Data(contentsOf: url) else { return nil }
         return bundledResource(use, data, as: type)
     }
 

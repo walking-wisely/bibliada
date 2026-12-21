@@ -48,6 +48,36 @@ struct VersePoolStoreSalvageTests {
         #expect(store.keepsUnreadablePools)
     }
 
+    @Test func onePoolHoldingAByteThatIsNotUTF8IsLeftOutAndThePoolsAroundItLoad() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let list = [
+            Self.goodPool("11111111-1111-4111-8111-111111111111", "First", "PSA.23"),
+            Self.goodPool("33333333-3333-4333-8333-333333333333", "BAD", "GEN.1"),
+            Self.goodPool("22222222-2222-4222-8222-222222222222", "Second", "ROM.8"),
+        ]
+        var bytes = try JSONSerialization.data(withJSONObject: list, options: .sortedKeys)
+        let name = try #require(bytes.range(of: Data("BAD".utf8)))
+        bytes.replaceSubrange(name, with: Data([0x42, 0xFF, 0x44]))
+        suite.defaults.set(bytes, forKey: VersePoolStoreTests.releasedKey)
+
+        let store = VersePoolStore(defaults: suite.defaults)
+
+        #expect(VersePoolStoreTests.summary(store.pools) == [
+            PoolSummary(id: UUID(uuidString: "11111111-1111-4111-8111-111111111111")!, name: "First", rules: ["PSA.23"]),
+            PoolSummary(id: UUID(uuidString: "22222222-2222-4222-8222-222222222222")!, name: "Second", rules: ["ROM.8"]),
+        ])
+        #expect(store.keepsUnreadablePools)
+    }
+
+    @Test func aStoredListAfterAByteOrderMarkLoadsAsWithoutIt() throws {
+        let (suite, original) = try Self.seededSuite()
+        defer { suite.drop() }
+        suite.defaults.set(Data([0xEF, 0xBB, 0xBF]) + original, forKey: VersePoolStoreTests.releasedKey)
+
+        #expect(VersePoolStoreTests.summary(VersePoolStore(defaults: suite.defaults).pools) == Self.samplePools)
+    }
+
     @Test(arguments: BadPool.allCases)
     func onePoolThatCannotBeReadIsLeftOutAndThePoolsAroundItLoad(_ bad: BadPool) throws {
         let suite = DefaultsSuite()

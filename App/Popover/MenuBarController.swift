@@ -22,7 +22,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         appState: AppState,
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
-        search: @escaping PoolSearchModel.Search,
+        makeSettingsWindow: (_ initialTab: SettingsTab) -> SettingsWindowController,
         firstLaunchFlag: FirstLaunchFlag
     ) {
         let isFirstLaunch = firstLaunchFlag.isFirstLaunch
@@ -34,12 +34,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
             poolStore: poolStore,
             openSettings: {}
         ))
-        settingsWindowController = SettingsWindowController(
-            settingsStore: settingsStore,
-            poolStore: poolStore,
-            search: search,
-            initialTab: isFirstLaunch ? .about : .appearance
-        )
+        settingsWindowController = makeSettingsWindow(isFirstLaunch ? .about : .appearance)
         super.init()
 
         if let button = statusItem.button {

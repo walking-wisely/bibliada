@@ -20,7 +20,9 @@ struct CachedVerse: Codable, Sendable {
 /// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it,
 /// and `keepsUnreadableVerse` says so from then on, as it does for one still under the cache key.
 /// A stored value it can read but would write back without some of its keys or values, such as keys
-/// a newer version added, is kept the same way before a save replaces it.
+/// a newer version added, is kept the same way before a save replaces it. `keptUnreadableVerse` hands
+/// over that copy as stored, and `discardUnreadableVerse()` is the only way it is removed: it deletes
+/// the backup, and removes a stored value that cannot be read, so the next save starts afresh.
 /// The storage key and the `CachedVerse` shape are read by released versions and must not change;
 /// stored data rules are in `docs/compatibility.md`.
 struct VerseCache {
@@ -63,6 +65,19 @@ struct VerseCache {
     var keepsUnreadableVerse: Bool {
         let defaults = resolveDefaults()
         return Self.read(defaults.object(forKey: Self.key)).leftOut || defaults.object(forKey: Self.unreadableKey) != nil
+    }
+
+    /// The stored verse being kept, as it is stored now, or `nil` when none is; reading it writes nothing.
+    var keptUnreadableVerse: KeptCopy? {
+        KeptCopy.find(in: resolveDefaults(), key: Self.key, backupKey: Self.unreadableKey) { Self.read($0) }
+    }
+
+    /// Removes the kept verse, and a stored value that cannot be read with it.
+    func discardUnreadableVerse() {
+        let defaults = resolveDefaults()
+        KeptCopy.discard(in: defaults, key: Self.key, backupKey: Self.unreadableKey, read: { Self.read($0) }) {
+            defaults.removeObject(forKey: Self.key)
+        }
     }
 
     /// Decodes the cached verse, or `nil` if none is stored or it is unreadable.

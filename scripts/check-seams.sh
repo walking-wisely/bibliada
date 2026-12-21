@@ -13,7 +13,7 @@ hits=$(grep -rn 'UserDefaults(suiteName' App Widget Shared --include='*.swift' |
 [ -n "$hits" ] && fail "UserDefaults(suiteName:) outside SharedDefaults" "$hits"
 
 hits=$(grep -rnE '\b(SettingsStore|VersePoolStore|VerseSearch)\.shared\b' App Widget Shared --include='*.swift' \
-  | grep -vE '^(App/Launch/AppDelegate\.swift|Widget/[A-Za-z]+\.swift|Shared/Verses/VerseProvider\.swift):' \
+  | grep -vE '^(App/Launch/AppDelegate\.swift|Widget/[A-Za-z]+\.swift):' \
   | grep -vE ':[0-9]+:\s*///' || true)
 [ -n "$hits" ] && fail "a store singleton is used outside the composition roots" "$hits"
 
@@ -32,8 +32,6 @@ hits=$(grep -rnE 'try\?[[:space:]]+([^[:space:]]*\.(decode|decodeIfPresent)\(|[A
 [ -n "$hits" ] && fail "try? swallows a decode failure; let the type salvage it with do-catch or go through JSONIngest" "$hits"
 
 # A main-actor initializer is an @MainActor init, or any init inside an @MainActor type.
-# Exempt until their stores resolve the domain off the main actor:
-resolve_on_main_exempt='^(Shared/Settings/SettingsStore\.swift|Shared/Verses/Pools/VersePoolStore\.swift):'
 hits=$(find App Widget Shared -name '*.swift' -print0 | xargs -0 awk '
   FNR == 1 { depth = 0; pending = 0; delete actorDepth; inInit = 0 }
   /^[[:space:]]*\/\// { next }
@@ -52,8 +50,11 @@ hits=$(find App Widget Shared -name '*.swift' -print0 | xargs -0 awk '
     depth += opens - closes
     if (inInit && depth <= initDepth && (opens + closes) > 0) inInit = 0
     for (d in actorDepth) if (depth <= d + 0) delete actorDepth[d]
-  }' | grep -vE "$resolve_on_main_exempt" || true)
+  }' || true)
 [ -n "$hits" ] && fail "SharedDefaults.resolve() runs its blocking probe inside a main-actor initializer" "$hits"
+
+hits=$(grep -rnE '\.resolve\(\)' App Widget --include='*.swift' | grep -vE ':[0-9]+:\s*//' || true)
+[ -n "$hits" ] && fail "App or Widget calls SharedDefaults.resolve(), which blocks; use resolveDetached()" "$hits"
 
 scripts/check-layers.py || status=1
 scripts/check-failures.py || status=1

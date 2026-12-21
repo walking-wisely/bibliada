@@ -984,7 +984,7 @@ failure	fl:C.belief:step:start.first_verse	claimed	open	inferred	fresh	runner
 failure	fl:C.belief:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:C.belief:step:start.menus	claimed	open	inferred	fresh	runner	
 failure	fl:C.belief:step:start.process	claimed	open	inferred	fresh	runner	
-failure	fl:C.belief:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.settings	claimed	handled	inferred	fresh	runner	
 failure	fl:C.belief:step:start.widget_reload	claimed	open	inferred	fresh	runner	
 failure	fl:C.belief:step:window.close_request	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:login.choose	claimed	open	inferred	fresh	runner	
@@ -997,7 +997,7 @@ failure	fl:C.not_provided:step:quit.terminate	claimed	open	inferred	fresh	runner
 failure	fl:C.not_provided:step:reopen.request	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:start.menus	claimed	open	inferred	fresh	runner	
-failure	fl:C.not_provided:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:start.settings	claimed	handled	inferred	fresh	runner	
 failure	fl:C.not_provided:step:start.widget_reload	claimed	handled	inferred	fresh	runner	
 failure	fl:C.not_provided:step:window.close_request	claimed	open	inferred	fresh	runner	
 failure	fl:C.provided_unsafe:step:login.read_status	claimed	open	inferred	fresh	runner	
@@ -1098,7 +1098,7 @@ failure	fl:G.less.reads:step:start.first_launch_check	claimed	open	inferred	fres
 failure	fl:G.less.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.fresh_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.menubar	claimed	handled	inferred	fresh	runner	
-failure	fl:G.less.reads:step:start.settings	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.settings	claimed	accepted	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.settings_backup	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.registers:step:start.menus	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
@@ -1142,7 +1142,7 @@ failure	fl:G.none.takes_input:step:window.close_request	claimed	open	inferred	fr
 failure	fl:G.none.time:step:start.refresh_due	claimed	handled	inferred	fresh	runner	
 failure	fl:G.none.time:step:start.schedule	claimed	handled	inferred	fresh	runner	
 failure	fl:G.none.time:step:start.welcome	claimed	open	inferred	fresh	runner	
-failure	fl:G.none.writes:step:start.settings_backup	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.writes:step:start.settings_backup	claimed	handled	inferred	fresh	runner	
 failure	fl:G.none.writes:step:start.welcome	claimed	open	inferred	fresh	runner	
 failure	fl:G.none.writes:step:start.write_flag	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.calls:step:login.open_login_items	claimed	open	inferred	fresh	runner	

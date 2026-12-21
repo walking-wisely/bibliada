@@ -102,6 +102,95 @@ struct JSONIngestConformanceTests {
         }
     }
 
+    @Test(arguments: StoreCase.all)
+    func theKeptCopyIsThereExactlyWhenTheStoreSaysSoAndHoldsTheStoredValueUnchanged(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let original = storeCase.input.value
+        let suite = Self.seeded(subject, with: original.object)
+        defer { suite.drop() }
+
+        for moment in ["read", "rewrite"] {
+            if moment == "rewrite" { subject.rewrite(suite.defaults) }
+            let kept = subject.keptCopy(suite.defaults)
+            #expect((kept != nil) == subject.keepsCopy(suite.defaults), "after \(moment)")
+            guard let kept else { continue }
+            #expect((kept.stored as AnyObject).isEqual(original.object), "after \(moment)")
+            switch original {
+            case .data(let bytes):
+                #expect(kept.bytes == bytes)
+                #expect(kept.isStoredBytes)
+            case .string(let text):
+                let plist = try? PropertyListSerialization.propertyList(from: kept.bytes ?? Data(), format: nil)
+                #expect(plist as? String == text)
+                #expect(!kept.isStoredBytes)
+            }
+        }
+    }
+
+    @Test(arguments: StoreCase.all)
+    func takingTheKeptCopyWritesNothing(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let suite = Self.seeded(subject, with: storeCase.input.value.object)
+        defer { suite.drop() }
+        subject.rewrite(suite.defaults)
+        let before = Self.domain(suite)
+
+        _ = subject.keptCopy(suite.defaults)
+
+        #expect(Self.domain(suite) == before)
+    }
+
+    @Test(arguments: StoreCase.all)
+    func aKeptCopyOfWhichNothingLoadsSaysSo(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let suite = Self.seeded(subject, with: storeCase.input.value.object)
+        defer { suite.drop() }
+        subject.rewrite(suite.defaults)
+        let kept = subject.keptCopy(suite.defaults)
+
+        switch storeCase.input.fault {
+        case .empty, .null, .wrongTopLevel, .notData:
+            #expect(kept?.extent == .nothing)
+        case .none, .byteOrderMark:
+            #expect(kept.map { $0.extent != .nothing } ?? true)
+        default:
+            break
+        }
+        if let kept, case .derived = storeCase.use {
+            #expect(kept.extent != .part)
+        }
+    }
+
+    @Test(arguments: StoreCase.all)
+    func discardingRemovesTheKeptCopyAndLeavesWhatTheStoreReadInPlace(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        for rewriteFirst in [false, true] {
+            let suite = Self.seeded(subject, with: storeCase.input.value.object)
+            defer { suite.drop() }
+            if rewriteFirst { subject.rewrite(suite.defaults) }
+            let loaded = subject.load(suite.defaults)
+
+            subject.discard(suite.defaults)
+
+            #expect(subject.keptCopy(suite.defaults) == nil, "rewrite first: \(rewriteFirst)")
+            #expect(!subject.keepsCopy(suite.defaults), "rewrite first: \(rewriteFirst)")
+            #expect(subject.load(suite.defaults) == loaded, "rewrite first: \(rewriteFirst)")
+        }
+    }
+
+    @Test(arguments: StoreCase.all)
+    func discardingWhenNoCopyIsKeptWritesNothing(storeCase: StoreCase) {
+        let subject = storeCase.use.subject
+        let suite = Self.seeded(subject, with: storeCase.input.value.object)
+        defer { suite.drop() }
+        guard subject.keptCopy(suite.defaults) == nil else { return }
+        let before = Self.domain(suite)
+
+        subject.discard(suite.defaults)
+
+        #expect(Self.domain(suite) == before)
+    }
+
     @Test(arguments: StoreCase.derived)
     func derivedStateLoadsWholeOrNotAtAllUnknownKeysAside(storeCase: StoreCase) throws {
         let subject = storeCase.use.subject
@@ -110,6 +199,7 @@ struct JSONIngestConformanceTests {
 
         switch storeCase.input.fault {
         case .none, .unknownKeyAdded: #expect(loaded != nil)
+        case .byteOrderMark: #expect(loaded == base)
         default: break
         }
         if let loaded {
@@ -131,6 +221,10 @@ struct JSONIngestConformanceTests {
         if case .unknownKeyAdded = fault {
             #expect(got == base)
         }
+        if fault == .byteOrderMark {
+            #expect(got == base)
+            #expect(keepsCopy == Self.load(subject, from: storeCase.sample).keepsCopy)
+        }
         switch (fault.unit, base, got) {
         case (.key(let key)?, .object, .object?):
             let mayChange = (subject.feeds[key] ?? []).union([key])
@@ -141,9 +235,9 @@ struct JSONIngestConformanceTests {
             if gotItems.count < baseItems.count { #expect(keepsCopy) }
             if case .retyped = fault, got != base { #expect(keepsCopy) }
         case (nil, .array(let baseItems), .array(let gotItems)?) where fault == .invalidUTF8:
-            // JSONDecoder reads strings lazily, so a bad byte inside one item fails only that item.
-            #expect(got == nothing || Self.differInAtMostOneItem(gotItems, baseItems))
-            if got != base { #expect(keepsCopy) }
+            #expect(gotItems.count == baseItems.count - 1)
+            #expect(Self.differInAtMostOneItem(gotItems, baseItems))
+            #expect(keepsCopy)
         case (nil, _, _):
             #expect(got == base || got == nothing)
             if got != base { #expect(keepsCopy) }
@@ -165,7 +259,7 @@ struct JSONIngestConformanceTests {
             #expect(decoded.keeps(stored, knownBy: base, omitted: subject.omitted))
         } catch {
             switch importCase.input.fault {
-            case .none, .unknownKeyAdded: Issue.record("refused: \(error)")
+            case .none, .unknownKeyAdded, .byteOrderMark: Issue.record("refused: \(error)")
             default: break
             }
             #expect(subject.isTypedFailure(error))
