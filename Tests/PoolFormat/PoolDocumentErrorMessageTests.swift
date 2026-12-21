@@ -34,8 +34,16 @@ struct PoolDocumentErrorMessageTests {
     }
 
     @Test(arguments: AppLanguage.allCases)
-    func pastedTextTooLargeIsNotWordedAsAFile(language: AppLanguage) {
+    func pastedTextTooLargeIsWordedAsTextAndAFileAsAFile(language: AppLanguage) {
         #expect(PoolDocumentError.tooLarge.message(in: language, pasted: true)
-            != PoolDocumentError.tooLarge.message(in: language))
+            == language.t(PoolIOLoc.errorPastedTooLarge, 32))
+        #expect(PoolDocumentError.tooLarge.message(in: language) == language.t(PoolIOLoc.errorTooLarge, 32))
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func tooLargeStatesTheLimitInMegabytes(language: AppLanguage) {
+        for pasted in [false, true] {
+            #expect(PoolDocumentError.tooLarge.message(in: language, pasted: pasted).contains("32"))
+        }
     }
 }
