@@ -67,9 +67,9 @@ final class SchedulerHarness {
 
 @MainActor
 struct RefreshSchedulerTests {
-    @Test func aScheduledRefreshRunsOneIntervalAfterArming() async {
+    @Test func aScheduledRefreshRunsOneIntervalAfterTheLastFetch() async {
         let h = SchedulerHarness()
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pending == [h.timer] })
         #expect(h.scheduledRefreshes == 0)
 
@@ -79,7 +79,7 @@ struct RefreshSchedulerTests {
 
     @Test func theScheduleArmsAgainAfterEachScheduledRefresh() async {
         let h = SchedulerHarness()
-        h.scheduler.arm()
+        h.scheduler.schedule()
         for round in 1...3 {
             #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
             h.clock.fire(h.timer)
@@ -87,11 +87,11 @@ struct RefreshSchedulerTests {
         }
     }
 
-    @Test func armingReplacesThePreviousSchedule() async {
+    @Test func schedulingReplacesThePreviousSchedule() async {
         let h = SchedulerHarness()
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pending.count == 1 })
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pendingIDs(of: h.timer) == [1] })
 
         h.clock.fire(h.timer)
@@ -100,24 +100,24 @@ struct RefreshSchedulerTests {
         #expect(h.scheduledRefreshes == 1)
     }
 
-    @Test func armingReadsTheIntervalAtThatMoment() async {
+    @Test func schedulingReadsTheIntervalAtThatMoment() async {
         let h = SchedulerHarness()
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pending == [.seconds(600)] })
         h.interval = 1200
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pending == [.seconds(1200)] })
     }
 
     @Test func aScheduleReplacedDuringItsRefreshDoesNotArmAgain() async {
         let h = SchedulerHarness()
         h.holdsRefresh = true
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pending.count == 1 })
         h.clock.fire(h.timer)
         #expect(await eventually { h.isRefreshHeld })
 
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pending.count == 1 })
         let replacement = h.clock.pendingIDs(of: h.timer)
         h.releaseRefresh()
@@ -136,7 +136,7 @@ struct RefreshSchedulerTests {
 
     @Test func aWakeBeforeAFullIntervalHasPassedArmsForWhenTheLastFetchFallsDue() async {
         let h = SchedulerHarness()
-        h.scheduler.arm()
+        h.scheduler.schedule()
         #expect(await eventually { h.clock.pending.count == 1 })
 
         h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval - 100)
@@ -168,5 +168,56 @@ struct RefreshSchedulerTests {
         h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval)
         h.postWake()
         #expect(await eventually { h.catchUps == 1 })
+    }
+
+    @Test func afterItsRefreshTheTimerArmsForWhatIsLeftSinceTheLastFetch() async {
+        let h = SchedulerHarness()
+        h.scheduler.schedule()
+        #expect(await eventually { h.clock.pending == [h.timer] })
+
+        h.clock.now = h.lastFetchDate.addingTimeInterval(100)
+        h.clock.fire(h.timer)
+        #expect(await eventually { h.scheduledRefreshes == 1 })
+        #expect(await eventually { h.clock.pending == [.seconds(h.interval - 100)] })
+    }
+
+    @Test func aLongerIntervalIsArmedForWhatIsLeftOfItSinceTheLastFetch() async {
+        let h = SchedulerHarness()
+        h.clock.now = h.lastFetchDate.addingTimeInterval(300)
+        h.interval = 1200
+        h.scheduler.schedule()
+        #expect(await eventually { h.clock.pending == [.seconds(900)] })
+        await settle()
+        #expect(h.catchUps == 0)
+    }
+
+    @Test func anIntervalNoLongerThanTheTimeSinceTheLastFetchCatchesUpAtOnce() async {
+        let h = SchedulerHarness()
+        h.clock.now = h.lastFetchDate.addingTimeInterval(300)
+        h.interval = 300
+        h.scheduler.schedule()
+        #expect(h.catchUps == 1)
+        #expect(await eventually { h.clock.pending == [h.timer] })
+    }
+
+    @Test func aRefreshIsDueOnlyOnceAnIntervalHasPassedSinceTheLastFetch() {
+        let h = SchedulerHarness()
+        h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval - 1)
+        #expect(!h.scheduler.isRefreshDue)
+        #expect(!h.scheduler.isScheduledRefreshDue)
+        h.clock.now = h.lastFetchDate.addingTimeInterval(h.interval)
+        #expect(h.scheduler.isRefreshDue)
+        #expect(h.scheduler.isScheduledRefreshDue)
+    }
+
+    @Test func aClockBehindTheLastFetchIsDetectedAndOnlyTheTimerMayRefresh() {
+        let h = SchedulerHarness()
+        #expect(!h.scheduler.isClockBehindLastFetch)
+        #expect(!h.scheduler.isScheduledRefreshDue)
+
+        h.clock.now = h.lastFetchDate.addingTimeInterval(-1)
+        #expect(h.scheduler.isClockBehindLastFetch)
+        #expect(!h.scheduler.isRefreshDue)
+        #expect(h.scheduler.isScheduledRefreshDue)
     }
 }
