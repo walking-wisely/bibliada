@@ -88,6 +88,24 @@ struct VersePoolResolverTests {
         ])
     }
 
+    @Test func theWholeCanonResolvesToEveryCanonVerseOnceInCanonicalOrder() {
+        let rules = BibleCanon.books.reversed().map { PoolRule(range: VerseRange(book: $0.bookID)) }
+
+        let resolved = VersePoolResolver.resolve(rules: rules)
+
+        #expect(Self.keys(resolved) == Self.keys(BibleCanon.books.flatMap { VersePoolResolver.expand(VerseRange(book: $0.bookID)) }))
+        #expect(resolved.count == BibleCanon.totalVerseCount)
+    }
+
+    @Test func aRuleTouchesOnlyTheVersesItNamesInTheBooksAroundIt() {
+        let last = Self.count("GEN", 50)
+        let rules = [Self.rule("GEN.50"), Self.rule("EXO.1.1-2"), Self.rule("GEN.50.\(last)", exclude: true), Self.rule("EXO.1.1", exclude: true)]
+
+        let resolved = Self.keys(VersePoolResolver.resolve(rules: rules))
+
+        #expect(resolved == (1..<last).map { "GEN.50.\($0)" } + ["EXO.1.2"])
+    }
+
     @Test func noRulesAndRulesNamingNothingResolveToNothing() {
         #expect(VersePoolResolver.resolve(rules: []).isEmpty)
         #expect(VersePoolResolver.resolve(rules: [Self.rule("XYZ"), Self.rule("PSA.999")]).isEmpty)
