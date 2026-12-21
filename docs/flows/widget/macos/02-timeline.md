@@ -40,7 +40,7 @@ covers:
 - Does: `VerseProvider.nextVerse` reads the last cached reference, takes the active pool from `VersePoolStore.shared` (not reloaded here; loaded once per process), draws a reference from the shared shuffle bag, resolves it in the settings translation, falls back to a random curated verse after six gaps, and saves it to `VerseCache`.
 - Runs as: widget extension, `VerseProvider` actor plus main actor for the pool store.
 - Reads / writes: reads pools and shuffle bag; writes shuffle bag state and `VerseCache` in the App Group (or extension-local defaults).
-- State move: bag loses one reference (or reshuffles); cached verse becomes this one.
+- State move: the bag's round deals one more entry (or a new round starts); cached verse becomes this one.
 
 ## Rotation filled
 
