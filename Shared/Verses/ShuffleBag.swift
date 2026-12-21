@@ -2,8 +2,8 @@ import Foundation
 
 /// Stored shuffle-bag state: the fingerprint it was built for and the verse keys not yet drawn,
 /// in reverse draw order. Its JSON is shared between app and widget and read by released versions.
-/// Decoding throws when any `remaining` key is not in "GEN.1.1" form, so such a stored bag counts
-/// as unreadable as a whole and none of it is used.
+/// Decoding throws when any `remaining` key is not in "GEN.1.1" form or appears twice, so such a
+/// stored bag counts as unreadable as a whole and none of it is used.
 struct ShuffleBagState: Codable, Sendable, Equatable {
     /// Hex FNV-1a hash of the pool id and resolved keys; a mismatch makes the next draw reshuffle.
     /// Stored under the JSON name `fingerprint`.
@@ -17,13 +17,16 @@ struct ShuffleBagState: Codable, Sendable, Equatable {
         self.remaining = remaining
     }
 
-    /// Decodes the stored JSON, throwing if any `remaining` key does not parse.
+    /// Decodes the stored JSON, throwing if any `remaining` key does not parse or repeats.
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         fingerprint = try container.decode(String.self, forKey: .fingerprint)
         remaining = try container.decode([String].self, forKey: .remaining)
         guard remaining.allSatisfy({ VerseReference(key: $0) != nil }) else {
             throw DecodingError.dataCorruptedError(forKey: .remaining, in: container, debugDescription: "A key does not parse")
+        }
+        guard Set(remaining).count == remaining.count else {
+            throw DecodingError.dataCorruptedError(forKey: .remaining, in: container, debugDescription: "A key repeats")
         }
     }
 

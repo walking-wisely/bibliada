@@ -42,7 +42,8 @@ when anything else does. A conformance suite feeds every declared use inputs bui
 samples, each with one thing wrong, and checks the rule of its kind.
 
 - Derived state (verse cache, shuffle bag): anything unreadable makes the whole value
-  unreadable. It is kept unchanged in the backup and rebuilt, with no partial recovery.
+  unreadable. It is kept unchanged in the backup and rebuilt, with no partial recovery. A shuffle
+  bag that holds a verse twice is unreadable, since dealing it would repeat that verse in a round.
 - What the person made or set (settings, verse pools): salvaged by item or by field. A field
   that is missing, of the wrong type or rejected takes its default, and a pool that cannot be
   read is left out. A top level that is not a JSON object (settings) or array (pools) loads

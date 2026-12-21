@@ -53,11 +53,12 @@ enum ShuffleBagFixtures {
     }
 
     /// Stored values a store cannot read: bytes that are not JSON, JSON of another shape, a bag
-    /// with a key that does not parse, and a non-data value.
+    /// with a key that does not parse, a bag holding a key twice, and a non-data value.
     static let unreadable: [UnreadableBag] = [
         UnreadableBag(name: "not JSON", value: Data("{\"fingerprint\":".utf8)),
         UnreadableBag(name: "another shape", value: Data("{\"bag\":[\"PSA.23.1\"],\"version\":2}".utf8)),
         UnreadableBag(name: "a key that does not parse", value: Data("{\"fingerprint\":\"1\",\"remaining\":[\"PSA.23.1\",\"PSA 23 2\"]}".utf8)),
+        UnreadableBag(name: "a key twice", value: Data("{\"fingerprint\":\"41d84ccea8410920\",\"remaining\":[\"PSA.23.3\",\"PSA.23.1\",\"PSA.23.3\"]}".utf8)),
         UnreadableBag(name: "a string", value: "PSA.23.1"),
     ]
 }
