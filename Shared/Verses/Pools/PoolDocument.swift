@@ -1,13 +1,15 @@
 import Foundation
 
-/// Why a pool file was refused, specific enough to tell the person what to fix. `tooLarge` and
-/// `unreadableText` apply to plain-text files too; the rest to `.bibliadapool` documents.
-/// Carries no message text; `PoolIOLoc` words it.
+/// Why a pool file or pasted text was refused, specific enough to tell the person what to fix.
+/// `tooLarge` applies to pasted text and plain-text files too, `unreadableText` to plain-text files
+/// too; the rest to `.bibliadapool` documents. `wrongType` carries the JSON key of the field whose
+/// value is of the wrong type. Carries no message text; `PoolIOLoc` words it.
 enum PoolDocumentError: Error, Hashable, Sendable {
     case tooLarge
     case unreadableText
     case notAnObject
     case missingName
+    case wrongType(field: String)
     case invalidCreatedWith
     case missingRules
     case noRules
@@ -19,7 +21,8 @@ enum PoolDocumentError: Error, Hashable, Sendable {
 ///
 /// Decoding ignores unknown keys, at the top and inside rules, and a missing or null `createdWith`. It
 /// keeps the rules in file order, duplicates included, and refuses what it cannot read faithfully,
-/// never dropping a rule or a field: a missing or empty name, a `createdWith` that is not a string,
+/// never dropping a rule or a field: a missing, null or empty name throws `missingName`, a name that
+/// is not a string throws `wrongType` naming `name`, and a `createdWith` that is not a string,
 /// a missing or empty rules list, or a range that is not a range key throws a specific
 /// `PoolDocumentError`. A range key that is well formed but names nothing in the canon decodes,
 /// because judging it belongs to `PoolValidationReport`. Bytes past `PoolFileBytes.maxByteCount`
@@ -71,14 +74,16 @@ extension PoolDocument: Codable {
         guard let container = try? decoder.container(keyedBy: CodingKeys.self) else {
             throw PoolDocumentError.notAnObject
         }
+        let decodedName: String?
         do {
-            name = try container.decode(String.self, forKey: .name)
+            decodedName = try container.decodeIfPresent(String.self, forKey: .name)
         } catch {
+            throw PoolDocumentError.wrongType(field: CodingKeys.name.rawValue)
+        }
+        guard let decodedName, !decodedName.isEmpty else {
             throw PoolDocumentError.missingName
         }
-        guard !name.isEmpty else {
-            throw PoolDocumentError.missingName
-        }
+        name = decodedName
         do {
             createdWith = try container.decodeIfPresent(String.self, forKey: .createdWith)
         } catch {

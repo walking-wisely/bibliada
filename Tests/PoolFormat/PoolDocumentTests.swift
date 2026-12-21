@@ -75,6 +75,17 @@ struct PoolDocumentTests {
         #expect(Self.refusal(Data(#"{"name":"","rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
     }
 
+    @Test func aNullNameIsRefusedAsMissingName() {
+        #expect(Self.refusal(Data(#"{"name":null,"rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
+    }
+
+    @Test func aNameThatIsNotAStringIsRefusedAsAWrongTypeNamingTheField() {
+        for name in ["42", "true", #"["X"]"#, #"{"text":"X"}"#] {
+            let json = #"{"name":\#(name),"rules":[{"range":"GEN.1.1"}]}"#
+            #expect(Self.refusal(Data(json.utf8)) == .wrongType(field: "name"), "name \(name)")
+        }
+    }
+
     @Test func aFileWithoutARulesListIsRefusedAsMissingRules() {
         #expect(Self.refusal(Data(#"{"name":"X"}"#.utf8)) == .missingRules)
     }

@@ -37,7 +37,7 @@ struct PoolInterchange {
         do throws(PoolDocumentError) {
             result = try PoolTextFormat.read(data)
         } catch {
-            return refusal(message(for: error))
+            return refusal(error.message(in: language))
         }
         return importReadResult(
             result,
@@ -45,9 +45,15 @@ struct PoolInterchange {
         )
     }
 
-    /// Imports references from text, one per line, as a new pool.
+    /// Imports references from pasted text, one per line, as a new pool; refuses text past the file size limit.
     func importPlainText(_ text: String, defaultName: String) -> PoolImportOutcome {
-        importReadResult(PoolTextFormat.read(text), defaultName: defaultName)
+        let admitted: String
+        do throws(PoolDocumentError) {
+            admitted = try PoolFileBytes.text(pasted: text)
+        } catch {
+            return refusal(error.message(in: language, pasted: true))
+        }
+        return importReadResult(PoolTextFormat.read(admitted), defaultName: defaultName)
     }
 
     /// Turns read references into a new pool, reporting the lines that failed.
@@ -63,7 +69,7 @@ struct PoolInterchange {
         do {
             document = try PoolDocument.decode(from: data)
         } catch let error as PoolDocumentError {
-            return refusal(message(for: error))
+            return refusal(error.message(in: language))
         } catch {
             return refusal(language.t(PoolIOLoc.errorUnreadable))
         }
@@ -130,20 +136,6 @@ struct PoolInterchange {
         let cap = 12
         guard items.count > cap else { return items }
         return Array(items.prefix(cap)) + ["… and \(items.count - cap) more"]
-    }
-
-    /// The localized message for a document decoding error.
-    private func message(for error: PoolDocumentError) -> String {
-        switch error {
-        case .tooLarge: return language.t(PoolIOLoc.errorTooLarge, PoolFileBytes.maxByteCount / (1024 * 1024))
-        case .unreadableText: return language.t(PoolIOLoc.errorUnreadableText)
-        case .notAnObject: return language.t(PoolIOLoc.errorNotAnObject)
-        case .missingName: return language.t(PoolIOLoc.errorMissingName)
-        case .invalidCreatedWith: return language.t(PoolIOLoc.errorInvalidCreatedWith)
-        case .missingRules: return language.t(PoolIOLoc.errorMissingRules)
-        case .noRules: return language.t(PoolIOLoc.errorNoRules)
-        case .invalidRange(let key): return language.t(PoolIOLoc.errorInvalidRange, key)
-        }
     }
 
     /// Writes `pool` to `url` in `format`; the alert reports a failure or applied exclusions, nil a plain success.

@@ -29,9 +29,11 @@ enum PoolIOLoc: String, LocalizedKeySet {
     case importRefusedEmptyTitle
     case importRefusedEmptyMessage
     case errorTooLarge
+    case errorPastedTooLarge
     case errorUnreadableText
     case errorNotAnObject
     case errorMissingName
+    case errorWrongType
     case errorInvalidCreatedWith
     case errorMissingRules
     case errorNoRules
@@ -92,6 +94,10 @@ enum PoolIOLoc: String, LocalizedKeySet {
             .en: "That file is larger than %d MB, so it wasn't read.",
             .uk: "Цей файл більший за %d МБ, тому його не прочитано.",
         ],
+        .errorPastedTooLarge: [
+            .en: "That text is larger than %d MB, so it wasn't read.",
+            .uk: "Цей текст більший за %d МБ, тому його не прочитано.",
+        ],
         .errorUnreadableText: [
             .en: "That file's text isn't UTF-8, so it couldn't be read.",
             .uk: "Текст цього файлу не в кодуванні UTF-8, тому його не вдалося прочитати.",
@@ -101,6 +107,10 @@ enum PoolIOLoc: String, LocalizedKeySet {
             .uk: "Цей файл не є дійсним документом .bibliadapool.",
         ],
         .errorMissingName: [.en: "The pool file is missing its \"name\".", .uk: "У файлі пулу відсутнє поле «name»."],
+        .errorWrongType: [
+            .en: "The pool file's \"%@\" has the wrong type.",
+            .uk: "Поле «%@» у файлі пулу має неправильний тип.",
+        ],
         .errorInvalidCreatedWith: [
             .en: "The pool file's \"createdWith\" isn't text.",
             .uk: "Поле «createdWith» у файлі пулу не є текстом.",
@@ -122,4 +132,22 @@ enum PoolIOLoc: String, LocalizedKeySet {
         .importedPoolDefaultName: [.en: "Imported pool", .uk: "Імпортований пул"],
         .pastedPoolDefaultName: [.en: "Pasted verses", .uk: "Вставлені вірші"],
     ]
+}
+
+extension PoolDocumentError {
+    /// The refusal worded in `language`; `pasted` words `tooLarge` for pasted text instead of a file.
+    func message(in language: AppLanguage, pasted: Bool = false) -> String {
+        let megabytes = PoolFileBytes.maxByteCount / (1024 * 1024)
+        switch self {
+        case .tooLarge: return language.t(pasted ? PoolIOLoc.errorPastedTooLarge : PoolIOLoc.errorTooLarge, megabytes)
+        case .unreadableText: return language.t(PoolIOLoc.errorUnreadableText)
+        case .notAnObject: return language.t(PoolIOLoc.errorNotAnObject)
+        case .missingName: return language.t(PoolIOLoc.errorMissingName)
+        case .wrongType(let field): return language.t(PoolIOLoc.errorWrongType, field)
+        case .invalidCreatedWith: return language.t(PoolIOLoc.errorInvalidCreatedWith)
+        case .missingRules: return language.t(PoolIOLoc.errorMissingRules)
+        case .noRules: return language.t(PoolIOLoc.errorNoRules)
+        case .invalidRange(let key): return language.t(PoolIOLoc.errorInvalidRange, key)
+        }
+    }
 }
