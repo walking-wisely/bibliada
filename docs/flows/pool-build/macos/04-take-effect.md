@@ -15,7 +15,7 @@ covers:
 ## Resolve the active pool at the next draw
 
 - Comes after: a pool was chosen or edited, then the timer, wake catch-up, "New verse now" or a translation switch triggers a draw. Choosing or editing a pool triggers none of these.
-- Does: `activePool(settings:)` returns the pool named by `activePoolID`, or Curated if the id is unknown or resolves to nothing. `ShuffleBag` reshuffles when the pool id or its resolved set changed. Detail of the draw belongs to "The verse changes".
+- Does: `activePool(settings:)` returns the pool named by `activePoolID`, or Curated if the id is unknown or resolves to nothing. `VerseProvider` resolves the pool again only when its id, its rules or the translations changed since the last draw, and `ShuffleBag` starts a new round when the pool id or its resolved set changed. Detail of the draw belongs to "The verse changes".
 - Runs as: app process (`VerseProvider` actor hopping to the main actor for the store).
 - Reads / writes: reads the in-memory pools and settings; writes the shuffle bag state and `VerseCache`.
 - State move: shuffle bag: old fingerprint → new.

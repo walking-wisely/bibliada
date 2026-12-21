@@ -1,7 +1,9 @@
 import Foundation
 
 /// Loads the bundled translation corpora and the curated reference list, each decoded and
-/// indexed once on first use and cached behind a lock.
+/// indexed once on first use and cached behind a lock. A translation's reference keys are exactly
+/// the keys of the references `verse(reference:translationID:)` finds in it, and empty for a
+/// translation that is not bundled.
 enum TranslationCatalog {
     /// The decoded translation, or `nil` if its file is missing or unreadable.
     static func document(id: String) -> TranslationDocument? {
@@ -13,16 +15,16 @@ enum TranslationCatalog {
         storage.curatedReferences
     }
 
-    /// A random curated verse with the system generator; see `randomVerse(enabledTranslations:avoidingReference:using:)`.
-    static func randomVerse(enabledTranslations: [String], avoidingReference: String?) -> Verse {
+    /// A random curated verse with the system generator; see `randomVerse(enabledTranslations:avoiding:using:)`.
+    static func randomVerse(enabledTranslations: [String], avoiding: VerseReference?) -> Verse {
         var generator = SystemRandomNumberGenerator()
-        return randomVerse(enabledTranslations: enabledTranslations, avoidingReference: avoidingReference, using: &generator)
+        return randomVerse(enabledTranslations: enabledTranslations, avoiding: avoiding, using: &generator)
     }
 
-    /// A random curated verse, trying to avoid the `avoidingReference` display string; never fails.
+    /// A random curated verse, trying not to give `avoiding` in any translation; never fails.
     static func randomVerse(
         enabledTranslations: [String],
-        avoidingReference: String?,
+        avoiding: VerseReference?,
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
         let translations = enabledTranslations.isEmpty ? ["WEB"] : enabledTranslations
@@ -31,16 +33,26 @@ enum TranslationCatalog {
 
         var attempts = 0
         var candidate = Self.pick(translations: translations, references: references, using: &generator)
-        while candidate?.reference == avoidingReference, attempts < 10 {
+        while let reference = candidate?.reference, reference == avoiding, attempts < 10 {
             candidate = Self.pick(translations: translations, references: references, using: &generator)
             attempts += 1
         }
-        return candidate ?? Self.hardcodedFallback
+        return candidate?.verse ?? Self.hardcodedFallback
+    }
+
+    /// The curated reference whose text in `verse.translation` is `verse`, or `nil` if none is.
+    static func curatedReference(of verse: Verse) -> VerseReference? {
+        curatedReferences.first { storage.verse(reference: $0, translationID: verse.translation) == verse }
     }
 
     /// The verse in `translationID`, or `nil` if that translation lacks it.
     static func verse(reference: VerseReference, translationID: String) -> Verse? {
         storage.verse(reference: reference, translationID: translationID)
+    }
+
+    /// The `VerseReference.key` of every verse `translationID` has; empty if it is not bundled.
+    static func referenceKeys(translationID: String) -> Set<String> {
+        storage.referenceKeys(translationID: translationID)
     }
 
     /// Every curated verse in one translation.
@@ -55,23 +67,24 @@ enum TranslationCatalog {
         translation: "WEB"
     )
 
-    /// A random curated verse in a random translation, retrying a few references on gaps.
+    /// A random curated verse with its reference in a random translation, retrying a few references on gaps.
     private static func pick(
         translations: [String],
         references: [VerseReference],
         using generator: inout some RandomNumberGenerator
-    ) -> Verse? {
+    ) -> (reference: VerseReference, verse: Verse)? {
         guard let translationID = translations.randomElement(using: &generator),
-              let reference = references.randomElement(using: &generator) else {
+              var reference = references.randomElement(using: &generator) else {
             return nil
         }
         var attempts = 0
         var result = storage.verse(reference: reference, translationID: translationID)
         while result == nil, attempts < 5, let nextReference = references.randomElement(using: &generator) {
+            reference = nextReference
             result = storage.verse(reference: nextReference, translationID: translationID)
             attempts += 1
         }
-        return result
+        return result.map { (reference, $0) }
     }
 
     /// The process-wide cache behind every lookup.
@@ -86,6 +99,8 @@ enum TranslationCatalog {
         private var documents: [String: TranslationDocument] = [:]
         /// Per-translation verse index, built with `documents`; guarded by `lock`.
         private var verseIndexes: [String: [String: Int]] = [:] // translationID -> (VerseReference.key -> index into document.verses)
+        /// Per-translation set of the keys in `verseIndexes`, built on first request; guarded by `lock`.
+        private var referenceKeySets: [String: Set<String>] = [:]
         /// Per-translation book names, built with `documents`; guarded by `lock`.
         private var bookNames: [String: [String: String]] = [:] // translationID -> (book id -> display name)
         /// The curated list once loaded: `nil` until the first load, `.some(nil)` if it failed. Guarded by `lock`.
@@ -107,6 +122,17 @@ enum TranslationCatalog {
             let entry = doc.verses[index]
             let bookName = bookNames[translationID]?[entry.book] ?? entry.book
             return Verse(reference: "\(bookName) \(entry.chapter):\(entry.verse)", text: entry.text, translation: doc.id)
+        }
+
+        /// The keys of the translation's verse index, cached; empty if it does not load.
+        func referenceKeys(translationID: String) -> Set<String> {
+            lock.lock()
+            defer { lock.unlock() }
+            if let cached = referenceKeySets[translationID] { return cached }
+            guard documentLocked(id: translationID) != nil, let index = verseIndexes[translationID] else { return [] }
+            let keys = Set(index.keys)
+            referenceKeySets[translationID] = keys
+            return keys
         }
 
         /// The curated list, loaded once; a failed load is cached too.
@@ -136,27 +162,18 @@ enum TranslationCatalog {
             return doc
         }
 
-        /// Decodes `<id>.json` from the bundle's `Translations` folder or its root.
+        /// Decodes `<id>.json` from the bundle root.
         private static func load(id: String) -> TranslationDocument? {
-            let bundle = Bundle(for: BundleToken.self)
-            let filename = id.lowercased()
-            guard let url = bundle.url(forResource: filename, withExtension: "json", subdirectory: "Translations")
-                ?? bundle.url(forResource: filename, withExtension: "json") else {
-                return nil
-            }
-            guard let data = try? Data(contentsOf: url) else { return nil }
-            return try? JSONDecoder().decode(TranslationDocument.self, from: data)
+            JSONIngest.bundledResource(
+                .translation, named: id.lowercased(), in: Bundle(for: BundleToken.self), as: TranslationDocument.self
+            )
         }
 
         /// Decodes `curated-references.json`, skipping malformed keys.
         private static func loadCuratedReferences() -> [VerseReference]? {
-            let bundle = Bundle(for: BundleToken.self)
-            guard let url = bundle.url(forResource: "curated-references", withExtension: "json") else {
-                return nil
-            }
-            guard let data = try? Data(contentsOf: url) else { return nil }
-            guard let keys = try? JSONDecoder().decode([String].self, from: data) else { return nil }
-            return keys.compactMap(VerseReference.init(key:))
+            JSONIngest.bundledResource(
+                .curatedReferences, named: "curated-references", in: Bundle(for: BundleToken.self), as: [String].self
+            )?.compactMap(VerseReference.init(key:))
         }
     }
 

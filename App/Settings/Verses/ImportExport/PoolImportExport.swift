@@ -47,9 +47,9 @@ enum PoolFileAccess {
         body()
     }
 
-    /// The contents of `url`, or nil if it cannot be read.
+    /// The contents of `url` up to one byte past the import limit, or nil if it cannot be read.
     static func read(_ url: URL) -> Data? {
-        try? Data(contentsOf: url)
+        try? PoolFileBytes.read(contentsOf: url)
     }
 
     /// Writes `data` to `url` atomically.

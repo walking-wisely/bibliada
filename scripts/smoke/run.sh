@@ -15,6 +15,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 SOURCES=(
+  Shared/Platform/JSONIngest.swift
   Shared/Verses/BibleCanon.swift
   Shared/Verses/Pools/VersePool.swift
   Shared/Verses/Pools/VersePoolResolver.swift
@@ -25,6 +26,7 @@ SOURCES=(
   Shared/Verses/ShuffleBag.swift
   Shared/Verses/VerseSearch.swift
   Shared/Verses/Pools/PoolDocument.swift
+  Shared/Verses/Pools/PoolFileBytes.swift
   Shared/Verses/Pools/PoolTextFormat.swift
   Shared/Verses/Pools/PoolValidationReport.swift
   Shared/Verses/VerseReference.swift
@@ -38,9 +40,7 @@ cp "${SOURCES[@]}" "$WORK/"
 cp scripts/smoke/pool-smoke.swift "$WORK/main.swift"
 # Bundle(for:) in a plain CLI resolves to the executable's directory, so the
 # resources have to sit next to the binary for the canon/corpus to load.
-cp Shared/Resources/canon.json Shared/Resources/curated-references.json "$WORK/"
-mkdir -p "$WORK/Translations"
-cp Shared/Resources/Translations/*.json "$WORK/Translations/"
+cp Shared/Resources/canon.json Shared/Resources/curated-references.json Shared/Resources/Translations/*.json "$WORK/"
 
 swiftc -O -o "$WORK/pool-smoke" "$WORK"/*.swift
 (cd "$WORK" && ./pool-smoke)

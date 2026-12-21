@@ -1,14 +1,16 @@
 import AppKit
 import SwiftUI
 
-/// The General settings tab: interface language, launch at login, overlay
-/// toggles, translation choice and Quit. Offers to switch the translation
+/// The General settings tab: kept copies of settings that could not be read, interface language,
+/// launch at login, overlay toggles, translation choice and Quit. Offers to switch the translation
 /// when the interface language changes to one a bundled translation is in.
 struct GeneralSettingsTab: View {
     /// The settings being edited; writes go straight through to the store.
     @Binding var settings: AppSettings
     /// The settings store, read only for whether the App Group defaults are shared.
     let settingsStore: SettingsStore
+    /// The kept copies; this tab tells of the settings one.
+    let keptCopies: KeptCopies
 
     /// A bundled translation in the newly chosen interface language to offer switching to;
     /// nil when no offer is shown.
@@ -22,6 +24,8 @@ struct GeneralSettingsTab: View {
 
     var body: some View {
         Form {
+            KeptCopySection(model: keptCopies, kinds: [.settings], language: language)
+
             Section {
                 Picker(language.t(.languageLabel), selection: $settings.language) {
                     ForEach(AppLanguage.allCases) { lang in

@@ -32,3 +32,17 @@ jobs:
         run: >
           xcodebuild -project Bibliada.xcodeproj -scheme Bibliada -configuration Debug
           -derivedDataPath .build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
+  test:
+    name: Unit and integration tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen generate
+      - name: Test
+        run: >
+          xcodebuild test -project Bibliada.xcodeproj -scheme Bibliada -destination 'platform=macOS'
+          -derivedDataPath .build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO

@@ -32,6 +32,21 @@ inv:login.opt_in	step:login.open_login_items	preserves
 inv:login.opt_in	step:login.read_status	establishes	
 inv:login.opt_in	step:login.register	preserves	
 inv:login.opt_in	step:login.show_result	establishes	
+inv:start.clock_moves_nothing	step:start.card	none	shows the verse it is given
+inv:start.clock_moves_nothing	step:start.first_launch_check	none	reads a flag; no clock
+inv:start.clock_moves_nothing	step:start.first_verse	preserves	
+inv:start.clock_moves_nothing	step:start.fresh_verse	preserves	
+inv:start.clock_moves_nothing	step:start.menubar	none	shows the verse it is given
+inv:start.clock_moves_nothing	step:start.menus	none	builds menus; no clock and no verse
+inv:start.clock_moves_nothing	step:start.pool_handoff	none	hands over a file; no clock
+inv:start.clock_moves_nothing	step:start.process	none	receives the launch; reads no clock and shows no verse
+inv:start.clock_moves_nothing	step:start.refresh_due	establishes	
+inv:start.clock_moves_nothing	step:start.schedule	establishes	
+inv:start.clock_moves_nothing	step:start.settings	none	reads settings; no clock
+inv:start.clock_moves_nothing	step:start.settings_backup	none	keeps unreadable settings; no clock
+inv:start.clock_moves_nothing	step:start.welcome	none	opens a window; no clock and no verse
+inv:start.clock_moves_nothing	step:start.widget_reload	none	runs only after a fetch the due rule allowed
+inv:start.clock_moves_nothing	step:start.write_flag	none	writes a flag; no clock
 inv:start.keeps_settings	step:start.card	preserves	
 inv:start.keeps_settings	step:start.first_launch_check	none	reads the flag; writes nothing
 inv:start.keeps_settings	step:start.first_verse	none	reads the verse cache; writes nothing the person set

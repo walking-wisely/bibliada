@@ -7,11 +7,11 @@ final class OverlayHost {
     /// Reads the `overlayEnabled` setting.
     private let isEnabled: () -> Bool
     /// Builds the overlay window; called at most once, on the first enable.
-    private let makeController: () -> OverlayWindowController
+    private let makeController: () -> any OverlayPresenting
     /// The overlay window; nil until the overlay is first enabled, then kept while hidden.
-    private var controller: OverlayWindowController?
+    private var controller: (any OverlayPresenting)?
 
-    init(isEnabled: @escaping () -> Bool, makeController: @escaping () -> OverlayWindowController) {
+    init(isEnabled: @escaping () -> Bool, makeController: @escaping () -> any OverlayPresenting) {
         self.isEnabled = isEnabled
         self.makeController = makeController
     }
