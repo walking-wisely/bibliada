@@ -18,6 +18,12 @@ struct VerseEntry: TimelineEntry {
 /// frequency is only approximate. Each timeline therefore carries up to 24 entries with
 /// different verses, about a day's worth at the resolved interval, for WidgetKit to step
 /// through between reloads.
+///
+/// Its timing follows the last fetch date, by `RefreshTiming`, as the app's schedule does. The
+/// first entry, dated now, shows the cached verse unless that is missing, in another translation
+/// or due, and only then draws a new one. Each later entry comes at the next refresh after it, one
+/// interval apart and counted from the last fetch, so a reload asked for right after the app's
+/// fetch shows the app's verse and draws nothing.
 struct VerseTimelineProvider: AppIntentTimelineProvider {
     typealias Entry = VerseEntry
     typealias Intent = VerseWidgetConfigurationIntent
