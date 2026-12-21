@@ -62,7 +62,7 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         return VerseEntry(date: now(), verse: verse, settings: settings)
     }
 
-    /// Builds a day of entries: the next verse first, then other curated verses in its translation.
+    /// Builds a day of entries from the last fetch: the cached verse, or a new one when needed, then other curated verses in its translation.
     func timeline(for configuration: VerseWidgetConfigurationIntent, in context: Context) async -> Timeline<VerseEntry> {
         let settings = await effectiveSettings(for: configuration, reloadFirst: true)
         let interval = max(settings.widgetFrequency.interval, 60) // guard against a degenerate 0/negative interval
@@ -70,25 +70,25 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         let dayInSeconds: TimeInterval = 24 * 60 * 60
         let entryCount = max(1, min(24, Int(dayInSeconds / interval)))
 
-        let firstVerse = await nextVerse([settings.translationID])
+        let cached = cachedVerse()
+        let timing = RefreshTiming(lastFetch: cached?.fetchedAt ?? .distantPast, now: now(), interval: interval)
+        let firstVerse: Verse
+        if let cached, !timing.needsNewVerse(cached: cached, translationID: settings.translationID) {
+            firstVerse = cached.verse
+        } else {
+            firstVerse = await nextVerse([settings.translationID])
+        }
 
         var pool = VerseProvider.curatedVerses(translationID: firstVerse.translation).filter { $0 != firstVerse }
         pool.shuffle()
 
-        var entries: [VerseEntry] = [VerseEntry(date: now(), verse: firstVerse, settings: settings)]
-        var entryDate = now()
-        for offset in 1..<entryCount {
-            entryDate = entryDate.addingTimeInterval(interval)
-            let verse: Verse
-            if pool.isEmpty {
-                verse = firstVerse
-            } else {
-                verse = pool[(offset - 1) % pool.count]
-            }
-            entries.append(VerseEntry(date: entryDate, verse: verse, settings: settings))
+        let dates = timing.entryDates(count: entryCount)
+        let entries = dates.enumerated().map { offset, date in
+            let verse = offset == 0 || pool.isEmpty ? firstVerse : pool[(offset - 1) % pool.count]
+            return VerseEntry(date: date, verse: verse, settings: settings)
         }
 
-        return Timeline(entries: entries, policy: .after(entryDate))
+        return Timeline(entries: entries, policy: .after(dates[dates.count - 1]))
     }
 
     /// Returns the app settings with this widget's theme, frequency and reference choices applied.

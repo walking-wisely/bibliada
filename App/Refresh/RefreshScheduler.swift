@@ -58,37 +58,35 @@ final class RefreshScheduler: NSObject {
         )
     }
 
-    /// Seconds from the last fetch to now; negative when the clock is behind the last fetch.
-    private var elapsed: TimeInterval {
-        now().timeIntervalSince(lastFetchDate())
+    /// The last-fetch rule at this moment.
+    private var timing: RefreshTiming {
+        RefreshTiming(lastFetch: lastFetchDate(), now: now(), interval: refreshInterval())
     }
 
     /// Whether at least one interval has passed since the last fetch.
     var isRefreshDue: Bool {
-        elapsed >= refreshInterval()
+        timing.isDue
     }
 
     /// Whether now is earlier than the last fetch, from a clock set back or a fetch dated in the future.
     var isClockBehindLastFetch: Bool {
-        elapsed < 0
+        timing.isClockBehind
     }
 
     /// Whether a timer refresh should fetch: a refresh is due, or the clock is behind the last fetch.
     var isScheduledRefreshDue: Bool {
-        isRefreshDue || isClockBehindLastFetch
+        let timing = timing
+        return timing.isDue || timing.isClockBehind
     }
 
     /// Catches up at once when a refresh is due, otherwise arms for what is left of the interval since the last fetch.
     func schedule() {
-        let interval = refreshInterval()
-        let elapsed = self.elapsed
-        if elapsed < 0 {
-            arm(after: interval)
-        } else if elapsed >= interval {
+        let timing = timing
+        if timing.isDue {
             catchUp()
-            arm(after: interval)
+            arm(after: timing.interval)
         } else {
-            arm(after: interval - elapsed)
+            arm(after: timing.untilNext)
         }
     }
 

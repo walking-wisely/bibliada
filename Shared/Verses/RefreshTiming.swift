@@ -30,16 +30,22 @@ struct RefreshTiming: Sendable {
 
     /// Seconds from now to the next refresh: 0 when due, one interval when the clock is behind, else what is left.
     var untilNext: TimeInterval {
-        interval
+        if isClockBehind {
+            return interval
+        }
+        return max(interval - elapsed, 0)
     }
 
     /// Whether a reader showing `cached` must draw a new verse: none is cached, it is in another translation, or one is due.
     func needsNewVerse(cached: CachedVerse?, translationID: String) -> Bool {
-        true
+        guard let cached else { return true }
+        return cached.verse.translation != translationID || isDue
     }
 
     /// Dates of `count` timeline entries, at least one: now, then each refresh after it, one interval apart.
     func entryDates(count: Int) -> [Date] {
-        (0..<max(count, 1)).map { now.addingTimeInterval(interval * Double($0)) }
+        // A due refresh is drawn at now, so the rest count from now as the new last fetch.
+        let second = now.addingTimeInterval(isDue ? interval : untilNext)
+        return [now] + (0..<max(count - 1, 0)).map { second.addingTimeInterval(interval * Double($0)) }
     }
 }
