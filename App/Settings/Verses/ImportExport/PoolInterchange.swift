@@ -15,8 +15,9 @@ struct PoolInterchange {
     let readFile: (URL) -> Data?
     /// Writes bytes to a URL; `export` reports a thrown error to the person.
     let writeFile: (Data, URL) throws -> Void
-    /// Stores an imported pool; not called when validation finds the pool resolves to nothing.
-    let addPool: (VersePool) -> Void
+    /// Stores an imported pool and returns it as stored, which may carry a new id; not called when
+    /// validation finds the pool resolves to nothing.
+    let addPool: (VersePool) -> VersePool
 
     /// Imports the file at `url`; `handle` runs inside the file access, so a modal report keeps it open.
     func importFile(at url: URL, then handle: (PoolImportOutcome) -> Void) {
@@ -36,7 +37,7 @@ struct PoolInterchange {
         do throws(PoolDocumentError) {
             result = try PoolTextFormat.read(data)
         } catch {
-            return refusal(error.message(language))
+            return refusal(error.message(in: language))
         }
         return importReadResult(
             result,
@@ -44,9 +45,15 @@ struct PoolInterchange {
         )
     }
 
-    /// Imports references from text, one per line, as a new pool.
+    /// Imports references from pasted text, one per line, as a new pool; refuses text past the file size limit.
     func importPlainText(_ text: String, defaultName: String) -> PoolImportOutcome {
-        importReadResult(PoolTextFormat.read(text), defaultName: defaultName)
+        let admitted: String
+        do throws(PoolDocumentError) {
+            admitted = try PoolFileBytes.text(pasted: text)
+        } catch {
+            return refusal(error.message(in: language, pasted: true))
+        }
+        return importReadResult(PoolTextFormat.read(admitted), defaultName: defaultName)
     }
 
     /// Turns read references into a new pool, reporting the lines that failed.
@@ -62,7 +69,7 @@ struct PoolInterchange {
         do {
             document = try PoolDocument.decode(from: data)
         } catch let error as PoolDocumentError {
-            return refusal(error.message(language))
+            return refusal(error.message(in: language))
         } catch {
             return refusal(language.t(PoolIOLoc.errorUnreadable))
         }
@@ -83,7 +90,7 @@ struct PoolInterchange {
             ), importedPoolID: nil)
         }
 
-        addPool(pool)
+        let pool = addPool(pool)
 
         var lines = [language.t(PoolIOLoc.importSucceededMessage, pool.name, report.verseCount)]
         if !report.missingInTranslation.isEmpty {
@@ -114,7 +121,7 @@ struct PoolInterchange {
     /// A blank line, a count and one line per failure naming its line and reason; nothing when there are none.
     private func lineFailureLines(_ failures: [PoolTextFormat.LineFailure]) -> [String] {
         guard !failures.isEmpty else { return [] }
-        return ["", language.t(PoolIOLoc.importLinesFailed, failures.count)] + summarize(failures.map { $0.message(language) })
+        return ["", language.t(PoolIOLoc.importLinesFailed, failures.count)] + summarize(failures.map { $0.message(in: language) })
     }
 
     /// A failed-import outcome carrying `message`.

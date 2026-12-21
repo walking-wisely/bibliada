@@ -280,9 +280,7 @@ struct BundledSubject {
     /// The bytes of `name` in the test bundle.
     static func bytes(_ use: JSONIngest.BundledResource, _ name: String) -> Data? {
         let bundle = Bundle(for: BundledSubjectMarker.self)
-        let url = use.subdirectory.flatMap { bundle.url(forResource: name, withExtension: "json", subdirectory: $0) }
-            ?? bundle.url(forResource: name, withExtension: "json")
-        return url.flatMap { try? Data(contentsOf: $0) }
+        return bundle.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }
     }
 }
 

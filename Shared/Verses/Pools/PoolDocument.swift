@@ -1,9 +1,10 @@
 import Foundation
 
-/// Why a pool file was refused, specific enough to tell the person where and what to fix: each case
-/// carries the line, field or rule it stopped at, where there is one. `tooLarge` and `unreadableText`
-/// apply to plain-text files too; the rest to `.bibliadapool` documents. Line and rule numbers count
-/// from 1. Carries no message text; `PoolIOLoc` words it.
+/// Why a pool file or pasted text was refused, specific enough to tell the person where and what to
+/// fix: each case carries the line, field or rule it stopped at, where there is one. `tooLarge`
+/// applies to pasted text and plain-text files too, `unreadableText` to plain-text files too; the
+/// rest to `.bibliadapool` documents. Line and rule numbers count from 1. Carries no message text;
+/// `PoolIOLoc` words it.
 enum PoolDocumentError: Error, Hashable, Sendable {
     /// The file is larger than `PoolFileBytes.maxByteCount`.
     case tooLarge
@@ -13,8 +14,10 @@ enum PoolDocumentError: Error, Hashable, Sendable {
     case invalidJSON(line: Int)
     /// The JSON's top level is not an object.
     case notAnObject
-    /// `name` is missing, empty or not text.
+    /// `name` is missing, null or empty.
     case missingName
+    /// The top-level `field` holds a value of the wrong type; its JSON key.
+    case wrongType(field: String)
     /// `createdWith` is present but not text.
     case invalidCreatedWith
     /// There is no `rules` key.
@@ -39,10 +42,11 @@ enum PoolDocumentError: Error, Hashable, Sendable {
 /// Decoding ignores unknown keys, at the top and inside rules, and a missing or null `createdWith`. It
 /// keeps the rules in file order, duplicates included, and refuses what it cannot read faithfully,
 /// never dropping a rule or a field, with a `PoolDocumentError` that names where it stopped: a
-/// missing, empty or non-text name, a `createdWith` that is not a string, a missing, empty or
-/// non-list `rules`, and for a rule that is not an object, lacks `range`, holds a field of the wrong
-/// type or a range that is not a range key, the rule's number and field. A range key that is well
-/// formed but names nothing in the canon decodes, because judging it belongs to
+/// missing, null or empty name throws `missingName`, a name that is not a string throws `wrongType`
+/// naming `name`, and so do a `createdWith` that is not a string and a missing, empty or non-list
+/// `rules`; for a rule that is not an object, lacks `range`, holds a field of the wrong type or a
+/// range that is not a range key, the refusal names the rule's number and field. A range key that
+/// is well formed but names nothing in the canon decodes, because judging it belongs to
 /// `PoolValidationReport`. Bytes past `PoolFileBytes.maxByteCount` throw `tooLarge` before any
 /// parsing, and bytes that are not text `PoolFileBytes` reads throw `unreadableText` with the line
 /// of the first bad byte, wherever it sits. A UTF-8 byte-order mark is read past. Bytes that are
@@ -93,14 +97,16 @@ extension PoolDocument: Codable {
         guard let container = try? decoder.container(keyedBy: CodingKeys.self) else {
             throw PoolDocumentError.notAnObject
         }
+        let decodedName: String?
         do {
-            name = try container.decode(String.self, forKey: .name)
+            decodedName = try container.decodeIfPresent(String.self, forKey: .name)
         } catch {
+            throw PoolDocumentError.wrongType(field: CodingKeys.name.rawValue)
+        }
+        guard let decodedName, !decodedName.isEmpty else {
             throw PoolDocumentError.missingName
         }
-        guard !name.isEmpty else {
-            throw PoolDocumentError.missingName
-        }
+        name = decodedName
         do {
             createdWith = try container.decodeIfPresent(String.self, forKey: .createdWith)
         } catch {

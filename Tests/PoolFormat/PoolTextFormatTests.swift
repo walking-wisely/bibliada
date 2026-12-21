@@ -132,6 +132,21 @@ struct PoolTextFormatTests {
         #expect(throws: PoolDocumentError.tooLarge) { try PoolTextFormat.read(bytes) }
     }
 
+    @Test func pastedTextOneBytePastTheSizeLimitIsRefusedAsTooLarge() {
+        let text = "Ps 23" + String(repeating: " ", count: PoolFileBytes.maxByteCount + 1 - 5)
+        #expect(throws: PoolDocumentError.tooLarge) { try PoolFileBytes.text(pasted: text) }
+    }
+
+    @Test func pastedTextIsMeasuredInUTF8Bytes() {
+        let text = String(repeating: "є", count: PoolFileBytes.maxByteCount / 2 + 1)
+        #expect(throws: PoolDocumentError.tooLarge) { try PoolFileBytes.text(pasted: text) }
+    }
+
+    @Test func pastedTextOfExactlyTheSizeLimitIsReadUnchanged() throws {
+        let text = "Ps 23" + String(repeating: " ", count: PoolFileBytes.maxByteCount - 5)
+        #expect(try PoolFileBytes.text(pasted: text) == text)
+    }
+
     @Test func fileBytesOfExactlyTheSizeLimitAreRead() throws {
         var bytes = Data("Ps 23".utf8)
         bytes.append(Data(repeating: 0x20, count: PoolFileBytes.maxByteCount - bytes.count))

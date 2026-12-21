@@ -9,6 +9,7 @@ struct PoolImportRefusalMessageTests {
         (.unreadableText(line: 7), ["7"]),
         (.invalidJSON(line: 12), ["12"]),
         (.missingName, ["name"]),
+        (.wrongType(field: "name"), ["name"]),
         (.invalidCreatedWith, ["createdWith"]),
         (.missingRules, ["rules"]),
         (.rulesNotAList, ["rules"]),
@@ -22,7 +23,7 @@ struct PoolImportRefusalMessageTests {
     @Test(arguments: AppLanguage.allCases)
     func everyRefusalWithAPlaceNamesItsLineFieldOrRule(language: AppLanguage) {
         for (error, words) in Self.placed {
-            let message = error.message(language)
+            let message = error.message(in: language)
             for word in words {
                 #expect(message.contains(word), "\(error) in \(language): \(message)")
             }
@@ -31,14 +32,14 @@ struct PoolImportRefusalMessageTests {
 
     @Test(arguments: AppLanguage.allCases)
     func aRefusalOfTheTopLevelOrTheSizeSaysWhatWasExpected(language: AppLanguage) {
-        #expect(PoolDocumentError.notAnObject.message(language).contains("name"))
-        #expect(PoolDocumentError.notAnObject.message(language).contains("rules"))
-        #expect(PoolDocumentError.tooLarge.message(language).contains("\(PoolFileBytes.maxByteCount / (1024 * 1024))"))
+        #expect(PoolDocumentError.notAnObject.message(in: language).contains("name"))
+        #expect(PoolDocumentError.notAnObject.message(in: language).contains("rules"))
+        #expect(PoolDocumentError.tooLarge.message(in: language).contains("\(PoolFileBytes.maxByteCount / (1024 * 1024))"))
     }
 
     @Test(arguments: AppLanguage.allCases)
     func everyRefusalHasItsOwnWords(language: AppLanguage) {
-        let messages = Self.placed.map { $0.0.message(language) } + [PoolDocumentError.notAnObject, .tooLarge].map { $0.message(language) }
+        let messages = Self.placed.map { $0.0.message(in: language) } + [PoolDocumentError.notAnObject, .tooLarge].map { $0.message(in: language) }
         #expect(Set(messages).count == messages.count)
     }
 
@@ -47,11 +48,11 @@ struct PoolImportRefusalMessageTests {
         let result = PoolTextFormat.read("Ps 23\n\nXyz 3:1\nPs 999")
         #expect(result.failures.map(\.line) == [3, 4])
         for failure in result.failures {
-            let message = failure.message(language)
+            let message = failure.message(in: language)
             #expect(message.contains("\(failure.line)"), "\(message)")
             #expect(message.contains(failure.text), "\(message)")
         }
-        let reasons = Set(result.failures.map { $0.message(language).replacingOccurrences(of: "\($0.line)", with: "").replacingOccurrences(of: $0.text, with: "") })
+        let reasons = Set(result.failures.map { $0.message(in: language).replacingOccurrences(of: "\($0.line)", with: "").replacingOccurrences(of: $0.text, with: "") })
         #expect(reasons.count == result.failures.count)
     }
 }

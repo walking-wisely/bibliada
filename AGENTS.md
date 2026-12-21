@@ -42,10 +42,11 @@ screen needs it, and to `Shared/` only when the widget needs it too.
   `Widget/` uses `Shared/` only. `Menu`, `Overlay` and `App/Shared` use `Shared/` only. `Refresh` may also use `Overlay`.
   `Popover` may use `Refresh`, `Overlay`, `Settings` and `Launch`. A settings tab uses `Shared/`, `App/Shared` and itself.
   Only `Launch` may use everything.
-- **Injection.** `UserDefaults(suiteName:)` appears only in `SharedDefaults`. The store singletons
-  (`SettingsStore.shared` and the like) are touched only by composition roots. `Date()` appears only in
-  `AppDelegate` and the storage probe. Pass stores, clocks and generators in through initializers.
-  `SharedDefaults.resolve()` blocks on defaults I/O, so no `@MainActor` initializer calls it (two stores are exempt until fixed).
+- **Injection.** `UserDefaults(suiteName:)` appears only in `SharedDefaults`. The stores have no singletons;
+  the composition roots (`AppDelegate`, `Widget/`) build them, and only they touch `VerseSearch.shared`.
+  `Date()` appears only in `AppDelegate` and the storage probe. Pass stores, clocks and generators in through
+  initializers. `SharedDefaults.resolve()` blocks on defaults I/O, so no `@MainActor` initializer calls it and
+  `App/` and `Widget/` call only `resolveDetached()`.
 - **JSON.** `JSONDecoder`, `JSONSerialization` and `Data(contentsOf:)` appear only in `Shared/Platform/JSONIngest.swift`;
   every other read names its use there. No `try?` sits directly on a decode in `Shared/`.
 - **Docs.** Every type and every property has a `///` comment (`CodingKeys` and SwiftUI `body` excepted).

@@ -30,10 +30,12 @@ enum PoolIOLoc: String, LocalizedKeySet {
     case importRefusedEmptyTitle
     case importRefusedEmptyMessage
     case errorTooLarge
+    case errorPastedTooLarge
     case errorUnreadableText
     case errorInvalidJSON
     case errorNotAnObject
     case errorMissingName
+    case errorWrongType
     case errorInvalidCreatedWith
     case errorMissingRules
     case errorRulesNotAList
@@ -99,6 +101,10 @@ enum PoolIOLoc: String, LocalizedKeySet {
             .en: "That file is larger than %d MB, so it wasn't read.",
             .uk: "Цей файл більший за %d МБ, тому його не прочитано.",
         ],
+        .errorPastedTooLarge: [
+            .en: "That text is larger than %d MB, so it wasn't read.",
+            .uk: "Цей текст більший за %d МБ, тому його не прочитано.",
+        ],
         .errorUnreadableText: [
             .en: "Line %d of that file isn't UTF-8 text, so the file couldn't be read.",
             .uk: "Рядок %d цього файлу не є текстом UTF-8, тому файл не вдалося прочитати.",
@@ -112,8 +118,12 @@ enum PoolIOLoc: String, LocalizedKeySet {
             .uk: "Верхній рівень цього файлу не є об’єктом із полями «name» і «rules», тому це не документ .bibliadapool.",
         ],
         .errorMissingName: [
-            .en: "The pool file's \"name\" is missing, empty or not text.",
-            .uk: "Поле «name» у файлі пулу відсутнє, порожнє або не є текстом.",
+            .en: "The pool file's \"name\" is missing or empty.",
+            .uk: "Поле «name» у файлі пулу відсутнє або порожнє.",
+        ],
+        .errorWrongType: [
+            .en: "The pool file's \"%@\" has the wrong type.",
+            .uk: "Поле «%@» у файлі пулу має неправильний тип.",
         ],
         .errorInvalidCreatedWith: [
             .en: "The pool file's \"createdWith\" isn't text.",
@@ -155,14 +165,17 @@ enum PoolIOLoc: String, LocalizedKeySet {
 }
 
 extension PoolDocumentError {
-    /// The refusal in `language`, naming the line, field or rule it stopped at where there is one.
-    func message(_ language: AppLanguage) -> String {
-        switch self {
-        case .tooLarge: language.t(PoolIOLoc.errorTooLarge, PoolFileBytes.maxByteCount / (1024 * 1024))
+    /// The refusal worded in `language`, naming the line, field or rule it stopped at where there is
+    /// one; `pasted` words `tooLarge` for pasted text instead of a file.
+    func message(in language: AppLanguage, pasted: Bool = false) -> String {
+        let megabytes = PoolFileBytes.maxByteCount / (1024 * 1024)
+        return switch self {
+        case .tooLarge: language.t(pasted ? PoolIOLoc.errorPastedTooLarge : PoolIOLoc.errorTooLarge, megabytes)
         case .unreadableText(let line): language.t(PoolIOLoc.errorUnreadableText, line)
         case .invalidJSON(let line): language.t(PoolIOLoc.errorInvalidJSON, line)
         case .notAnObject: language.t(PoolIOLoc.errorNotAnObject)
         case .missingName: language.t(PoolIOLoc.errorMissingName)
+        case .wrongType(let field): language.t(PoolIOLoc.errorWrongType, field)
         case .invalidCreatedWith: language.t(PoolIOLoc.errorInvalidCreatedWith)
         case .missingRules: language.t(PoolIOLoc.errorMissingRules)
         case .rulesNotAList: language.t(PoolIOLoc.errorRulesNotAList)
@@ -177,7 +190,7 @@ extension PoolDocumentError {
 
 extension PoolTextFormat.LineFailure {
     /// The failure in `language`: its line number, the fragment and why it did not read.
-    func message(_ language: AppLanguage) -> String {
+    func message(in language: AppLanguage) -> String {
         let reason = switch self.reason {
         case .unknownBook: language.t(PoolLoc.omnibarParseFailureUnknownBook, text)
         case .malformed: language.t(PoolLoc.omnibarParseFailureMalformed, text)

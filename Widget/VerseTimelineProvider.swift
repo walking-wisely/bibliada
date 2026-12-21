@@ -22,8 +22,8 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
     typealias Entry = VerseEntry
     typealias Intent = VerseWidgetConfigurationIntent
 
-    /// Returns the settings store; called on the main actor.
-    let settingsStore: @MainActor @Sendable () -> SettingsStore
+    /// Returns the settings store, which lives on the main actor.
+    let settingsStore: @Sendable () async -> SettingsStore
     /// Returns the last cached verse, or `nil` if none.
     let cachedVerse: @Sendable () -> CachedVerse?
     /// Advances the shuffle and returns the next verse in one of the given translations.
@@ -32,7 +32,7 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
     let now: @Sendable () -> Date
 
     init(
-        settingsStore: @escaping @MainActor @Sendable () -> SettingsStore,
+        settingsStore: @escaping @Sendable () async -> SettingsStore,
         cachedVerse: @escaping @Sendable () -> CachedVerse?,
         nextVerse: @escaping @Sendable (_ enabledTranslations: [String]) async -> Verse,
         now: @escaping @Sendable () -> Date = Date.init
@@ -87,8 +87,8 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
 
     /// Returns the app settings with this widget's theme, frequency and reference choices applied.
     @MainActor
-    private func effectiveSettings(for configuration: VerseWidgetConfigurationIntent, reloadFirst: Bool) -> AppSettings {
-        let store = settingsStore()
+    private func effectiveSettings(for configuration: VerseWidgetConfigurationIntent, reloadFirst: Bool) async -> AppSettings {
+        let store = await settingsStore()
         if reloadFirst {
             store.reload()
         }

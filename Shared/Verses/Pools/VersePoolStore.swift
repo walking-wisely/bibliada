@@ -24,15 +24,18 @@ import Observation
 /// every read and every store over the same list gives the same one until a change is saved. Such a
 /// list would be written back with other ids, so it is kept like data a newer version wrote: in the
 /// backup when the first change is saved, and from then on `keepsUnreadablePools` says so.
+/// `add(_:)` keeps this too: a pool whose id is already in `allPools` is stored under a new id,
+/// worked out the same way, so it depends only on the list and the pool, and `add(_:)` returns the
+/// pool as stored; callers take its id from there.
+///
+/// It has no shared instance: a composition root resolves the defaults once, off the main actor
+/// with `SharedDefaults.resolveDetached()`, and builds the store over them.
 ///
 /// The storage keys and the JSON under `versePools.v1` are read by released versions and must not
 /// change; see `docs/compatibility.md`.
 @MainActor
 @Observable
 final class VersePoolStore {
-    /// The store over the shared App Group defaults, resolved when first used.
-    static let shared = VersePoolStore()
-
     /// Defaults key of the user pools' JSON array; released versions read it, so it must not change.
     private static let poolsKey = "versePools.v1"
 
@@ -61,11 +64,6 @@ final class VersePoolStore {
 
     /// The curated pool followed by the user's pools.
     var allPools: [VersePool] { [VersePool.curated] + pools }
-
-    /// Uses the shared defaults resolved at launch.
-    private convenience init() {
-        self.init(defaults: SharedDefaults.versePools.resolve().defaults)
-    }
 
     /// Loads pools from `defaults`, or none if nothing readable is stored; writes nothing.
     init(defaults: UserDefaults) {
@@ -112,8 +110,12 @@ final class VersePoolStore {
         return pool
     }
 
-    func add(_ pool: VersePool) {
-        pools.append(pool)
+    /// Appends `pool`, with a new id when its id is taken, and returns it as stored.
+    @discardableResult
+    func add(_ pool: VersePool) -> VersePool {
+        let stored = StoredPoolList.givingEachItsOwnID(pools + [pool]).last ?? pool
+        pools.append(stored)
+        return stored
     }
 
     /// Replaces the stored pool with the same id; ignores the built-in pool.
@@ -129,9 +131,7 @@ final class VersePoolStore {
 
     /// Adds and returns an editable copy named "<name> copy".
     func duplicate(_ pool: VersePool) -> VersePool {
-        let copy = VersePool(name: "\(pool.name) copy", rules: pool.rules)
-        add(copy)
-        return copy
+        add(VersePool(name: "\(pool.name) copy", rules: pool.rules))
     }
 
     /// Appends `rule` to the user pool with `id`.
@@ -188,7 +188,7 @@ private struct StoredPoolList: SalvagingCodable {
 
     /// `pools` with each pool whose id an earlier pool or the curated pool has given a new id
     /// that depends only on `pools`.
-    private static func givingEachItsOwnID(_ pools: [VersePool]) -> [VersePool] {
+    static func givingEachItsOwnID(_ pools: [VersePool]) -> [VersePool] {
         var taken = Set(pools.map(\.id)).union([VersePool.curatedID])
         var seen: Set<UUID> = [VersePool.curatedID]
         return pools.map { pool in

@@ -17,12 +17,12 @@ import Observation
 /// `keptUnreadableSettings` hands over that copy as stored, and `discardUnreadableSettings()` is the
 /// only way it is removed: it deletes the backup, and writes the current settings over a stored
 /// value that did not all load. The storage keys are read by released versions and must not change.
+///
+/// It has no shared instance: a composition root resolves the defaults once, off the main actor
+/// with `SharedDefaults.resolveDetached()`, and builds the store over them.
 @MainActor
 @Observable
 final class SettingsStore {
-    /// The process-wide store on the resolved shared defaults.
-    static let shared = SettingsStore()
-
     /// Defaults key of the stored `StoredSettings` JSON; released versions read it.
     private static let key = "appSettings"
     /// The App Group defaults, or standard defaults when the App Group is unusable.
@@ -48,12 +48,6 @@ final class SettingsStore {
         didSet {
             if !isReading { persist() }
         }
-    }
-
-    /// Uses the shared defaults resolved at launch.
-    private convenience init() {
-        let resolved = SharedDefaults.settings.resolve()
-        self.init(defaults: resolved.defaults, isShared: resolved.isShared)
     }
 
     /// Loads settings from `defaults`, or the defaults if none are readable; writes nothing.

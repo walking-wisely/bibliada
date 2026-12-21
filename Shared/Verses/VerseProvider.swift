@@ -16,15 +16,8 @@ import Foundation
 /// cached one when it can. Stored bag or cache data it cannot read never stops a draw and is
 /// never lost.
 actor VerseProvider {
-    /// The instance that reads the shared pool store and settings and writes the shared cache and bag.
-    static let shared = VerseProvider(
-        activePool: { VersePoolStore.shared.activePool(settings: SettingsStore.shared.settings) },
-        verseCache: VerseCache(),
-        shuffleBag: ShuffleBagStore()
-    )
-
-    /// Returns the pool to draw from; runs on the main actor, where the pool store lives.
-    private let activePool: @MainActor @Sendable () -> VersePool
+    /// Returns the pool to draw from; it may hop to the actor where the pool store lives.
+    private let activePool: @Sendable () async -> VersePool
     /// Where each picked verse is saved; its current verse is the one the next draw avoids repeating.
     private let verseCache: VerseCache
     /// The shared bag draws come from.
@@ -34,7 +27,7 @@ actor VerseProvider {
     private var generator: any RandomNumberGenerator
 
     init(
-        activePool: @escaping @MainActor @Sendable () -> VersePool,
+        activePool: @escaping @Sendable () async -> VersePool,
         verseCache: VerseCache,
         shuffleBag: ShuffleBagStore,
         generator: any RandomNumberGenerator = SystemRandomNumberGenerator()

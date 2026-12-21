@@ -70,10 +70,20 @@ struct PoolDocumentTests {
         #expect(Self.shape(document.rules) == ["+PSA.23", "+GEN.1", "+PSA.23", "-GEN.1"])
     }
 
-    @Test func aFileWithoutAnEmptyOrANonTextNameIsRefusedAsMissingName() {
+    @Test func aFileWithoutAnOrAnEmptyNameIsRefusedAsMissingName() {
         #expect(Self.refusal(Data(#"{"rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
         #expect(Self.refusal(Data(#"{"name":"","rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
-        #expect(Self.refusal(Data(#"{"name":7,"rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
+    }
+
+    @Test func aNullNameIsRefusedAsMissingName() {
+        #expect(Self.refusal(Data(#"{"name":null,"rules":[{"range":"GEN.1.1"}]}"#.utf8)) == .missingName)
+    }
+
+    @Test func aNameThatIsNotAStringIsRefusedAsAWrongTypeNamingTheField() {
+        for name in ["42", "true", #"["X"]"#, #"{"text":"X"}"#] {
+            let json = #"{"name":\#(name),"rules":[{"range":"GEN.1.1"}]}"#
+            #expect(Self.refusal(Data(json.utf8)) == .wrongType(field: "name"), "name \(name)")
+        }
     }
 
     @Test func aFileWithoutARulesListIsRefusedAsMissingRules() {
