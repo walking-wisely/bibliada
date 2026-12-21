@@ -8,7 +8,9 @@ import Foundation
 /// translation. The bag holds only the pool references some enabled translation has, so a
 /// reference no enabled translation has never spends a draw, and every pool verse they have comes
 /// once before any comes again. Each drawn verse comes in a random enabled translation that has it.
-/// Enabling translations that change this set starts a new bag. A draw never deals the reference
+/// Enabling translations that change this set starts a new bag. A provider resolves the pool again
+/// only when the pool's id, its rules or the translations differ from the last draw's, and a draw
+/// always deals from what the current ones resolve to. A draw never deals the reference
 /// of the cached verse, in whatever translation that verse is, while another pool reference is left
 /// in the round, including the first draw of a new round; the avoided reference stays in the round
 /// and comes later. A one-verse pool still returns its verse. When no enabled translation has any
@@ -32,6 +34,9 @@ actor VerseProvider {
     /// Random source for the translation choice, draws and fallbacks; the system generator unless
     /// injected. Owned by the actor.
     private var generator: any RandomNumberGenerator
+    /// What the last draw dealt from, reused while its pool id, rule content and translations stay
+    /// the same; `nil` before the first draw. Owned by the actor.
+    private var lastSource: DrawSource?
 
     init(
         activePool: @escaping @MainActor @Sendable () -> VersePool,
@@ -71,9 +76,13 @@ actor VerseProvider {
         return bundled.isEmpty ? [BundledTranslations.defaultID] : bundled
     }
 
-    /// What a draw from this pool in these translations deals from.
+    /// The last source when it was built for this pool's id and rule content and these translations, else a new one, kept for the next draw.
     private func source(pool: VersePool, translations: [String]) -> DrawSource {
-        DrawSource(identity: DrawSource.Identity(pool: pool, translations: translations), pool: pool)
+        let identity = DrawSource.Identity(pool: pool, translations: translations)
+        if let lastSource, lastSource.identity == identity { return lastSource }
+        let source = DrawSource(identity: identity, pool: pool)
+        lastSource = source
+        return source
     }
 
     /// Draws from the source's deck in a translation that has the reference, else a random curated verse.
@@ -110,8 +119,10 @@ actor VerseProvider {
 }
 
 /// The pool references some of a list of translations has, as the deck a draw deals from, with each
-/// translation's reference keys, built for one pool id, rule content and translation list, named by
-/// `identity`.
+/// translation's reference keys. Built for one pool id, rule content and translation list, named by
+/// `identity`; a provider reuses it only while all three are the same, so editing the pool's rules,
+/// switching pools, changing the curated list the curated pool is built from, or changing the
+/// translations always builds a new one. Translation text is bundled, so the keys cannot go stale.
 private struct DrawSource {
     /// What the source was built from; two sources with equal identities hold the same references.
     struct Identity: Equatable {
