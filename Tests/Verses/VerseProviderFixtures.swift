@@ -15,6 +15,23 @@ struct VerseProviderSeededGenerator: RandomNumberGenerator {
     }
 }
 
+/// Returns 1 for its first `leading` values and then SplitMix64. A random index drawn from 1 is
+/// always the first one, so the first random choices take the first element and later ones vary.
+/// Not for anything but tests.
+struct FirstElementGenerator: RandomNumberGenerator {
+    /// How many more values are 1 before the SplitMix64 sequence starts.
+    var leading: Int
+    /// The SplitMix64 sequence that follows.
+    var rest: VerseProviderSeededGenerator
+
+    /// The next 64 random bits.
+    mutating func next() -> UInt64 {
+        guard leading > 0 else { return rest.next() }
+        leading -= 1
+        return 1
+    }
+}
+
 /// Pools, providers and stored-value helpers for the verse provider tests. Every provider runs
 /// on a real `VerseCache` and `ShuffleBagStore` over the given suite.
 enum VerseProviderFixtures {
@@ -35,12 +52,17 @@ enum VerseProviderFixtures {
     /// A provider over its own `UserDefaults` value of `suite`, as another process would open it,
     /// drawing from `pool` with a generator seeded by `seed`.
     static func provider(_ suite: DefaultsSuite, pool: VersePool, seed: UInt64) -> VerseProvider {
+        provider(suite, pool: pool, generator: VerseProviderSeededGenerator(state: seed))
+    }
+
+    /// A provider over its own `UserDefaults` value of `suite`, drawing from `pool` with `generator`.
+    static func provider(_ suite: DefaultsSuite, pool: VersePool, generator: sending any RandomNumberGenerator) -> VerseProvider {
         let defaults = UserDefaults(suiteName: suite.name)!
         return VerseProvider(
             activePool: { pool },
             verseCache: VerseCache(defaults: defaults),
             shuffleBag: ShuffleBagStore(defaults: defaults),
-            generator: VerseProviderSeededGenerator(state: seed)
+            generator: generator
         )
     }
 

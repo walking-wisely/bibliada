@@ -15,16 +15,16 @@ enum TranslationCatalog {
         storage.curatedReferences
     }
 
-    /// A random curated verse with the system generator; see `randomVerse(enabledTranslations:avoidingReference:using:)`.
-    static func randomVerse(enabledTranslations: [String], avoidingReference: String?) -> Verse {
+    /// A random curated verse with the system generator; see `randomVerse(enabledTranslations:avoiding:using:)`.
+    static func randomVerse(enabledTranslations: [String], avoiding: VerseReference?) -> Verse {
         var generator = SystemRandomNumberGenerator()
-        return randomVerse(enabledTranslations: enabledTranslations, avoidingReference: avoidingReference, using: &generator)
+        return randomVerse(enabledTranslations: enabledTranslations, avoiding: avoiding, using: &generator)
     }
 
-    /// A random curated verse, trying to avoid the `avoidingReference` display string; never fails.
+    /// A random curated verse, trying not to give `avoiding` in any translation; never fails.
     static func randomVerse(
         enabledTranslations: [String],
-        avoidingReference: String?,
+        avoiding: VerseReference?,
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
         let translations = enabledTranslations.isEmpty ? ["WEB"] : enabledTranslations
@@ -33,11 +33,16 @@ enum TranslationCatalog {
 
         var attempts = 0
         var candidate = Self.pick(translations: translations, references: references, using: &generator)
-        while candidate?.reference == avoidingReference, attempts < 10 {
+        while let reference = candidate?.reference, reference == avoiding, attempts < 10 {
             candidate = Self.pick(translations: translations, references: references, using: &generator)
             attempts += 1
         }
-        return candidate ?? Self.hardcodedFallback
+        return candidate?.verse ?? Self.hardcodedFallback
+    }
+
+    /// The curated reference whose text in `verse.translation` is `verse`, or `nil` if none is.
+    static func curatedReference(of verse: Verse) -> VerseReference? {
+        curatedReferences.first { storage.verse(reference: $0, translationID: verse.translation) == verse }
     }
 
     /// The verse in `translationID`, or `nil` if that translation lacks it.
@@ -62,23 +67,24 @@ enum TranslationCatalog {
         translation: "WEB"
     )
 
-    /// A random curated verse in a random translation, retrying a few references on gaps.
+    /// A random curated verse with its reference in a random translation, retrying a few references on gaps.
     private static func pick(
         translations: [String],
         references: [VerseReference],
         using generator: inout some RandomNumberGenerator
-    ) -> Verse? {
+    ) -> (reference: VerseReference, verse: Verse)? {
         guard let translationID = translations.randomElement(using: &generator),
-              let reference = references.randomElement(using: &generator) else {
+              var reference = references.randomElement(using: &generator) else {
             return nil
         }
         var attempts = 0
         var result = storage.verse(reference: reference, translationID: translationID)
         while result == nil, attempts < 5, let nextReference = references.randomElement(using: &generator) {
+            reference = nextReference
             result = storage.verse(reference: nextReference, translationID: translationID)
             attempts += 1
         }
-        return result
+        return result.map { (reference, $0) }
     }
 
     /// The process-wide cache behind every lookup.

@@ -128,6 +128,21 @@ struct VerseProviderTests {
         #expect(verse != unavoided)
     }
 
+    @Test(arguments: 0..<10 as Range<UInt64>)
+    func aCuratedVerseNeverHasTheCachedReferenceInAnotherTranslation(seed: UInt64) async throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let first = try #require(TranslationCatalog.curatedReferences.first)
+        VerseCache(defaults: suite.defaults).save(try #require(TranslationCatalog.verse(reference: first, translationID: "KULISH")))
+        let generator = FirstElementGenerator(leading: 2, rest: VerseProviderSeededGenerator(state: seed))
+        let provider = VerseProviderFixtures.provider(suite, pool: VersePool(name: "Empty", rules: []), generator: generator)
+
+        let verse = await provider.nextVerse(enabledTranslations: ["WEB"])
+
+        #expect(verse != TranslationCatalog.verse(reference: first, translationID: "WEB"))
+        #expect(VerseProvider.curatedVerses(translationID: "WEB").contains(verse))
+    }
+
     @Test(arguments: seeds)
     func noEnabledTranslationMeansTheDefaultTranslation(seed: UInt64) async {
         let suite = DefaultsSuite()

@@ -12,9 +12,9 @@ import Foundation
 /// of the cached verse, in whatever translation that verse is, while another pool reference is left
 /// in the round, including the first draw of a new round; the avoided reference stays in the round
 /// and comes later. A one-verse pool still returns its verse. When no enabled translation has any
-/// pool reference, it returns a random curated verse in an enabled translation, other than the
-/// cached one when it can. Stored bag or cache data it cannot read never stops a draw and is
-/// never lost.
+/// pool reference, it returns a random curated verse in an enabled translation whose reference is
+/// not the cached verse's, in whatever translation that verse is, when it can. Stored bag or cache
+/// data it cannot read never stops a draw and is never lost.
 actor VerseProvider {
     /// The instance that reads the shared pool store and settings and writes the shared cache and bag.
     static let shared = VerseProvider(
@@ -62,7 +62,7 @@ actor VerseProvider {
 
     /// A random curated verse for placeholders, without touching pools, settings or the cache.
     static func bundledRandom(enabledTranslations: [String] = ["WEB"]) -> Verse {
-        TranslationCatalog.randomVerse(enabledTranslations: bundled(enabledTranslations), avoidingReference: nil)
+        TranslationCatalog.randomVerse(enabledTranslations: bundled(enabledTranslations), avoiding: nil)
     }
 
     /// Every curated verse in one translation.
@@ -117,7 +117,7 @@ actor VerseProvider {
         }
         return TranslationCatalog.randomVerse(
             enabledTranslations: translations,
-            avoidingReference: cached?.reference,
+            avoiding: cached.flatMap(TranslationCatalog.curatedReference(of:)),
             using: &generator
         )
     }
