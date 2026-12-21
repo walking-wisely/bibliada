@@ -985,7 +985,7 @@ failure	fl:C.belief:step:start.menubar	claimed	open	inferred	fresh	runner
 failure	fl:C.belief:step:start.menus	claimed	open	inferred	fresh	runner	
 failure	fl:C.belief:step:start.process	claimed	open	inferred	fresh	runner	
 failure	fl:C.belief:step:start.settings	claimed	handled	inferred	fresh	runner	
-failure	fl:C.belief:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:start.widget_reload	claimed	handled	inferred	fresh	runner	
 failure	fl:C.belief:step:window.close_request	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:login.choose	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:login.open_login_items	claimed	open	inferred	fresh	runner	
@@ -1017,7 +1017,7 @@ failure	fl:C.wrong_timing:step:quit.choose	claimed	open	inferred	fresh	runner
 failure	fl:C.wrong_timing:step:quit.terminate	claimed	open	inferred	fresh	runner	
 failure	fl:C.wrong_timing:step:start.process	claimed	open	inferred	fresh	runner	
 failure	fl:C.wrong_timing:step:start.settings	claimed	open	inferred	fresh	runner	
-failure	fl:C.wrong_timing:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:start.widget_reload	claimed	handled	inferred	fresh	runner	
 failure	fl:C.wrong_timing:step:window.close_request	claimed	open	inferred	fresh	runner	
 failure	fl:G.after.calls:step:login.read_status	claimed	open	inferred	fresh	runner	
 failure	fl:G.after.observes:step:start.schedule	claimed	handled	inferred	fresh	runner	
@@ -1028,7 +1028,7 @@ failure	fl:G.after.writes:step:start.fresh_verse	claimed	handled	inferred	fresh	
 failure	fl:G.after.writes:step:start.settings_backup	claimed	handled	inferred	fresh	runner	
 failure	fl:G.as_well_as.calls:step:start.card	claimed	open	inferred	fresh	runner	
 failure	fl:G.as_well_as.calls:step:start.menubar	claimed	open	inferred	fresh	runner	
-failure	fl:G.as_well_as.calls:step:start.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.calls:step:start.widget_reload	claimed	handled	inferred	fresh	runner	
 failure	fl:G.as_well_as.observes:step:start.schedule	claimed	handled	inferred	fresh	runner	
 failure	fl:G.as_well_as.reads:step:start.card	claimed	open	inferred	fresh	runner	
 failure	fl:G.as_well_as.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
