@@ -48,10 +48,11 @@ do {
     let refs = (1...5).map { VerseReference(book: "PSA", chapter: 23, verse: $0) }
     let pool = VersePool(name: "Shuffle test", rules: [PoolRule(range: VerseRange(key: "PSA.23.1-5")!)])
 
-    var state: ShuffleBagState?
+    let deck = ShuffleBag.Deck(pool: pool, references: refs)
+    var state: ShuffleBagRound?
     var drawn: [String] = []
     for _ in 0..<5 {
-        guard let (reference, next) = ShuffleBag.advance(state, pool: pool, resolved: refs) else {
+        guard let (reference, next) = ShuffleBag.advance(state, deck: deck) else {
             print("FAIL shuffle bag: advance returned nil mid-pass")
             break
         }
@@ -62,8 +63,8 @@ do {
     print(allFiveSeen ? "ok   shuffle bag dealt all 5 references with no repeat" : "FAIL shuffle bag pass 1 -> \(drawn)")
 
     // The bag is now empty; the next draw must reshuffle rather than fail.
-    if let (reference, reshuffled) = ShuffleBag.advance(state, pool: pool, resolved: refs) {
-        print("ok   shuffle bag reshuffled after exhausting -> drew \(reference.key), \(reshuffled.remaining.count) left")
+    if let (reference, reshuffled) = ShuffleBag.advance(state, deck: deck) {
+        print("ok   shuffle bag reshuffled after exhausting -> drew \(reference.key), \(reshuffled.remainingCount) left")
         state = reshuffled
     } else {
         print("FAIL shuffle bag: did not reshuffle after exhausting")
@@ -73,12 +74,12 @@ do {
     // the fingerprint must differ, so the bag rebuilds around the new set
     // instead of carrying over keys that may no longer even be in the pool.
     let editedRefs = Array(refs.prefix(2))
-    if let (reference, resetState) = ShuffleBag.advance(state, pool: pool, resolved: editedRefs) {
+    if let (reference, resetState) = ShuffleBag.advance(state, deck: ShuffleBag.Deck(pool: pool, references: editedRefs)) {
         let expectedRemaining = editedRefs.count - 1
         print(
-            resetState.remaining.count == expectedRemaining && editedRefs.map(\.key).contains(reference.key)
+            resetState.remainingCount == expectedRemaining && editedRefs.map(\.key).contains(reference.key)
                 ? "ok   shuffle bag reset when rules changed under the same pool id"
-                : "FAIL shuffle bag did not reset on rule change -> remaining \(resetState.remaining)"
+                : "FAIL shuffle bag did not reset on rule change -> remaining \(resetState.remainingCount)"
         )
     } else {
         print("FAIL shuffle bag: advance returned nil after rule change")

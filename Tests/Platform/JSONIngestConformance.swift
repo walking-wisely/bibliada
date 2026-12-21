@@ -32,6 +32,7 @@ enum StoreUse: Hashable, Sendable, CustomTestStringConvertible {
         switch self {
         case .derived(.verseCache): .verseCache
         case .derived(.shuffleBag): .shuffleBag
+        case .derived(.shuffleBagRound): .shuffleBagRound
         case .person(.settings): .settings
         case .person(.versePools): .versePools
         }
@@ -42,6 +43,7 @@ enum StoreUse: Hashable, Sendable, CustomTestStringConvertible {
         switch self {
         case .derived(.verseCache): "VerseCache"
         case .derived(.shuffleBag): "ShuffleBag"
+        case .derived(.shuffleBagRound): "ShuffleBagRound"
         case .person(.settings): "Settings"
         case .person(.versePools): "Pools"
         }
@@ -118,9 +120,27 @@ struct StoreSubject {
         }
     )
 
-    /// `ShuffleBagStore`.
+    /// `ShuffleBagStore` over the bag released versions store, which it reads and never writes.
     static let shuffleBag = StoreSubject(
         key: ShuffleBagFixtures.key,
+        migratedKeys: [],
+        feeds: [:],
+        load: { defaults in
+            let store = ShuffleBagStore(defaults: defaults)
+            _ = store.keepsUnreadableBag
+            return store.loadReleased().flatMap { JSONValue(encoding: $0) }
+        },
+        keepsCopy: { ShuffleBagStore(defaults: $0).keepsUnreadableBag },
+        rewrite: { defaults in
+            let store = ShuffleBagStore(defaults: defaults)
+            var generator = SeededGenerator(seed: 1)
+            _ = store.draw(pool: ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID), resolved: ShuffleBagFixtures.sampleResolved, using: &generator)
+        }
+    )
+
+    /// `ShuffleBagStore` over the round it stores.
+    static let shuffleBagRound = StoreSubject(
+        key: ShuffleBagFixtures.roundKey,
         migratedKeys: [],
         feeds: [:],
         load: { defaults in
@@ -131,7 +151,7 @@ struct StoreSubject {
         keepsCopy: { ShuffleBagStore(defaults: $0).keepsUnreadableBag },
         rewrite: { defaults in
             let store = ShuffleBagStore(defaults: defaults)
-            store.save(store.load() ?? ShuffleBagState(fingerprint: "0", remaining: []))
+            store.save(store.load() ?? ShuffleBagRound(fingerprint: "0", order: []))
         }
     )
 

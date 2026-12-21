@@ -24,7 +24,7 @@ struct ShuffleBagStoreTests {
         defer { suite.drop() }
         try Self.storeSample(in: suite)
 
-        let state = ShuffleBagStore(defaults: suite.defaults).load()
+        let state = ShuffleBagStore(defaults: suite.defaults).loadReleased()
 
         #expect(state == ShuffleBagState(fingerprint: "41d84ccea8410920", remaining: ["PSA.23.3", "PSA.23.1", "PSA.23.4"]))
     }
@@ -42,6 +42,75 @@ struct ShuffleBagStoreTests {
         }
 
         #expect(dealt == ["PSA.23.4", "PSA.23.1", "PSA.23.3"])
+    }
+
+    @Test func drawsLeaveTheReleasedBagUnderItsKeyByteForByte() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        try Self.storeSample(in: suite)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+        let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
+        var generator = SeededGenerator(seed: 1)
+
+        for _ in 0..<5 { _ = store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator) }
+
+        #expect(suite.defaults.data(forKey: ShuffleBagFixtures.key) == (try ShuffleBagFixtures.sample("shuffle-bag-v1")))
+    }
+
+    @Test func aRoundOfTheSecondShapeContinuesWhereItLeftOff() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        suite.defaults.set(try ShuffleBagFixtures.sample("shuffle-bag-v2"), forKey: ShuffleBagFixtures.roundKey)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+        let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
+        var generator = SeededGenerator(seed: 1)
+
+        let dealt = (0..<6).compactMap { _ in
+            store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)?.key
+        }
+
+        #expect(Array(dealt.prefix(2)) == ["PSA.23.1", "PSA.23.3"])
+        #expect(Set(dealt.suffix(4)) == Set(ShuffleBagFixtures.sampleResolved.map(\.key)))
+    }
+
+    @Test func aStoredRoundWinsOverTheReleasedBag() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        try Self.storeSample(in: suite)
+        suite.defaults.set(try ShuffleBagFixtures.sample("shuffle-bag-v2"), forKey: ShuffleBagFixtures.roundKey)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+        let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
+        var generator = SeededGenerator(seed: 1)
+
+        let dealt = (0..<2).compactMap { _ in
+            store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)?.key
+        }
+
+        #expect(dealt == ["PSA.23.1", "PSA.23.3"])
+    }
+
+    @Test(arguments: ShuffleBagFixtures.unreadableRounds)
+    func anUnreadableRoundStartsANewRoundInsteadOfTheReleasedBag(bag: UnreadableBag) throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        try Self.storeSample(in: suite)
+        suite.defaults.set(bag.value, forKey: ShuffleBagFixtures.roundKey)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+        let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
+        let deck = ShuffleBagFixtures.deck(pool, ShuffleBagFixtures.sampleResolved)
+
+        #expect(store.current(in: deck) == nil)
+    }
+
+    @Test func aReleasedBagIsContinuedOnlyWhileNoRoundIsStored() throws {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        try Self.storeSample(in: suite)
+        let store = ShuffleBagStore(defaults: suite.defaults)
+        let deck = ShuffleBagFixtures.deck(ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID), ShuffleBagFixtures.sampleResolved)
+
+        #expect(store.current(in: deck)?.remainingCount == 3)
+        #expect(store.load() == nil)
     }
 
     @Test func drawsFromTwoStoresOverOneSuiteNeverRepeatUntilEveryReferenceIsDealt() {
@@ -83,7 +152,7 @@ struct ShuffleBagStoreTests {
         try Self.storeSample(in: suite)
         let before = Self.snapshot(suite)
 
-        _ = ShuffleBagStore(defaults: suite.defaults).load()
+        _ = ShuffleBagStore(defaults: suite.defaults).loadReleased()
 
         #expect(Self.snapshot(suite) == before)
     }
@@ -95,7 +164,7 @@ struct ShuffleBagStoreTests {
         suite.defaults.set(bag.value, forKey: ShuffleBagFixtures.key)
         let before = Self.snapshot(suite)
 
-        let state = ShuffleBagStore(defaults: suite.defaults).load()
+        let state = ShuffleBagStore(defaults: suite.defaults).loadReleased()
 
         #expect(state == nil)
         #expect(Self.snapshot(suite) == before)

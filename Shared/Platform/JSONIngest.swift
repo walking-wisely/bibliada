@@ -20,7 +20,7 @@ import Foundation
 enum JSONIngest {
     /// Uses whose JSON the app derives and can rebuild; read whole or not at all.
     enum DerivedState: CaseIterable, Sendable {
-        case verseCache, shuffleBag
+        case verseCache, shuffleBag, shuffleBagRound
     }
 
     /// Uses whose JSON holds what the person made or set; salvaged by field or item.

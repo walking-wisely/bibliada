@@ -95,7 +95,7 @@ enum VerseProviderFixtures {
     /// Stores `garbage` under the key the shuffle bag uses; the suite must not hold a bag yet.
     static func storeUnreadableBag(in suite: DefaultsSuite) {
         let keys = keysWritten(in: suite) {
-            ShuffleBagStore(defaults: suite.defaults).save(ShuffleBagState(fingerprint: "0", remaining: []))
+            ShuffleBagStore(defaults: suite.defaults).save(ShuffleBagRound(fingerprint: "0", order: []))
         }
         for key in keys { suite.defaults.set(garbage, forKey: key) }
     }

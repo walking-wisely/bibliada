@@ -57,6 +57,24 @@ For every kind, reading never writes, and whatever a rewrite would lose is first
 byte in the backup. Unknown keys from a newer version are never an error. Whenever data is
 left out, replaced or refused, the person is told in words, with a way to reach the kept copy.
 
+## Shuffle bag keys
+
+Released versions store the bag under `versePoolShuffleBag.v1` as the verse keys not yet dealt.
+A whole-Bible pool makes that about 350 KB, rewritten on every draw. Later versions store it
+under `versePoolShuffleBag.v2` as the deal order, the positions of the pool's references packed
+in base64, and how many of them have been dealt, about 83 KB for the whole Bible.
+
+- A newer version reads `v2`. When `v2` is absent it continues the `v1` bag in the order `v1`
+  holds it, so a released bag carries on where it left off. When `v2` is present, readable or
+  not, `v1` is not read for dealing.
+- A newer version never writes or removes `v1`. That value stays byte for byte where it is, and
+  one that is unreadable or holds keys a newer version added counts as kept.
+- An older version does not know `v2`, so it never backs up, reports or overwrites it. It keeps
+  reading and writing `v1`. While an older and a newer process run side by side (an older widget
+  still running after the app updates), the two deal from separate bags: each deals every verse
+  once per round of its own bag, but a verse can come once from each. Nothing is lost and nothing
+  is reported. Writing `v1` as well would bring back the cost `v2` removes, so it is not done.
+
 ## Samples
 
 Each release adds a sample of everything in the table as that version writes it, and

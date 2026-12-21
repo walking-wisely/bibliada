@@ -49,13 +49,8 @@ actor VerseProvider {
     func nextVerse(enabledTranslations: [String]) async -> Verse {
         let cached = verseCache.load()?.verse
         let pool = await activePool()
-        let result = Self.pick(
-            pool: pool,
-            translations: enabledTranslations,
-            avoiding: cached,
-            shuffleBag: shuffleBag,
-            using: &generator
-        )
+        let source = source(pool: pool, translations: Self.bundled(enabledTranslations))
+        let result = Self.pick(from: source, avoiding: cached, shuffleBag: shuffleBag, using: &generator)
         verseCache.save(result)
         return result
     }
@@ -76,20 +71,19 @@ actor VerseProvider {
         return bundled.isEmpty ? [BundledTranslations.defaultID] : bundled
     }
 
-    /// Draws from the pool references some translation has, in one that has it, else a random curated verse.
+    /// What a draw from this pool in these translations deals from.
+    private func source(pool: VersePool, translations: [String]) -> DrawSource {
+        DrawSource(identity: DrawSource.Identity(pool: pool, translations: translations), pool: pool)
+    }
+
+    /// Draws from the source's deck in a translation that has the reference, else a random curated verse.
     private static func pick(
-        pool: VersePool,
-        translations: [String],
+        from source: DrawSource,
         avoiding cached: Verse?,
         shuffleBag: ShuffleBagStore,
         using generator: inout some RandomNumberGenerator
     ) -> Verse {
-        let translations = bundled(translations)
-        let keySets = translations.map { TranslationCatalog.referenceKeys(translationID: $0) }
-        let available = VersePoolResolver.resolve(rules: pool.rules).filter { reference in
-            let key = reference.key
-            return keySets.contains { $0.contains(key) }
-        }
+        let translations = source.identity.translations
         let isCached = { (reference: VerseReference) -> Bool in
             guard let cached,
                   TranslationCatalog.referenceKeys(translationID: cached.translation).contains(reference.key) else {
@@ -97,17 +91,9 @@ actor VerseProvider {
             }
             return TranslationCatalog.verse(reference: reference, translationID: cached.translation)?.reference == cached.reference
         }
-        // Loads and saves around `advance` instead of calling `draw`, which cannot pass `avoiding`.
-        if let (reference, next) = ShuffleBag.advance(
-            shuffleBag.load(),
-            pool: pool,
-            resolved: available,
-            avoiding: isCached,
-            using: &generator
-        ) {
-            shuffleBag.save(next)
+        if let reference = shuffleBag.draw(deck: source.deck, avoiding: isCached, using: &generator) {
             let key = reference.key
-            if let translationID = zip(translations, keySets)
+            if let translationID = zip(translations, source.keySets)
                 .filter({ $0.1.contains(key) })
                 .map(\.0)
                 .randomElement(using: &generator),
@@ -120,5 +106,52 @@ actor VerseProvider {
             avoiding: cached.flatMap(TranslationCatalog.curatedReference(of:)),
             using: &generator
         )
+    }
+}
+
+/// The pool references some of a list of translations has, as the deck a draw deals from, with each
+/// translation's reference keys, built for one pool id, rule content and translation list, named by
+/// `identity`.
+private struct DrawSource {
+    /// What the source was built from; two sources with equal identities hold the same references.
+    struct Identity: Equatable {
+        /// The pool's id, which the deck's fingerprint folds in.
+        let poolID: UUID
+        /// Each rule's range and whether it excludes, in rule order; the rules' SwiftUI ids are left out.
+        let rules: [RuleContent]
+        /// Bundled translation ids, in the order a draw chooses among them; never empty.
+        let translations: [String]
+
+        init(pool: VersePool, translations: [String]) {
+            poolID = pool.id
+            rules = pool.rules.map { RuleContent(range: $0.range, isExclusion: $0.isExclusion) }
+            self.translations = translations
+        }
+    }
+
+    /// One pool rule without its id.
+    struct RuleContent: Equatable {
+        /// The range the rule adds or removes.
+        let range: VerseRange
+        /// Whether the rule removes `range`.
+        let isExclusion: Bool
+    }
+
+    /// The pool id, rule content and translations this source was built for.
+    let identity: Identity
+    /// The pool references some of `identity.translations` has, in canonical order; empty when none has any.
+    let deck: ShuffleBag.Deck
+    /// The reference keys of each of `identity.translations`, in the same order.
+    let keySets: [Set<String>]
+
+    init(identity: Identity, pool: VersePool) {
+        self.identity = identity
+        let keySets = identity.translations.map { TranslationCatalog.referenceKeys(translationID: $0) }
+        let available = VersePoolResolver.resolve(rules: pool.rules).filter { reference in
+            let key = reference.key
+            return keySets.contains { $0.contains(key) }
+        }
+        self.keySets = keySets
+        deck = ShuffleBag.Deck(pool: pool, references: available)
     }
 }
