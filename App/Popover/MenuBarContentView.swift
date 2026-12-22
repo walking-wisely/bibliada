@@ -70,13 +70,14 @@ struct MenuBarContentView: View {
     /// Submenu with one item per user pool; the built-in pool is absent because it can't be appended to.
     @ViewBuilder
     private var addToPoolMenu: some View {
+        let pools = ShownVerseRules.addTargets(in: poolStore)
         Menu(language.t(PoolBrowserLoc.menuAddCurrentVerseTo)) {
-            if poolStore.pools.isEmpty {
+            if pools.isEmpty {
                 Text(language.t(PoolBrowserLoc.menuNoPoolsYet))
             } else {
-                ForEach(poolStore.pools) { pool in
-                    Button(pool.name) {
-                        addCurrentVerse(toPoolWithID: pool.id)
+                ForEach(pools) { pool in
+                    Button(PoolNaming.displayName(of: pool, in: language)) {
+                        ShownVerseRules.add(appState.verse, toPoolWithID: pool.id, in: poolStore)
                     }
                 }
             }
@@ -85,24 +86,11 @@ struct MenuBarContentView: View {
 
     /// The active pool if it is user-created, else nil so the exclude item disables.
     private var excludeTargetPool: VersePool? {
-        let pool = poolStore.activePool(settings: settingsStore.settings)
-        return pool.isBuiltIn ? nil : pool
-    }
-
-    /// Parses the current display reference back into a range via the shared parser.
-    private func currentRange() -> VerseRange? {
-        ReferenceParser.parseOne(appState.verse.reference)
-    }
-
-    /// Appends the current verse as an inclusion rule to the given pool.
-    private func addCurrentVerse(toPoolWithID id: UUID) {
-        guard let range = currentRange() else { return }
-        poolStore.append(rule: PoolRule(range: range), toPoolWithID: id)
+        ShownVerseRules.excludeTarget(in: poolStore, settings: settingsStore.settings)
     }
 
     /// Appends the current verse as an exclusion rule to the active user pool.
     private func excludeCurrentVerse() {
-        guard let pool = excludeTargetPool, let range = currentRange() else { return }
-        poolStore.append(rule: PoolRule(range: range, isExclusion: true), toPoolWithID: pool.id)
+        ShownVerseRules.exclude(appState.verse, in: poolStore, settings: settingsStore.settings)
     }
 }

@@ -98,6 +98,14 @@ targets:
       - path: App/Refresh
       - path: App/Overlay
       - path: App/Shared/KeptCopies
+      - path: App/Settings/Verses/PoolList.swift
+      - path: App/Settings/Verses/PoolEditor/PoolEditorModel.swift
+      - path: App/Settings/Verses/PoolEditor/OmnibarText.swift
+      - path: App/Settings/Verses/PoolEditor/PoolPreview.swift
+      - path: App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift
+      - path: App/Settings/Verses/PoolEditor/Discovery/VerseSelection.swift
+      - path: App/Settings/Verses/ImportExport/PoolInterchange.swift
+      - path: App/Settings/Verses/ImportExport/PoolIOOutcome.swift
       - path: Tests
     settings:
       base:

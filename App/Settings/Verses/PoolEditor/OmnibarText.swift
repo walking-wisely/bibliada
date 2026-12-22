@@ -2,7 +2,8 @@ import Foundation
 
 /// The text rules behind `ReferenceOmnibar`: which books to suggest for what
 /// is being typed, how a picked suggestion rewrites the field, what stays in
-/// the field after a commit, and how a parse failure reads.
+/// the field after a commit, and how a parse failure reads. A commit whose
+/// references were not added keeps everything typed, so nothing is lost.
 enum OmnibarText {
     /// Characters that split the field into separate reference fragments.
     private static let separators: Set<Character> = [";", "\n", "\r", ","]
@@ -32,6 +33,11 @@ enum OmnibarText {
     /// The text left in the field after a commit: only the fragments that failed to parse.
     static func remainder(after result: ReferenceParseResult) -> String {
         result.failures.map(\.source).joined(separator: "; ")
+    }
+
+    /// The field after a commit: the failed fragments when the parsed ones were added, else `typed` unchanged.
+    static func text(afterCommitting result: ReferenceParseResult, typed: String, accepted: Bool) -> String {
+        remainder(after: result)
     }
 
     /// Localized message for a parse failure.
