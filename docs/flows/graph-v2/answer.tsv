@@ -1691,3 +1691,1341 @@ q:T.tampering:step:settings.widget_render	failure	fl:T.tampering:step:settings.w
 q:S.values:state:settings_widget_own	handled	code:Shared/Settings/SettingsStore.swift:95-98;code:Shared/Settings/StoredSettings.swift:82-110;code:Shared/Platform/JSONIngest.swift:78-84	read only by the widget on fallback, as the group is: absent defaults, bad field its fallback, not an object defaults; nothing writes it
 q:S.values:state:widget_config	failure	fl:G.other_than.reads:step:settings.widget_overlay	
 q:S.values:state:widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:66-91	built fresh at each call; the code never decodes a stored timeline
+q:A.calls:step:as.archive_export	handled	code:scripts/release.sh:58;code:scripts/release.sh:440;code:scripts/release.sh:481	
+q:A.calls:step:ci.build	failure	fl:A.calls:step:ci.build	
+q:A.calls:step:ci.checks	failure	fl:A.calls:step:ci.checks	
+q:A.calls:step:ci.pr_opened	failure	fl:A.calls:step:ci.pr_opened	
+q:A.calls:step:ci.test	failure	fl:A.calls:step:ci.test	
+q:A.calls:step:rel.archive	failure	fl:A.calls:step:rel.archive	
+q:A.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:113-117	
+q:A.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:86-88;.github/workflows/release.yml:99	
+q:A.calls:step:rel.export	handled	code:scripts/release.sh:530-531;scripts/release.sh:540-541	
+q:A.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:146;.github/workflows/release.yml:160-162	
+q:A.calls:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:123;scripts/release.sh:231	
+q:A.calls:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:724;scripts/release.sh:726	
+q:A.calls:step:rel.notarize_app	handled	code:scripts/release.sh:587;scripts/release.sh:590;scripts/release.sh:616;scripts/release.sh:655	
+q:A.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:811;scripts/release.sh:616;scripts/release.sh:655;scripts/release.sh:812	
+q:A.calls:step:rel.publish	failure	fl:A.calls:step:rel.publish	
+q:A.calls:step:rel.staple_app	handled	code:scripts/release.sh:665;scripts/release.sh:666;scripts/release.sh:679	
+q:A.calls:step:rel.tag_push	handled	code:.github/workflows/release.yml:67-70;.github/workflows/release.yml:86-88;.github/workflows/release.yml:99	
+q:A.calls:step:rel.upload_artifact	failure	fl:A.calls:step:rel.upload_artifact	
+q:A.calls:step:rel.verify_signature	handled	code:scripts/release.sh:510-511;scripts/release.sh:516-531	
+q:A.deletes:step:rel.cleanup	handled	code:.github/workflows/release.yml:238;.github/workflows/release.yml:249;.github/workflows/release.yml:262	
+q:A.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:169;scripts/release.sh:254-259	
+q:A.deletes:step:rel.prepare_dir	failure	fl:A.deletes:step:rel.prepare_dir	
+q:A.reads:step:as.archive_export	handled	code:scripts/release.sh:374;code:scripts/release.sh:382;code:scripts/release.sh:463;code:scripts/release.sh:469;code:scripts/release.sh:471	
+q:A.reads:step:as.manifest	handled	code:scripts/release.sh:740;code:scripts/release.sh:745;code:scripts/release.sh:882;code:scripts/release.sh:883	
+q:A.reads:step:as.preflight	handled	code:scripts/release.sh:243;code:scripts/release.sh:248;code:scripts/release.sh:254;code:scripts/release.sh:283;code:scripts/release.sh:284	
+q:A.reads:step:ci.build	handled	code:.github/workflows/ci.yml:34	
+q:A.reads:step:ci.checks	handled	code:scripts/smoke/run.sh:14;scripts/check-seams.sh:59;scripts/check-seams.sh:60	
+q:A.reads:step:ci.test	failure	fl:A.reads:step:ci.test	
+q:A.reads:step:gen.regenerate	handled	code:scripts/generate_canon.py:29;code:scripts/generate_canon.py:30;code:scripts/generate_canon.py:55;code:scripts/generate_curated_references.py:117;code:scripts/generate_curated_references.py:148	
+q:A.reads:step:rel.archive	failure	fl:A.reads:step:rel.archive	
+q:A.reads:step:rel.checkout	handled	code:.github/workflows/release.yml:102-108	
+q:A.reads:step:rel.derive_version	handled	code:.github/workflows/release.yml:207;scripts/release.sh:248-251;scripts/release.sh:267-273	
+q:A.reads:step:rel.export	handled	code:scripts/release.sh:463-471	
+q:A.reads:step:rel.generate_project	failure	fl:A.reads:step:rel.generate_project	
+q:A.reads:step:rel.import_cert	handled	code:.github/workflows/release.yml:133-135;scripts/release.sh:267-273	
+q:A.reads:step:rel.locate	handled	code:.github/workflows/release.yml:193;.github/workflows/release.yml:203;scripts/release.sh:141;scripts/release.sh:168	
+q:A.reads:step:rel.make_dmg	handled	code:scripts/release.sh:267;scripts/release.sh:273;scripts/release.sh:720	
+q:A.reads:step:rel.manifest	failure	fl:A.reads:step:rel.manifest	
+q:A.reads:step:rel.notarize_app	handled	code:scripts/release.sh:197;scripts/release.sh:783;scripts/release.sh:797	
+q:A.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:575;scripts/release.sh:726;scripts/release.sh:197	
+q:A.reads:step:rel.preflight	failure	fl:A.reads:step:rel.preflight	
+q:A.reads:step:rel.publish	handled	code:.github/workflows/release.yml:250;scripts/release.sh:745;scripts/release.sh:747;scripts/release.sh:754	
+q:A.reads:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:666	
+q:A.reads:step:rel.tag_push	failure	fl:A.reads:step:rel.tag_push	
+q:A.reads:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:138;.github/workflows/release.yml:183;scripts/release.sh:879	
+q:A.reads:step:rel.verify_signature	handled	code:scripts/release.sh:503	
+q:A.reads:step:rel.write_api_key	handled	code:.github/workflows/release.yml:181;scripts/release.sh:195-197	
+q:A.reads:step:rel.zip	handled	code:scripts/release.sh:799;scripts/release.sh:800;scripts/release.sh:804	
+q:A.takes_input:step:as.by_hand	handled	code:scripts/release.sh:88;code:scripts/release.sh:125;code:scripts/release.sh:131;code:scripts/release.sh:165	
+q:A.takes_input:step:ci.pr_opened	failure	fl:A.takes_input:step:ci.pr_opened	
+q:A.takes_input:step:gen.regenerate	handled	code:scripts/generate_canon.py:18;code:scripts/generate_canon.py:19;code:scripts/generate_canon.py:20;code:scripts/generate_curated_references.py:95;code:scripts/generate_curated_references.py:111	
+q:A.takes_input:step:rel.by_hand	failure	fl:A.takes_input:step:rel.by_hand	
+q:A.takes_input:step:rel.dispatch	failure	fl:A.takes_input:step:rel.dispatch	
+q:A.takes_input:step:rel.tag_push	handled	code:.github/workflows/release.yml:211-213	
+q:A.time:step:rel.notarize_app	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:A.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:A.writes:step:as.archive_export	handled	code:scripts/release.sh:409;code:scripts/release.sh:410;code:scripts/release.sh:473;code:scripts/release.sh:474	
+q:A.writes:step:as.keep_pkg	handled	code:scripts/release.sh:58;code:scripts/release.sh:882;code:scripts/release.sh:883;code:scripts/release.sh:853	
+q:A.writes:step:as.manifest	handled	code:scripts/release.sh:747;code:scripts/release.sh:754	
+q:A.writes:step:ci.build	handled	code:.github/workflows/ci.yml:32;.github/workflows/ci.yml:34	
+q:A.writes:step:ci.checks	handled	code:scripts/check-seams.sh:7;scripts/check-seams.sh:63	
+q:A.writes:step:ci.test	handled	code:.github/workflows/ci.yml:46;.github/workflows/ci.yml:48	
+q:A.writes:step:gen.regenerate	handled	code:scripts/generate_canon.py:20;code:scripts/generate_canon.py:55;code:scripts/generate_curated_references.py:108;code:scripts/generate_curated_references.py:148	
+q:A.writes:step:rel.archive	failure	fl:A.writes:step:rel.archive	
+q:A.writes:step:rel.checkout	handled	code:scripts/release.sh:318-321	
+q:A.writes:step:rel.export	handled	code:scripts/release.sh:473-474	
+q:A.writes:step:rel.generate_project	handled	code:scripts/release.sh:407;.gitignore:2	
+q:A.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:131;.github/workflows/release.yml:143	
+q:A.writes:step:rel.make_dmg	handled	code:scripts/release.sh:883;scripts/release.sh:697	
+q:A.writes:step:rel.manifest	handled	code:scripts/release.sh:882;scripts/release.sh:883;scripts/release.sh:747	
+q:A.writes:step:rel.notarize_app	handled	code:scripts/release.sh:879;scripts/release.sh:883;scripts/release.sh:610	
+q:A.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:883;scripts/release.sh:610;scripts/release.sh:665	
+q:A.writes:step:rel.preflight	handled	code:scripts/release.sh:279;scripts/release.sh:313;scripts/release.sh:332-335	
+q:A.writes:step:rel.prepare_dir	handled	code:scripts/release.sh:58;scripts/release.sh:882-883	
+q:A.writes:step:rel.publish	handled	code:.github/workflows/release.yml:256;.github/workflows/release.yml:259	
+q:A.writes:step:rel.staple_app	handled	code:scripts/release.sh:665;scripts/release.sh:666	
+q:A.writes:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:244;.github/workflows/release.yml:285	
+q:A.writes:step:rel.verify_signature	handled	code:scripts/release.sh:551-556	
+q:A.writes:step:rel.write_api_key	handled	code:.github/workflows/release.yml:183-185	
+q:A.writes:step:rel.zip	handled	code:scripts/release.sh:882;scripts/release.sh:883;scripts/release.sh:804	
+q:C.applied_long:step:as.archive_export	n/a		Archive and export are each one xcodebuild call that ends when xcodebuild returns; the absence of any timeout on those calls is answered under G.late.calls.
+q:C.applied_long:step:as.by_hand	failure	fl:C.applied_long:step:as.by_hand	
+q:C.applied_long:step:ci.build	failure	fl:C.applied_long:step:ci.build	
+q:C.applied_long:step:ci.checks	failure	fl:C.applied_long:step:ci.checks	
+q:C.applied_long:step:ci.pr_opened	n/a		The trigger is a single event that queues three jobs and ends; how long each job runs is answered on steps ci.checks, ci.build and ci.test.
+q:C.applied_long:step:ci.test	failure	fl:C.applied_long:step:ci.test	
+q:C.applied_long:step:gen.regenerate	n/a		Both scripts read about 18 MB of JSON and write one small file in a single pass with no loops over the network; there is nothing to keep running too long.
+q:C.applied_long:step:rel.archive	handled	code:.github/workflows/release.yml:99;.github/workflows/release.yml:160-162	
+q:C.applied_long:step:rel.by_hand	n/a		A by-hand run holds nothing open after it ends: its temporary folder is removed by the EXIT trap (release.sh:864-873) and the login keychain stays as the owner keeps it.
+q:C.applied_long:step:rel.checkout	n/a		Checkout and xcode-select finish inside their steps; what outlives them is the token kept in .git/config, answered under G.as_well_as.writes.
+q:C.applied_long:step:rel.dispatch	handled	code:.github/workflows/release.yml:99	
+q:C.applied_long:step:rel.export	handled	code:.github/workflows/release.yml:99	
+q:C.applied_long:step:rel.import_cert	failure	fl:C.applied_long:step:rel.import_cert	
+q:C.applied_long:step:rel.install_xcodegen	n/a		brew install ends within its step; its lasting effect is the installed binary, answered under elevation of privilege.
+q:C.applied_long:step:rel.make_dmg	handled	code:.github/workflows/release.yml:99	
+q:C.applied_long:step:rel.notarize_app	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:C.applied_long:step:rel.notarize_dmg	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:C.applied_long:step:rel.publish	n/a		Publishing is a single gh release create call with no duration of its own; the release staying up is the intended outcome, and its later removal is answered under G.reverse.writes.
+q:C.applied_long:step:rel.staple_app	handled	code:.github/workflows/release.yml:99	
+q:C.applied_long:step:rel.tag_push	failure	fl:C.applied_long:step:rel.tag_push	
+q:C.applied_long:step:rel.upload_artifact	failure	fl:C.applied_long:step:rel.upload_artifact	
+q:C.applied_long:step:rel.verify_signature	n/a		Verification is a few local codesign calls with no network wait or prompt, so it cannot be applied too long.
+q:C.belief:step:as.archive_export	failure	fl:C.belief:step:as.archive_export	
+q:C.belief:step:as.by_hand	failure	fl:C.belief:step:as.by_hand	
+q:C.belief:step:ci.build	failure	fl:C.belief:step:ci.build	
+q:C.belief:step:ci.checks	failure	fl:C.belief:step:ci.checks	
+q:C.belief:step:ci.pr_opened	failure	fl:C.belief:step:ci.pr_opened	
+q:C.belief:step:ci.test	failure	fl:C.belief:step:ci.test	
+q:C.belief:step:gen.regenerate	failure	fl:C.belief:step:gen.regenerate	
+q:C.belief:step:rel.archive	handled	code:scripts/release.sh:345-348;App/Info.plist:34-37;Widget/Info.plist:19-22	
+q:C.belief:step:rel.by_hand	failure	fl:C.belief:step:rel.by_hand	
+q:C.belief:step:rel.checkout	failure	fl:C.belief:step:rel.checkout	
+q:C.belief:step:rel.dispatch	failure	fl:C.belief:step:rel.dispatch	
+q:C.belief:step:rel.export	handled	code:scripts/release.sh:469-471;scripts/ExportOptions-developer-id.plist:21-22	
+q:C.belief:step:rel.import_cert	handled	code:scripts/release.sh:267-273	
+q:C.belief:step:rel.install_xcodegen	handled	code:scripts/release.sh:406-407	
+q:C.belief:step:rel.make_dmg	handled	code:scripts/release.sh:701;scripts/release.sh:720;scripts/release.sh:726	
+q:C.belief:step:rel.notarize_app	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:C.belief:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:665;scripts/release.sh:666	
+q:C.belief:step:rel.publish	failure	fl:C.belief:step:rel.publish	
+q:C.belief:step:rel.staple_app	handled	code:scripts/release.sh:666	
+q:C.belief:step:rel.tag_push	failure	fl:C.belief:step:rel.tag_push	
+q:C.belief:step:rel.upload_artifact	failure	fl:C.belief:step:rel.upload_artifact	
+q:C.belief:step:rel.verify_signature	failure	fl:C.belief:step:rel.verify_signature	
+q:C.not_provided:step:as.archive_export	handled	code:scripts/release.sh:404;code:scripts/release.sh:407	
+q:C.not_provided:step:as.by_hand	n/a		The App Store variant is optional; no other step or release waits for an App Store build, so not running it leaves nothing half-done.
+q:C.not_provided:step:ci.build	n/a		Whether the build job runs at all is decided by the trigger and answered on step ci.pr_opened; once the run starts the job has no condition that could skip it.
+q:C.not_provided:step:ci.checks	n/a		Whether the checks job runs at all is decided by the trigger and answered on step ci.pr_opened; once the run starts the job has no condition that could skip it.
+q:C.not_provided:step:ci.pr_opened	failure	fl:C.not_provided:step:ci.pr_opened	
+q:C.not_provided:step:ci.test	n/a		Whether the test job runs at all is decided by the trigger and answered on step ci.pr_opened; once the run starts the job has no condition that could skip it.
+q:C.not_provided:step:gen.regenerate	failure	fl:C.not_provided:step:gen.regenerate	
+q:C.not_provided:step:rel.archive	handled	code:scripts/release.sh:58;scripts/release.sh:450	
+q:C.not_provided:step:rel.by_hand	handled	code:scripts/release.sh:750-752;scripts/release.sh:910	
+q:C.not_provided:step:rel.checkout	handled	code:.github/workflows/release.yml:102-108	
+q:C.not_provided:step:rel.dispatch	n/a		A dispatch is optional; a tag push alone starts a release, so not dispatching leaves nothing undone.
+q:C.not_provided:step:rel.export	handled	code:scripts/release.sh:58;scripts/release.sh:781	
+q:C.not_provided:step:rel.import_cert	handled	code:.github/workflows/release.yml:133-135	
+q:C.not_provided:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:123;scripts/release.sh:231	
+q:C.not_provided:step:rel.make_dmg	handled	code:scripts/release.sh:58;scripts/release.sh:712;scripts/release.sh:724	
+q:C.not_provided:step:rel.notarize_app	failure	fl:C.not_provided:step:rel.notarize_app	
+q:C.not_provided:step:rel.notarize_dmg	failure	fl:C.not_provided:step:rel.notarize_dmg	
+q:C.not_provided:step:rel.publish	failure	fl:C.not_provided:step:rel.publish	
+q:C.not_provided:step:rel.staple_app	failure	fl:C.not_provided:step:rel.staple_app	
+q:C.not_provided:step:rel.tag_push	failure	fl:C.not_provided:step:rel.tag_push	
+q:C.not_provided:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:242;.github/workflows/release.yml:245	
+q:C.not_provided:step:rel.verify_signature	failure	fl:C.not_provided:step:rel.verify_signature	
+q:C.provided_unsafe:step:as.archive_export	n/a		Archive and export run only after preflight passed and only for the app-store or both variant (877, 888-889); an upload the owner did not mean is answered at step:as.by_hand C.provided_unsafe.
+q:C.provided_unsafe:step:as.by_hand	failure	fl:C.provided_unsafe:step:as.by_hand	
+q:C.provided_unsafe:step:ci.build	handled	code:.github/workflows/ci.yml:4	
+q:C.provided_unsafe:step:ci.checks	handled	code:.github/workflows/ci.yml:4	
+q:C.provided_unsafe:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:4	
+q:C.provided_unsafe:step:ci.test	handled	code:.github/workflows/ci.yml:4	
+q:C.provided_unsafe:step:gen.regenerate	handled	code:scripts/generate_canon.py:29;code:scripts/generate_canon.py:55;code:scripts/generate_curated_references.py:117;code:scripts/generate_curated_references.py:120;code:scripts/generate_curated_references.py:148	
+q:C.provided_unsafe:step:rel.archive	failure	fl:C.provided_unsafe:step:rel.archive	
+q:C.provided_unsafe:step:rel.by_hand	failure	fl:C.provided_unsafe:step:rel.by_hand	
+q:C.provided_unsafe:step:rel.checkout	failure	fl:C.provided_unsafe:step:rel.checkout	
+q:C.provided_unsafe:step:rel.dispatch	failure	fl:C.provided_unsafe:step:rel.dispatch	
+q:C.provided_unsafe:step:rel.export	failure	fl:C.provided_unsafe:step:rel.export	
+q:C.provided_unsafe:step:rel.import_cert	failure	fl:C.provided_unsafe:step:rel.import_cert	
+q:C.provided_unsafe:step:rel.install_xcodegen	n/a		Installing a build tool is not harmful by itself on any trigger; the harm is what the installed code can do later, answered under elevation and tampering.
+q:C.provided_unsafe:step:rel.make_dmg	failure	fl:C.provided_unsafe:step:rel.make_dmg	
+q:C.provided_unsafe:step:rel.notarize_app	failure	fl:C.provided_unsafe:step:rel.notarize_app	
+q:C.provided_unsafe:step:rel.notarize_dmg	failure	fl:C.provided_unsafe:step:rel.notarize_dmg	
+q:C.provided_unsafe:step:rel.publish	failure	fl:C.provided_unsafe:step:rel.publish	
+q:C.provided_unsafe:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:666	
+q:C.provided_unsafe:step:rel.tag_push	failure	fl:C.provided_unsafe:step:rel.tag_push	
+q:C.provided_unsafe:step:rel.upload_artifact	failure	fl:C.provided_unsafe:step:rel.upload_artifact	
+q:C.provided_unsafe:step:rel.verify_signature	n/a		Running verification when it is not needed costs seconds and changes nothing.
+q:C.stopped_early:step:as.archive_export	handled	code:scripts/release.sh:58;code:scripts/release.sh:450;code:scripts/release.sh:851	
+q:C.stopped_early:step:as.by_hand	failure	fl:C.stopped_early:step:as.by_hand	
+q:C.stopped_early:step:ci.build	handled	code:.github/workflows/ci.yml:9	
+q:C.stopped_early:step:ci.checks	handled	code:.github/workflows/ci.yml:9	
+q:C.stopped_early:step:ci.pr_opened	failure	fl:C.stopped_early:step:ci.pr_opened	
+q:C.stopped_early:step:ci.test	handled	code:.github/workflows/ci.yml:9	
+q:C.stopped_early:step:gen.regenerate	handled	code:scripts/generate_canon.py:55;code:scripts/generate_curated_references.py:148	
+q:C.stopped_early:step:rel.archive	handled	code:scripts/release.sh:450;.github/workflows/release.yml:262-269	
+q:C.stopped_early:step:rel.by_hand	handled	code:scripts/release.sh:864-873;scripts/release.sh:328-330	
+q:C.stopped_early:step:rel.checkout	handled	code:.github/workflows/release.yml:114	
+q:C.stopped_early:step:rel.dispatch	handled	code:.github/workflows/release.yml:242;.github/workflows/release.yml:262-269	
+q:C.stopped_early:step:rel.export	handled	code:scripts/release.sh:781	
+q:C.stopped_early:step:rel.import_cert	handled	code:.github/workflows/release.yml:131;.github/workflows/release.yml:262-269	
+q:C.stopped_early:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:123;scripts/release.sh:231	
+q:C.stopped_early:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:724;.github/workflows/release.yml:250	
+q:C.stopped_early:step:rel.notarize_app	handled	code:scripts/release.sh:616;scripts/release.sh:655;.github/workflows/release.yml:250	
+q:C.stopped_early:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:655;.github/workflows/release.yml:250	
+q:C.stopped_early:step:rel.publish	failure	fl:C.stopped_early:step:rel.publish	
+q:C.stopped_early:step:rel.staple_app	handled	code:scripts/release.sh:665;scripts/release.sh:666;.github/workflows/release.yml:250	
+q:C.stopped_early:step:rel.tag_push	handled	code:.github/workflows/release.yml:259;.github/workflows/release.yml:262-269	
+q:C.stopped_early:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:99;.github/workflows/release.yml:250	
+q:C.stopped_early:step:rel.verify_signature	failure	fl:C.stopped_early:step:rel.verify_signature	
+q:C.wrong_timing:step:as.archive_export	n/a		The order inside the step is fixed by the code: entitlements, xcodegen, archive, export, then upload or copy (404-407, 440, 481, 837-853); the cross-variant timing in a both run is answered under G.late.reads.
+q:C.wrong_timing:step:as.by_hand	failure	fl:C.wrong_timing:step:as.by_hand	
+q:C.wrong_timing:step:ci.build	n/a		The build job shares no state with the other two jobs and runs on its own runner, so no order between them is needed.
+q:C.wrong_timing:step:ci.checks	n/a		The checks job shares no state with the other two jobs and runs on its own runner, so no order between them is needed.
+q:C.wrong_timing:step:ci.pr_opened	failure	fl:C.wrong_timing:step:ci.pr_opened	
+q:C.wrong_timing:step:ci.test	n/a		The test job shares no state with the other two jobs and runs on its own runner, so no order between them is needed.
+q:C.wrong_timing:step:gen.regenerate	failure	fl:C.wrong_timing:step:gen.regenerate	
+q:C.wrong_timing:step:rel.archive	failure	fl:C.wrong_timing:step:rel.archive	
+q:C.wrong_timing:step:rel.by_hand	handled	code:scripts/release.sh:318-326	
+q:C.wrong_timing:step:rel.checkout	n/a		Checkout is the first step of the job and needs nothing that comes before it.
+q:C.wrong_timing:step:rel.dispatch	handled	code:.github/workflows/release.yml:86-88;.github/workflows/release.yml:256	
+q:C.wrong_timing:step:rel.export	n/a		Export runs only after make_archive returns with an archive present (release.sh:450, 777-778); it cannot run before or out of order.
+q:C.wrong_timing:step:rel.import_cert	handled	code:.github/workflows/release.yml:119-125	
+q:C.wrong_timing:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:119-125	
+q:C.wrong_timing:step:rel.make_dmg	handled	code:scripts/release.sh:799;scripts/release.sh:806;scripts/release.sh:811	
+q:C.wrong_timing:step:rel.notarize_app	handled	code:scripts/release.sh:783;scripts/release.sh:798;scripts/release.sh:799	
+q:C.wrong_timing:step:rel.notarize_dmg	handled	code:scripts/release.sh:806;scripts/release.sh:811;scripts/release.sh:812;scripts/release.sh:901	
+q:C.wrong_timing:step:rel.publish	failure	fl:C.wrong_timing:step:rel.publish	
+q:C.wrong_timing:step:rel.staple_app	handled	code:scripts/release.sh:798;scripts/release.sh:799;scripts/release.sh:800	
+q:C.wrong_timing:step:rel.tag_push	failure	fl:C.wrong_timing:step:rel.tag_push	
+q:C.wrong_timing:step:rel.upload_artifact	failure	fl:C.wrong_timing:step:rel.upload_artifact	
+q:C.wrong_timing:step:rel.verify_signature	handled	code:scripts/release.sh:799-800;scripts/release.sh:666	
+q:G.after.calls:step:as.archive_export	n/a		The upload is the last action of this step (843-845); nothing inside the step is meant to follow it, so it cannot happen after its successor.
+q:G.after.calls:step:ci.build	handled	code:.github/workflows/ci.yml:27;.github/workflows/ci.yml:29	
+q:G.after.calls:step:ci.checks	handled	code:.github/workflows/ci.yml:16;.github/workflows/ci.yml:18;.github/workflows/ci.yml:20	
+q:G.after.calls:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:8;.github/workflows/ci.yml:9	
+q:G.after.calls:step:ci.test	handled	code:.github/workflows/ci.yml:41;.github/workflows/ci.yml:43	
+q:G.after.calls:step:rel.archive	n/a		The archive's calls to Apple and to xcodebuild happen inside one xcodebuild invocation; no later stage runs until it returns.
+q:G.after.calls:step:rel.checkout	n/a		The checkout and Xcode selection run first in a fixed order; no later step could run before them.
+q:G.after.calls:step:rel.dispatch	n/a		A dispatch starts its run directly; there is no later effect the run is meant to precede apart from its own steps, which run in order.
+q:G.after.calls:step:rel.export	n/a		Export's Apple and toolchain calls happen inside one xcodebuild -exportArchive call that returns before verification starts.
+q:G.after.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:143-172	
+q:G.after.calls:step:rel.install_xcodegen	n/a		The install runs once, before the keychain step, in the fixed order of release.yml; it cannot run after its user.
+q:G.after.calls:step:rel.make_dmg	handled	code:scripts/release.sh:720;scripts/release.sh:811	
+q:G.after.calls:step:rel.notarize_app	handled	code:scripts/release.sh:798;scripts/release.sh:799;scripts/release.sh:804	
+q:G.after.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:811;scripts/release.sh:812;scripts/release.sh:901	
+q:G.after.calls:step:rel.publish	n/a		The only step after publish is cleanup, which deletes credentials and does not depend on the release existing, so nothing that should follow the call can be harmed by its order.
+q:G.after.calls:step:rel.staple_app	handled	code:scripts/release.sh:800;scripts/release.sh:804;scripts/release.sh:806	
+q:G.after.calls:step:rel.tag_push	n/a		The tag push is the first event of this flow; there is no earlier effect the start of the run is meant to follow except the push itself.
+q:G.after.calls:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:238;.github/workflows/release.yml:249;.github/workflows/release.yml:262	
+q:G.after.calls:step:rel.verify_signature	n/a		Each codesign call returns before the next check runs; nothing that should follow verification runs before it.
+q:G.after.deletes:step:rel.cleanup	n/a		Only the post-job steps of actions/checkout follow cleanup in this job, and they do not use the keychain or the key files, so deleting them after those steps would change nothing.
+q:G.after.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:169;.github/workflows/release.yml:269	
+q:G.after.deletes:step:rel.prepare_dir	handled	code:scripts/release.sh:879-883	
+q:G.after.reads:step:as.archive_export	n/a		Entitlements and the project are read in a fixed order before the archive (404-407) and the export options before the export (463-471); no reader runs after the writer it depends on.
+q:G.after.reads:step:as.manifest	n/a		emit_manifest is the last step before the closing log lines (901-912); nothing that should follow its reads can run first.
+q:G.after.reads:step:as.preflight	n/a		Preflight is the first thing main runs after configure_auth (876-877); no step that should follow it can run before it reads the keychain and the tree.
+q:G.after.reads:step:ci.build	n/a		The checkout belongs to this job's runner alone and no other step or job writes to it after the build job reads it.
+q:G.after.reads:step:ci.checks	n/a		The checkout belongs to this job's runner alone and no other step or job writes to it after the checks job reads it.
+q:G.after.reads:step:ci.test	n/a		The checkout belongs to this job's runner alone and no other step or job writes to it after the test job reads it.
+q:G.after.reads:step:gen.regenerate	n/a		Each script reads all its inputs before it writes anything (canon 29-55, curated 117-148); nothing reads after a write it should have preceded.
+q:G.after.reads:step:rel.archive	n/a		All inputs the archive reads exist before it starts: the tree, the generated project and the keychain set up earlier in the job.
+q:G.after.reads:step:rel.checkout	handled	code:.github/workflows/release.yml:102-103	
+q:G.after.reads:step:rel.derive_version	n/a		The three secrets are put into this step's environment when it starts and read once; no other step runs in between.
+q:G.after.reads:step:rel.export	n/a		The filled options plist and the key file are read by exportArchive right after they are written in the same function.
+q:G.after.reads:step:rel.generate_project	handled	code:scripts/release.sh:404-407;scripts/release.sh:440	
+q:G.after.reads:step:rel.import_cert	n/a		The secrets are put into this step's environment when it starts and read once by the same script; no other step runs in between.
+q:G.after.reads:step:rel.locate	n/a		Locate runs right after the release.sh step and before upload and publish in one job (release.yml:229); nothing that should follow it can run first, and nothing writes dist/ in between.
+q:G.after.reads:step:rel.make_dmg	handled	code:scripts/release.sh:799;scripts/release.sh:806	
+q:G.after.reads:step:rel.manifest	handled	code:scripts/release.sh:885;scripts/release.sh:897;scripts/release.sh:901	
+q:G.after.reads:step:rel.notarize_app	handled	code:scripts/release.sh:797;scripts/release.sh:798	
+q:G.after.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:726;scripts/release.sh:811	
+q:G.after.reads:step:rel.preflight	failure	fl:G.after.reads:step:rel.preflight	
+q:G.after.reads:step:rel.publish	n/a		No step after publish writes the tag or the release directory, so publish reading them after something that should follow is not possible in this job.
+q:G.after.reads:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:665	
+q:G.after.reads:step:rel.tag_push	failure	fl:G.after.reads:step:rel.tag_push	
+q:G.after.reads:step:rel.upload_artifact	n/a		No later step writes dist/, so reading it after publish or cleanup would see the same files; publish reads the local directory, never the artifact.
+q:G.after.reads:step:rel.verify_signature	handled	code:scripts/release.sh:666;scripts/release.sh:674	
+q:G.after.reads:step:rel.write_api_key	n/a		The secret is put into this step's environment when it starts and read once by the same short script; no other step runs in between.
+q:G.after.reads:step:rel.zip	handled	code:scripts/release.sh:800;scripts/release.sh:804	
+q:G.after.takes_input:step:as.by_hand	failure	fl:G.after.takes_input:step:as.by_hand	
+q:G.after.takes_input:step:ci.pr_opened	failure	fl:G.after.takes_input:step:ci.pr_opened	
+q:G.after.takes_input:step:gen.regenerate	n/a		The scripts take their arguments once at start (curated 111) or none at all (canon); no input can arrive after the step it was meant for.
+q:G.after.takes_input:step:rel.by_hand	n/a		The script reads its flags and environment once at start (release.sh:88-168); input cannot arrive after it is used.
+q:G.after.takes_input:step:rel.dispatch	n/a		Inputs are fixed when the dispatch is submitted and read once by the run; they cannot arrive after the run uses them.
+q:G.after.takes_input:step:rel.tag_push	n/a		A tag pushed after a by-hand run is the double-build case, answered on the by-hand step; the push event itself does not depend on what happened before it.
+q:G.after.time:step:rel.notarize_app	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:G.after.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:G.after.writes:step:as.archive_export	n/a		The generated project is written before the archive reads it (407 before 440); the both-variant failure that leaves Developer ID files without a manifest is answered at step:as.preflight G.before.reads.
+q:G.after.writes:step:as.keep_pkg	n/a		The copy is followed only by emit_manifest in the same shell (888-901); nothing that should come after the copy can run before it.
+q:G.after.writes:step:as.manifest	n/a		Nothing in the run reads SHA256SUMS or RELEASE.txt after they are written except the cat lines right after (764-766).
+q:G.after.writes:step:ci.build	n/a		The build job writes its result once when it ends; whether a merge waited for it is answered on step ci.pr_opened.
+q:G.after.writes:step:ci.checks	n/a		The checks job writes its result once when it ends; whether a merge waited for it is answered on step ci.pr_opened.
+q:G.after.writes:step:ci.test	n/a		The test job writes its result once when it ends; whether a merge waited for it is answered on step ci.pr_opened.
+q:G.after.writes:step:gen.regenerate	n/a		Each script writes one file as its last action (canon 55, curated 148); nothing in the script follows the write.
+q:G.after.writes:step:rel.archive	n/a		Derived data is written during the archive and read only by later local builds; within a run nothing reads it after a later stage.
+q:G.after.writes:step:rel.checkout	n/a		Checkout writes the tree before any step that reads it; later writes into the tree by xcodegen and release.sh are generated, gitignored files and are covered under those steps.
+q:G.after.writes:step:rel.export	n/a		The exported app is written before verify reads it; verify starts only after exportArchive returns.
+q:G.after.writes:step:rel.generate_project	n/a		The project is written before xcodebuild reads it, in the same function; nothing that should follow the write can run first.
+q:G.after.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:169-174	
+q:G.after.writes:step:rel.make_dmg	handled	code:scripts/release.sh:806;scripts/release.sh:811;scripts/release.sh:901	
+q:G.after.writes:step:rel.manifest	handled	code:scripts/release.sh:897;scripts/release.sh:901;scripts/release.sh:904	
+q:G.after.writes:step:rel.notarize_app	handled	code:scripts/release.sh:610;scripts/release.sh:655	
+q:G.after.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:812;scripts/release.sh:901	
+q:G.after.writes:step:rel.preflight	n/a		Each preflight log line is printed right after the check it reports and die prints before exiting, so a log line cannot come after a later step.
+q:G.after.writes:step:rel.prepare_dir	n/a		mkdir -p runs on the line right after the delete and before any stage writes into the directory, so nothing can follow it first.
+q:G.after.writes:step:rel.publish	failure	fl:G.after.writes:step:rel.publish	
+q:G.after.writes:step:rel.staple_app	handled	code:scripts/release.sh:799;scripts/release.sh:804	
+q:G.after.writes:step:rel.upload_artifact	n/a		Nothing downstream in the workflow reads the stored artifact, so an artifact written after publish or cleanup changes no other step.
+q:G.after.writes:step:rel.verify_signature	n/a		Each log line is printed right after its check; die prints before the run stops.
+q:G.after.writes:step:rel.write_api_key	n/a		The file is written before release.sh starts, and release.sh is the only reader; steps run in the fixed order of release.yml.
+q:G.after.writes:step:rel.zip	handled	code:scripts/release.sh:804;scripts/release.sh:901	
+q:G.as_well_as.calls:step:as.archive_export	failure	fl:G.as_well_as.calls:step:as.archive_export	
+q:G.as_well_as.calls:step:ci.build	failure	fl:G.as_well_as.calls:step:ci.build	
+q:G.as_well_as.calls:step:ci.checks	n/a		Besides the tree, checkout leaves a read-only token in .git/config on a runner discarded after the job; with read permissions (observed) on a public repository it grants nothing a reader lacks.
+q:G.as_well_as.calls:step:ci.pr_opened	failure	fl:G.as_well_as.calls:step:ci.pr_opened	
+q:G.as_well_as.calls:step:ci.test	failure	fl:G.as_well_as.calls:step:ci.test	
+q:G.as_well_as.calls:step:rel.archive	failure	fl:G.as_well_as.calls:step:rel.archive	
+q:G.as_well_as.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:113-117	
+q:G.as_well_as.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:285	
+q:G.as_well_as.calls:step:rel.export	failure	fl:G.as_well_as.calls:step:rel.export	
+q:G.as_well_as.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:268	
+q:G.as_well_as.calls:step:rel.install_xcodegen	failure	fl:G.as_well_as.calls:step:rel.install_xcodegen	
+q:G.as_well_as.calls:step:rel.make_dmg	n/a		codesign is given only the dmg path, so --force replaces only the image's own signature and never re-signs the app inside it.
+q:G.as_well_as.calls:step:rel.notarize_app	handled	code:scripts/release.sh:797;scripts/release.sh:798	
+q:G.as_well_as.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:811	
+q:G.as_well_as.calls:step:rel.publish	handled	code:.github/workflows/release.yml:259	
+q:G.as_well_as.calls:step:rel.staple_app	handled	code:scripts/release.sh:665;scripts/release.sh:674	
+q:G.as_well_as.calls:step:rel.tag_push	handled	code:.github/workflows/ci.yml:3-5;.github/workflows/release.yml:285	
+q:G.as_well_as.calls:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:126;.github/workflows/release.yml:177;.github/workflows/release.yml:193;.github/workflows/release.yml:243	
+q:G.as_well_as.calls:step:rel.verify_signature	n/a		codesign --verify and --display only read the bundle; they do not sign, modify or contact anyone.
+q:G.as_well_as.deletes:step:rel.cleanup	handled	code:.github/workflows/release.yml:268;.github/workflows/release.yml:269	
+q:G.as_well_as.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:138;.github/workflows/release.yml:169	
+q:G.as_well_as.deletes:step:rel.prepare_dir	failure	fl:G.as_well_as.deletes:step:rel.prepare_dir	
+q:G.as_well_as.reads:step:as.archive_export	handled	code:scripts/release.sh:407;code:project.yml:42	
+q:G.as_well_as.reads:step:as.manifest	failure	fl:G.as_well_as.reads:step:as.manifest	
+q:G.as_well_as.reads:step:as.preflight	handled	code:scripts/release.sh:318;code:.gitignore:2;code:.gitignore:10;code:.gitignore:11	
+q:G.as_well_as.reads:step:ci.build	n/a		The build job reads the tree, the project xcodegen just made and a .build folder that is empty on a fresh runner, so no stale products of earlier runs are read.
+q:G.as_well_as.reads:step:ci.checks	failure	fl:G.as_well_as.reads:step:ci.checks	
+q:G.as_well_as.reads:step:ci.test	n/a		The test job reads the tree, the project xcodegen just made and a .build folder that is empty on a fresh runner, so no stale products of earlier runs are read.
+q:G.as_well_as.reads:step:gen.regenerate	failure	fl:G.as_well_as.reads:step:gen.regenerate	
+q:G.as_well_as.reads:step:rel.archive	failure	fl:G.as_well_as.reads:step:rel.archive	
+q:G.as_well_as.reads:step:rel.checkout	n/a		fetch-depth 0 also fetches every other tag and branch, but nothing in the job reads them except the existing-tag check, which BIBLIADA_ALLOW_RELEASED turns off.
+q:G.as_well_as.reads:step:rel.derive_version	failure	fl:G.as_well_as.reads:step:rel.derive_version	
+q:G.as_well_as.reads:step:rel.export	n/a		The filled options plist holds only the checked-in keys plus teamID and destination, so exportArchive reads nothing beyond the template.
+q:G.as_well_as.reads:step:rel.generate_project	failure	fl:G.as_well_as.reads:step:rel.generate_project	
+q:G.as_well_as.reads:step:rel.import_cert	n/a		The step declares only the three certificate secrets in its env (release.yml:126-129); other secrets are not given to it.
+q:G.as_well_as.reads:step:rel.locate	handled	code:.github/workflows/release.yml:138;.github/workflows/release.yml:183;scripts/release.sh:879	
+q:G.as_well_as.reads:step:rel.make_dmg	handled	code:scripts/release.sh:696;scripts/release.sh:701;scripts/release.sh:702	
+q:G.as_well_as.reads:step:rel.manifest	handled	code:scripts/release.sh:740;scripts/release.sh:741;scripts/release.sh:882	
+q:G.as_well_as.reads:step:rel.notarize_app	handled	code:scripts/release.sh:200;scripts/release.sh:797	
+q:G.as_well_as.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:575;scripts/release.sh:811	
+q:G.as_well_as.reads:step:rel.preflight	handled	code:scripts/release.sh:254-257;scripts/release.sh:269	
+q:G.as_well_as.reads:step:rel.publish	handled	code:.github/workflows/release.yml:260	
+q:G.as_well_as.reads:step:rel.staple_app	n/a		stapler looks up only the ticket for the app's own code hash; this step reads no other submission or file.
+q:G.as_well_as.reads:step:rel.tag_push	handled	code:.github/workflows/release.yml:233-234;.github/workflows/release.yml:256-260	
+q:G.as_well_as.reads:step:rel.upload_artifact	failure	fl:G.as_well_as.reads:step:rel.upload_artifact	
+q:G.as_well_as.reads:step:rel.verify_signature	n/a		Verification reads only the exported app at the path export produced.
+q:G.as_well_as.reads:step:rel.write_api_key	n/a		The step declares only ASC_KEY_P8_BASE64 in its env (release.yml:177-178); no other secret reaches it.
+q:G.as_well_as.reads:step:rel.zip	n/a		ditto is given only the app bundle path with --keepParent, so it reads nothing outside the bundle.
+q:G.as_well_as.takes_input:step:as.by_hand	failure	fl:G.as_well_as.takes_input:step:as.by_hand	
+q:G.as_well_as.takes_input:step:ci.pr_opened	failure	fl:G.as_well_as.takes_input:step:ci.pr_opened	
+q:G.as_well_as.takes_input:step:gen.regenerate	n/a		generate_canon.py takes no arguments and the curated script takes three named paths through argparse (95-111); there is no side input that can come along with them.
+q:G.as_well_as.takes_input:step:rel.by_hand	failure	fl:G.as_well_as.takes_input:step:rel.by_hand	
+q:G.as_well_as.takes_input:step:rel.dispatch	handled	code:.github/workflows/release.yml:198;.github/workflows/release.yml:223	
+q:G.as_well_as.takes_input:step:rel.tag_push	n/a		A tag push carries only the ref name and SHA into the run; a branch pushed with it starts nothing because release.yml listens only to tags and dispatch.
+q:G.as_well_as.time:step:rel.notarize_app	n/a		This step runs a single wait, bounded by notarytool's --timeout; no other timer or scheduled work runs alongside it.
+q:G.as_well_as.time:step:rel.notarize_dmg	n/a		The dmg round runs a single notarytool wait bounded by --timeout; no other timer runs alongside it.
+q:G.as_well_as.writes:step:as.archive_export	failure	fl:G.as_well_as.writes:step:as.archive_export	
+q:G.as_well_as.writes:step:as.keep_pkg	n/a		The step is one cp of one named file into this run's release directory (853); it writes nothing else.
+q:G.as_well_as.writes:step:as.manifest	n/a		The step writes exactly SHA256SUMS and RELEASE.txt in this run's release directory (747, 754) and nothing else.
+q:G.as_well_as.writes:step:ci.build	n/a		The build job writes only its check result through GitHub; it uploads no artifact, cache or comment that could be written alongside.
+q:G.as_well_as.writes:step:ci.checks	n/a		The checks job writes only its check result through GitHub; it uploads no artifact, cache or comment that could be written alongside.
+q:G.as_well_as.writes:step:ci.test	n/a		The test job writes only its check result through GitHub; it uploads no artifact, cache or comment that could be written alongside.
+q:G.as_well_as.writes:step:gen.regenerate	n/a		Each script writes exactly one output file at a fixed or given path (canon 55, curated 148) and nothing else.
+q:G.as_well_as.writes:step:rel.archive	handled	code:.github/workflows/release.yml:167;.github/workflows/release.yml:268	
+q:G.as_well_as.writes:step:rel.checkout	failure	fl:G.as_well_as.writes:step:rel.checkout	
+q:G.as_well_as.writes:step:rel.export	n/a		export_dir also gets DistributionSummary.plist, ExportOptions.plist and Packaging.log, but only Bibliada.app is zipped or copied into the dmg (release.sh:797, 804, 701).
+q:G.as_well_as.writes:step:rel.generate_project	n/a		project.yml has no info or entitlements properties, so xcodegen writes only Bibliada.xcodeproj and does not rewrite Info.plist or the entitlements files.
+q:G.as_well_as.writes:step:rel.import_cert	failure	fl:G.as_well_as.writes:step:rel.import_cert	
+q:G.as_well_as.writes:step:rel.make_dmg	handled	code:scripts/release.sh:696;scripts/release.sh:697	
+q:G.as_well_as.writes:step:rel.manifest	failure	fl:G.as_well_as.writes:step:rel.manifest	
+q:G.as_well_as.writes:step:rel.notarize_app	handled	code:.github/workflows/release.yml:195;.github/workflows/release.yml:196;scripts/release.sh:200	
+q:G.as_well_as.writes:step:rel.notarize_dmg	handled	code:.github/workflows/release.yml:195;.github/workflows/release.yml:196;scripts/release.sh:200	
+q:G.as_well_as.writes:step:rel.preflight	handled	code:scripts/release.sh:279;scripts/release.sh:313;scripts/release.sh:332-335	
+q:G.as_well_as.writes:step:rel.prepare_dir	n/a		Besides the release directory, this step creates only TMP_DIR with mktemp, which holds build intermediates and no certificate or key; the p12 and p8 live under RUNNER_TEMP or in the owner's keychain.
+q:G.as_well_as.writes:step:rel.publish	failure	fl:G.as_well_as.writes:step:rel.publish	
+q:G.as_well_as.writes:step:rel.staple_app	n/a		stapler adds only the ticket file inside the app's Contents and leaves the code signature valid, and stapler validate re-reads it at once.
+q:G.as_well_as.writes:step:rel.upload_artifact	handled	code:scripts/release.sh:610;scripts/release.sh:627;.github/workflows/release.yml:138;.github/workflows/release.yml:183	
+q:G.as_well_as.writes:step:rel.verify_signature	n/a		The log gets authority names, flags, timestamps and the App Group, all of which anyone can read from the shipped app.
+q:G.as_well_as.writes:step:rel.write_api_key	failure	fl:G.as_well_as.writes:step:rel.write_api_key	
+q:G.as_well_as.writes:step:rel.zip	handled	code:scripts/release.sh:797;scripts/release.sh:740	
+q:G.before.calls:step:as.archive_export	failure	fl:G.before.calls:step:as.archive_export	
+q:G.before.calls:step:ci.build	handled	code:.github/workflows/ci.yml:27;.github/workflows/ci.yml:29	
+q:G.before.calls:step:ci.checks	n/a		actions/checkout is the first step of the checks job and nothing in the job needs to run before it.
+q:G.before.calls:step:ci.pr_opened	n/a		A pull request with merge conflicts has no merge ref and starts no run, but GitHub also refuses to merge it until the conflict is fixed, and the fixing push starts a run.
+q:G.before.calls:step:ci.test	handled	code:.github/workflows/ci.yml:41;.github/workflows/ci.yml:43	
+q:G.before.calls:step:rel.archive	handled	code:scripts/release.sh:404-407;scripts/release.sh:440	
+q:G.before.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:101-117	
+q:G.before.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:133-135;.github/workflows/release.yml:181;.github/workflows/release.yml:207	
+q:G.before.calls:step:rel.export	handled	code:scripts/release.sh:450;scripts/release.sh:777-778	
+q:G.before.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:143-151	
+q:G.before.calls:step:rel.install_xcodegen	n/a		brew install needs only the network and the runner's Homebrew, both present when the step starts.
+q:G.before.calls:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:720	
+q:G.before.calls:step:rel.notarize_app	handled	code:scripts/release.sh:783;scripts/release.sh:797;scripts/release.sh:798	
+q:G.before.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:726;scripts/release.sh:811	
+q:G.before.calls:step:rel.publish	handled	code:.github/workflows/release.yml:259	
+q:G.before.calls:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:665	
+q:G.before.calls:step:rel.tag_push	handled	code:.github/workflows/release.yml:211-213	
+q:G.before.calls:step:rel.upload_artifact	n/a		The runner downloads every action at job setup, before any step runs and before any secret is written, so the call to the upstream action has no earlier point to move to.
+q:G.before.calls:step:rel.verify_signature	handled	code:scripts/release.sh:503;scripts/release.sh:781	
+q:G.before.deletes:step:rel.cleanup	handled	code:.github/workflows/release.yml:262;.github/workflows/release.yml:263	
+q:G.before.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:151-169	
+q:G.before.deletes:step:rel.prepare_dir	handled	code:scripts/release.sh:168;scripts/release.sh:882	
+q:G.before.reads:step:as.archive_export	handled	code:scripts/release.sh:404;code:scripts/release.sh:407;code:scripts/release.sh:463	
+q:G.before.reads:step:as.manifest	handled	code:scripts/release.sh:888;code:scripts/release.sh:889;code:scripts/release.sh:901	
+q:G.before.reads:step:as.preflight	failure	fl:G.before.reads:step:as.preflight	
+q:G.before.reads:step:ci.build	handled	code:.github/workflows/ci.yml:29;.github/workflows/ci.yml:31	
+q:G.before.reads:step:ci.checks	handled	code:.github/workflows/ci.yml:16	
+q:G.before.reads:step:ci.test	handled	code:.github/workflows/ci.yml:43;.github/workflows/ci.yml:45	
+q:G.before.reads:step:gen.regenerate	n/a		The scripts are run by hand and read files that are already on disk; there is no producer they must wait for within the step.
+q:G.before.reads:step:rel.archive	handled	code:scripts/release.sh:404-407;scripts/release.sh:440	
+q:G.before.reads:step:rel.checkout	n/a		Checkout reads the SHA from the event that started the run, which exists before the job does.
+q:G.before.reads:step:rel.derive_version	n/a		The secrets are injected when the step starts, before its first command; they cannot be read before they exist.
+q:G.before.reads:step:rel.export	handled	code:scripts/release.sh:468-471	
+q:G.before.reads:step:rel.generate_project	n/a		xcodegen needs only project.yml and the tree, which the checkout or the owner's clone provides before release.sh starts.
+q:G.before.reads:step:rel.import_cert	n/a		The secrets are injected when the step starts, before its first command; the step cannot read them before they exist.
+q:G.before.reads:step:rel.locate	handled	code:.github/workflows/release.yml:229;.github/workflows/release.yml:227;scripts/release.sh:58	
+q:G.before.reads:step:rel.make_dmg	handled	code:scripts/release.sh:273;scripts/release.sh:799;scripts/release.sh:806	
+q:G.before.reads:step:rel.manifest	handled	code:scripts/release.sh:58;scripts/release.sh:811;scripts/release.sh:812;scripts/release.sh:901	
+q:G.before.reads:step:rel.notarize_app	handled	code:.github/workflows/release.yml:181;scripts/release.sh:197	
+q:G.before.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:575;scripts/release.sh:197	
+q:G.before.reads:step:rel.preflight	handled	code:.github/workflows/release.yml:125-227;scripts/release.sh:876-877	
+q:G.before.reads:step:rel.publish	handled	code:.github/workflows/release.yml:250;scripts/release.sh:58;scripts/release.sh:901	
+q:G.before.reads:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:665	
+q:G.before.reads:step:rel.tag_push	n/a		The push event is created only once the tag exists on origin, so the run cannot read the tag before it is there.
+q:G.before.reads:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:246	
+q:G.before.reads:step:rel.verify_signature	handled	code:scripts/release.sh:503;scripts/release.sh:781	
+q:G.before.reads:step:rel.write_api_key	n/a		The secret is injected when the step starts, before its first command; it cannot be read before it exists.
+q:G.before.reads:step:rel.zip	handled	code:scripts/release.sh:799;scripts/release.sh:804	
+q:G.before.takes_input:step:as.by_hand	failure	fl:G.before.takes_input:step:as.by_hand	
+q:G.before.takes_input:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:4	
+q:G.before.takes_input:step:gen.regenerate	n/a		Input is read at start by argparse or not at all; the scripts do nothing before they have it.
+q:G.before.takes_input:step:rel.by_hand	handled	code:scripts/release.sh:243-251	
+q:G.before.takes_input:step:rel.dispatch	handled	code:.github/workflows/release.yml:133-135	
+q:G.before.takes_input:step:rel.tag_push	handled	code:.github/workflows/release.yml:211-213	
+q:G.before.time:step:rel.notarize_app	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.before.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.before.writes:step:as.archive_export	handled	code:scripts/release.sh:407;code:scripts/release.sh:440;code:scripts/release.sh:450	
+q:G.before.writes:step:as.keep_pkg	handled	code:scripts/release.sh:849;code:scripts/release.sh:850;code:scripts/release.sh:851	
+q:G.before.writes:step:as.manifest	n/a		SHA256SUMS and RELEASE.txt are written only after every artifact of the run is in place (885-901); there is no earlier writer they depend on.
+q:G.before.writes:step:ci.build	n/a		GitHub writes the build job's result only when the job ends, so no result can exist before its steps have run.
+q:G.before.writes:step:ci.checks	n/a		GitHub writes the checks job's result only when the job ends, so no result can exist before its steps have run.
+q:G.before.writes:step:ci.test	n/a		GitHub writes the test job's result only when the job ends, so no result can exist before its steps have run.
+q:G.before.writes:step:gen.regenerate	n/a		Each script writes only after it has read and processed every input (canon 29-55, curated 117-148).
+q:G.before.writes:step:rel.archive	n/a		Derived data needs no prior state; xcodebuild creates the directory itself.
+q:G.before.writes:step:rel.checkout	n/a		The workspace is empty on a fresh hosted runner before checkout writes it; nothing else writes it first.
+q:G.before.writes:step:rel.export	n/a		The app is written only by exportArchive from an archive that already exists.
+q:G.before.writes:step:rel.generate_project	handled	code:scripts/release.sh:243-251;scripts/release.sh:407	
+q:G.before.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:143-151	
+q:G.before.writes:step:rel.make_dmg	handled	code:scripts/release.sh:883;scripts/release.sh:697	
+q:G.before.writes:step:rel.manifest	handled	code:scripts/release.sh:58;scripts/release.sh:886;scripts/release.sh:901	
+q:G.before.writes:step:rel.notarize_app	handled	code:scripts/release.sh:883;scripts/release.sh:610	
+q:G.before.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:665	
+q:G.before.writes:step:rel.preflight	n/a		Preflight prints a value only after computing it in the same function; no log write depends on state that is produced later.
+q:G.before.writes:step:rel.prepare_dir	handled	code:scripts/release.sh:877-883	
+q:G.before.writes:step:rel.publish	handled	code:.github/workflows/release.yml:250;scripts/release.sh:811;scripts/release.sh:812	
+q:G.before.writes:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:665	
+q:G.before.writes:step:rel.upload_artifact	failure	fl:G.before.writes:step:rel.upload_artifact	
+q:G.before.writes:step:rel.verify_signature	n/a		Verification prints a result only after the check it reports.
+q:G.before.writes:step:rel.write_api_key	failure	fl:G.before.writes:step:rel.write_api_key	
+q:G.before.writes:step:rel.zip	handled	code:scripts/release.sh:883;scripts/release.sh:804	
+q:G.early.calls:step:as.archive_export	handled	code:scripts/release.sh:450;code:scripts/release.sh:481	
+q:G.early.calls:step:ci.build	n/a		The build job calls checkout and brew only at its own start on a fresh runner, each after the step it needs.
+q:G.early.calls:step:ci.checks	n/a		The checks job calls checkout only at its own start on a fresh runner; there is no earlier moment at which the call could happen.
+q:G.early.calls:step:ci.pr_opened	n/a		GitHub raises the pull_request event only after the push is recorded and the merge ref computed, so the run cannot start before the commit it tests exists.
+q:G.early.calls:step:ci.test	n/a		The test job calls checkout and brew only at its own start on a fresh runner, each after the step it needs.
+q:G.early.calls:step:rel.archive	n/a		xcodebuild contacts Apple only during the archive; nothing schedules the call before its inputs exist.
+q:G.early.calls:step:rel.checkout	n/a		The checkout is the first call of the job; there is no earlier point at which it could run.
+q:G.early.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:133-135	
+q:G.early.calls:step:rel.export	n/a		Export calls Apple only during exportArchive, after the archive exists; nothing triggers the call earlier.
+q:G.early.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:143-151	
+q:G.early.calls:step:rel.install_xcodegen	n/a		The step's place before the keychain import is by design; an earlier install would change nothing.
+q:G.early.calls:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:720	
+q:G.early.calls:step:rel.notarize_app	n/a		Nothing outside the job has to settle before the submission; the zip it sends is made synchronously on the line before the submit.
+q:G.early.calls:step:rel.notarize_dmg	n/a		Nothing outside the job has to settle before the dmg is submitted; it was signed and verified on the lines just before.
+q:G.early.calls:step:rel.publish	handled	code:.github/workflows/release.yml:250;scripts/release.sh:798;scripts/release.sh:799	
+q:G.early.calls:step:rel.staple_app	handled	code:scripts/release.sh:665;scripts/release.sh:666	
+q:G.early.calls:step:rel.tag_push	handled	code:.github/workflows/release.yml:133-135;.github/workflows/release.yml:181;.github/workflows/release.yml:207	
+q:G.early.calls:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:192;.github/workflows/release.yml:229;.github/workflows/release.yml:238	
+q:G.early.calls:step:rel.verify_signature	n/a		Verification starts only after export returns and the app exists (release.sh:781-783).
+q:G.early.deletes:step:rel.cleanup	handled	code:.github/workflows/release.yml:192;.github/workflows/release.yml:262	
+q:G.early.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:151-169	
+q:G.early.deletes:step:rel.prepare_dir	failure	fl:G.early.deletes:step:rel.prepare_dir	
+q:G.early.reads:step:as.archive_export	n/a		The step reads its inputs at the moment it uses them, inside make_archive and make_export (404-471); there is no cached earlier read that could be stale.
+q:G.early.reads:step:as.manifest	n/a		The step runs once, synchronously, after both variant pipelines return (885-901); it cannot read the directory earlier than that.
+q:G.early.reads:step:as.preflight	handled	code:scripts/release.sh:58;code:scripts/release.sh:440;code:scripts/release.sh:450;code:scripts/release.sh:481	
+q:G.early.reads:step:ci.build	handled	code:.github/workflows/ci.yml:26	
+q:G.early.reads:step:ci.checks	handled	code:.github/workflows/ci.yml:16;.github/workflows/ci.yml:18	
+q:G.early.reads:step:ci.test	handled	code:.github/workflows/ci.yml:40	
+q:G.early.reads:step:gen.regenerate	n/a		The scripts read their inputs once, at the moment they run; there is no cached or scheduled read that could come early.
+q:G.early.reads:step:rel.archive	n/a		The archive reads its inputs at the moment it compiles them; none of them is read ahead of time and used later.
+q:G.early.reads:step:rel.checkout	n/a		The event SHA is fixed before the job starts; reading it at the first step cannot be too early.
+q:G.early.reads:step:rel.derive_version	n/a		The secrets are read when this step starts and not before; earlier steps do not see them.
+q:G.early.reads:step:rel.export	n/a		The options plist is filled immediately before export; no input is read ahead and used later.
+q:G.early.reads:step:rel.generate_project	n/a		xcodegen reads the tree immediately before the archive in the same function; the earlier clean-tree read is covered under preflight.
+q:G.early.reads:step:rel.import_cert	n/a		The secrets are injected when the step starts; there is no earlier read in the job.
+q:G.early.reads:step:rel.locate	handled	code:.github/workflows/release.yml:229;.github/workflows/release.yml:230	
+q:G.early.reads:step:rel.make_dmg	handled	code:scripts/release.sh:799;scripts/release.sh:806	
+q:G.early.reads:step:rel.manifest	handled	code:scripts/release.sh:749;scripts/release.sh:750;scripts/release.sh:751	
+q:G.early.reads:step:rel.notarize_app	handled	code:scripts/release.sh:781;scripts/release.sh:783	
+q:G.early.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:726;scripts/release.sh:811	
+q:G.early.reads:step:rel.preflight	failure	fl:G.early.reads:step:rel.preflight	
+q:G.early.reads:step:rel.publish	handled	code:.github/workflows/release.yml:259;.github/workflows/release.yml:250	
+q:G.early.reads:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:665	
+q:G.early.reads:step:rel.tag_push	n/a		The tag's SHA and name are fixed in the push event when GitHub receives the push; there is no earlier read of the tag.
+q:G.early.reads:step:rel.upload_artifact	failure	fl:G.early.reads:step:rel.upload_artifact	
+q:G.early.reads:step:rel.verify_signature	n/a		Verification reads the app after export finished; there is no earlier moment at which it could read a half-written app.
+q:G.early.reads:step:rel.write_api_key	n/a		The secret is injected when the step starts; there is no earlier read in the job.
+q:G.early.reads:step:rel.zip	handled	code:scripts/release.sh:799;scripts/release.sh:800;scripts/release.sh:804	
+q:G.early.takes_input:step:as.by_hand	n/a		All options and variables are read once before preflight (88-168) and the script has no point at which input arrives early relative to a later step.
+q:G.early.takes_input:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:4	
+q:G.early.takes_input:step:gen.regenerate	n/a		The scripts are started by hand with their arguments; input cannot come earlier than the run.
+q:G.early.takes_input:step:rel.by_hand	n/a		The script reads its flags and environment once at start (release.sh:88-168); there is no earlier moment input could arrive.
+q:G.early.takes_input:step:rel.dispatch	n/a		Inputs are entered in the same form that starts the run, so they cannot come earlier than the run.
+q:G.early.takes_input:step:rel.tag_push	handled	code:.github/workflows/release.yml:133-135	
+q:G.early.time:step:rel.notarize_app	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:G.early.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:G.early.writes:step:as.archive_export	n/a		The only local write before the archive is xcodegen's project (407), which the archive is meant to read right after; nothing reads an earlier, unfinished version.
+q:G.early.writes:step:as.keep_pkg	n/a		The copy runs synchronously right after the export returns (841-853); there is no earlier point at which it could write.
+q:G.early.writes:step:as.manifest	n/a		The files are written once at the end of the run (747, 754); nothing reads them before they exist.
+q:G.early.writes:step:ci.build	n/a		A job result appears only once the last step of the build job exits; GitHub does not post success while steps are still running.
+q:G.early.writes:step:ci.checks	n/a		A job result appears only once the last step of the checks job exits; GitHub does not post success while steps are still running.
+q:G.early.writes:step:ci.test	n/a		A job result appears only once the last step of the test job exits; GitHub does not post success while steps are still running.
+q:G.early.writes:step:gen.regenerate	n/a		The output is written once at the end of the run; nothing reads it during the run.
+q:G.early.writes:step:rel.archive	n/a		Derived data is written only while xcodebuild archives; it cannot be written before.
+q:G.early.writes:step:rel.checkout	n/a		The tree is written at the first step, before any reader; there is no earlier writer to collide with.
+q:G.early.writes:step:rel.export	n/a		The app cannot be written before exportArchive runs.
+q:G.early.writes:step:rel.generate_project	n/a		The project is generated within seconds of the archive that reads it; generating it earlier is not possible in the sequential flow.
+q:G.early.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:141-151	
+q:G.early.writes:step:rel.make_dmg	handled	code:scripts/release.sh:883;scripts/release.sh:712	
+q:G.early.writes:step:rel.manifest	handled	code:scripts/release.sh:897;scripts/release.sh:898;scripts/release.sh:899	
+q:G.early.writes:step:rel.notarize_app	n/a		The submission ID is appended for every outcome on purpose, so a rejected submission is recorded too; writing it before Accepted is the intended order.
+q:G.early.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:665;scripts/release.sh:666	
+q:G.early.writes:step:rel.preflight	n/a		Preflight's log lines describe checks already done; printing them earlier is not possible within the sequential function.
+q:G.early.writes:step:rel.prepare_dir	n/a		Creating the empty directory early has no effect by itself; what lands in it on a failed run is covered under part_of.writes.
+q:G.early.writes:step:rel.publish	handled	code:.github/workflows/release.yml:250;scripts/release.sh:800;scripts/release.sh:812	
+q:G.early.writes:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:666	
+q:G.early.writes:step:rel.upload_artifact	n/a		On a successful run the artifact holds the same dmg, zip and SHA256SUMS that publish uploads moments later from the same directory, so the artifact appearing first exposes nothing the release does not.
+q:G.early.writes:step:rel.verify_signature	n/a		Signature verification passed. is printed only at the end of the function, after every check (release.sh:556).
+q:G.early.writes:step:rel.write_api_key	failure	fl:G.early.writes:step:rel.write_api_key	
+q:G.early.writes:step:rel.zip	handled	code:scripts/release.sh:883;scripts/release.sh:804	
+q:G.late.calls:step:as.archive_export	failure	fl:G.late.calls:step:as.archive_export	
+q:G.late.calls:step:ci.build	failure	fl:G.late.calls:step:ci.build	
+q:G.late.calls:step:ci.checks	failure	fl:G.late.calls:step:ci.checks	
+q:G.late.calls:step:ci.pr_opened	failure	fl:G.late.calls:step:ci.pr_opened	
+q:G.late.calls:step:ci.test	failure	fl:G.late.calls:step:ci.test	
+q:G.late.calls:step:rel.archive	handled	code:.github/workflows/release.yml:99;.github/workflows/release.yml:262-269	
+q:G.late.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:99	
+q:G.late.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:99	
+q:G.late.calls:step:rel.export	handled	code:.github/workflows/release.yml:99	
+q:G.late.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:146;.github/workflows/release.yml:160-162;.github/workflows/release.yml:99	
+q:G.late.calls:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:99	
+q:G.late.calls:step:rel.make_dmg	handled	code:.github/workflows/release.yml:99	
+q:G.late.calls:step:rel.notarize_app	handled	code:scripts/release.sh:590;scripts/release.sh:616;scripts/release.sh:655	
+q:G.late.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:590;scripts/release.sh:616;scripts/release.sh:655	
+q:G.late.calls:step:rel.publish	failure	fl:G.late.calls:step:rel.publish	
+q:G.late.calls:step:rel.staple_app	handled	code:.github/workflows/release.yml:99	
+q:G.late.calls:step:rel.tag_push	handled	code:.github/workflows/release.yml:86-88;.github/workflows/release.yml:102-103	
+q:G.late.calls:step:rel.upload_artifact	n/a		The upload has no deadline that matters: it runs on if: always() (release.yml:242) after release.sh returns, and only Publish follows it; its public reach is the free failure rel.dry_run_artifact_public.
+q:G.late.calls:step:rel.verify_signature	n/a		The codesign calls are local and immediate; there is no wait that could make them late.
+q:G.late.deletes:step:rel.cleanup	failure	fl:G.late.deletes:step:rel.cleanup	
+q:G.late.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:169;.github/workflows/release.yml:269	
+q:G.late.deletes:step:rel.prepare_dir	n/a		The delete runs once at the start of main; the exit trap removes only TMP_DIR (release.sh:864-872), never the release directory.
+q:G.late.reads:step:as.archive_export	failure	fl:G.late.reads:step:as.archive_export	
+q:G.late.reads:step:as.manifest	failure	fl:G.late.reads:step:as.manifest	
+q:G.late.reads:step:as.preflight	n/a		Preflight runs before TMP_DIR or the release directory exist and before any build (877-883), so its reads cannot come later than the steps that depend on them.
+q:G.late.reads:step:ci.build	n/a		The build job reads the tree straight after checkout on the same runner; a later read sees the same files because nothing else writes them.
+q:G.late.reads:step:ci.checks	n/a		The checks job reads the tree straight after checkout on the same runner; a later read sees the same files because nothing else writes them.
+q:G.late.reads:step:ci.test	n/a		The test job reads the tree straight after checkout on the same runner; a later read sees the same files because nothing else writes them.
+q:G.late.reads:step:gen.regenerate	n/a		The scripts read their inputs synchronously at start; there is no deadline the read could miss.
+q:G.late.reads:step:rel.archive	handled	code:.github/workflows/release.yml:146;.github/workflows/release.yml:99	
+q:G.late.reads:step:rel.checkout	handled	code:.github/workflows/release.yml:102-103	
+q:G.late.reads:step:rel.derive_version	n/a		The secrets are read once at the start of this step; a change in GitHub after that affects only later runs.
+q:G.late.reads:step:rel.export	n/a		No input is read after a delay; the plist, key and profiles are used during the one exportArchive call.
+q:G.late.reads:step:rel.generate_project	n/a		xcodegen generates the project in seconds right before the archive; there is no wait between its read and the use of its output.
+q:G.late.reads:step:rel.import_cert	n/a		A certificate revoked at Apple after this read is outside this step: signing still works and the notary rejects it later.
+q:G.late.reads:step:rel.locate	n/a		No step writes dist/ between release.sh finishing and locate, and locate has no deadline; reading it later sees the same directory.
+q:G.late.reads:step:rel.make_dmg	failure	fl:G.late.reads:step:rel.make_dmg	
+q:G.late.reads:step:rel.manifest	failure	fl:G.late.reads:step:rel.manifest	
+q:G.late.reads:step:rel.notarize_app	handled	code:.github/workflows/release.yml:184;.github/workflows/release.yml:269	
+q:G.late.reads:step:rel.notarize_dmg	handled	code:.github/workflows/release.yml:184;.github/workflows/release.yml:269	
+q:G.late.reads:step:rel.preflight	handled	code:.github/workflows/release.yml:146;.github/workflows/release.yml:99	
+q:G.late.reads:step:rel.publish	failure	fl:G.late.reads:step:rel.publish	
+q:G.late.reads:step:rel.staple_app	n/a		The ticket is fetched seconds after Accepted in the same run, and a notary ticket does not expire in that time.
+q:G.late.reads:step:rel.tag_push	handled	code:.github/workflows/release.yml:102-103	
+q:G.late.reads:step:rel.upload_artifact	n/a		Nothing changes dist/ after release.sh exits, so a late read by the upload sees the same files as an early one.
+q:G.late.reads:step:rel.verify_signature	n/a		Verification reads the app straight after export; later changes by stapling are checked by stapler validate and spctl.
+q:G.late.reads:step:rel.write_api_key	n/a		A key revoked at Apple after this read is outside this step; xcodebuild or notarytool then fail with an authentication error.
+q:G.late.reads:step:rel.zip	handled	code:scripts/release.sh:800;scripts/release.sh:804	
+q:G.late.takes_input:step:as.by_hand	n/a		The script is not interactive: every argument and variable is read at start (88-168), so no input can arrive after the step it was meant for; dialogs from the toolchain are answered under C.applied_long.
+q:G.late.takes_input:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:4	
+q:G.late.takes_input:step:gen.regenerate	n/a		Arguments are parsed at start (curated 111); the scripts never wait for later input.
+q:G.late.takes_input:step:rel.by_hand	n/a		The script reads its flags and environment once at start (release.sh:88-168); input that comes later is not read at all.
+q:G.late.takes_input:step:rel.dispatch	n/a		Inputs are entered in the same form that starts the run, so they cannot come later than the run.
+q:G.late.takes_input:step:rel.tag_push	n/a		A tag pushed late only delays its own run; nothing else in the flow waits for it or times out on it.
+q:G.late.time:step:rel.notarize_app	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:G.late.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:G.late.writes:step:as.archive_export	n/a		The step's local writes finish before xcodebuild returns; App Store Connect's later processing of an uploaded build is answered under G.part_of.calls.
+q:G.late.writes:step:as.keep_pkg	n/a		The copy finishes before the script moves on to emit_manifest (853, 901); no reader waits on it asynchronously.
+q:G.late.writes:step:as.manifest	n/a		The files are complete when emit_manifest returns, before the script prints 'Done' (904); nothing waits on them asynchronously.
+q:G.late.writes:step:ci.build	n/a		A late build result matters only if something merges or tags first, which is answered on step ci.pr_opened under wrong timing and belief.
+q:G.late.writes:step:ci.checks	n/a		A late checks result matters only if something merges or tags first, which is answered on step ci.pr_opened under wrong timing and belief.
+q:G.late.writes:step:ci.test	n/a		A late test result matters only if something merges or tags first, which is answered on step ci.pr_opened under wrong timing and belief.
+q:G.late.writes:step:gen.regenerate	n/a		Nothing waits on the outputs while the script runs; the build reads them later from the committed tree.
+q:G.late.writes:step:rel.archive	n/a		The archive returns only after its derived data is written; export waits for it.
+q:G.late.writes:step:rel.checkout	n/a		Every reader of the tree runs after checkout in the same job, so a slow checkout only delays them.
+q:G.late.writes:step:rel.export	n/a		Verification waits for exportArchive to return, so the app cannot be written after it is read.
+q:G.late.writes:step:rel.generate_project	n/a		xcodebuild starts only after xcodegen returns, so the project cannot be written after its reader.
+q:G.late.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:169	
+q:G.late.writes:step:rel.make_dmg	handled	code:scripts/release.sh:806;scripts/release.sh:811;scripts/release.sh:901	
+q:G.late.writes:step:rel.manifest	n/a		Nothing waits on the manifest with a deadline: in CI the next step starts only when release.sh exits, and by hand the run simply ends after it.
+q:G.late.writes:step:rel.notarize_app	failure	fl:G.late.writes:step:rel.notarize_app	
+q:G.late.writes:step:rel.notarize_dmg	failure	fl:G.late.writes:step:rel.notarize_dmg	
+q:G.late.writes:step:rel.preflight	n/a		Output goes straight to stdout and stderr with printf and is not buffered or deferred, so nothing in preflight is logged late.
+q:G.late.writes:step:rel.prepare_dir	n/a		The directory is created before any stage that writes into it, in the same sequential main function.
+q:G.late.writes:step:rel.publish	n/a		Nothing in the code reads the tag or waits for the release while the run is in progress, so a release appearing later than the tag breaks no other step.
+q:G.late.writes:step:rel.staple_app	handled	code:scripts/release.sh:799;scripts/release.sh:804;scripts/release.sh:806	
+q:G.late.writes:step:rel.upload_artifact	n/a		No step and no person in the flow waits for the artifact; publish reads the local directory, so a late artifact delays nothing.
+q:G.late.writes:step:rel.verify_signature	n/a		Output goes straight to stdout and stderr without buffering.
+q:G.late.writes:step:rel.write_api_key	handled	code:.github/workflows/release.yml:262-269	
+q:G.late.writes:step:rel.zip	handled	code:scripts/release.sh:804;scripts/release.sh:901	
+q:G.less.calls:step:as.archive_export	handled	code:scripts/release.sh:58;code:scripts/release.sh:208;code:scripts/release.sh:481	
+q:G.less.calls:step:ci.build	n/a		If Homebrew has no bottle for the image it builds xcodegen from source, which lengthens the build job but yields the same tool.
+q:G.less.calls:step:ci.checks	handled	code:.github/workflows/ci.yml:16	
+q:G.less.calls:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:12;.github/workflows/ci.yml:22;.github/workflows/ci.yml:36	
+q:G.less.calls:step:ci.test	n/a		If Homebrew has no bottle for the image it builds xcodegen from source, which lengthens the test job but yields the same tool.
+q:G.less.calls:step:rel.archive	handled	code:scripts/release.sh:58;scripts/release.sh:440-450	
+q:G.less.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:108	
+q:G.less.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:211-214	
+q:G.less.calls:step:rel.export	handled	code:scripts/release.sh:58;scripts/release.sh:481-485	
+q:G.less.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:131	
+q:G.less.calls:step:rel.install_xcodegen	handled	code:scripts/release.sh:231	
+q:G.less.calls:step:rel.make_dmg	handled	code:scripts/release.sh:720;scripts/release.sh:726	
+q:G.less.calls:step:rel.notarize_app	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.less.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.less.calls:step:rel.publish	handled	code:.github/workflows/release.yml:255;.github/workflows/release.yml:260	
+q:G.less.calls:step:rel.staple_app	handled	code:scripts/release.sh:666;scripts/release.sh:812	
+q:G.less.calls:step:rel.tag_push	n/a		The push event needs only the ref and SHA, which GitHub always supplies; the tag message of an annotated tag is read nowhere.
+q:G.less.calls:step:rel.upload_artifact	n/a		Everything release.sh writes into dist/ has a plain name (release.sh:610,627,747,754,786-787), so the action leaving out hidden files by default drops nothing the step is meant to keep.
+q:G.less.calls:step:rel.verify_signature	n/a		Each check is one codesign call; a call that returns less output fails the grep and stops the run, except the App Group print, covered under other_than.writes.
+q:G.less.deletes:step:rel.cleanup	failure	fl:G.less.deletes:step:rel.cleanup	
+q:G.less.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:269	
+q:G.less.deletes:step:rel.prepare_dir	n/a		actions/checkout cleans ignored files such as dist/ before a run by default (untested), and by hand only this run's directory is deleted; the tracked-files case is fl:G.more.reads:step:rel.locate.
+q:G.less.reads:step:as.archive_export	handled	code:scripts/release.sh:469;code:scripts/release.sh:470;code:scripts/release.sh:471	
+q:G.less.reads:step:as.manifest	failure	fl:G.less.reads:step:as.manifest	
+q:G.less.reads:step:as.preflight	failure	fl:G.less.reads:step:as.preflight	
+q:G.less.reads:step:ci.build	failure	fl:G.less.reads:step:ci.build	
+q:G.less.reads:step:ci.checks	failure	fl:G.less.reads:step:ci.checks	
+q:G.less.reads:step:ci.test	failure	fl:G.less.reads:step:ci.test	
+q:G.less.reads:step:gen.regenerate	failure	fl:G.less.reads:step:gen.regenerate	
+q:G.less.reads:step:rel.archive	handled	code:scripts/release.sh:433-437;.github/workflows/release.yml:164-167	
+q:G.less.reads:step:rel.checkout	handled	code:.github/workflows/release.yml:108	
+q:G.less.reads:step:rel.derive_version	handled	code:scripts/release.sh:208;scripts/release.sh:652-655	
+q:G.less.reads:step:rel.export	handled	code:scripts/release.sh:469-471	
+q:G.less.reads:step:rel.generate_project	failure	fl:G.less.reads:step:rel.generate_project	
+q:G.less.reads:step:rel.import_cert	handled	code:.github/workflows/release.yml:131;.github/workflows/release.yml:151	
+q:G.less.reads:step:rel.locate	handled	code:scripts/release.sh:745;scripts/release.sh:747;scripts/release.sh:754;.github/workflows/release.yml:258	
+q:G.less.reads:step:rel.make_dmg	n/a		The image is built from exactly the app and one Applications link in a fresh staging folder; there is no smaller input to read.
+q:G.less.reads:step:rel.manifest	handled	code:scripts/release.sh:712;scripts/release.sh:724;scripts/release.sh:745	
+q:G.less.reads:step:rel.notarize_app	handled	code:scripts/release.sh:797;scripts/release.sh:616;scripts/release.sh:655	
+q:G.less.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:G.less.reads:step:rel.preflight	failure	fl:G.less.reads:step:rel.preflight	
+q:G.less.reads:step:rel.publish	handled	code:.github/workflows/release.yml:255;.github/workflows/release.yml:258	
+q:G.less.reads:step:rel.staple_app	n/a		The step reads one thing, the ticket for the app; there is no smaller part of it that could be read instead.
+q:G.less.reads:step:rel.tag_push	n/a		Only the tag name and its SHA are read; there is no smaller part of the tag that the run could read instead.
+q:G.less.reads:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:246	
+q:G.less.reads:step:rel.verify_signature	failure	fl:G.less.reads:step:rel.verify_signature	
+q:G.less.reads:step:rel.write_api_key	handled	code:.github/workflows/release.yml:180;scripts/release.sh:652-655	
+q:G.less.reads:step:rel.zip	handled	code:scripts/release.sh:804	
+q:G.less.takes_input:step:as.by_hand	failure	fl:G.less.takes_input:step:as.by_hand	
+q:G.less.takes_input:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:3;.github/workflows/ci.yml:5	
+q:G.less.takes_input:step:gen.regenerate	handled	code:scripts/generate_canon.py:18;code:scripts/generate_canon.py:20;code:scripts/generate_curated_references.py:96;code:scripts/generate_curated_references.py:108	
+q:G.less.takes_input:step:rel.by_hand	handled	code:scripts/release.sh:91;scripts/release.sh:100;scripts/release.sh:105	
+q:G.less.takes_input:step:rel.dispatch	handled	code:.github/workflows/release.yml:211-214	
+q:G.less.takes_input:step:rel.tag_push	n/a		A tag push has no optional parts the run depends on; it is either the whole ref or no event.
+q:G.less.time:step:rel.notarize_app	handled	code:scripts/release.sh:590;scripts/release.sh:616;scripts/release.sh:655	
+q:G.less.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:590;scripts/release.sh:616;scripts/release.sh:655	
+q:G.less.writes:step:as.archive_export	failure	fl:G.less.writes:step:as.archive_export	
+q:G.less.writes:step:as.keep_pkg	handled	code:scripts/release.sh:58;code:scripts/release.sh:851;code:scripts/release.sh:853	
+q:G.less.writes:step:as.manifest	failure	fl:G.less.writes:step:as.manifest	
+q:G.less.writes:step:ci.build	n/a		The build job reports one pass or fail with the full xcodebuild log, which is all the build produces.
+q:G.less.writes:step:ci.checks	n/a		The checks job runs the seam checks and the smoke tests as separate steps and the run shows each one's outcome, so no less detail is written than the steps produce.
+q:G.less.writes:step:ci.test	n/a		A failing test run's details stay in the job log, which lists every test's name and outcome, so nothing about the result is lost.
+q:G.less.writes:step:gen.regenerate	failure	fl:G.less.writes:step:gen.regenerate	
+q:G.less.writes:step:rel.archive	n/a		A short or failed derived-data write fails the build, which set -e stops; stale content is covered under A.writes.
+q:G.less.writes:step:rel.checkout	handled	code:.github/workflows/release.yml:108	
+q:G.less.writes:step:rel.export	failure	fl:G.less.writes:step:rel.export	
+q:G.less.writes:step:rel.generate_project	handled	code:scripts/release.sh:243-251;scripts/release.sh:346	
+q:G.less.writes:step:rel.import_cert	handled	code:scripts/release.sh:267-273	
+q:G.less.writes:step:rel.make_dmg	handled	code:scripts/release.sh:712	
+q:G.less.writes:step:rel.manifest	failure	fl:G.less.writes:step:rel.manifest	
+q:G.less.writes:step:rel.notarize_app	handled	code:scripts/release.sh:628;scripts/release.sh:648;scripts/release.sh:652	
+q:G.less.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:628;scripts/release.sh:648;scripts/release.sh:652	
+q:G.less.writes:step:rel.preflight	failure	fl:G.less.writes:step:rel.preflight	
+q:G.less.writes:step:rel.prepare_dir	n/a		This write creates an empty directory; there is no content in it that could be short.
+q:G.less.writes:step:rel.publish	handled	code:scripts/release.sh:740;scripts/release.sh:747;.github/workflows/release.yml:227;.github/workflows/release.yml:260	
+q:G.less.writes:step:rel.staple_app	handled	code:scripts/release.sh:666	
+q:G.less.writes:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:246;scripts/release.sh:599;scripts/release.sh:630	
+q:G.less.writes:step:rel.verify_signature	handled	code:scripts/release.sh:510-531;scripts/release.sh:783	
+q:G.less.writes:step:rel.write_api_key	handled	code:.github/workflows/release.yml:180	
+q:G.less.writes:step:rel.zip	handled	code:scripts/release.sh:58;.github/workflows/release.yml:250	
+q:G.more.calls:step:as.archive_export	failure	fl:G.more.calls:step:as.archive_export	
+q:G.more.calls:step:ci.build	n/a		The build job calls each tool once per run; repeated runs on new pushes are handled by the concurrency group answered on step ci.pr_opened.
+q:G.more.calls:step:ci.checks	n/a		The checks job calls each tool once per run; repeated runs on new pushes are handled by the concurrency group answered on step ci.pr_opened.
+q:G.more.calls:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:9	
+q:G.more.calls:step:ci.test	n/a		The test job calls each tool once per run; repeated runs on new pushes are handled by the concurrency group answered on step ci.pr_opened.
+q:G.more.calls:step:rel.archive	failure	fl:G.more.calls:step:rel.archive	
+q:G.more.calls:step:rel.checkout	n/a		Checkout and xcode-select each run once per job; nothing repeats them.
+q:G.more.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:86-88;.github/workflows/release.yml:256	
+q:G.more.calls:step:rel.export	n/a		Export makes one exportArchive call per run; the account side effects of repeated runs are described under archive.
+q:G.more.calls:step:rel.import_cert	failure	fl:G.more.calls:step:rel.import_cert	
+q:G.more.calls:step:rel.install_xcodegen	n/a		brew install is called once per job; a second call would find xcodegen installed and do nothing.
+q:G.more.calls:step:rel.make_dmg	n/a		hdiutil and codesign each run once per dmg; nothing loops over them.
+q:G.more.calls:step:rel.notarize_app	handled	code:.github/workflows/release.yml:256;.github/workflows/release.yml:259	
+q:G.more.calls:step:rel.notarize_dmg	handled	code:.github/workflows/release.yml:256;.github/workflows/release.yml:259	
+q:G.more.calls:step:rel.publish	handled	code:.github/workflows/release.yml:255;.github/workflows/release.yml:256	
+q:G.more.calls:step:rel.staple_app	n/a		stapler and spctl are each called once on the one app bundle; nothing loops over them.
+q:G.more.calls:step:rel.tag_push	failure	fl:G.more.calls:step:rel.tag_push	
+q:G.more.calls:step:rel.upload_artifact	n/a		The job has a single upload step that runs once per attempt, and the App Store job, disabled with if: false, has no upload step.
+q:G.more.calls:step:rel.verify_signature	n/a		Calling codesign more often only repeats read-only checks.
+q:G.more.deletes:step:rel.cleanup	handled	code:.github/workflows/release.yml:268;.github/workflows/release.yml:269	
+q:G.more.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:138;.github/workflows/release.yml:169	
+q:G.more.deletes:step:rel.prepare_dir	n/a		The delete runs exactly once per run on one path; running it more often only repeats the loss described under A.deletes.
+q:G.more.reads:step:as.archive_export	n/a		The step reads a fixed set of inputs: project.yml, the two entitlements files, one export options template and the tree; it never reads more than that per run.
+q:G.more.reads:step:as.manifest	handled	code:scripts/release.sh:740;code:scripts/release.sh:882;code:scripts/release.sh:883	
+q:G.more.reads:step:as.preflight	n/a		Preflight reads the identity list once and git status and the tag once each; reading more identities only widens the grep (283), which still requires the team ID.
+q:G.more.reads:step:ci.build	n/a		A larger tree only lengthens the build job; xcodebuild reads what the generated project lists and no more.
+q:G.more.reads:step:ci.checks	n/a		Reading more of the tree, such as new translation files the smoke script copies by glob, only lengthens the checks job by seconds.
+q:G.more.reads:step:ci.test	n/a		A larger tree only lengthens the test job; xcodebuild reads what the generated project lists and no more.
+q:G.more.reads:step:gen.regenerate	n/a		The scripts read a fixed set of files once each; a larger translation only takes longer to parse and does not change what is read.
+q:G.more.reads:step:rel.archive	handled	code:scripts/release.sh:481-485;scripts/release.sh:516-519	
+q:G.more.reads:step:rel.checkout	n/a		Reading more tags than needed is harmless here because the existing-tag check that uses them is off in CI.
+q:G.more.reads:step:rel.derive_version	handled	code:scripts/release.sh:248-251	
+q:G.more.reads:step:rel.export	n/a		Extra keys in the template are checked in and reviewed like any code; export reads nothing else.
+q:G.more.reads:step:rel.generate_project	n/a		project.yml reads one environment variable and the listed source folders; extra reads of the tree are covered under A.reads.
+q:G.more.reads:step:rel.import_cert	handled	code:scripts/release.sh:267-271	
+q:G.more.reads:step:rel.locate	failure	fl:G.more.reads:step:rel.locate	
+q:G.more.reads:step:rel.make_dmg	n/a		The staging folder is created empty in this run's own temporary directory, so there is nothing extra to read into the image.
+q:G.more.reads:step:rel.manifest	handled	code:scripts/release.sh:882;scripts/release.sh:883	
+q:G.more.reads:step:rel.notarize_app	n/a		Each round reads exactly one zip it just made and one key file; there is no loop or batch that could read more.
+q:G.more.reads:step:rel.notarize_dmg	n/a		The dmg round reads exactly one dmg path and one key file; there is no list of inputs that could grow.
+q:G.more.reads:step:rel.preflight	n/a		Preflight only reads keychains, git refs and paths, each once, and caches nothing, so reading them more often has no effect on the release.
+q:G.more.reads:step:rel.publish	handled	code:scripts/release.sh:882;scripts/release.sh:883	
+q:G.more.reads:step:rel.staple_app	n/a		Only one ticket exists for the app's code hash, so there is nothing more to read.
+q:G.more.reads:step:rel.tag_push	handled	code:.github/workflows/release.yml:86-87	
+q:G.more.reads:step:rel.upload_artifact	failure	fl:G.more.reads:step:rel.upload_artifact	
+q:G.more.reads:step:rel.verify_signature	n/a		Reading more of the bundle only adds output; the checks act on fixed lines.
+q:G.more.reads:step:rel.write_api_key	failure	fl:G.more.reads:step:rel.write_api_key	
+q:G.more.reads:step:rel.zip	n/a		ditto reads the single app bundle once; there is no list of inputs that could grow.
+q:G.more.takes_input:step:as.by_hand	failure	fl:G.more.takes_input:step:as.by_hand	
+q:G.more.takes_input:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:8;.github/workflows/ci.yml:9	
+q:G.more.takes_input:step:gen.regenerate	handled	code:scripts/generate_curated_references.py:95;code:scripts/generate_curated_references.py:111	
+q:G.more.takes_input:step:rel.by_hand	failure	fl:G.more.takes_input:step:rel.by_hand	
+q:G.more.takes_input:step:rel.dispatch	n/a		The form takes only the two inputs declared at release.yml:72-81; GitHub rejects undeclared inputs.
+q:G.more.takes_input:step:rel.tag_push	failure	fl:G.more.takes_input:step:rel.tag_push	
+q:G.more.time:step:rel.notarize_app	n/a		Each submission starts one notarytool wait; the step sets no repeating timer that could fire more often.
+q:G.more.time:step:rel.notarize_dmg	n/a		The dmg submission starts one notarytool wait; no repeating timer is set in this step.
+q:G.more.writes:step:as.archive_export	handled	code:scripts/release.sh:473;code:scripts/release.sh:850	
+q:G.more.writes:step:as.keep_pkg	handled	code:scripts/release.sh:473;code:scripts/release.sh:850	
+q:G.more.writes:step:as.manifest	n/a		The step writes two small text files once per run (747, 754); there is no repeated or growing write.
+q:G.more.writes:step:ci.build	handled	code:.github/workflows/ci.yml:8;.github/workflows/ci.yml:9	
+q:G.more.writes:step:ci.checks	handled	code:.github/workflows/ci.yml:8;.github/workflows/ci.yml:9	
+q:G.more.writes:step:ci.test	handled	code:.github/workflows/ci.yml:8;.github/workflows/ci.yml:9	
+q:G.more.writes:step:gen.regenerate	n/a		Each run writes its one output file once; there is no repeated or appended write.
+q:G.more.writes:step:rel.archive	n/a		Extra intermediates in derived data are not shipped; only the archive goes on to export.
+q:G.more.writes:step:rel.checkout	n/a		Extra history and tags in .git are not part of the archive and are not uploaded, since the artifact is dist/** only.
+q:G.more.writes:step:rel.export	failure	fl:G.more.writes:step:rel.export	
+q:G.more.writes:step:rel.generate_project	n/a		Generating the project more often only regenerates the same gitignored file.
+q:G.more.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:162	
+q:G.more.writes:step:rel.make_dmg	handled	code:scripts/release.sh:697;scripts/release.sh:711	
+q:G.more.writes:step:rel.manifest	failure	fl:G.more.writes:step:rel.manifest	
+q:G.more.writes:step:rel.notarize_app	handled	code:scripts/release.sh:882;scripts/release.sh:883	
+q:G.more.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:882;scripts/release.sh:883	
+q:G.more.writes:step:rel.preflight	n/a		Preflight prints only non-secret values and only once per check; printing more of them would not reveal or break anything.
+q:G.more.writes:step:rel.prepare_dir	n/a		mkdir -p is idempotent; creating the directory more often changes nothing.
+q:G.more.writes:step:rel.publish	failure	fl:G.more.writes:step:rel.publish	
+q:G.more.writes:step:rel.staple_app	n/a		Stapling the same ticket again is idempotent and the script staples the app once.
+q:G.more.writes:step:rel.upload_artifact	handled	code:scripts/release.sh:879;scripts/release.sh:797;scripts/release.sh:577	
+q:G.more.writes:step:rel.verify_signature	n/a		Extra output in the log has no effect; it holds no secret.
+q:G.more.writes:step:rel.write_api_key	handled	code:.github/workflows/release.yml:190	
+q:G.more.writes:step:rel.zip	n/a		The script writes the release zip exactly once per run into a release directory it emptied at the start.
+q:G.none.calls:step:as.archive_export	handled	code:scripts/release.sh:58;code:scripts/release.sh:440;code:scripts/release.sh:481	
+q:G.none.calls:step:ci.build	failure	fl:G.none.calls:step:ci.build	
+q:G.none.calls:step:ci.checks	failure	fl:G.none.calls:step:ci.checks	
+q:G.none.calls:step:ci.pr_opened	failure	fl:G.none.calls:step:ci.pr_opened	
+q:G.none.calls:step:ci.test	failure	fl:G.none.calls:step:ci.test	
+q:G.none.calls:step:rel.archive	handled	code:scripts/release.sh:530-531;scripts/release.sh:540-541	
+q:G.none.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:114;scripts/release.sh:231-232	
+q:G.none.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:250	
+q:G.none.calls:step:rel.export	handled	code:scripts/release.sh:530-531	
+q:G.none.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:131	
+q:G.none.calls:step:rel.install_xcodegen	handled	code:scripts/release.sh:231	
+q:G.none.calls:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:724	
+q:G.none.calls:step:rel.notarize_app	handled	code:scripts/release.sh:238;scripts/release.sh:616;scripts/release.sh:655	
+q:G.none.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:238;scripts/release.sh:616;scripts/release.sh:655	
+q:G.none.calls:step:rel.publish	handled	code:.github/workflows/release.yml:255;.github/workflows/release.yml:256	
+q:G.none.calls:step:rel.staple_app	handled	code:scripts/release.sh:240;scripts/release.sh:665;scripts/release.sh:666	
+q:G.none.calls:step:rel.tag_push	failure	fl:G.none.calls:step:rel.tag_push	
+q:G.none.calls:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:253;.github/workflows/release.yml:260	
+q:G.none.calls:step:rel.verify_signature	handled	code:scripts/release.sh:510-511	
+q:G.none.deletes:step:rel.cleanup	handled	code:.github/workflows/release.yml:96;.github/workflows/release.yml:263	
+q:G.none.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:262-269	
+q:G.none.deletes:step:rel.prepare_dir	handled	code:scripts/release.sh:58;scripts/release.sh:882	
+q:G.none.reads:step:as.archive_export	handled	code:scripts/release.sh:375;code:scripts/release.sh:383;code:scripts/release.sh:463	
+q:G.none.reads:step:as.manifest	handled	code:scripts/release.sh:745	
+q:G.none.reads:step:as.preflight	failure	fl:G.none.reads:step:as.preflight	
+q:G.none.reads:step:ci.build	handled	code:.github/workflows/ci.yml:30	
+q:G.none.reads:step:ci.checks	handled	code:scripts/smoke/run.sh:14;scripts/smoke/run.sh:39	
+q:G.none.reads:step:ci.test	handled	code:.github/workflows/ci.yml:44	
+q:G.none.reads:step:gen.regenerate	failure	fl:G.none.reads:step:gen.regenerate	
+q:G.none.reads:step:rel.archive	handled	code:scripts/release.sh:58;scripts/release.sh:450	
+q:G.none.reads:step:rel.checkout	handled	code:.github/workflows/release.yml:102-103	
+q:G.none.reads:step:rel.derive_version	handled	code:.github/workflows/release.yml:207;scripts/release.sh:195-196	
+q:G.none.reads:step:rel.export	handled	code:scripts/release.sh:463	
+q:G.none.reads:step:rel.generate_project	handled	code:scripts/release.sh:58;scripts/release.sh:231;scripts/release.sh:407	
+q:G.none.reads:step:rel.import_cert	handled	code:.github/workflows/release.yml:133-135	
+q:G.none.reads:step:rel.locate	handled	code:.github/workflows/release.yml:232;.github/workflows/release.yml:233;.github/workflows/release.yml:234	
+q:G.none.reads:step:rel.make_dmg	handled	code:scripts/release.sh:273;scripts/release.sh:781	
+q:G.none.reads:step:rel.manifest	failure	fl:G.none.reads:step:rel.manifest	
+q:G.none.reads:step:rel.notarize_app	handled	code:scripts/release.sh:195;scripts/release.sh:197	
+q:G.none.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:575;scripts/release.sh:197	
+q:G.none.reads:step:rel.preflight	failure	fl:G.none.reads:step:rel.preflight	
+q:G.none.reads:step:rel.publish	handled	code:.github/workflows/release.yml:259;.github/workflows/release.yml:255	
+q:G.none.reads:step:rel.staple_app	handled	code:scripts/release.sh:616;scripts/release.sh:665	
+q:G.none.reads:step:rel.tag_push	n/a		Without a readable tag there is no push event and no run; nothing else in the flow reads the tag at this step.
+q:G.none.reads:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:246	
+q:G.none.reads:step:rel.verify_signature	handled	code:scripts/release.sh:503	
+q:G.none.reads:step:rel.write_api_key	handled	code:.github/workflows/release.yml:181	
+q:G.none.reads:step:rel.zip	handled	code:scripts/release.sh:781;scripts/release.sh:804	
+q:G.none.takes_input:step:as.by_hand	handled	code:scripts/release.sh:158;code:scripts/release.sh:165;code:scripts/release.sh:166	
+q:G.none.takes_input:step:ci.pr_opened	failure	fl:G.none.takes_input:step:ci.pr_opened	
+q:G.none.takes_input:step:gen.regenerate	handled	code:scripts/generate_canon.py:18;code:scripts/generate_canon.py:20;code:scripts/generate_curated_references.py:96;code:scripts/generate_curated_references.py:108	
+q:G.none.takes_input:step:rel.by_hand	handled	code:scripts/release.sh:158-166;scripts/release.sh:328-330	
+q:G.none.takes_input:step:rel.dispatch	handled	code:.github/workflows/release.yml:211-214	
+q:G.none.takes_input:step:rel.tag_push	n/a		Without a pushed tag this step does not happen and nothing is built or published.
+q:G.none.time:step:rel.notarize_app	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:G.none.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:590;.github/workflows/release.yml:99	
+q:G.none.writes:step:as.archive_export	handled	code:scripts/release.sh:450;code:scripts/release.sh:851	
+q:G.none.writes:step:as.keep_pkg	handled	code:scripts/release.sh:58;code:scripts/release.sh:851;code:scripts/release.sh:853	
+q:G.none.writes:step:as.manifest	failure	fl:G.none.writes:step:as.manifest	
+q:G.none.writes:step:ci.build	failure	fl:G.none.writes:step:ci.build	
+q:G.none.writes:step:ci.checks	failure	fl:G.none.writes:step:ci.checks	
+q:G.none.writes:step:ci.test	failure	fl:G.none.writes:step:ci.test	
+q:G.none.writes:step:gen.regenerate	handled	code:scripts/generate_canon.py:30;code:scripts/generate_canon.py:55;code:scripts/generate_curated_references.py:117;code:scripts/generate_curated_references.py:148	
+q:G.none.writes:step:rel.archive	handled	code:scripts/release.sh:58;scripts/release.sh:450	
+q:G.none.writes:step:rel.checkout	handled	code:scripts/release.sh:399-407	
+q:G.none.writes:step:rel.export	handled	code:scripts/release.sh:781	
+q:G.none.writes:step:rel.generate_project	handled	code:scripts/release.sh:58;scripts/release.sh:407	
+q:G.none.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:131;scripts/release.sh:217-218	
+q:G.none.writes:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:726	
+q:G.none.writes:step:rel.manifest	handled	code:scripts/release.sh:745;scripts/release.sh:58;.github/workflows/release.yml:250	
+q:G.none.writes:step:rel.notarize_app	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.none.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:652;scripts/release.sh:655;scripts/release.sh:666	
+q:G.none.writes:step:rel.preflight	failure	fl:G.none.writes:step:rel.preflight	
+q:G.none.writes:step:rel.prepare_dir	handled	code:scripts/release.sh:58;scripts/release.sh:883	
+q:G.none.writes:step:rel.publish	handled	code:.github/workflows/release.yml:250;.github/workflows/release.yml:255	
+q:G.none.writes:step:rel.staple_app	handled	code:scripts/release.sh:666	
+q:G.none.writes:step:rel.upload_artifact	handled	code:scripts/release.sh:599;scripts/release.sh:630;scripts/release.sh:641	
+q:G.none.writes:step:rel.verify_signature	n/a		Verification always writes its step banner and results; a run that dies prints the reason with die.
+q:G.none.writes:step:rel.write_api_key	handled	code:.github/workflows/release.yml:180;scripts/release.sh:197	
+q:G.none.writes:step:rel.zip	handled	code:scripts/release.sh:58;scripts/release.sh:804	
+q:G.other_than.calls:step:as.archive_export	handled	code:scripts/release.sh:248;code:scripts/release.sh:346;code:scripts/release.sh:469	
+q:G.other_than.calls:step:ci.build	failure	fl:G.other_than.calls:step:ci.build	
+q:G.other_than.calls:step:ci.checks	failure	fl:G.other_than.calls:step:ci.checks	
+q:G.other_than.calls:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:8	
+q:G.other_than.calls:step:ci.test	failure	fl:G.other_than.calls:step:ci.test	
+q:G.other_than.calls:step:rel.archive	handled	code:scripts/release.sh:346	
+q:G.other_than.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:114-117	
+q:G.other_than.calls:step:rel.dispatch	failure	fl:G.other_than.calls:step:rel.dispatch	
+q:G.other_than.calls:step:rel.export	handled	code:scripts/ExportOptions-developer-id.plist:21-22;scripts/ExportOptions-developer-id.plist:45-47;scripts/release.sh:469	
+q:G.other_than.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:131;.github/workflows/release.yml:151-156	
+q:G.other_than.calls:step:rel.install_xcodegen	failure	fl:G.other_than.calls:step:rel.install_xcodegen	
+q:G.other_than.calls:step:rel.make_dmg	handled	code:scripts/release.sh:267;scripts/release.sh:720;scripts/release.sh:722	
+q:G.other_than.calls:step:rel.notarize_app	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:G.other_than.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:G.other_than.calls:step:rel.publish	handled	code:.github/workflows/release.yml:256;.github/workflows/release.yml:259	
+q:G.other_than.calls:step:rel.staple_app	failure	fl:G.other_than.calls:step:rel.staple_app	
+q:G.other_than.calls:step:rel.tag_push	handled	code:.github/workflows/release.yml:285	
+q:G.other_than.calls:step:rel.upload_artifact	failure	fl:G.other_than.calls:step:rel.upload_artifact	
+q:G.other_than.calls:step:rel.verify_signature	handled	code:scripts/release.sh:516-531	
+q:G.other_than.deletes:step:rel.cleanup	handled	code:.github/workflows/release.yml:137;.github/workflows/release.yml:138;.github/workflows/release.yml:183;.github/workflows/release.yml:268;.github/workflows/release.yml:269	
+q:G.other_than.deletes:step:rel.import_cert	failure	fl:G.other_than.deletes:step:rel.import_cert	
+q:G.other_than.deletes:step:rel.prepare_dir	n/a		The rm -rf targets the quoted RELEASE_DIR path only; apart from the unchecked path segment covered under as_well_as, it cannot remove anything else.
+q:G.other_than.reads:step:as.archive_export	failure	fl:G.other_than.reads:step:as.archive_export	
+q:G.other_than.reads:step:as.manifest	handled	code:scripts/release.sh:469;code:scripts/release.sh:758	
+q:G.other_than.reads:step:as.preflight	failure	fl:G.other_than.reads:step:as.preflight	
+q:G.other_than.reads:step:ci.build	failure	fl:G.other_than.reads:step:ci.build	
+q:G.other_than.reads:step:ci.checks	handled	code:.github/workflows/ci.yml:16	
+q:G.other_than.reads:step:ci.test	failure	fl:G.other_than.reads:step:ci.test	
+q:G.other_than.reads:step:gen.regenerate	failure	fl:G.other_than.reads:step:gen.regenerate	
+q:G.other_than.reads:step:rel.archive	handled	code:scripts/release.sh:346;App/Bibliada.entitlements:9;Widget/BibliadaWidget.entitlements:9	
+q:G.other_than.reads:step:rel.checkout	n/a		Checkout uses the event SHA, not the tag name, so an annotated or lightweight tag reads to the same commit.
+q:G.other_than.reads:step:rel.derive_version	handled	code:scripts/release.sh:248-251;scripts/release.sh:267-273	
+q:G.other_than.reads:step:rel.export	failure	fl:G.other_than.reads:step:rel.export	
+q:G.other_than.reads:step:rel.generate_project	failure	fl:G.other_than.reads:step:rel.generate_project	
+q:G.other_than.reads:step:rel.import_cert	handled	code:scripts/release.sh:267-273	
+q:G.other_than.reads:step:rel.locate	handled	code:.github/workflows/release.yml:234;.github/workflows/release.yml:255;.github/workflows/release.yml:258	
+q:G.other_than.reads:step:rel.make_dmg	handled	code:scripts/release.sh:780;scripts/release.sh:806;scripts/release.sh:701	
+q:G.other_than.reads:step:rel.manifest	failure	fl:G.other_than.reads:step:rel.manifest	
+q:G.other_than.reads:step:rel.notarize_app	handled	code:scripts/release.sh:473;scripts/release.sh:879;scripts/release.sh:797	
+q:G.other_than.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:697;scripts/release.sh:787;scripts/release.sh:811	
+q:G.other_than.reads:step:rel.preflight	failure	fl:G.other_than.reads:step:rel.preflight	
+q:G.other_than.reads:step:rel.publish	failure	fl:G.other_than.reads:step:rel.publish	
+q:G.other_than.reads:step:rel.staple_app	n/a		stapler is given only the app path and reads only Apple's ticket for that app; there is no other source it could read from.
+q:G.other_than.reads:step:rel.tag_push	handled	code:.github/workflows/release.yml:67-70	
+q:G.other_than.reads:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:234;.github/workflows/release.yml:250	
+q:G.other_than.reads:step:rel.verify_signature	n/a		The checks read the app at the exact path export wrote (release.sh:780-783), not another copy.
+q:G.other_than.reads:step:rel.write_api_key	handled	code:scripts/release.sh:652-655	
+q:G.other_than.reads:step:rel.zip	handled	code:scripts/release.sh:804	
+q:G.other_than.takes_input:step:as.by_hand	failure	fl:G.other_than.takes_input:step:as.by_hand	
+q:G.other_than.takes_input:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:5	
+q:G.other_than.takes_input:step:gen.regenerate	failure	fl:G.other_than.takes_input:step:gen.regenerate	
+q:G.other_than.takes_input:step:rel.by_hand	failure	fl:G.other_than.takes_input:step:rel.by_hand	
+q:G.other_than.takes_input:step:rel.dispatch	failure	fl:G.other_than.takes_input:step:rel.dispatch	
+q:G.other_than.takes_input:step:rel.tag_push	failure	fl:G.other_than.takes_input:step:rel.tag_push	
+q:G.other_than.time:step:rel.notarize_app	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.other_than.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.other_than.writes:step:as.archive_export	handled	code:scripts/release.sh:346;code:scripts/release.sh:347;code:scripts/release.sh:348;code:scripts/ExportOptions-app-store.plist:79;code:scripts/ExportOptions-app-store.plist:80	
+q:G.other_than.writes:step:as.keep_pkg	failure	fl:G.other_than.writes:step:as.keep_pkg	
+q:G.other_than.writes:step:as.manifest	failure	fl:G.other_than.writes:step:as.manifest	
+q:G.other_than.writes:step:ci.build	handled	code:.github/workflows/ci.yml:32;.github/workflows/ci.yml:34	
+q:G.other_than.writes:step:ci.checks	failure	fl:G.other_than.writes:step:ci.checks	
+q:G.other_than.writes:step:ci.test	handled	code:.github/workflows/ci.yml:46;.github/workflows/ci.yml:48	
+q:G.other_than.writes:step:gen.regenerate	handled	code:scripts/generate_canon.py:29;code:scripts/generate_canon.py:44;code:scripts/generate_canon.py:55	
+q:G.other_than.writes:step:rel.archive	n/a		Derived data holds only build intermediates; wrong intermediates from earlier commits are covered under A.writes.
+q:G.other_than.writes:step:rel.checkout	handled	code:scripts/release.sh:318-321	
+q:G.other_than.writes:step:rel.export	handled	code:scripts/release.sh:58;scripts/release.sh:481-485	
+q:G.other_than.writes:step:rel.generate_project	failure	fl:G.other_than.writes:step:rel.generate_project	
+q:G.other_than.writes:step:rel.import_cert	failure	fl:G.other_than.writes:step:rel.import_cert	
+q:G.other_than.writes:step:rel.make_dmg	handled	code:scripts/release.sh:787;scripts/release.sh:706	
+q:G.other_than.writes:step:rel.manifest	failure	fl:G.other_than.writes:step:rel.manifest	
+q:G.other_than.writes:step:rel.notarize_app	handled	code:.github/workflows/release.yml:260	
+q:G.other_than.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:812;scripts/release.sh:901	
+q:G.other_than.writes:step:rel.preflight	n/a		The log lines print fixed labels with the value just computed; the Team ID shows as *** in CI because it is a secret, which hides nothing needed.
+q:G.other_than.writes:step:rel.prepare_dir	failure	fl:G.other_than.writes:step:rel.prepare_dir	
+q:G.other_than.writes:step:rel.publish	failure	fl:G.other_than.writes:step:rel.publish	
+q:G.other_than.writes:step:rel.staple_app	handled	code:scripts/release.sh:799;scripts/release.sh:666	
+q:G.other_than.writes:step:rel.upload_artifact	n/a		The artifact is a stored copy that no step reads back and no release depends on, so storing it in another shape changes no published file.
+q:G.other_than.writes:step:rel.verify_signature	failure	fl:G.other_than.writes:step:rel.verify_signature	
+q:G.other_than.writes:step:rel.write_api_key	handled	code:scripts/release.sh:652-655	
+q:G.other_than.writes:step:rel.zip	handled	code:scripts/release.sh:786;scripts/release.sh:804	
+q:G.part_of.calls:step:as.archive_export	failure	fl:G.part_of.calls:step:as.archive_export	
+q:G.part_of.calls:step:ci.build	handled	code:.github/workflows/ci.yml:30	
+q:G.part_of.calls:step:ci.checks	handled	code:scripts/smoke/run.sh:14;scripts/check-seams.sh:59	
+q:G.part_of.calls:step:ci.pr_opened	failure	fl:G.part_of.calls:step:ci.pr_opened	
+q:G.part_of.calls:step:ci.test	handled	code:.github/workflows/ci.yml:44	
+q:G.part_of.calls:step:rel.archive	handled	code:scripts/release.sh:450	
+q:G.part_of.calls:step:rel.checkout	handled	code:.github/workflows/release.yml:114	
+q:G.part_of.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:250	
+q:G.part_of.calls:step:rel.export	handled	code:scripts/release.sh:510-511;scripts/release.sh:538-539	
+q:G.part_of.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:131	
+q:G.part_of.calls:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:123;scripts/release.sh:231	
+q:G.part_of.calls:step:rel.make_dmg	handled	code:scripts/release.sh:720;scripts/release.sh:726	
+q:G.part_of.calls:step:rel.notarize_app	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.part_of.calls:step:rel.notarize_dmg	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.part_of.calls:step:rel.publish	failure	fl:G.part_of.calls:step:rel.publish	
+q:G.part_of.calls:step:rel.staple_app	handled	code:scripts/release.sh:665;scripts/release.sh:666	
+q:G.part_of.calls:step:rel.tag_push	handled	code:.github/workflows/release.yml:250	
+q:G.part_of.calls:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:250	
+q:G.part_of.calls:step:rel.verify_signature	handled	code:scripts/release.sh:58;scripts/release.sh:514	
+q:G.part_of.deletes:step:rel.cleanup	failure	fl:G.part_of.deletes:step:rel.cleanup	
+q:G.part_of.deletes:step:rel.import_cert	handled	code:.github/workflows/release.yml:169;.github/workflows/release.yml:269	
+q:G.part_of.deletes:step:rel.prepare_dir	handled	code:scripts/release.sh:328-330;scripts/release.sh:882	
+q:G.part_of.reads:step:as.archive_export	handled	code:scripts/release.sh:58;code:scripts/release.sh:471	
+q:G.part_of.reads:step:as.manifest	handled	code:scripts/release.sh:58;code:scripts/release.sh:747	
+q:G.part_of.reads:step:as.preflight	handled	code:scripts/release.sh:259;code:scripts/release.sh:283;code:scripts/release.sh:284	
+q:G.part_of.reads:step:ci.build	handled	code:.github/workflows/ci.yml:30	
+q:G.part_of.reads:step:ci.checks	n/a		The smoke script compiles a fixed list of Shared files by design (scripts/smoke/run.sh:17-33) and the rest of the code is built and tested by the other two jobs, so a partial read here is intended.
+q:G.part_of.reads:step:ci.test	handled	code:.github/workflows/ci.yml:44	
+q:G.part_of.reads:step:gen.regenerate	handled	code:scripts/generate_canon.py:30;code:scripts/generate_curated_references.py:62;code:scripts/generate_curated_references.py:117	
+q:G.part_of.reads:step:rel.archive	n/a		xcodebuild reads each input completely or fails, and set -e stops the run on failure; there is no partly read input it builds from.
+q:G.part_of.reads:step:rel.checkout	n/a		A partial fetch makes actions/checkout fail the step; there is no state where only part of the tag is read.
+q:G.part_of.reads:step:rel.derive_version	handled	code:scripts/release.sh:208;scripts/release.sh:652-655	
+q:G.part_of.reads:step:rel.export	n/a		exportArchive reads the plist and the key whole; a malformed plist is caught by plutil -lint before export (release.sh:471).
+q:G.part_of.reads:step:rel.generate_project	n/a		xcodegen reads project.yml whole and fails on a parse error, which set -e turns into a stop; there is no partly read spec that it acts on.
+q:G.part_of.reads:step:rel.import_cert	handled	code:.github/workflows/release.yml:131;.github/workflows/release.yml:151	
+q:G.part_of.reads:step:rel.locate	handled	code:scripts/release.sh:58;scripts/release.sh:745;.github/workflows/release.yml:255;.github/workflows/release.yml:260	
+q:G.part_of.reads:step:rel.make_dmg	handled	code:scripts/release.sh:58;scripts/release.sh:701	
+q:G.part_of.reads:step:rel.manifest	handled	code:scripts/release.sh:747;scripts/release.sh:58	
+q:G.part_of.reads:step:rel.notarize_app	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:G.part_of.reads:step:rel.notarize_dmg	handled	code:scripts/release.sh:616;scripts/release.sh:655	
+q:G.part_of.reads:step:rel.preflight	handled	code:scripts/release.sh:259;scripts/release.sh:273-278	
+q:G.part_of.reads:step:rel.publish	handled	code:.github/workflows/release.yml:255;.github/workflows/release.yml:258;.github/workflows/release.yml:260	
+q:G.part_of.reads:step:rel.staple_app	handled	code:scripts/release.sh:666	
+q:G.part_of.reads:step:rel.tag_push	n/a		The run reads the ref name and SHA from one event; there is no multi-part read of the tag that could stop half way.
+q:G.part_of.reads:step:rel.upload_artifact	n/a		No other step or process writes dist/ while the upload reads it, so the upload cannot see a half-written file of this run.
+q:G.part_of.reads:step:rel.verify_signature	failure	fl:G.part_of.reads:step:rel.verify_signature	
+q:G.part_of.reads:step:rel.write_api_key	failure	fl:G.part_of.reads:step:rel.write_api_key	
+q:G.part_of.reads:step:rel.zip	handled	code:scripts/release.sh:58;scripts/release.sh:804	
+q:G.part_of.takes_input:step:as.by_hand	handled	code:scripts/release.sh:194;code:scripts/release.sh:195;code:scripts/release.sh:196;code:scripts/release.sh:197;code:scripts/release.sh:218	
+q:G.part_of.takes_input:step:ci.pr_opened	n/a		GitHub records a push as a whole before it raises the pull_request event, so the trigger never sees half a push or half a pull request.
+q:G.part_of.takes_input:step:gen.regenerate	n/a		The scripts take at most three path arguments in one argparse call (111); there is no input that can arrive in part.
+q:G.part_of.takes_input:step:rel.by_hand	handled	code:scripts/release.sh:194-197	
+q:G.part_of.takes_input:step:rel.dispatch	handled	code:.github/workflows/release.yml:211-214	
+q:G.part_of.takes_input:step:rel.tag_push	n/a		A git push of a tag either creates the ref on origin or fails; a half-pushed tag does not start a run.
+q:G.part_of.time:step:rel.notarize_app	n/a		The notarytool timeout either expires or the reply arrives; there is no partial expiry of a single wait in this step.
+q:G.part_of.time:step:rel.notarize_dmg	n/a		The dmg round's timeout either expires or the reply arrives; there is no partial expiry of one wait.
+q:G.part_of.writes:step:as.archive_export	handled	code:scripts/release.sh:58;code:scripts/release.sh:409;code:scripts/release.sh:473	
+q:G.part_of.writes:step:as.keep_pkg	handled	code:scripts/release.sh:58;code:scripts/release.sh:853;code:scripts/release.sh:882	
+q:G.part_of.writes:step:as.manifest	handled	code:scripts/release.sh:58;code:scripts/release.sh:747;code:scripts/release.sh:754	
+q:G.part_of.writes:step:ci.build	n/a		The run shows each step of the build job separately and a failed step fails the job, so a partly finished job does not read as passed.
+q:G.part_of.writes:step:ci.checks	n/a		The run shows each step of the checks job separately and a failed step fails the job, so a partly finished job does not read as passed.
+q:G.part_of.writes:step:ci.test	n/a		The run shows each step of the test job separately and a failed step fails the job, so a partly finished job does not read as passed.
+q:G.part_of.writes:step:gen.regenerate	failure	fl:G.part_of.writes:step:gen.regenerate	
+q:G.part_of.writes:step:rel.archive	n/a		An interrupted build leaves derived data that xcodebuild tracks and rebuilds next time; the remaining risk of stale content is under A.writes.
+q:G.part_of.writes:step:rel.checkout	handled	code:scripts/release.sh:318-321	
+q:G.part_of.writes:step:rel.export	handled	code:scripts/release.sh:473	
+q:G.part_of.writes:step:rel.generate_project	handled	code:scripts/release.sh:58;scripts/release.sh:407	
+q:G.part_of.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:131;scripts/release.sh:273	
+q:G.part_of.writes:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:724	
+q:G.part_of.writes:step:rel.manifest	failure	fl:G.part_of.writes:step:rel.manifest	
+q:G.part_of.writes:step:rel.notarize_app	n/a		The only write that can be cut short is one appended line in submission-ids.txt, a debugging record nothing in the pipeline reads back.
+q:G.part_of.writes:step:rel.notarize_dmg	handled	code:scripts/release.sh:665;scripts/release.sh:666	
+q:G.part_of.writes:step:rel.preflight	n/a		A preflight that dies prints its error before exiting, and a preflight that passes prints the whole summary; there is no half-written record that later steps read.
+q:G.part_of.writes:step:rel.prepare_dir	failure	fl:G.part_of.writes:step:rel.prepare_dir	
+q:G.part_of.writes:step:rel.publish	failure	fl:G.part_of.writes:step:rel.publish	
+q:G.part_of.writes:step:rel.staple_app	handled	code:scripts/release.sh:666	
+q:G.part_of.writes:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:250;.github/workflows/release.yml:253	
+q:G.part_of.writes:step:rel.verify_signature	n/a		Verification either prints all its lines and passes or dies with a reason; a half-written log changes nothing later.
+q:G.part_of.writes:step:rel.write_api_key	handled	code:.github/workflows/release.yml:180	
+q:G.part_of.writes:step:rel.zip	handled	code:scripts/release.sh:58;.github/workflows/release.yml:250	
+q:G.reverse.calls:step:as.archive_export	n/a		The step never withdraws or expires a build in App Store Connect and never revokes profiles; there is no reverse call it could make wrongly.
+q:G.reverse.calls:step:ci.build	n/a		Neither brew nor checkout sends anything back to the repository; the runner and what they installed are discarded after the build job.
+q:G.reverse.calls:step:ci.checks	n/a		The check scripts only read the tree and print; they send nothing to GitHub or any other party that could be undone.
+q:G.reverse.calls:step:ci.pr_opened	n/a		The trigger only hands an event to Actions; cancelling the run leaves a visible cancelled check rather than a false result, and re-runs are answered on the job steps where results are written.
+q:G.reverse.calls:step:ci.test	n/a		Neither brew nor checkout sends anything back to the repository; the runner and what they installed are discarded after the test job.
+q:G.reverse.calls:step:rel.archive	n/a		Nothing in the archive revokes certificates or deletes profiles; changes the owner makes in the Apple account are outside this step.
+q:G.reverse.calls:step:rel.checkout	n/a		Nothing in the job undoes the checkout or switches Xcode back before the build.
+q:G.reverse.calls:step:rel.dispatch	handled	code:.github/workflows/release.yml:259;.github/workflows/release.yml:262-269	
+q:G.reverse.calls:step:rel.export	n/a		Export does not revoke certificates or delete profiles; nothing it does with Apple runs in reverse.
+q:G.reverse.calls:step:rel.import_cert	handled	code:.github/workflows/release.yml:146	
+q:G.reverse.calls:step:rel.install_xcodegen	n/a		Nothing in the job uninstalls xcodegen before release.sh calls it.
+q:G.reverse.calls:step:rel.make_dmg	n/a		Creating and signing the image is not undone by any later step; stapling only adds the ticket.
+q:G.reverse.calls:step:rel.notarize_app	failure	fl:G.reverse.calls:step:rel.notarize_app	
+q:G.reverse.calls:step:rel.notarize_dmg	failure	fl:G.reverse.calls:step:rel.notarize_dmg	
+q:G.reverse.calls:step:rel.publish	n/a		The workflow only creates releases; nothing in it deletes or edits one, so there is no opposite call to run, and later removal by a person is answered under G.reverse.writes.
+q:G.reverse.calls:step:rel.staple_app	n/a		Stapling itself is not undone by any later step; revocation by Apple after release acts through the notary service and is answered for the app notarization step.
+q:G.reverse.calls:step:rel.tag_push	handled	code:.github/workflows/release.yml:259	
+q:G.reverse.calls:step:rel.upload_artifact	n/a		The workflow never deletes or downloads the artifact, so there is no opposite call to the upload in this flow.
+q:G.reverse.calls:step:rel.verify_signature	n/a		Verification is read-only; nothing it does can be undone or run backwards.
+q:G.reverse.deletes:step:rel.cleanup	n/a		No step after cleanup recreates the keychain or decodes the certificate or key again, so the deletion cannot be undone within the job.
+q:G.reverse.deletes:step:rel.import_cert	n/a		Nothing in the job recreates the p12 after it is removed; its only writer is the decode earlier in the same script.
+q:G.reverse.deletes:step:rel.prepare_dir	n/a		Nothing restores a deleted release directory and no step expects it back; the loss itself is described under A.deletes.
+q:G.reverse.reads:step:as.archive_export	n/a		Reading the tree, entitlements, export options and keychain does not change them; there is nothing a read could undo.
+q:G.reverse.reads:step:as.manifest	n/a		Reading the release directory and HEAD does not change them; there is nothing a read could undo.
+q:G.reverse.reads:step:as.preflight	n/a		Preflight only reads: find-identity, find-certificate and git status change neither the keychain nor the tree, so there is no read to undo.
+q:G.reverse.reads:step:ci.build	n/a		Reading the tree in the build job changes nothing in it, and the runner is discarded after the job, so there is nothing to undo.
+q:G.reverse.reads:step:ci.checks	n/a		Reading the tree in the checks job changes nothing in it, and the runner is discarded after the job, so there is nothing to undo.
+q:G.reverse.reads:step:ci.test	n/a		Reading the tree in the test job changes nothing in it, and the runner is discarded after the job, so there is nothing to undo.
+q:G.reverse.reads:step:gen.regenerate	n/a		Reading the translation files does not change them; there is no read to undo.
+q:G.reverse.reads:step:rel.archive	n/a		The archive's reads cannot be undone and it writes nothing back into the tree, the keychain or the profiles it reads.
+q:G.reverse.reads:step:rel.checkout	n/a		A tag deleted after checkout does not undo the read; its effect at publish is handled by --verify-tag on the tag push step.
+q:G.reverse.reads:step:rel.derive_version	n/a		A read of a secret cannot be undone; rotating it in GitHub affects only later runs.
+q:G.reverse.reads:step:rel.export	n/a		Export's reads cannot be undone; it does not write back into the template, the key or the profiles.
+q:G.reverse.reads:step:rel.generate_project	n/a		Reading project.yml and the tree cannot be undone, and xcodegen does not write back into the source tree here.
+q:G.reverse.reads:step:rel.import_cert	n/a		A read of secrets cannot be undone; rotating them in GitHub affects only later runs.
+q:G.reverse.reads:step:rel.locate	n/a		Locate only lists dist/ and prints a path into GITHUB_OUTPUT; a directory listing cannot be undone or run backwards.
+q:G.reverse.reads:step:rel.make_dmg	n/a		Copying the app and reading the keychain change neither, and nothing undoes a read.
+q:G.reverse.reads:step:rel.manifest	n/a		The manifest only hashes files and runs git rev-parse and xcodebuild -version; none of those reads can be undone or run backwards.
+q:G.reverse.reads:step:rel.notarize_app	n/a		Reading the zip and the key file changes neither, and nothing in this step can undo a read.
+q:G.reverse.reads:step:rel.notarize_dmg	n/a		Reading the dmg and the key file changes neither, and nothing undoes a read.
+q:G.reverse.reads:step:rel.preflight	n/a		Preflight only reads keychains, git refs and the release path; a read cannot be undone and preflight writes nothing back to them.
+q:G.reverse.reads:step:rel.publish	n/a		Publish reads the tag and three files and changes neither; a read of them cannot be undone or reversed.
+q:G.reverse.reads:step:rel.staple_app	n/a		Reading the ticket does not change it or the submission at Apple.
+q:G.reverse.reads:step:rel.tag_push	handled	code:.github/workflows/release.yml:259	
+q:G.reverse.reads:step:rel.upload_artifact	n/a		The upload only reads files under dist/; reading cannot be undone and changes nothing on the runner.
+q:G.reverse.reads:step:rel.verify_signature	n/a		Reading the signature cannot be undone and verification writes nothing into the app.
+q:G.reverse.reads:step:rel.write_api_key	n/a		A read of a secret cannot be undone; rotating it in GitHub affects only later runs.
+q:G.reverse.reads:step:rel.zip	n/a		Reading the app into a zip does not change the app, and nothing undoes a read.
+q:G.reverse.takes_input:step:as.by_hand	n/a		No option reverses an earlier run: the script has no input that withdraws an uploaded build or restores a deleted release directory, so there is no reverse input to go wrong.
+q:G.reverse.takes_input:step:ci.pr_opened	n/a		Closing or reverting a pull request leaves its checks behind and nothing downstream reads them; a revert reaches main or dev through its own pull request, which runs CI.
+q:G.reverse.takes_input:step:gen.regenerate	n/a		The scripts have no input that withdraws an earlier run; git restores the committed outputs.
+q:G.reverse.takes_input:step:rel.by_hand	n/a		A flag or environment value cannot be taken back during a run; the only reversal is stopping the script, answered under stopped early.
+q:G.reverse.takes_input:step:rel.dispatch	n/a		Dispatch inputs cannot be withdrawn once the run starts; a cancel is the stopped-early case answered above.
+q:G.reverse.takes_input:step:rel.tag_push	handled	code:.github/workflows/release.yml:259	
+q:G.reverse.time:step:rel.notarize_app	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.reverse.time:step:rel.notarize_dmg	handled	code:scripts/release.sh:652;scripts/release.sh:655	
+q:G.reverse.writes:step:as.archive_export	n/a		The step never deletes an App Store Connect build, and the project it writes is regenerated from project.yml on every run (407), so no write is undone.
+q:G.reverse.writes:step:as.keep_pkg	failure	fl:G.reverse.writes:step:as.keep_pkg	
+q:G.reverse.writes:step:as.manifest	n/a		The step only creates or overwrites its two files; deletion of the release directory by a later run is answered at step:as.keep_pkg G.reverse.writes and X.two_writers.
+q:G.reverse.writes:step:ci.build	n/a		An unsigned Debug compile of the same commit on the same image gives the same result on a re-run, so a re-run cannot hide a real compile error.
+q:G.reverse.writes:step:ci.checks	n/a		The seam checks are greps over the tree and the smoke program has fixed inputs, so a re-run of the same commit gives the same result and cannot turn a real failure green.
+q:G.reverse.writes:step:ci.test	failure	fl:G.reverse.writes:step:ci.test	
+q:G.reverse.writes:step:gen.regenerate	n/a		The scripts never delete or roll back an output; each run only overwrites its one file and git holds the earlier version.
+q:G.reverse.writes:step:rel.archive	n/a		Nothing deletes derived data during the run; the effect of never deleting it is under A.writes.
+q:G.reverse.writes:step:rel.checkout	n/a		Nothing in the job removes or resets the checked-out tree before the build.
+q:G.reverse.writes:step:rel.export	n/a		Nothing deletes or re-signs the exported app before it is packaged, other than stapling.
+q:G.reverse.writes:step:rel.generate_project	n/a		Nothing deletes the generated project during the run; it stays in place, gitignored, after the run.
+q:G.reverse.writes:step:rel.import_cert	handled	code:.github/workflows/release.yml:262-268	
+q:G.reverse.writes:step:rel.make_dmg	n/a		The dmg is replaced only by a later run of the same numbers, which empties the whole release directory first on purpose.
+q:G.reverse.writes:step:rel.manifest	failure	fl:G.reverse.writes:step:rel.manifest	
+q:G.reverse.writes:step:rel.notarize_app	n/a		A submission cannot be withdrawn from Apple, and the only local record is removed solely by a later run that empties the whole release directory on purpose.
+q:G.reverse.writes:step:rel.notarize_dmg	n/a		A submission cannot be withdrawn from Apple, and the stapled dmg is replaced only by a later run that empties the release directory on purpose.
+q:G.reverse.writes:step:rel.preflight	n/a		Preflight only prints; it never removes or rewrites what it printed. Run logs can be deleted by writers and expire, and a run by hand logs only to the terminal, but neither is done by this step.
+q:G.reverse.writes:step:rel.prepare_dir	n/a		Nothing removes the release directory after it is created; cleanup removes only TMP_DIR (release.sh:866-867).
+q:G.reverse.writes:step:rel.publish	failure	fl:G.reverse.writes:step:rel.publish	
+q:G.reverse.writes:step:rel.staple_app	n/a		The ticket is a file inside Contents, so the later ditto copies for the zip and the dmg keep it, and nothing in the script removes it.
+q:G.reverse.writes:step:rel.upload_artifact	n/a		Deleting the artifact, by hand or after 30 days, removes only a copy that nothing in the flow reads; the release and its assets are separate.
+q:G.reverse.writes:step:rel.verify_signature	n/a		Run logs are append-only; verification never removes what it printed.
+q:G.reverse.writes:step:rel.write_api_key	handled	code:scripts/release.sh:197	
+q:G.reverse.writes:step:rel.zip	n/a		The zip is removed only by a later run of the same version and build, which empties the whole release directory on purpose.
+q:T.denial_of_service:step:as.archive_export	n/a		A local process that can lock the owner's keychain or fill the disk already runs as the owner; the only unbounded wait is the missing timeout answered under G.late.calls.
+q:T.denial_of_service:step:as.by_hand	n/a		The step only parses the owner's own arguments and environment in the owner's shell; there is no queue, socket or shared service another party could block at this point.
+q:T.denial_of_service:step:ci.build	n/a		The build job runs on a GitHub-hosted runner made for this job; no local attacker shares it, and slowdowns caused by other pull requests are answered on step ci.pr_opened.
+q:T.denial_of_service:step:ci.checks	n/a		The checks job runs on a GitHub-hosted runner made for this job; no local attacker shares it, and slowdowns caused by other pull requests are answered on step ci.pr_opened.
+q:T.denial_of_service:step:ci.pr_opened	failure	fl:T.denial_of_service:step:ci.pr_opened	
+q:T.denial_of_service:step:ci.test	n/a		The test job runs on a GitHub-hosted runner made for this job; no local attacker shares it, and slowdowns caused by other pull requests are answered on step ci.pr_opened.
+q:T.denial_of_service:step:gen.regenerate	n/a		The scripts run by hand on the owner's checkout with no network or shared service; a local attacker who can fill the disk or edit the tree already controls the outputs directly.
+q:T.denial_of_service:step:rel.archive	handled	code:.github/workflows/release.yml:99;.github/workflows/release.yml:262-269	
+q:T.denial_of_service:step:rel.by_hand	handled	code:scripts/release.sh:590;scripts/release.sh:655	
+q:T.denial_of_service:step:rel.checkout	handled	code:.github/workflows/release.yml:99	
+q:T.denial_of_service:step:rel.dispatch	handled	code:.github/workflows/release.yml:86-88;.github/workflows/release.yml:99	
+q:T.denial_of_service:step:rel.export	handled	code:.github/workflows/release.yml:99;.github/workflows/release.yml:160-162	
+q:T.denial_of_service:step:rel.import_cert	handled	code:.github/workflows/release.yml:160-162;.github/workflows/release.yml:99	
+q:T.denial_of_service:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:99	
+q:T.denial_of_service:step:rel.make_dmg	handled	code:scripts/release.sh:712;.github/workflows/release.yml:250	
+q:T.denial_of_service:step:rel.notarize_app	handled	code:scripts/release.sh:590;scripts/release.sh:616;scripts/release.sh:655;.github/workflows/release.yml:250	
+q:T.denial_of_service:step:rel.notarize_dmg	handled	code:scripts/release.sh:590;scripts/release.sh:616;scripts/release.sh:655;.github/workflows/release.yml:250	
+q:T.denial_of_service:step:rel.publish	failure	fl:T.denial_of_service:step:rel.publish	
+q:T.denial_of_service:step:rel.staple_app	handled	code:scripts/release.sh:665;scripts/release.sh:666;.github/workflows/release.yml:250	
+q:T.denial_of_service:step:rel.tag_push	handled	code:.github/workflows/release.yml:86-88;.github/workflows/release.yml:99	
+q:T.denial_of_service:step:rel.upload_artifact	failure	fl:T.denial_of_service:step:rel.upload_artifact	
+q:T.denial_of_service:step:rel.verify_signature	n/a		Verification runs local codesign checks on a file only this run writes; no other party can slow or block it.
+q:T.elevation_of_privilege:step:as.archive_export	handled	code:project.yml:16;code:project.yml:44	
+q:T.elevation_of_privilege:step:as.by_hand	n/a		The script runs with the owner's own rights and grants nothing extra: no sudo, no setuid helper, and every path it deletes the owner could already delete.
+q:T.elevation_of_privilege:step:ci.build	handled	code:.github/workflows/ci.yml:4	
+q:T.elevation_of_privilege:step:ci.checks	handled	code:.github/workflows/ci.yml:4	
+q:T.elevation_of_privilege:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:4	
+q:T.elevation_of_privilege:step:ci.test	handled	code:.github/workflows/ci.yml:4	
+q:T.elevation_of_privilege:step:gen.regenerate	n/a		The scripts run with the owner's rights, use only the standard library, read and write files inside the checkout and execute nothing from their inputs.
+q:T.elevation_of_privilege:step:rel.archive	failure	fl:T.elevation_of_privilege:step:rel.archive	
+q:T.elevation_of_privilege:step:rel.by_hand	n/a		The script runs as the owner with the owner's own keychain and Apple account; it can do nothing the owner could not do directly.
+q:T.elevation_of_privilege:step:rel.checkout	n/a		The step uses sudo only for xcode-select with a fixed path; passwordless sudo is a property of the hosted runner, not something this step grants.
+q:T.elevation_of_privilege:step:rel.dispatch	failure	fl:T.elevation_of_privilege:step:rel.dispatch	
+q:T.elevation_of_privilege:step:rel.export	failure	fl:T.elevation_of_privilege:step:rel.export	
+q:T.elevation_of_privilege:step:rel.import_cert	failure	fl:T.elevation_of_privilege:step:rel.import_cert	
+q:T.elevation_of_privilege:step:rel.install_xcodegen	failure	fl:T.elevation_of_privilege:step:rel.install_xcodegen	
+q:T.elevation_of_privilege:step:rel.make_dmg	failure	fl:T.elevation_of_privilege:step:rel.make_dmg	
+q:T.elevation_of_privilege:step:rel.notarize_app	failure	fl:T.elevation_of_privilege:step:rel.notarize_app	
+q:T.elevation_of_privilege:step:rel.notarize_dmg	failure	fl:T.elevation_of_privilege:step:rel.notarize_dmg	
+q:T.elevation_of_privilege:step:rel.publish	failure	fl:T.elevation_of_privilege:step:rel.publish	
+q:T.elevation_of_privilege:step:rel.staple_app	n/a		stapler and spctl need no credentials and run with the runner user's own rights, so there is nothing more they could be made to do.
+q:T.elevation_of_privilege:step:rel.tag_push	failure	fl:T.elevation_of_privilege:step:rel.tag_push	
+q:T.elevation_of_privilege:step:rel.upload_artifact	failure	fl:T.elevation_of_privilege:step:rel.upload_artifact	
+q:T.elevation_of_privilege:step:rel.verify_signature	n/a		Verification only reads the app and prints; codesign --verify does not use the keychain, so there is no privilege to gain.
+q:T.information_disclosure:step:as.archive_export	handled	code:scripts/release.sh:201;code:scripts/release.sh:202;code:scripts/release.sh:864;code:scripts/release.sh:867	
+q:T.information_disclosure:step:as.by_hand	handled	code:scripts/release.sh:183;code:scripts/release.sh:200;code:scripts/release.sh:201;code:scripts/release.sh:212	
+q:T.information_disclosure:step:ci.build	n/a		The build log shows compiler output and runner paths for public source; the job reads no secret, none is set (observed), and signing is off.
+q:T.information_disclosure:step:ci.checks	n/a		The checks print rule violations and smoke results about public source into a public log; the job reads no secret and none is set (observed).
+q:T.information_disclosure:step:ci.pr_opened	handled	code:.github/workflows/ci.yml:4	
+q:T.information_disclosure:step:ci.test	n/a		The test log shows compiler output and runner paths for public source; the job reads no secret, none is set (observed), and signing is off.
+q:T.information_disclosure:step:gen.regenerate	n/a		The scripts print only counts, paths and dropped references (canon 57-58, curated 144-151); they handle no secrets or personal data.
+q:T.information_disclosure:step:rel.archive	handled	code:scripts/release.sh:200-205;.github/workflows/release.yml:183-185	
+q:T.information_disclosure:step:rel.by_hand	handled	code:scripts/release.sh:183-185;scripts/release.sh:609	
+q:T.information_disclosure:step:rel.checkout	n/a		The step prints only the Xcode and notarytool versions (release.yml:116-117), and the repository being checked out is already public.
+q:T.information_disclosure:step:rel.dispatch	handled	code:.github/workflows/release.yml:126-129;.github/workflows/release.yml:177-178;.github/workflows/release.yml:193-196	
+q:T.information_disclosure:step:rel.export	n/a		Export prints only the export path and xcodebuild's signing summary; the filled options plist holds the Team ID, which RELEASE.txt publishes anyway (release.sh:758).
+q:T.information_disclosure:step:rel.import_cert	failure	fl:T.information_disclosure:step:rel.import_cert	
+q:T.information_disclosure:step:rel.install_xcodegen	handled	code:.github/workflows/release.yml:119-123	
+q:T.information_disclosure:step:rel.make_dmg	n/a		The step logs only the dmg path and codesign's verification lines; the identity is passed as a certificate hash and no secret value is printed.
+q:T.information_disclosure:step:rel.notarize_app	handled	code:scripts/release.sh:200;.github/workflows/release.yml:184;.github/workflows/release.yml:185;.github/workflows/release.yml:195;.github/workflows/release.yml:196	
+q:T.information_disclosure:step:rel.notarize_dmg	handled	code:scripts/release.sh:200;.github/workflows/release.yml:184;.github/workflows/release.yml:185;.github/workflows/release.yml:195;.github/workflows/release.yml:196	
+q:T.information_disclosure:step:rel.publish	handled	code:.github/workflows/release.yml:252;.github/workflows/release.yml:258;scripts/release.sh:754	
+q:T.information_disclosure:step:rel.staple_app	n/a		The step prints only the app path, the ticket status and the spctl verdict naming the signer, which is already public in the signed app.
+q:T.information_disclosure:step:rel.tag_push	n/a		The push event exposes only the tag name and SHA, which are already public in this public repository.
+q:T.information_disclosure:step:rel.upload_artifact	handled	code:.github/workflows/release.yml:138;.github/workflows/release.yml:169;.github/workflows/release.yml:183;scripts/release.sh:879	
+q:T.information_disclosure:step:rel.verify_signature	n/a		Verification prints authority names, flags and the App Group, which anyone can read from the downloaded app; the Team ID is masked in CI because it is a secret.
+q:T.repudiation:step:as.archive_export	n/a		App Store Connect records the account or API key that uploaded each build; the missing local record of which commit was uploaded is answered at step:as.manifest G.none.writes.
+q:T.repudiation:step:as.by_hand	n/a		Arguments come from the owner's own terminal; whether a build was uploaded and from which commit is recorded nowhere, answered at step:as.manifest G.none.writes.
+q:T.repudiation:step:ci.build	n/a		Who pushed the commit and who re-ran the build job are recorded by GitHub; the job itself takes no action anyone could deny.
+q:T.repudiation:step:ci.checks	n/a		Who pushed the commit and who re-ran the checks job are recorded by GitHub; the job itself takes no action anyone could deny.
+q:T.repudiation:step:ci.pr_opened	failure	fl:T.repudiation:step:ci.pr_opened	
+q:T.repudiation:step:ci.test	n/a		Who pushed the commit and who re-ran the test job are recorded by GitHub; the job itself takes no action anyone could deny.
+q:T.repudiation:step:gen.regenerate	n/a		The outputs are committed files whose authorship git records; who ran the generator does not matter because the result can be checked by rerunning it.
+q:T.repudiation:step:rel.archive	n/a		The archive is an intermediate in TMP_DIR, deleted at exit, and its Apple-side changes are recorded by Apple against the API key; it produces nothing anyone later needs to attribute.
+q:T.repudiation:step:rel.by_hand	n/a		Only the owner runs this on their own Mac with their own credentials; there is no second party who could deny the action.
+q:T.repudiation:step:rel.checkout	n/a		The step makes no decision anyone could later deny; which commit was checked out is in the run and in RELEASE.txt.
+q:T.repudiation:step:rel.dispatch	n/a		GitHub records who dispatched each run and shows its inputs in the run summary; the dispatch adds no action of its own that could be denied.
+q:T.repudiation:step:rel.export	n/a		Export's result is the signed app itself, whose signature names who signed it; there is no action here that can be denied afterwards.
+q:T.repudiation:step:rel.import_cert	n/a		The step only loads a credential and makes no choice anyone could deny; the identity it loaded is printed at release.yml:172.
+q:T.repudiation:step:rel.install_xcodegen	failure	fl:T.repudiation:step:rel.install_xcodegen	
+q:T.repudiation:step:rel.make_dmg	n/a		The dmg's signature names the owner's Developer ID and team, so who signed it cannot be denied; nothing else needs recording here.
+q:T.repudiation:step:rel.notarize_app	handled	code:scripts/release.sh:608;scripts/release.sh:610	
+q:T.repudiation:step:rel.notarize_dmg	handled	code:scripts/release.sh:608;scripts/release.sh:610	
+q:T.repudiation:step:rel.publish	failure	fl:T.repudiation:step:rel.publish	
+q:T.repudiation:step:rel.staple_app	n/a		Stapling is a local file change; who notarized the build is already recorded in Apple's notary history and in the app's signature.
+q:T.repudiation:step:rel.tag_push	failure	fl:T.repudiation:step:rel.tag_push	
+q:T.repudiation:step:rel.upload_artifact	n/a		GitHub ties each artifact to its run, commit and triggering account; the upload acts on no one's behalf beyond that run, so there is nothing here someone could later deny.
+q:T.repudiation:step:rel.verify_signature	n/a		Verification produces no action someone could deny; it only reports on a signature that names its signer.
+q:T.spoofing:step:as.archive_export	handled	code:scripts/release.sh:283;code:scripts/release.sh:469;code:scripts/ExportOptions-app-store.plist:55	
+q:T.spoofing:step:as.by_hand	n/a		Input comes from the owner's own terminal and shell environment; no other party supplies arguments to this step that it could impersonate.
+q:T.spoofing:step:ci.build	n/a		Homebrew and GitHub are reached over HTTPS from GitHub's own runner; posing as them takes a compromise of those services, which the release README puts out of scope.
+q:T.spoofing:step:ci.checks	n/a		The checks job trusts only GitHub to hand it the merge commit, which takes a compromise of GitHub to fake; pull requests posing as these checks are answered on step ci.pr_opened.
+q:T.spoofing:step:ci.pr_opened	failure	fl:T.spoofing:step:ci.pr_opened	
+q:T.spoofing:step:ci.test	n/a		Homebrew and GitHub are reached over HTTPS from GitHub's own runner; posing as them takes a compromise of those services, which the release README puts out of scope.
+q:T.spoofing:step:gen.regenerate	n/a		The scripts trust only files in the owner's own checkout and talk to no other party that could be impersonated.
+q:T.spoofing:step:rel.archive	failure	fl:T.spoofing:step:rel.archive	
+q:T.spoofing:step:rel.by_hand	handled	code:scripts/release.sh:267-273	
+q:T.spoofing:step:rel.checkout	failure	fl:T.spoofing:step:rel.checkout	
+q:T.spoofing:step:rel.dispatch	failure	fl:T.spoofing:step:rel.dispatch	
+q:T.spoofing:step:rel.export	handled	code:scripts/release.sh:469	
+q:T.spoofing:step:rel.import_cert	handled	code:.github/workflows/release.yml:165-167;scripts/release.sh:255-256;scripts/release.sh:436;scripts/release.sh:722	
+q:T.spoofing:step:rel.install_xcodegen	failure	fl:T.spoofing:step:rel.install_xcodegen	
+q:T.spoofing:step:rel.make_dmg	handled	code:scripts/release.sh:267;scripts/release.sh:269;scripts/release.sh:720;scripts/release.sh:721	
+q:T.spoofing:step:rel.notarize_app	failure	fl:T.spoofing:step:rel.notarize_app	
+q:T.spoofing:step:rel.notarize_dmg	failure	fl:T.spoofing:step:rel.notarize_dmg	
+q:T.spoofing:step:rel.publish	failure	fl:T.spoofing:step:rel.publish	
+q:T.spoofing:step:rel.staple_app	failure	fl:T.spoofing:step:rel.staple_app	
+q:T.spoofing:step:rel.tag_push	failure	fl:T.spoofing:step:rel.tag_push	
+q:T.spoofing:step:rel.upload_artifact	n/a		The action is fetched from github.com and the artifact sent to GitHub over TLS; posing as either needs a GitHub compromise, which the flow puts out of scope, and a repointed tag is the G.other_than.calls failure.
+q:T.spoofing:step:rel.verify_signature	failure	fl:T.spoofing:step:rel.verify_signature	
+q:T.tampering:step:as.archive_export	failure	fl:T.tampering:step:as.archive_export	
+q:T.tampering:step:as.by_hand	n/a		This step only parses arguments and environment; tampering with the tree, xcodegen or the project between preflight and archive is answered at step:as.archive_export.
+q:T.tampering:step:ci.build	n/a		Homebrew checks each downloaded bottle against the checksum in its formula; a changed formula itself is answered under G.other_than.calls of this step.
+q:T.tampering:step:ci.checks	n/a		The tree lives on a single-use runner for the minutes of the job, and tampering through the third-party checkout action is answered under G.other_than.calls of this step.
+q:T.tampering:step:ci.pr_opened	n/a		The event and merge ref are produced by GitHub and handed to its own runner; changing them in transit means compromising GitHub, which the release README puts out of scope.
+q:T.tampering:step:ci.test	n/a		Homebrew checks each downloaded bottle against the checksum in its formula; a changed formula itself is answered under G.other_than.calls of this step.
+q:T.tampering:step:gen.regenerate	n/a		A local attacker able to change the translations in the checkout can change the committed outputs directly; the generators add no trust boundary of their own.
+q:T.tampering:step:rel.archive	failure	fl:T.tampering:step:rel.archive	
+q:T.tampering:step:rel.by_hand	failure	fl:T.tampering:step:rel.by_hand	
+q:T.tampering:step:rel.checkout	failure	fl:T.tampering:step:rel.checkout	
+q:T.tampering:step:rel.dispatch	handled	code:.github/workflows/release.yml:198;.github/workflows/release.yml:223	
+q:T.tampering:step:rel.export	handled	code:scripts/release.sh:879	
+q:T.tampering:step:rel.import_cert	handled	code:scripts/release.sh:267-273	
+q:T.tampering:step:rel.install_xcodegen	failure	fl:T.tampering:step:rel.install_xcodegen	
+q:T.tampering:step:rel.make_dmg	failure	fl:T.tampering:step:rel.make_dmg	
+q:T.tampering:step:rel.notarize_app	failure	fl:T.tampering:step:rel.notarize_app	
+q:T.tampering:step:rel.notarize_dmg	failure	fl:T.tampering:step:rel.notarize_dmg	
+q:T.tampering:step:rel.publish	failure	fl:T.tampering:step:rel.publish	
+q:T.tampering:step:rel.staple_app	failure	fl:T.tampering:step:rel.staple_app	
+q:T.tampering:step:rel.tag_push	failure	fl:T.tampering:step:rel.tag_push	
+q:T.tampering:step:rel.upload_artifact	n/a		Publish reads the local release directory (release.yml:253), never the artifact, so changing the artifact in transit or at rest cannot change what is released; changes to dist/ before upload are answered under rel.locate.
+q:T.tampering:step:rel.verify_signature	handled	code:scripts/release.sh:879;scripts/release.sh:666;scripts/release.sh:674	
+q:X.after_teardown:step:as.archive_export	failure	fl:X.after_teardown:step:as.archive_export	
+q:X.after_teardown:step:as.keep_pkg	n/a		The copy is a synchronous cp with no callback; nothing can arrive for it after the script exits.
+q:X.after_teardown:step:as.manifest	n/a		The step is synchronous shell and git calls with no callbacks; nothing can arrive after the script exits.
+q:X.after_teardown:step:as.preflight	n/a		Preflight is synchronous shell code with no callbacks or background jobs; nothing can arrive after the script exits.
+q:X.after_teardown:step:ci.build	n/a		The build job has no callbacks: each step is a process the runner waits for, and the runner is discarded when the job ends.
+q:X.after_teardown:step:ci.checks	n/a		The checks job has no callbacks: each step is a process the runner waits for, and the runner is discarded when the job ends.
+q:X.after_teardown:step:ci.test	n/a		The test job has no callbacks: each step is a process the runner waits for, and the runner is discarded when the job ends.
+q:X.after_teardown:step:rel.archive	n/a		xcodebuild is a synchronous command; nothing calls back into the archive after it exits.
+q:X.after_teardown:step:rel.generate_project	n/a		xcodegen is a synchronous command; nothing calls back after it exits.
+q:X.after_teardown:step:rel.locate	n/a		Locate is a short shell step with no callbacks; it finishes before the next step starts and nothing calls back into it.
+q:X.after_teardown:step:rel.make_dmg	n/a		hdiutil and codesign run synchronously and return before the next line; there is no late callback.
+q:X.after_teardown:step:rel.manifest	n/a		emit_manifest is plain synchronous shell inside release.sh; it registers no callbacks, and the only teardown, the EXIT trap removing TMP_DIR, runs after it and touches nothing it writes.
+q:X.after_teardown:step:rel.notarize_app	n/a		notarytool waits synchronously; a verdict Apple reaches after the job has ended has no listener and changes nothing that was published.
+q:X.after_teardown:step:rel.notarize_dmg	n/a		notarytool waits synchronously; a verdict for the dmg that Apple reaches after the job ended has no listener and changes nothing published.
+q:X.after_teardown:step:rel.preflight	n/a		Preflight is synchronous shell code with no callbacks or asynchronous replies that could arrive after it ends.
+q:X.after_teardown:step:rel.prepare_dir	n/a		The step is synchronous shell code; the exit trap only removes TMP_DIR and nothing calls back into the step afterwards.
+q:X.after_teardown:step:rel.publish	n/a		gh release create is a synchronous call that returns before the step ends; no callback can arrive after the job is torn down.
+q:X.after_teardown:step:rel.upload_artifact	n/a		The upload action runs to completion inside its step and registers no callback that could arrive after the job tears down.
+q:X.after_teardown:step:rel.zip	n/a		ditto runs synchronously and returns before the next line; there is no callback that could arrive later.
+q:X.post_observer_order:step:as.archive_export	n/a		The step posts no notifications and registers no observers; it runs xcodegen and xcodebuild one after another.
+q:X.post_observer_order:step:as.keep_pkg	n/a		The step posts nothing and observes nothing; it is one cp followed by log lines.
+q:X.post_observer_order:step:as.manifest	n/a		The step posts no notifications and has no observers; it writes two files in order.
+q:X.post_observer_order:step:as.preflight	n/a		Preflight posts no notifications and has no observers; it is a straight sequence of shell commands.
+q:X.post_observer_order:step:ci.build	n/a		The build job posts no notifications and observes none; its steps run in sequence and only GitHub reads their exit status.
+q:X.post_observer_order:step:ci.checks	n/a		The checks job posts no notifications and observes none; its steps run in sequence and only GitHub reads their exit status.
+q:X.post_observer_order:step:ci.test	n/a		The test job posts no notifications and observes none; its steps run in sequence and only GitHub reads their exit status.
+q:X.post_observer_order:step:rel.archive	n/a		The archive posts no notifications and observes none.
+q:X.post_observer_order:step:rel.generate_project	n/a		The step posts no notifications and observes none.
+q:X.post_observer_order:step:rel.locate	n/a		Locate posts its result only through GITHUB_OUTPUT, which publish reads in a later step of the same job; there is no observer that can run out of order.
+q:X.post_observer_order:step:rel.make_dmg	n/a		No post or observer is involved; the image is made by sequential commands.
+q:X.post_observer_order:step:rel.manifest	n/a		No notification is posted or observed here; the manifest is written by shasum and cat in one process and read later by separate workflow steps in a fixed order.
+q:X.post_observer_order:step:rel.notarize_app	n/a		No notification or observer is involved; submit and wait are one blocking notarytool call.
+q:X.post_observer_order:step:rel.notarize_dmg	n/a		No post or observer is involved; submit, wait and staple run one after another in one process.
+q:X.post_observer_order:step:rel.preflight	n/a		Preflight posts no notifications and observes none; it is a straight sequence of shell checks.
+q:X.post_observer_order:step:rel.prepare_dir	n/a		The step posts no notifications and observes none.
+q:X.post_observer_order:step:rel.publish	n/a		Publish posts nothing that another part of the flow observes; the step reads the locate output written in an earlier step of the same job.
+q:X.post_observer_order:step:rel.upload_artifact	n/a		No step observes the upload's result except through the job status that success() reads after the step ends.
+q:X.post_observer_order:step:rel.zip	n/a		No post or observer is involved; the zip is one ditto command.
+q:X.reentrancy:step:as.archive_export	n/a		Two runs of the same version and build are answered at step:as.preflight X.reentrancy, where the unlocked check on the release directory lets both in.
+q:X.reentrancy:step:as.keep_pkg	n/a		The step runs once per run; two runs of one version writing the same release directory are answered at step:as.preflight X.reentrancy.
+q:X.reentrancy:step:as.manifest	n/a		The step runs once per run; two runs writing one release directory are answered at step:as.preflight X.reentrancy.
+q:X.reentrancy:step:as.preflight	failure	fl:X.reentrancy:step:as.preflight	
+q:X.reentrancy:step:ci.build	handled	code:.github/workflows/ci.yml:7;.github/workflows/ci.yml:9	
+q:X.reentrancy:step:ci.checks	handled	code:.github/workflows/ci.yml:7;.github/workflows/ci.yml:9	
+q:X.reentrancy:step:ci.test	handled	code:.github/workflows/ci.yml:7;.github/workflows/ci.yml:9	
+q:X.reentrancy:step:rel.archive	handled	code:scripts/release.sh:409;scripts/release.sh:885-889	
+q:X.reentrancy:step:rel.generate_project	failure	fl:X.reentrancy:step:rel.generate_project	
+q:X.reentrancy:step:rel.locate	n/a		A job step runs once per job attempt and cannot be entered again while it runs; a re-run starts a fresh VM with a fresh checkout.
+q:X.reentrancy:step:rel.make_dmg	n/a		make_dmg is called once per run from a single bash process and is not entered again before it returns.
+q:X.reentrancy:step:rel.manifest	n/a		emit_manifest is called once per release.sh run after both variant pipelines (release.sh:897-902) and calls nothing that could call it back.
+q:X.reentrancy:step:rel.notarize_app	n/a		notarize runs once per round inside a single bash process and is never called again before it returns.
+q:X.reentrancy:step:rel.notarize_dmg	n/a		The dmg round runs once per run inside a single bash process and is not entered again before it returns.
+q:X.reentrancy:step:rel.preflight	failure	fl:X.reentrancy:step:rel.preflight	
+q:X.reentrancy:step:rel.prepare_dir	failure	fl:X.reentrancy:step:rel.prepare_dir	
+q:X.reentrancy:step:rel.publish	handled	code:.github/workflows/release.yml:86;.github/workflows/release.yml:87;.github/workflows/release.yml:88	
+q:X.reentrancy:step:rel.upload_artifact	n/a		A workflow step runs once per job attempt and cannot be entered again while it runs.
+q:X.reentrancy:step:rel.zip	n/a		The zip line runs once inside a single bash process and cannot be entered again before ditto returns.
+q:X.two_flows:step:as.archive_export	failure	fl:X.two_flows:step:as.archive_export	
+q:X.two_flows:step:as.keep_pkg	n/a		No other flow writes dist/: build.sh uses .build and /Applications (build.sh:52), and the release workflow runs on its own runner.
+q:X.two_flows:step:as.manifest	n/a		No other flow writes or reads dist/ on the owner's machine; build.sh never touches it (build.sh:52).
+q:X.two_flows:step:as.preflight	n/a		Preflight writes nothing; the only other local flow, build.sh, does not read the keychain checks or dist/, and its project regeneration is answered at step:as.archive_export X.two_writers.
+q:X.two_flows:step:ci.build	n/a		Each run of the build job gets its own fresh runner, so two runs never share a tree, a .build folder or a work folder.
+q:X.two_flows:step:ci.checks	n/a		Each run of the checks job gets its own fresh runner, so two runs never share a tree, a .build folder or a work folder.
+q:X.two_flows:step:ci.test	n/a		Each run of the test job gets its own fresh runner, so two runs never share a tree, a .build folder or a work folder.
+q:X.two_flows:step:rel.archive	handled	code:build.sh:52;scripts/release.sh:148	
+q:X.two_flows:step:rel.generate_project	failure	fl:X.two_flows:step:rel.generate_project	
+q:X.two_flows:step:rel.locate	n/a		Each workflow run gets its own hosted macos-15 VM (release.yml:96), so two runs never share a dist/ directory for locate to read.
+q:X.two_flows:step:rel.make_dmg	failure	fl:X.two_flows:step:rel.make_dmg	
+q:X.two_flows:step:rel.manifest	n/a		Each run writes only its own dist/<version>-<build> directory; in CI every run has its own hosted VM, and two by-hand runs with different numbers never share a release directory.
+q:X.two_flows:step:rel.notarize_app	handled	code:.github/workflows/release.yml:250;scripts/release.sh:879	
+q:X.two_flows:step:rel.notarize_dmg	handled	code:.github/workflows/release.yml:250;scripts/release.sh:879	
+q:X.two_flows:step:rel.preflight	handled	code:.github/workflows/release.yml:86-88	
+q:X.two_flows:step:rel.prepare_dir	handled	code:scripts/release.sh:786-787;scripts/release.sh:853	
+q:X.two_flows:step:rel.publish	handled	code:.github/workflows/release.yml:87;.github/workflows/release.yml:88;.github/workflows/release.yml:256	
+q:X.two_flows:step:rel.upload_artifact	n/a		Artifacts are scoped to their own run, so two runs uploading bibliada-developer-id at once write separate artifacts.
+q:X.two_flows:step:rel.zip	failure	fl:X.two_flows:step:rel.zip	
+q:X.two_writers:step:as.archive_export	failure	fl:X.two_writers:step:as.archive_export	
+q:X.two_writers:step:as.keep_pkg	failure	fl:X.two_writers:step:as.keep_pkg	
+q:X.two_writers:step:as.manifest	n/a		Two runs writing one release directory, the only case of two writers here, are answered at step:as.preflight X.reentrancy.
+q:X.two_writers:step:as.preflight	n/a		Preflight writes no state at all: it only lists identities, reads git and tests a directory, so there is nothing two writers could share here.
+q:X.two_writers:step:ci.build	handled	code:.github/workflows/ci.yml:8;.github/workflows/ci.yml:9	
+q:X.two_writers:step:ci.checks	handled	code:.github/workflows/ci.yml:8;.github/workflows/ci.yml:9	
+q:X.two_writers:step:ci.test	n/a		xcodegen generates the test action without parallel testing and project.yml:113-116 does not ask for it, so test cases run one at a time in one process and do not write the same defaults at once (code-read).
+q:X.two_writers:step:rel.archive	failure	fl:X.two_writers:step:rel.archive	
+q:X.two_writers:step:rel.generate_project	n/a		The only writers of Bibliada.xcodeproj are xcodegen calls, covered under reentrancy and two_flows; Xcode's own user state goes to xcuserdata, which the release ignores.
+q:X.two_writers:step:rel.locate	n/a		Within the job only release.sh writes dist/, and it has finished before locate starts; committed files under dist/ are the G.more.reads failure of this step.
+q:X.two_writers:step:rel.make_dmg	failure	fl:X.two_writers:step:rel.make_dmg	
+q:X.two_writers:step:rel.manifest	failure	fl:X.two_writers:step:rel.manifest	
+q:X.two_writers:step:rel.notarize_app	handled	code:scripts/release.sh:879;scripts/release.sh:797	
+q:X.two_writers:step:rel.notarize_dmg	handled	code:scripts/release.sh:665;scripts/release.sh:666	
+q:X.two_writers:step:rel.preflight	n/a		Preflight writes only to its own run's log; every job and every by-hand terminal has a separate log.
+q:X.two_writers:step:rel.prepare_dir	failure	fl:X.two_writers:step:rel.prepare_dir	
+q:X.two_writers:step:rel.publish	failure	fl:X.two_writers:step:rel.publish	
+q:X.two_writers:step:rel.upload_artifact	n/a		Only this one step writes the run's artifact, and no other step writes dist/ while it runs.
+q:X.two_writers:step:rel.zip	failure	fl:X.two_writers:step:rel.zip	
+q:X.writer_reader:step:as.archive_export	failure	fl:X.writer_reader:step:as.archive_export	
+q:X.writer_reader:step:as.keep_pkg	n/a		Nothing reads the package while cp writes it inside the run; emit_manifest reads it only after cp returns (853, 901).
+q:X.writer_reader:step:as.manifest	n/a		The checksum loop reads the files only after every writer in this run has returned (885-901); a second run doing so is answered at step:as.preflight X.reentrancy.
+q:X.writer_reader:step:as.preflight	n/a		Preflight reads the tree status once; an editor writing the tree after that moment is answered at step:as.archive_export X.writer_reader.
+q:X.writer_reader:step:ci.build	n/a		The build job reads the tree while no one writes it, and its result is written once by GitHub and only read afterwards.
+q:X.writer_reader:step:ci.checks	n/a		The checks job reads the tree while no one writes it, and its result is written once by GitHub and only read afterwards.
+q:X.writer_reader:step:ci.test	n/a		The test job reads the tree while no one writes it, and its result is written once by GitHub and only read afterwards.
+q:X.writer_reader:step:rel.archive	n/a		Within a run, xcodebuild is the only writer and reader of its derived data; concurrent runs are covered under two_writers and the source tree race under preflight.
+q:X.writer_reader:step:rel.generate_project	n/a		Within one run the writer, xcodegen, finishes before the reader, xcodebuild, starts (release.sh:407, 440); cross-run cases are covered under reentrancy and two_flows.
+q:X.writer_reader:step:rel.locate	n/a		Steps of one job run one after another, so no writer is active under dist/ while locate reads it.
+q:X.writer_reader:step:rel.make_dmg	handled	code:scripts/release.sh:712;scripts/release.sh:726;scripts/release.sh:811	
+q:X.writer_reader:step:rel.manifest	n/a		Within one run the manifest runs after every other writer of the release directory has finished (release.sh:885-902); a person changing the tree while it reads HEAD is answered as the G.late.reads failure of this step.
+q:X.writer_reader:step:rel.notarize_app	handled	code:scripts/release.sh:797;scripts/release.sh:798	
+q:X.writer_reader:step:rel.notarize_dmg	handled	code:scripts/release.sh:811;scripts/release.sh:812;scripts/release.sh:901	
+q:X.writer_reader:step:rel.preflight	failure	fl:X.writer_reader:step:rel.preflight	
+q:X.writer_reader:step:rel.prepare_dir	n/a		In CI the only readers of the release directory, Locate artifacts and Upload, run after release.sh exits (release.yml:229-247); a concurrent by-hand run is covered under reentrancy.
+q:X.writer_reader:step:rel.publish	n/a		The tag being moved by someone while publish reads it is answered as the G.late.reads failure of this step; inside the job no other step writes the release directory or the release.
+q:X.writer_reader:step:rel.upload_artifact	n/a		Steps run one after another, so dist/ has no writer while the upload reads it, and nothing in the flow reads the artifact while it is being written.
+q:X.writer_reader:step:rel.zip	handled	code:scripts/release.sh:804;scripts/release.sh:901	

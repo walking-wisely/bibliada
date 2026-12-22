@@ -315,3 +315,254 @@ inv:settings.usable	step:settings.widget_read	none	shows no control the person r
 inv:settings.usable	step:settings.widget_overlay	none	shows no control the person reads or uses
 inv:settings.usable	step:settings.widget_timeline	none	shows no control the person reads or uses
 inv:settings.usable	step:settings.widget_render	preserves	the widget must show what was chosen
+inv:rel.signed_notarized	step:rel.tag_push	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.dispatch	preserves	
+inv:rel.signed_notarized	step:rel.by_hand	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.checkout	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.install_xcodegen	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.import_cert	preserves	
+inv:rel.signed_notarized	step:rel.write_api_key	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.derive_version	preserves	
+inv:rel.signed_notarized	step:rel.preflight	preserves	
+inv:rel.signed_notarized	step:rel.prepare_dir	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.generate_project	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.archive	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.export	establishes	
+inv:rel.signed_notarized	step:rel.verify_signature	preserves	
+inv:rel.signed_notarized	step:rel.notarize_app	establishes	
+inv:rel.signed_notarized	step:rel.staple_app	establishes	
+inv:rel.signed_notarized	step:rel.zip	preserves	
+inv:rel.signed_notarized	step:rel.make_dmg	establishes	
+inv:rel.signed_notarized	step:rel.notarize_dmg	establishes	
+inv:rel.signed_notarized	step:rel.manifest	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.locate	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.upload_artifact	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.publish	establishes	
+inv:rel.signed_notarized	step:rel.cleanup	none	signs, notarizes, packages or publishes nothing
+inv:rel.owner_chose	step:rel.tag_push	establishes	
+inv:rel.owner_chose	step:rel.dispatch	establishes	
+inv:rel.owner_chose	step:rel.by_hand	preserves	
+inv:rel.owner_chose	step:rel.checkout	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.install_xcodegen	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.import_cert	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.write_api_key	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.derive_version	preserves	
+inv:rel.owner_chose	step:rel.preflight	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.prepare_dir	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.generate_project	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.archive	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.export	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.verify_signature	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.notarize_app	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.staple_app	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.zip	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.make_dmg	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.notarize_dmg	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.manifest	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.locate	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.upload_artifact	preserves	
+inv:rel.owner_chose	step:rel.publish	establishes	
+inv:rel.owner_chose	step:rel.cleanup	none	neither starts a run nor decides whether anything is published
+inv:rel.one_commit	step:rel.tag_push	preserves	
+inv:rel.one_commit	step:rel.dispatch	preserves	
+inv:rel.one_commit	step:rel.by_hand	preserves	
+inv:rel.one_commit	step:rel.checkout	establishes	
+inv:rel.one_commit	step:rel.install_xcodegen	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.import_cert	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.write_api_key	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.derive_version	establishes	
+inv:rel.one_commit	step:rel.preflight	establishes	
+inv:rel.one_commit	step:rel.prepare_dir	preserves	
+inv:rel.one_commit	step:rel.generate_project	preserves	
+inv:rel.one_commit	step:rel.archive	establishes	
+inv:rel.one_commit	step:rel.export	preserves	
+inv:rel.one_commit	step:rel.verify_signature	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.notarize_app	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.staple_app	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.zip	preserves	
+inv:rel.one_commit	step:rel.make_dmg	preserves	
+inv:rel.one_commit	step:rel.notarize_dmg	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.manifest	establishes	
+inv:rel.one_commit	step:rel.locate	preserves	
+inv:rel.one_commit	step:rel.upload_artifact	preserves	
+inv:rel.one_commit	step:rel.publish	establishes	
+inv:rel.one_commit	step:rel.cleanup	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.secrets_contained	step:rel.tag_push	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.dispatch	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.by_hand	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.checkout	preserves	
+inv:rel.secrets_contained	step:rel.install_xcodegen	preserves	
+inv:rel.secrets_contained	step:rel.import_cert	establishes	
+inv:rel.secrets_contained	step:rel.write_api_key	establishes	
+inv:rel.secrets_contained	step:rel.derive_version	preserves	
+inv:rel.secrets_contained	step:rel.preflight	preserves	
+inv:rel.secrets_contained	step:rel.prepare_dir	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.generate_project	preserves	
+inv:rel.secrets_contained	step:rel.archive	preserves	
+inv:rel.secrets_contained	step:rel.export	preserves	
+inv:rel.secrets_contained	step:rel.verify_signature	preserves	
+inv:rel.secrets_contained	step:rel.notarize_app	preserves	
+inv:rel.secrets_contained	step:rel.staple_app	preserves	
+inv:rel.secrets_contained	step:rel.zip	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.make_dmg	preserves	
+inv:rel.secrets_contained	step:rel.notarize_dmg	preserves	
+inv:rel.secrets_contained	step:rel.manifest	preserves	
+inv:rel.secrets_contained	step:rel.locate	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.upload_artifact	preserves	
+inv:rel.secrets_contained	step:rel.publish	preserves	
+inv:rel.secrets_contained	step:rel.cleanup	establishes	
+inv:rel.entitlements	step:rel.tag_push	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.dispatch	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.by_hand	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.checkout	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.install_xcodegen	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.import_cert	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.write_api_key	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.derive_version	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.preflight	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.prepare_dir	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.generate_project	preserves	
+inv:rel.entitlements	step:rel.archive	establishes	
+inv:rel.entitlements	step:rel.export	establishes	
+inv:rel.entitlements	step:rel.verify_signature	preserves	
+inv:rel.entitlements	step:rel.notarize_app	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.staple_app	preserves	
+inv:rel.entitlements	step:rel.zip	preserves	
+inv:rel.entitlements	step:rel.make_dmg	preserves	
+inv:rel.entitlements	step:rel.notarize_dmg	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.manifest	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.locate	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.upload_artifact	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.publish	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.cleanup	none	does not build, sign or repackage the app
+inv:rel.checksums	step:rel.tag_push	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.dispatch	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.by_hand	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.checkout	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.install_xcodegen	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.import_cert	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.write_api_key	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.derive_version	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.preflight	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.prepare_dir	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.generate_project	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.archive	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.export	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.verify_signature	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.notarize_app	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.staple_app	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.zip	preserves	
+inv:rel.checksums	step:rel.make_dmg	preserves	
+inv:rel.checksums	step:rel.notarize_dmg	preserves	
+inv:rel.checksums	step:rel.manifest	establishes	
+inv:rel.checksums	step:rel.locate	preserves	
+inv:rel.checksums	step:rel.upload_artifact	preserves	
+inv:rel.checksums	step:rel.publish	establishes	
+inv:rel.checksums	step:rel.cleanup	none	writes no file that is hashed or published
+inv:rel.right_to_distribute	step:rel.tag_push	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.dispatch	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.by_hand	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.checkout	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.install_xcodegen	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.import_cert	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.write_api_key	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.derive_version	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.preflight	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.prepare_dir	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.generate_project	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.archive	establishes	
+inv:rel.right_to_distribute	step:rel.export	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.verify_signature	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.notarize_app	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.staple_app	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.zip	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.make_dmg	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.notarize_dmg	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.manifest	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.locate	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.upload_artifact	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.publish	establishes	
+inv:rel.right_to_distribute	step:rel.cleanup	none	adds nothing to what is distributed
+inv:as.entitlements_match	step:as.by_hand	none	does not build or sign the app
+inv:as.entitlements_match	step:as.preflight	preserves	
+inv:as.entitlements_match	step:as.archive_export	establishes	
+inv:as.entitlements_match	step:as.keep_pkg	none	does not build or sign the app
+inv:as.entitlements_match	step:as.manifest	none	does not build or sign the app
+inv:as.owner_uploads	step:as.by_hand	establishes	
+inv:as.owner_uploads	step:as.preflight	none	uploads nothing
+inv:as.owner_uploads	step:as.archive_export	establishes	
+inv:as.owner_uploads	step:as.keep_pkg	none	uploads nothing
+inv:as.owner_uploads	step:as.manifest	none	uploads nothing
+inv:ci.checks_run	step:ci.pr_opened	establishes	
+inv:ci.checks_run	step:ci.checks	establishes	
+inv:ci.checks_run	step:ci.build	establishes	
+inv:ci.checks_run	step:ci.test	establishes	
+inv:gen.indexes_match	step:gen.regenerate	establishes	
+inv:app.findable	step:rel.tag_push	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.dispatch	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.by_hand	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.checkout	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.install_xcodegen	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.import_cert	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.write_api_key	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.derive_version	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.preflight	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.prepare_dir	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.generate_project	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.archive	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.export	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.verify_signature	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.notarize_app	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.staple_app	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.zip	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.make_dmg	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.notarize_dmg	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.manifest	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.locate	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.upload_artifact	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.publish	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.cleanup	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.by_hand	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.preflight	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.archive_export	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.keep_pkg	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.manifest	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.pr_opened	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.checks	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.build	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.test	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:gen.regenerate	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:data.malformed_json	step:rel.tag_push	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.dispatch	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.by_hand	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.checkout	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.install_xcodegen	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.import_cert	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.write_api_key	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.derive_version	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.preflight	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.prepare_dir	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.generate_project	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.archive	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.export	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.verify_signature	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.notarize_app	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.staple_app	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.zip	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.make_dmg	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.notarize_dmg	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.manifest	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.locate	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.upload_artifact	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.publish	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.cleanup	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.by_hand	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.preflight	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.archive_export	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.keep_pkg	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.manifest	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.pr_opened	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.checks	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.build	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.test	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:gen.regenerate	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores

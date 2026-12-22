@@ -70,3 +70,53 @@ step:settings.widget_open	then	step:settings.widget_read
 step:settings.widget_read	then	step:settings.widget_overlay	
 step:settings.widget_overlay	then	step:settings.widget_timeline	
 step:settings.widget_timeline	then	step:settings.widget_render	
+actor:owner	starts	step:rel.tag_push	pushes a v* tag
+actor:repo_writer	starts	step:rel.tag_push	pushes a v* tag on any commit
+actor:owner	starts	step:rel.dispatch	runs the workflow from the Actions tab
+actor:repo_writer	starts	step:rel.dispatch	runs the workflow on any ref with any inputs
+actor:owner	starts	step:rel.by_hand	runs scripts/release.sh on their Mac
+step:rel.tag_push	then	step:rel.checkout	
+step:rel.dispatch	then	step:rel.checkout	
+step:rel.by_hand	then	step:rel.preflight	
+step:rel.checkout	then	step:rel.install_xcodegen	
+step:rel.install_xcodegen	then	step:rel.import_cert	
+step:rel.import_cert	then	step:rel.write_api_key	the three signing secrets are set
+step:rel.import_cert	on_fail	step:rel.upload_artifact	a signing secret is empty or the import fails
+step:rel.write_api_key	then	step:rel.derive_version	the key secret is set
+step:rel.write_api_key	on_fail	step:rel.upload_artifact	the key secret is empty
+step:rel.derive_version	then	step:rel.preflight	the team ID secret is set
+step:rel.derive_version	on_fail	step:rel.upload_artifact	the team ID secret is empty
+step:rel.preflight	then	step:rel.prepare_dir	every check passes
+step:rel.preflight	on_fail	step:rel.upload_artifact	a check fails in a CI run
+step:rel.prepare_dir	then	step:rel.generate_project	
+step:rel.generate_project	then	step:rel.archive	
+step:rel.archive	then	step:rel.export	archive produced
+step:rel.archive	on_fail	step:rel.upload_artifact	xcodebuild fails in a CI run
+step:rel.export	then	step:rel.verify_signature	
+step:rel.verify_signature	then	step:rel.notarize_app	checks pass and notarization is not skipped
+step:rel.verify_signature	then	step:rel.zip	checks pass and --skip-notarize is set
+step:rel.verify_signature	on_fail	step:rel.upload_artifact	a check fails in a CI run
+step:rel.notarize_app	then	step:rel.staple_app	status Accepted
+step:rel.notarize_app	on_fail	step:rel.upload_artifact	any other status, or the wait times out, in a CI run
+step:rel.staple_app	then	step:rel.zip	stapled and spctl accepts
+step:rel.zip	then	step:rel.make_dmg	
+step:rel.make_dmg	then	step:rel.notarize_dmg	notarization is not skipped
+step:rel.make_dmg	then	step:rel.manifest	--skip-notarize is set
+step:rel.notarize_dmg	then	step:rel.manifest	status Accepted and stapled
+step:rel.notarize_dmg	on_fail	step:rel.upload_artifact	any other status in a CI run
+step:rel.manifest	then	step:rel.locate	CI run
+step:rel.locate	then	step:rel.upload_artifact	
+step:rel.upload_artifact	then	step:rel.publish	tag ref and every earlier step succeeded
+step:rel.upload_artifact	then	step:rel.cleanup	branch ref, or an earlier step failed
+step:rel.publish	then	step:rel.cleanup	
+actor:owner	starts	step:as.by_hand	runs scripts/release.sh --variant app-store or both
+step:as.by_hand	then	step:as.preflight	
+step:as.preflight	then	step:as.archive_export	an Apple Distribution identity exists
+step:as.archive_export	then	step:as.keep_pkg	without --upload
+step:as.keep_pkg	then	step:as.manifest	
+actor:owner	starts	step:ci.pr_opened	opens or updates a pull request into main or dev
+actor:repo_writer	starts	step:ci.pr_opened	opens a pull request from a branch of the repository
+step:ci.pr_opened	then	step:ci.checks	
+step:ci.checks	then	step:ci.build	the jobs run in parallel; drawn in order
+step:ci.build	then	step:ci.test	the jobs run in parallel; drawn in order
+actor:owner	starts	step:gen.regenerate	runs a generator script by hand

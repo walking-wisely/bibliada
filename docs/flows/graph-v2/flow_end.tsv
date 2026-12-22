@@ -31,3 +31,14 @@ flow:settings_change	schedule_moved	step:settings.rearm		The next verse change i
 flow:settings_change	card_updated	step:settings.overlay_apply		Card, popover and Settings show the new value
 flow:settings_change	widget_on_own_defaults	step:settings.widget_open	the widget's App Group probe fails	(draft-default) The widget reads its own preferences, which hold no settings, and shows defaults
 flow:settings_change	widget_updated	step:settings.widget_render		The widget shows the settings read when its timeline was last built
+flow:release	published	step:rel.publish	tag ref and every earlier step succeeded	GitHub Release with the dmg, zip and SHA256SUMS; workflow artifact kept 30 days
+flow:release	not_published	step:rel.cleanup	branch ref, or an earlier step failed	Nothing published; the workflow artifact holds whatever dist/ had; credentials removed
+flow:release	by_hand_built	step:rel.manifest	run by hand	Release directory complete on the owner's Mac; the script suggests tagging and pushing, which builds the version again
+flow:release	by_hand_refused	step:rel.preflight	run by hand and a check fails	Stopped before anything was built
+flow:release	by_hand_failed	step:rel.notarize_app	run by hand and notarization is not Accepted	Stopped; the notary log is in the release directory
+flow:release_app_store	uploaded	step:as.archive_export	--upload	Build sent to App Store Connect; nothing kept locally
+flow:release_app_store	pkg_kept	step:as.manifest	without --upload	Signed pkg, SHA256SUMS and RELEASE.txt in the release directory
+flow:release_app_store	refused	step:as.preflight	no Apple Distribution identity for the team	Stopped before anything was built
+flow:ci_checks	reported	step:ci.test	every job finished	Each job's result shows on the pull request; nothing blocks a merge or a release
+flow:ci_checks	cancelled	step:ci.pr_opened	a newer push to the same pull request	The older run is cancelled; only the newest push is checked
+flow:resources_regen	regenerated	step:gen.regenerate	the script's inputs exist	canon.json or curated-references.json rewritten in the tree, to be committed by hand

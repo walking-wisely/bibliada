@@ -277,3 +277,42 @@ Two failures were observed with a script copying `NumericInput`, and carry `obse
 
 `inv:settings.usable` is an eighth draft, over the skill's seven, because twelve accessibility and language
 findings break no other invariant; `gap:settings.08` recommends making it app-wide instead.
+
+## Release flows
+
+Written from the code on 2026-12-23 (`release.yml`, `ci.yml`, `scripts/release.sh`, `build.sh`,
+`project.yml`, both entitlements files, both `Info.plist` files, the export options and
+`scripts/generate_*.py`), with `../release/README.md` and `../release/macos/` as the step list.
+Nothing was built, signed or run; repository facts come from read-only `gh` queries. The owner was not
+available: every invariant is a draft and every owner question is a `needs_owner` gap with a
+recommended option and its reason.
+
+| Flow | Steps | Ends |
+|---|---|---|
+| `flow:release` | 24 `step:rel.*`: three triggers, runner setup, `release.sh` stages, publish, cleanup | `published`, `not_published`, `by_hand_built`, `by_hand_refused`, `by_hand_failed` |
+| `flow:release_app_store` | 5 `step:as.*`, by hand only | `uploaded`, `pkg_kept`, `refused` |
+| `flow:ci_checks` | 4 `step:ci.*`, the three jobs drawn in order | `reported`, `cancelled` |
+| `flow:resources_regen` | 1 `step:gen.regenerate` | `regenerated` |
+
+New nodes: 5 actors for the release attackers (`repo_writer`, `third_party_code`, `public_reader`,
+`owner`, `network_attacker`), 9 parties, 3 resources and 19 states. The app's actors are kept for
+the catalog's own actor tags; a failure names the release actor that fits in `failure.actor`.
+
+Draft invariants (11): `inv:rel.signed_notarized`, `inv:rel.owner_chose`, `inv:rel.one_commit`,
+`inv:rel.secrets_contained`, `inv:rel.entitlements`, `inv:rel.checksums`,
+`inv:rel.right_to_distribute` (the release README's seven), `inv:as.entitlements_match`,
+`inv:as.owner_uploads`, `inv:ci.checks_run`, `inv:gen.indexes_match`. Each has an approval gap,
+`gap:2a.rel01` to `gap:2a.rel11`; the README's open questions and the supply chain questions are
+`gap:2a.rel12` to `gap:2a.rel24`. The two system invariants get `none` rows for every release step.
+
+Pass 3 was generated with the tool's `generate` on these steps only (1338 questions, 3320 pruned);
+the gate is not green, so the tool's own command would have refused. Six walkers answered every
+question (276 failures, 587 handled, 475 n/a), a breaker that saw only the invariants, the attackers
+and the code added 19 free failures (`fl:free:*`), and a verifier checked 35 findings and 35 answers.
+Its corrections are in the rows: one finding changed to n/a, one narrowed, nine answers changed and three reasons rewritten,
+and `ci.yml` is on `dev` (without the test job), not only on feature branches. Every row is
+`claimed`, set by the runner; every failure is `open`.
+
+Rows marked `draft-default`: the 14 `as:rel.*` and `as:ci.*` assumptions and
+`state:generated_indexes`. Not modelled: `build.sh` (local install, publishes nothing),
+`regenerate_verses.py`, `docs/publishing/`.
