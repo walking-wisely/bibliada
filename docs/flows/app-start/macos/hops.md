@@ -5,7 +5,7 @@
 | Contract | Who relies on it | Who guarantees it | Test |
 | -------- | ---------------- | ----------------- | ---- |
 | `LSUIElement` keeps the app out of the Dock and the app switcher | Process starts, the whole menu-bar design | Info.plist | none |
-| A second launch of the running app reaches it | nothing in the code handles a reopen | nobody | none |
+| A second launch of the running app reaches it as a reopen event | Reopen received | AppKit, `applicationShouldHandleReopen` | manual check 1 in `05-quit-reopen-close.md` |
 
 ## App process to App Group preferences
 
