@@ -32,6 +32,7 @@ final class WidgetStoreReader {
     func settings(for request: WidgetRequest) -> AppSettings {
         if request.rereadsStores {
             settingsStore.reload()
+            poolStore.reload()
         }
         return settingsStore.settings
     }
