@@ -70,14 +70,16 @@ struct PopoverActions {
     }
 
     /// Whether "Add current verse to" can be used.
-    var canAddCurrentVerse: Bool { true }
+    var canAddCurrentVerse: Bool { currentRange != nil }
 
     /// Whether "Exclude this verse" can be used.
-    var canExcludeCurrentVerse: Bool { excludeTarget != nil }
+    var canExcludeCurrentVerse: Bool { excludeTarget != nil && currentRange != nil }
 
-    /// The range the shown verse's display reference names, or nil when it does not name exactly one.
+    /// The one verse the shown verse's display reference names, as a range, or nil when it names none or more than one.
     private var currentRange: VerseRange? {
-        ReferenceParser.parseOne(verse.reference)
+        guard let range = ReferenceParser.parseOne(verse.reference),
+              let verses = range.verses, verses.count == 1 else { return nil }
+        return range
     }
 
     /// Appends an include rule for the shown verse to the user pool with `id`.
