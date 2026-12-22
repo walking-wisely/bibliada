@@ -1,7 +1,14 @@
 import Foundation
 
 /// Offline full-text search over a bundled translation for the pool editor. An actor so the
-/// scan runs off the main actor; it caches each translation's case- and diacritic-folded text.
+/// scan runs off the main actor; it caches each translation's folded text.
+///
+/// A verse matches when its folded text contains the folded query. Folding ignores case and
+/// diacritics (`ї` matches `і`, `ё` matches `е`, `é` matches `e`), reads every apostrophe
+/// (`'`, `’`, `‘`, `ʼ`, `` ` ``) as one, and trims the ends and turns each run of whitespace into one
+/// space. A query that folds to nothing, an unknown translation or a limit below 1 gives no hits.
+/// Otherwise the hits are the first `limit` matches in canonical order (book order, chapter, verse),
+/// whatever order the translation lists its verses in; there is no other ranking.
 actor VerseSearch {
     /// The instance that searches the bundled translations from `TranslationCatalog`.
     static let shared = VerseSearch(loadDocument: { TranslationCatalog.document(id: $0) })
@@ -21,7 +28,7 @@ actor VerseSearch {
         let text: String
     }
 
-    /// Finds up to `limit` verses containing `query`, ignoring case and diacritics, in canonical order.
+    /// The first `limit` verses in canonical order whose folded text contains the folded `query`.
     func search(_ query: String, translationID: String, limit: Int = 500) -> [Hit] {
         let needle = Self.normalize(query)
         guard !needle.isEmpty, let document = loadDocument(translationID) else { return [] }
