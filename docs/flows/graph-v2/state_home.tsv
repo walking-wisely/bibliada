@@ -1,5 +1,8 @@
 state	owner	stored_in
 state:first_launch_flag	step:start.write_flag	the app's own preferences (standard defaults), never the App Group
+state:kept_backup	step:kept.discard	each store's domain, the App Group suite or the app's own defaults: appSettingsUnreadable, versePoolsUnreadable, verseCacheUnreadable, versePoolShuffleBagUnreadable; set by the stores' first lossy rewrite, removed only by step:kept.discard
+state:kept_copy_file	actor:person	the file the person picked in the save panel
+state:kept_saved_marks	step:kept.mark_saved	the app's own preferences (standard defaults), key keptCopiesSaved
 state:login_item	party:login_item_service	macOS's login item records, reached through SMAppService.mainApp
 state:pools_app	actor:person	the app's own preferences (standard defaults), used when the App Group is not granted
 state:pools_group	actor:person	App Group preferences (the group's shared defaults suite)

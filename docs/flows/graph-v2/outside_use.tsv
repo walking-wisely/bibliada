@@ -1,4 +1,6 @@
 state	dir	by	reason
+state:kept_backup	provides	actor:stale_state	a newer or older version, or another Mac, leaves the value a store then keeps
+state:kept_copy_file	reads	actor:person	the person keeps the file to restore from or to report the problem; the app never reads it
 state:login_item	provides	party:login_item_service	macOS keeps the record; the app only asks it to change
 state:login_item	provides	party:system_settings_login_items	the person approves or removes the item there, also while the app runs
 state:login_item	reads	party:launchd	starts the app at login when the item is enabled

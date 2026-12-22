@@ -99,3 +99,64 @@ step:start.settings_backup	reads	state:pools_app
 step:start.settings_backup	reads	state:pools_group	
 step:start.welcome	writes	state:first_launch_flag	
 step:window.dock_hidden	shows	party:menu_bar	
+step:kept.find	reads	state:kept_backup	
+step:kept.find	reads	state:settings_group	
+step:kept.find	reads	state:settings_app	
+step:kept.find	reads	state:pools_group	
+step:kept.find	reads	state:pools_app	
+step:kept.find	reads	state:verse_cache_group	
+step:kept.find	reads	state:verse_cache_app	
+step:kept.find	reads	state:shuffle_bag_group	
+step:kept.find	reads	state:shuffle_bag_app	
+step:kept.find	reads	state:kept_saved_marks	
+step:kept.find	writes	state:kept_saved_marks	
+step:kept.find	calls	party:app_group	
+step:kept.find	output	kept copy notices	
+step:kept.launch_alert	input	kept copy notices	
+step:kept.launch_alert	time	actor:time	
+step:kept.launch_alert	shows	launch alert	
+step:kept.launch_alert	takes_input	actor:person	
+step:kept.launch_alert	output	kept copy choice	
+step:kept.settings_line	input	kept copy notices	
+step:kept.settings_line	shows	Settings line	
+step:kept.settings_line	takes_input	actor:person	
+step:kept.settings_line	output	kept copy choice	
+step:kept.choose_file	input	kept copy choice	
+step:kept.choose_file	reads	state:kept_backup	
+step:kept.choose_file	reads	state:settings_group	
+step:kept.choose_file	reads	state:settings_app	
+step:kept.choose_file	reads	state:pools_group	
+step:kept.choose_file	reads	state:pools_app	
+step:kept.choose_file	reads	state:verse_cache_group	
+step:kept.choose_file	reads	state:verse_cache_app	
+step:kept.choose_file	reads	state:shuffle_bag_group	
+step:kept.choose_file	reads	state:shuffle_bag_app	
+step:kept.choose_file	calls	party:save_panel	
+step:kept.choose_file	takes_input	actor:person	
+step:kept.choose_file	output	chosen file	
+step:kept.choose_file	output	kept bytes	
+step:kept.write_file	input	chosen file	
+step:kept.write_file	input	kept bytes	
+step:kept.write_file	writes	state:kept_copy_file	
+step:kept.write_file	shows	save failure alert	
+step:kept.write_file	output	saved bytes	
+step:kept.mark_saved	input	saved bytes	
+step:kept.mark_saved	reads	state:kept_saved_marks	
+step:kept.mark_saved	writes	state:kept_saved_marks	
+step:kept.confirm_discard	input	kept copy choice	
+step:kept.confirm_discard	shows	discard confirmation	
+step:kept.confirm_discard	takes_input	actor:person	
+step:kept.confirm_discard	output	discard confirmed	
+step:kept.discard	input	discard confirmed	
+step:kept.discard	deletes	state:kept_backup	
+step:kept.discard	writes	state:settings_group	
+step:kept.discard	writes	state:settings_app	
+step:kept.discard	writes	state:pools_group	
+step:kept.discard	writes	state:pools_app	
+step:kept.discard	deletes	state:verse_cache_group	
+step:kept.discard	deletes	state:verse_cache_app	
+step:kept.discard	deletes	state:shuffle_bag_group	
+step:kept.discard	deletes	state:shuffle_bag_app	
+step:kept.discard	writes	state:shuffle_bag_group	
+step:kept.discard	writes	state:shuffle_bag_app	
+step:kept.discard	writes	state:kept_saved_marks	

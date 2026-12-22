@@ -1,5 +1,6 @@
 id	name	trigger
 flow:app_start	The app starts	The person opens Bibliada or a .bibliadapool file while it is not running, or macOS opens it at login
+flow:kept_copies	A kept copy is told of, saved or discarded	A store keeps stored data it could not read in full: the app starts with a kept copy, or the person opens Settings while one is kept
 flow:login_opt_in	Launch at login is chosen	The person turns launch at login on or off in Settings, or clicks 'Open Bibliada at login' in the first-launch window
 flow:quit	The person quits from the menu bar	The person chooses Quit from the menu bar item; macOS also quits the app at log out, restart or shutdown
 flow:reopen	The app is opened while it runs	The person opens Bibliada again while it is already running

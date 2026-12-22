@@ -3,6 +3,18 @@ state:first_launch_flag	absent	the app never ran, or preferences were reset or t
 state:first_launch_flag	legacy	set by an older build, if its key or form ever changed (not known)
 state:first_launch_flag	undecodable	a value of the wrong type, written by another process
 state:first_launch_flag	valid	the app has run before
+state:kept_backup	absent	no copy kept
+state:kept_backup	legacy	a value a released version kept under the same key, such as a released shuffle bag
+state:kept_backup	other	an earlier copy replaced by a later lossy value before it was saved
+state:kept_backup	undecodable	any property-list value, of any size, another program wrote; still the kept copy and saved as its XML property list
+state:kept_backup	valid	the last value a rewrite would have lost, byte for byte
+state:kept_copy_file	absent	not saved, or the person moved or deleted it
+state:kept_copy_file	other	an earlier file at that path, replaced after the panel asked
+state:kept_copy_file	valid	the kept value as saved
+state:kept_saved_marks	absent	nothing saved
+state:kept_saved_marks	other	a mark of a copy no longer kept; dropped at the next read
+state:kept_saved_marks	undecodable	not a string dictionary, from a newer version or another program; counts as none and is never written over
+state:kept_saved_marks	valid	kind to length and FNV-1a hash of the saved bytes
 state:login_item	absent	not registered
 state:login_item	other	registered but needs the person's approval in Login Items, or macOS reports it not found
 state:login_item	valid	enabled: macOS will start the app at the next login

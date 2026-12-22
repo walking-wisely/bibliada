@@ -27,3 +27,11 @@ flow:window_close	1	step:window.close_request
 flow:window_close	2	step:window.close
 flow:window_close	3	step:window.last_check
 flow:window_close	4	step:window.dock_hidden
+flow:kept_copies	1	step:kept.find
+flow:kept_copies	2	step:kept.launch_alert
+flow:kept_copies	3	step:kept.settings_line
+flow:kept_copies	4	step:kept.choose_file
+flow:kept_copies	5	step:kept.write_file
+flow:kept_copies	6	step:kept.mark_saved
+flow:kept_copies	7	step:kept.confirm_discard
+flow:kept_copies	8	step:kept.discard

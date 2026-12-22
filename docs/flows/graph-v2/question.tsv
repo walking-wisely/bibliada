@@ -1,4 +1,6 @@
 id	node	row_id	set_kind	actor	assumption	text	inherited_from
+q:A.calls:step:kept.choose_file	step:kept.choose_file	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:save_panel.	
+q:A.calls:step:kept.find	step:kept.find	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:app_group.	as:no_network
 q:A.calls:step:login.choose	step:login.choose	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:login_item_service, party:system_settings_login_items.	
 q:A.calls:step:login.open_login_items	step:login.open_login_items	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:system_settings_login_items.	
 q:A.calls:step:login.read_status	step:login.read_status	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -9,8 +11,12 @@ q:A.calls:step:start.first_verse	step:start.first_verse	A.calls	assumption			Wha
 q:A.calls:step:start.menubar	step:start.menubar	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:app_group.	
 q:A.calls:step:start.settings	step:start.settings	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:app_group.	
 q:A.calls:step:start.widget_reload	step:start.widget_reload	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:widgetkit.	as:no_network
+q:A.deletes:step:kept.discard	step:kept.discard	A.deletes	assumption			What depends on the deleted state still existing? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:A.observes:step:reopen.request	step:reopen.request	A.observes	assumption			Who posts it, on which source, how often, and can it arrive late, twice or never? Targets: party:launchd.	
 q:A.observes:step:start.schedule	step:start.schedule	A.observes	assumption			Who posts it, on which source, how often, and can it arrive late, twice or never? Targets: actor:time.	
+q:A.reads:step:kept.choose_file	step:kept.choose_file	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	as:sandboxed
+q:A.reads:step:kept.find	step:kept.find	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	as:group_may_be_denied
+q:A.reads:step:kept.mark_saved	step:kept.mark_saved	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:kept_saved_marks.	
 q:A.reads:step:login.read_status	step:login.read_status	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:login_item.	
 q:A.reads:step:start.card	step:start.card	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: party:screen_layout.	
 q:A.reads:step:start.first_launch_check	step:start.first_launch_check	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:first_launch_flag.	as:prefs_foreign
@@ -20,6 +26,10 @@ q:A.reads:step:start.menubar	step:start.menubar	A.reads	assumption			What must b
 q:A.reads:step:start.settings	step:start.settings	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:settings_app, state:settings_group.	as:group_may_be_denied
 q:A.reads:step:start.settings_backup	step:start.settings_backup	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:pools_app, state:pools_group.	as:prefs_foreign
 q:A.registers:step:start.menus	step:start.menus	A.registers	assumption			What must be true for the registration to take effect, and what undoes it? Targets: party:menu_bar.	
+q:A.shows:step:kept.confirm_discard	step:kept.confirm_discard	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: discard confirmation.	
+q:A.shows:step:kept.launch_alert	step:kept.launch_alert	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: launch alert.	
+q:A.shows:step:kept.settings_line	step:kept.settings_line	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: Settings line.	
+q:A.shows:step:kept.write_file	step:kept.write_file	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: save failure alert.	
 q:A.shows:step:login.show_result	step:login.show_result	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: Open Login Items button, login toggle.	
 q:A.shows:step:quit.choose	step:quit.choose	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: party:dock.	
 q:A.shows:step:quit.terminate	step:quit.terminate	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: party:menu_bar.	
@@ -31,18 +41,32 @@ q:A.shows:step:start.process	step:start.process	A.shows	assumption			What must b
 q:A.shows:step:start.welcome	step:start.welcome	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: Settings window on About, party:dock.	
 q:A.shows:step:window.close	step:window.close	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: front own window closed.	
 q:A.shows:step:window.dock_hidden	step:window.dock_hidden	A.shows	assumption			What must be true of what the person sees (language, size, assistive technology, contrast)? Targets: party:dock, party:menu_bar.	
+q:A.takes_input:step:kept.choose_file	step:kept.choose_file	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
+q:A.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
+q:A.takes_input:step:kept.launch_alert	step:kept.launch_alert	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
+q:A.takes_input:step:kept.settings_line	step:kept.settings_line	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
 q:A.takes_input:step:login.open_login_items	step:login.open_login_items	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
 q:A.takes_input:step:quit.choose	step:quit.choose	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: party:menu_bar.	
 q:A.takes_input:step:start.menubar	step:start.menubar	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
 q:A.takes_input:step:window.close_request	step:window.close_request	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
+q:A.time:step:kept.launch_alert	step:kept.launch_alert	A.time	assumption			What must hold about the clock (monotonic, time zone, adjustment)? Targets: actor:time.	
 q:A.time:step:start.refresh_due	step:start.refresh_due	A.time	assumption			What must hold about the clock (monotonic, time zone, adjustment)? Targets: actor:time.	
 q:A.time:step:start.schedule	step:start.schedule	A.time	assumption			What must hold about the clock (monotonic, time zone, adjustment)? Targets: actor:time.	
 q:A.time:step:start.welcome	step:start.welcome	A.time	assumption			What must hold about the clock (monotonic, time zone, adjustment)? Targets: actor:time.	
+q:A.writes:step:kept.discard	step:kept.discard	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:A.writes:step:kept.find	step:kept.find	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:kept_saved_marks.	as:group_may_be_denied
+q:A.writes:step:kept.mark_saved	step:kept.mark_saved	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:kept_saved_marks.	
+q:A.writes:step:kept.write_file	step:kept.write_file	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:kept_copy_file.	as:sandboxed
 q:A.writes:step:login.choose	step:login.choose	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:login_item.	
 q:A.writes:step:start.fresh_verse	step:start.fresh_verse	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	as:group_may_be_denied
 q:A.writes:step:start.settings_backup	step:start.settings_backup	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:unreadable_backup.	
 q:A.writes:step:start.welcome	step:start.welcome	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:first_launch_flag.	
 q:A.writes:step:start.write_flag	step:start.write_flag	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:first_launch_flag.	as:sandboxed
+q:C.applied_long:step:kept.choose_file	step:kept.choose_file	C.applied_long	violation	actor:person		Is the control action applied too long?	
+q:C.applied_long:step:kept.confirm_discard	step:kept.confirm_discard	C.applied_long	violation	actor:person		Is the control action applied too long?	
+q:C.applied_long:step:kept.find	step:kept.find	C.applied_long	violation	actor:person		Is the control action applied too long?	
+q:C.applied_long:step:kept.launch_alert	step:kept.launch_alert	C.applied_long	violation	actor:person		Is the control action applied too long?	
+q:C.applied_long:step:kept.settings_line	step:kept.settings_line	C.applied_long	violation	actor:person		Is the control action applied too long?	
 q:C.applied_long:step:login.choose	step:login.choose	C.applied_long	violation	actor:person		Is the control action applied too long?	
 q:C.applied_long:step:login.open_login_items	step:login.open_login_items	C.applied_long	violation	actor:person		Is the control action applied too long?	
 q:C.applied_long:step:login.read_status	step:login.read_status	C.applied_long	violation	actor:person		Is the control action applied too long?	
@@ -59,6 +83,11 @@ q:C.applied_long:step:start.process	step:start.process	C.applied_long	violation	
 q:C.applied_long:step:start.settings	step:start.settings	C.applied_long	violation	actor:person		Is the control action applied too long?	
 q:C.applied_long:step:start.widget_reload	step:start.widget_reload	C.applied_long	violation	actor:person		Is the control action applied too long?	
 q:C.applied_long:step:window.close_request	step:window.close_request	C.applied_long	violation	actor:person		Is the control action applied too long?	
+q:C.belief:step:kept.choose_file	step:kept.choose_file	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
+q:C.belief:step:kept.confirm_discard	step:kept.confirm_discard	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
+q:C.belief:step:kept.find	step:kept.find	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
+q:C.belief:step:kept.launch_alert	step:kept.launch_alert	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
+q:C.belief:step:kept.settings_line	step:kept.settings_line	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
 q:C.belief:step:login.choose	step:login.choose	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
 q:C.belief:step:login.open_login_items	step:login.open_login_items	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
 q:C.belief:step:login.read_status	step:login.read_status	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
@@ -75,6 +104,11 @@ q:C.belief:step:start.process	step:start.process	C.belief	violation	actor:person
 q:C.belief:step:start.settings	step:start.settings	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
 q:C.belief:step:start.widget_reload	step:start.widget_reload	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
 q:C.belief:step:window.close_request	step:window.close_request	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
+q:C.not_provided:step:kept.choose_file	step:kept.choose_file	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
+q:C.not_provided:step:kept.confirm_discard	step:kept.confirm_discard	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
+q:C.not_provided:step:kept.find	step:kept.find	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
+q:C.not_provided:step:kept.launch_alert	step:kept.launch_alert	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
+q:C.not_provided:step:kept.settings_line	step:kept.settings_line	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
 q:C.not_provided:step:login.choose	step:login.choose	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
 q:C.not_provided:step:login.open_login_items	step:login.open_login_items	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
 q:C.not_provided:step:login.read_status	step:login.read_status	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
@@ -91,6 +125,11 @@ q:C.not_provided:step:start.process	step:start.process	C.not_provided	violation	
 q:C.not_provided:step:start.settings	step:start.settings	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
 q:C.not_provided:step:start.widget_reload	step:start.widget_reload	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
 q:C.not_provided:step:window.close_request	step:window.close_request	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
+q:C.provided_unsafe:step:kept.choose_file	step:kept.choose_file	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
+q:C.provided_unsafe:step:kept.confirm_discard	step:kept.confirm_discard	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
+q:C.provided_unsafe:step:kept.find	step:kept.find	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
+q:C.provided_unsafe:step:kept.launch_alert	step:kept.launch_alert	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
+q:C.provided_unsafe:step:kept.settings_line	step:kept.settings_line	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
 q:C.provided_unsafe:step:login.choose	step:login.choose	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
 q:C.provided_unsafe:step:login.open_login_items	step:login.open_login_items	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
 q:C.provided_unsafe:step:login.read_status	step:login.read_status	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
@@ -107,6 +146,11 @@ q:C.provided_unsafe:step:start.process	step:start.process	C.provided_unsafe	viol
 q:C.provided_unsafe:step:start.settings	step:start.settings	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
 q:C.provided_unsafe:step:start.widget_reload	step:start.widget_reload	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
 q:C.provided_unsafe:step:window.close_request	step:window.close_request	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
+q:C.stopped_early:step:kept.choose_file	step:kept.choose_file	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
+q:C.stopped_early:step:kept.confirm_discard	step:kept.confirm_discard	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
+q:C.stopped_early:step:kept.find	step:kept.find	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
+q:C.stopped_early:step:kept.launch_alert	step:kept.launch_alert	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
+q:C.stopped_early:step:kept.settings_line	step:kept.settings_line	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
 q:C.stopped_early:step:login.choose	step:login.choose	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
 q:C.stopped_early:step:login.open_login_items	step:login.open_login_items	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
 q:C.stopped_early:step:login.read_status	step:login.read_status	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
@@ -123,6 +167,11 @@ q:C.stopped_early:step:start.process	step:start.process	C.stopped_early	violatio
 q:C.stopped_early:step:start.settings	step:start.settings	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
 q:C.stopped_early:step:start.widget_reload	step:start.widget_reload	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
 q:C.stopped_early:step:window.close_request	step:window.close_request	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
+q:C.wrong_timing:step:kept.choose_file	step:kept.choose_file	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
+q:C.wrong_timing:step:kept.confirm_discard	step:kept.confirm_discard	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
+q:C.wrong_timing:step:kept.find	step:kept.find	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
+q:C.wrong_timing:step:kept.launch_alert	step:kept.launch_alert	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
+q:C.wrong_timing:step:kept.settings_line	step:kept.settings_line	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
 q:C.wrong_timing:step:login.choose	step:login.choose	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
 q:C.wrong_timing:step:login.open_login_items	step:login.open_login_items	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
 q:C.wrong_timing:step:login.read_status	step:login.read_status	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
@@ -139,6 +188,8 @@ q:C.wrong_timing:step:start.process	step:start.process	C.wrong_timing	violation	
 q:C.wrong_timing:step:start.settings	step:start.settings	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
 q:C.wrong_timing:step:start.widget_reload	step:start.widget_reload	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
 q:C.wrong_timing:step:window.close_request	step:window.close_request	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
+q:G.after.calls:step:kept.choose_file	step:kept.choose_file	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:save_panel.	
+q:G.after.calls:step:kept.find	step:kept.find	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:app_group.	
 q:G.after.calls:step:login.choose	step:login.choose	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.after.calls:step:login.open_login_items	step:login.open_login_items	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:system_settings_login_items.	
 q:G.after.calls:step:login.read_status	step:login.read_status	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -149,8 +200,12 @@ q:G.after.calls:step:start.first_verse	step:start.first_verse	G.after.calls	viol
 q:G.after.calls:step:start.menubar	step:start.menubar	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:app_group.	
 q:G.after.calls:step:start.settings	step:start.settings	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:app_group.	
 q:G.after.calls:step:start.widget_reload	step:start.widget_reload	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:widgetkit.	
+q:G.after.deletes:step:kept.discard	step:kept.discard	G.after.deletes	violation			What happens if the deletes effect happens after what should have followed it? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.after.observes:step:reopen.request	step:reopen.request	G.after.observes	violation			What happens if the observes effect happens after what should have followed it? Targets: party:launchd.	
 q:G.after.observes:step:start.schedule	step:start.schedule	G.after.observes	violation			What happens if the observes effect happens after what should have followed it? Targets: actor:time.	
+q:G.after.reads:step:kept.choose_file	step:kept.choose_file	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.after.reads:step:kept.find	step:kept.find	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.after.reads:step:kept.mark_saved	step:kept.mark_saved	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:kept_saved_marks.	
 q:G.after.reads:step:login.read_status	step:login.read_status	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:login_item.	
 q:G.after.reads:step:start.card	step:start.card	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: party:screen_layout.	
 q:G.after.reads:step:start.first_launch_check	step:start.first_launch_check	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:first_launch_flag.	
@@ -160,6 +215,10 @@ q:G.after.reads:step:start.menubar	step:start.menubar	G.after.reads	violation			
 q:G.after.reads:step:start.settings	step:start.settings	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:settings_app, state:settings_group.	
 q:G.after.reads:step:start.settings_backup	step:start.settings_backup	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:pools_app, state:pools_group.	
 q:G.after.registers:step:start.menus	step:start.menus	G.after.registers	violation			What happens if the registers effect happens after what should have followed it? Targets: party:menu_bar.	
+q:G.after.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: discard confirmation.	
+q:G.after.shows:step:kept.launch_alert	step:kept.launch_alert	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: launch alert.	
+q:G.after.shows:step:kept.settings_line	step:kept.settings_line	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: Settings line.	
+q:G.after.shows:step:kept.write_file	step:kept.write_file	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: save failure alert.	
 q:G.after.shows:step:login.show_result	step:login.show_result	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: Open Login Items button, login toggle.	
 q:G.after.shows:step:quit.choose	step:quit.choose	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: party:dock.	
 q:G.after.shows:step:quit.terminate	step:quit.terminate	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: party:menu_bar.	
@@ -171,18 +230,29 @@ q:G.after.shows:step:start.process	step:start.process	G.after.shows	violation			
 q:G.after.shows:step:start.welcome	step:start.welcome	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: Settings window on About, party:dock.	
 q:G.after.shows:step:window.close	step:window.close	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: front own window closed.	
 q:G.after.shows:step:window.dock_hidden	step:window.dock_hidden	G.after.shows	violation			What happens if the shows effect happens after what should have followed it? Targets: party:dock, party:menu_bar.	
+q:G.after.takes_input:step:kept.choose_file	step:kept.choose_file	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
+q:G.after.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
+q:G.after.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
+q:G.after.takes_input:step:kept.settings_line	step:kept.settings_line	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
 q:G.after.takes_input:step:login.open_login_items	step:login.open_login_items	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
 q:G.after.takes_input:step:quit.choose	step:quit.choose	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: party:menu_bar.	
 q:G.after.takes_input:step:start.menubar	step:start.menubar	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
 q:G.after.takes_input:step:window.close_request	step:window.close_request	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
+q:G.after.time:step:kept.launch_alert	step:kept.launch_alert	G.after.time	violation			What happens if the time effect happens after what should have followed it? Targets: actor:time.	
 q:G.after.time:step:start.refresh_due	step:start.refresh_due	G.after.time	violation			What happens if the time effect happens after what should have followed it? Targets: actor:time.	
 q:G.after.time:step:start.schedule	step:start.schedule	G.after.time	violation			What happens if the time effect happens after what should have followed it? Targets: actor:time.	
 q:G.after.time:step:start.welcome	step:start.welcome	G.after.time	violation			What happens if the time effect happens after what should have followed it? Targets: actor:time.	
+q:G.after.writes:step:kept.discard	step:kept.discard	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.after.writes:step:kept.find	step:kept.find	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:kept_saved_marks.	
+q:G.after.writes:step:kept.mark_saved	step:kept.mark_saved	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:kept_saved_marks.	
+q:G.after.writes:step:kept.write_file	step:kept.write_file	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:kept_copy_file.	
 q:G.after.writes:step:login.choose	step:login.choose	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:login_item.	
 q:G.after.writes:step:start.fresh_verse	step:start.fresh_verse	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.after.writes:step:start.settings_backup	step:start.settings_backup	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:unreadable_backup.	
 q:G.after.writes:step:start.welcome	step:start.welcome	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:first_launch_flag.	
 q:G.after.writes:step:start.write_flag	step:start.write_flag	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:first_launch_flag.	
+q:G.as_well_as.calls:step:kept.choose_file	step:kept.choose_file	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:save_panel.	
+q:G.as_well_as.calls:step:kept.find	step:kept.find	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:app_group.	
 q:G.as_well_as.calls:step:login.choose	step:login.choose	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.as_well_as.calls:step:login.open_login_items	step:login.open_login_items	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:system_settings_login_items.	
 q:G.as_well_as.calls:step:login.read_status	step:login.read_status	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -193,8 +263,12 @@ q:G.as_well_as.calls:step:start.first_verse	step:start.first_verse	G.as_well_as.
 q:G.as_well_as.calls:step:start.menubar	step:start.menubar	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:app_group.	
 q:G.as_well_as.calls:step:start.settings	step:start.settings	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:app_group.	
 q:G.as_well_as.calls:step:start.widget_reload	step:start.widget_reload	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:widgetkit.	
+q:G.as_well_as.deletes:step:kept.discard	step:kept.discard	G.as_well_as.deletes	violation			What happens if the deletes effect happens together with something that was not meant? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.as_well_as.observes:step:reopen.request	step:reopen.request	G.as_well_as.observes	violation			What happens if the observes effect happens together with something that was not meant? Targets: party:launchd.	
 q:G.as_well_as.observes:step:start.schedule	step:start.schedule	G.as_well_as.observes	violation			What happens if the observes effect happens together with something that was not meant? Targets: actor:time.	
+q:G.as_well_as.reads:step:kept.choose_file	step:kept.choose_file	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.as_well_as.reads:step:kept.find	step:kept.find	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.as_well_as.reads:step:kept.mark_saved	step:kept.mark_saved	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:kept_saved_marks.	
 q:G.as_well_as.reads:step:login.read_status	step:login.read_status	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:login_item.	
 q:G.as_well_as.reads:step:start.card	step:start.card	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: party:screen_layout.	
 q:G.as_well_as.reads:step:start.first_launch_check	step:start.first_launch_check	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:first_launch_flag.	
@@ -204,6 +278,10 @@ q:G.as_well_as.reads:step:start.menubar	step:start.menubar	G.as_well_as.reads	vi
 q:G.as_well_as.reads:step:start.settings	step:start.settings	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:settings_app, state:settings_group.	
 q:G.as_well_as.reads:step:start.settings_backup	step:start.settings_backup	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:pools_app, state:pools_group.	
 q:G.as_well_as.registers:step:start.menus	step:start.menus	G.as_well_as.registers	violation			What happens if the registers effect happens together with something that was not meant? Targets: party:menu_bar.	
+q:G.as_well_as.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: discard confirmation.	
+q:G.as_well_as.shows:step:kept.launch_alert	step:kept.launch_alert	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: launch alert.	
+q:G.as_well_as.shows:step:kept.settings_line	step:kept.settings_line	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: Settings line.	
+q:G.as_well_as.shows:step:kept.write_file	step:kept.write_file	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: save failure alert.	
 q:G.as_well_as.shows:step:login.show_result	step:login.show_result	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: Open Login Items button, login toggle.	
 q:G.as_well_as.shows:step:quit.choose	step:quit.choose	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: party:dock.	
 q:G.as_well_as.shows:step:quit.terminate	step:quit.terminate	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: party:menu_bar.	
@@ -215,18 +293,29 @@ q:G.as_well_as.shows:step:start.process	step:start.process	G.as_well_as.shows	vi
 q:G.as_well_as.shows:step:start.welcome	step:start.welcome	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: Settings window on About, party:dock.	
 q:G.as_well_as.shows:step:window.close	step:window.close	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: front own window closed.	
 q:G.as_well_as.shows:step:window.dock_hidden	step:window.dock_hidden	G.as_well_as.shows	violation			What happens if the shows effect happens together with something that was not meant? Targets: party:dock, party:menu_bar.	
+q:G.as_well_as.takes_input:step:kept.choose_file	step:kept.choose_file	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
+q:G.as_well_as.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
+q:G.as_well_as.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
+q:G.as_well_as.takes_input:step:kept.settings_line	step:kept.settings_line	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
 q:G.as_well_as.takes_input:step:login.open_login_items	step:login.open_login_items	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
 q:G.as_well_as.takes_input:step:quit.choose	step:quit.choose	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: party:menu_bar.	
 q:G.as_well_as.takes_input:step:start.menubar	step:start.menubar	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
 q:G.as_well_as.takes_input:step:window.close_request	step:window.close_request	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
+q:G.as_well_as.time:step:kept.launch_alert	step:kept.launch_alert	G.as_well_as.time	violation			What happens if the time effect happens together with something that was not meant? Targets: actor:time.	
 q:G.as_well_as.time:step:start.refresh_due	step:start.refresh_due	G.as_well_as.time	violation			What happens if the time effect happens together with something that was not meant? Targets: actor:time.	
 q:G.as_well_as.time:step:start.schedule	step:start.schedule	G.as_well_as.time	violation			What happens if the time effect happens together with something that was not meant? Targets: actor:time.	
 q:G.as_well_as.time:step:start.welcome	step:start.welcome	G.as_well_as.time	violation			What happens if the time effect happens together with something that was not meant? Targets: actor:time.	
+q:G.as_well_as.writes:step:kept.discard	step:kept.discard	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.as_well_as.writes:step:kept.find	step:kept.find	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:kept_saved_marks.	
+q:G.as_well_as.writes:step:kept.mark_saved	step:kept.mark_saved	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:kept_saved_marks.	
+q:G.as_well_as.writes:step:kept.write_file	step:kept.write_file	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:kept_copy_file.	
 q:G.as_well_as.writes:step:login.choose	step:login.choose	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:login_item.	
 q:G.as_well_as.writes:step:start.fresh_verse	step:start.fresh_verse	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.as_well_as.writes:step:start.settings_backup	step:start.settings_backup	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:unreadable_backup.	
 q:G.as_well_as.writes:step:start.welcome	step:start.welcome	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:first_launch_flag.	
 q:G.as_well_as.writes:step:start.write_flag	step:start.write_flag	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:first_launch_flag.	
+q:G.before.calls:step:kept.choose_file	step:kept.choose_file	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:save_panel.	
+q:G.before.calls:step:kept.find	step:kept.find	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:app_group.	
 q:G.before.calls:step:login.choose	step:login.choose	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.before.calls:step:login.open_login_items	step:login.open_login_items	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:system_settings_login_items.	
 q:G.before.calls:step:login.read_status	step:login.read_status	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -237,8 +326,12 @@ q:G.before.calls:step:start.first_verse	step:start.first_verse	G.before.calls	vi
 q:G.before.calls:step:start.menubar	step:start.menubar	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:app_group.	
 q:G.before.calls:step:start.settings	step:start.settings	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:app_group.	
 q:G.before.calls:step:start.widget_reload	step:start.widget_reload	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:widgetkit.	
+q:G.before.deletes:step:kept.discard	step:kept.discard	G.before.deletes	violation			What happens if the deletes effect happens before what it needs? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.before.observes:step:reopen.request	step:reopen.request	G.before.observes	violation			What happens if the observes effect happens before what it needs? Targets: party:launchd.	
 q:G.before.observes:step:start.schedule	step:start.schedule	G.before.observes	violation			What happens if the observes effect happens before what it needs? Targets: actor:time.	
+q:G.before.reads:step:kept.choose_file	step:kept.choose_file	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.before.reads:step:kept.find	step:kept.find	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.before.reads:step:kept.mark_saved	step:kept.mark_saved	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:kept_saved_marks.	
 q:G.before.reads:step:login.read_status	step:login.read_status	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:login_item.	
 q:G.before.reads:step:start.card	step:start.card	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: party:screen_layout.	
 q:G.before.reads:step:start.first_launch_check	step:start.first_launch_check	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:first_launch_flag.	
@@ -248,6 +341,10 @@ q:G.before.reads:step:start.menubar	step:start.menubar	G.before.reads	violation	
 q:G.before.reads:step:start.settings	step:start.settings	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:settings_app, state:settings_group.	
 q:G.before.reads:step:start.settings_backup	step:start.settings_backup	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:pools_app, state:pools_group.	
 q:G.before.registers:step:start.menus	step:start.menus	G.before.registers	violation			What happens if the registers effect happens before what it needs? Targets: party:menu_bar.	
+q:G.before.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: discard confirmation.	
+q:G.before.shows:step:kept.launch_alert	step:kept.launch_alert	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: launch alert.	
+q:G.before.shows:step:kept.settings_line	step:kept.settings_line	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: Settings line.	
+q:G.before.shows:step:kept.write_file	step:kept.write_file	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: save failure alert.	
 q:G.before.shows:step:login.show_result	step:login.show_result	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: Open Login Items button, login toggle.	
 q:G.before.shows:step:quit.choose	step:quit.choose	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: party:dock.	
 q:G.before.shows:step:quit.terminate	step:quit.terminate	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: party:menu_bar.	
@@ -259,18 +356,29 @@ q:G.before.shows:step:start.process	step:start.process	G.before.shows	violation	
 q:G.before.shows:step:start.welcome	step:start.welcome	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: Settings window on About, party:dock.	
 q:G.before.shows:step:window.close	step:window.close	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: front own window closed.	
 q:G.before.shows:step:window.dock_hidden	step:window.dock_hidden	G.before.shows	violation			What happens if the shows effect happens before what it needs? Targets: party:dock, party:menu_bar.	
+q:G.before.takes_input:step:kept.choose_file	step:kept.choose_file	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
+q:G.before.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
+q:G.before.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
+q:G.before.takes_input:step:kept.settings_line	step:kept.settings_line	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
 q:G.before.takes_input:step:login.open_login_items	step:login.open_login_items	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
 q:G.before.takes_input:step:quit.choose	step:quit.choose	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: party:menu_bar.	
 q:G.before.takes_input:step:start.menubar	step:start.menubar	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
 q:G.before.takes_input:step:window.close_request	step:window.close_request	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
+q:G.before.time:step:kept.launch_alert	step:kept.launch_alert	G.before.time	violation			What happens if the time effect happens before what it needs? Targets: actor:time.	
 q:G.before.time:step:start.refresh_due	step:start.refresh_due	G.before.time	violation			What happens if the time effect happens before what it needs? Targets: actor:time.	
 q:G.before.time:step:start.schedule	step:start.schedule	G.before.time	violation			What happens if the time effect happens before what it needs? Targets: actor:time.	
 q:G.before.time:step:start.welcome	step:start.welcome	G.before.time	violation			What happens if the time effect happens before what it needs? Targets: actor:time.	
+q:G.before.writes:step:kept.discard	step:kept.discard	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.before.writes:step:kept.find	step:kept.find	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:kept_saved_marks.	
+q:G.before.writes:step:kept.mark_saved	step:kept.mark_saved	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:kept_saved_marks.	
+q:G.before.writes:step:kept.write_file	step:kept.write_file	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:kept_copy_file.	
 q:G.before.writes:step:login.choose	step:login.choose	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:login_item.	
 q:G.before.writes:step:start.fresh_verse	step:start.fresh_verse	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.before.writes:step:start.settings_backup	step:start.settings_backup	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:unreadable_backup.	
 q:G.before.writes:step:start.welcome	step:start.welcome	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:first_launch_flag.	
 q:G.before.writes:step:start.write_flag	step:start.write_flag	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:first_launch_flag.	
+q:G.early.calls:step:kept.choose_file	step:kept.choose_file	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:save_panel.	
+q:G.early.calls:step:kept.find	step:kept.find	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:app_group.	
 q:G.early.calls:step:login.choose	step:login.choose	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.early.calls:step:login.open_login_items	step:login.open_login_items	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:system_settings_login_items.	
 q:G.early.calls:step:login.read_status	step:login.read_status	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -281,8 +389,12 @@ q:G.early.calls:step:start.first_verse	step:start.first_verse	G.early.calls	viol
 q:G.early.calls:step:start.menubar	step:start.menubar	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:app_group.	
 q:G.early.calls:step:start.settings	step:start.settings	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:app_group.	
 q:G.early.calls:step:start.widget_reload	step:start.widget_reload	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:widgetkit.	
+q:G.early.deletes:step:kept.discard	step:kept.discard	G.early.deletes	violation			What happens if the deletes effect happens earlier than expected? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.early.observes:step:reopen.request	step:reopen.request	G.early.observes	violation			What happens if the observes effect happens earlier than expected? Targets: party:launchd.	
 q:G.early.observes:step:start.schedule	step:start.schedule	G.early.observes	violation			What happens if the observes effect happens earlier than expected? Targets: actor:time.	
+q:G.early.reads:step:kept.choose_file	step:kept.choose_file	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.early.reads:step:kept.find	step:kept.find	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.early.reads:step:kept.mark_saved	step:kept.mark_saved	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:kept_saved_marks.	
 q:G.early.reads:step:login.read_status	step:login.read_status	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:login_item.	
 q:G.early.reads:step:start.card	step:start.card	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: party:screen_layout.	
 q:G.early.reads:step:start.first_launch_check	step:start.first_launch_check	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:first_launch_flag.	
@@ -292,6 +404,10 @@ q:G.early.reads:step:start.menubar	step:start.menubar	G.early.reads	violation			
 q:G.early.reads:step:start.settings	step:start.settings	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:settings_app, state:settings_group.	
 q:G.early.reads:step:start.settings_backup	step:start.settings_backup	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:pools_app, state:pools_group.	
 q:G.early.registers:step:start.menus	step:start.menus	G.early.registers	violation			What happens if the registers effect happens earlier than expected? Targets: party:menu_bar.	
+q:G.early.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: discard confirmation.	
+q:G.early.shows:step:kept.launch_alert	step:kept.launch_alert	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: launch alert.	
+q:G.early.shows:step:kept.settings_line	step:kept.settings_line	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: Settings line.	
+q:G.early.shows:step:kept.write_file	step:kept.write_file	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: save failure alert.	
 q:G.early.shows:step:login.show_result	step:login.show_result	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: Open Login Items button, login toggle.	
 q:G.early.shows:step:quit.choose	step:quit.choose	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: party:dock.	
 q:G.early.shows:step:quit.terminate	step:quit.terminate	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: party:menu_bar.	
@@ -303,18 +419,29 @@ q:G.early.shows:step:start.process	step:start.process	G.early.shows	violation			
 q:G.early.shows:step:start.welcome	step:start.welcome	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: Settings window on About, party:dock.	
 q:G.early.shows:step:window.close	step:window.close	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: front own window closed.	
 q:G.early.shows:step:window.dock_hidden	step:window.dock_hidden	G.early.shows	violation			What happens if the shows effect happens earlier than expected? Targets: party:dock, party:menu_bar.	
+q:G.early.takes_input:step:kept.choose_file	step:kept.choose_file	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
+q:G.early.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
+q:G.early.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
+q:G.early.takes_input:step:kept.settings_line	step:kept.settings_line	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
 q:G.early.takes_input:step:login.open_login_items	step:login.open_login_items	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
 q:G.early.takes_input:step:quit.choose	step:quit.choose	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: party:menu_bar.	
 q:G.early.takes_input:step:start.menubar	step:start.menubar	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
 q:G.early.takes_input:step:window.close_request	step:window.close_request	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
+q:G.early.time:step:kept.launch_alert	step:kept.launch_alert	G.early.time	violation			What happens if the time effect happens earlier than expected? Targets: actor:time.	
 q:G.early.time:step:start.refresh_due	step:start.refresh_due	G.early.time	violation			What happens if the time effect happens earlier than expected? Targets: actor:time.	
 q:G.early.time:step:start.schedule	step:start.schedule	G.early.time	violation			What happens if the time effect happens earlier than expected? Targets: actor:time.	
 q:G.early.time:step:start.welcome	step:start.welcome	G.early.time	violation			What happens if the time effect happens earlier than expected? Targets: actor:time.	
+q:G.early.writes:step:kept.discard	step:kept.discard	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.early.writes:step:kept.find	step:kept.find	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:kept_saved_marks.	
+q:G.early.writes:step:kept.mark_saved	step:kept.mark_saved	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:kept_saved_marks.	
+q:G.early.writes:step:kept.write_file	step:kept.write_file	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:kept_copy_file.	
 q:G.early.writes:step:login.choose	step:login.choose	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:login_item.	
 q:G.early.writes:step:start.fresh_verse	step:start.fresh_verse	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.early.writes:step:start.settings_backup	step:start.settings_backup	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:unreadable_backup.	
 q:G.early.writes:step:start.welcome	step:start.welcome	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:first_launch_flag.	
 q:G.early.writes:step:start.write_flag	step:start.write_flag	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:first_launch_flag.	
+q:G.late.calls:step:kept.choose_file	step:kept.choose_file	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:save_panel.	
+q:G.late.calls:step:kept.find	step:kept.find	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:app_group.	
 q:G.late.calls:step:login.choose	step:login.choose	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.late.calls:step:login.open_login_items	step:login.open_login_items	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:system_settings_login_items.	
 q:G.late.calls:step:login.read_status	step:login.read_status	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -325,8 +452,12 @@ q:G.late.calls:step:start.first_verse	step:start.first_verse	G.late.calls	violat
 q:G.late.calls:step:start.menubar	step:start.menubar	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:app_group.	
 q:G.late.calls:step:start.settings	step:start.settings	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:app_group.	
 q:G.late.calls:step:start.widget_reload	step:start.widget_reload	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:widgetkit.	
+q:G.late.deletes:step:kept.discard	step:kept.discard	G.late.deletes	violation			What happens if the deletes effect happens later than expected? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.late.observes:step:reopen.request	step:reopen.request	G.late.observes	violation			What happens if the observes effect happens later than expected? Targets: party:launchd.	
 q:G.late.observes:step:start.schedule	step:start.schedule	G.late.observes	violation			What happens if the observes effect happens later than expected? Targets: actor:time.	
+q:G.late.reads:step:kept.choose_file	step:kept.choose_file	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.late.reads:step:kept.find	step:kept.find	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.late.reads:step:kept.mark_saved	step:kept.mark_saved	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:kept_saved_marks.	
 q:G.late.reads:step:login.read_status	step:login.read_status	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:login_item.	
 q:G.late.reads:step:start.card	step:start.card	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: party:screen_layout.	
 q:G.late.reads:step:start.first_launch_check	step:start.first_launch_check	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:first_launch_flag.	
@@ -336,6 +467,10 @@ q:G.late.reads:step:start.menubar	step:start.menubar	G.late.reads	violation			Wh
 q:G.late.reads:step:start.settings	step:start.settings	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:settings_app, state:settings_group.	
 q:G.late.reads:step:start.settings_backup	step:start.settings_backup	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:pools_app, state:pools_group.	
 q:G.late.registers:step:start.menus	step:start.menus	G.late.registers	violation			What happens if the registers effect happens later than expected? Targets: party:menu_bar.	
+q:G.late.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: discard confirmation.	
+q:G.late.shows:step:kept.launch_alert	step:kept.launch_alert	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: launch alert.	
+q:G.late.shows:step:kept.settings_line	step:kept.settings_line	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: Settings line.	
+q:G.late.shows:step:kept.write_file	step:kept.write_file	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: save failure alert.	
 q:G.late.shows:step:login.show_result	step:login.show_result	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: Open Login Items button, login toggle.	
 q:G.late.shows:step:quit.choose	step:quit.choose	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: party:dock.	
 q:G.late.shows:step:quit.terminate	step:quit.terminate	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: party:menu_bar.	
@@ -347,18 +482,29 @@ q:G.late.shows:step:start.process	step:start.process	G.late.shows	violation			Wh
 q:G.late.shows:step:start.welcome	step:start.welcome	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: Settings window on About, party:dock.	
 q:G.late.shows:step:window.close	step:window.close	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: front own window closed.	
 q:G.late.shows:step:window.dock_hidden	step:window.dock_hidden	G.late.shows	violation			What happens if the shows effect happens later than expected? Targets: party:dock, party:menu_bar.	
+q:G.late.takes_input:step:kept.choose_file	step:kept.choose_file	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
+q:G.late.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
+q:G.late.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
+q:G.late.takes_input:step:kept.settings_line	step:kept.settings_line	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
 q:G.late.takes_input:step:login.open_login_items	step:login.open_login_items	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
 q:G.late.takes_input:step:quit.choose	step:quit.choose	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: party:menu_bar.	
 q:G.late.takes_input:step:start.menubar	step:start.menubar	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
 q:G.late.takes_input:step:window.close_request	step:window.close_request	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
+q:G.late.time:step:kept.launch_alert	step:kept.launch_alert	G.late.time	violation			What happens if the time effect happens later than expected? Targets: actor:time.	
 q:G.late.time:step:start.refresh_due	step:start.refresh_due	G.late.time	violation			What happens if the time effect happens later than expected? Targets: actor:time.	
 q:G.late.time:step:start.schedule	step:start.schedule	G.late.time	violation			What happens if the time effect happens later than expected? Targets: actor:time.	
 q:G.late.time:step:start.welcome	step:start.welcome	G.late.time	violation			What happens if the time effect happens later than expected? Targets: actor:time.	
+q:G.late.writes:step:kept.discard	step:kept.discard	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.late.writes:step:kept.find	step:kept.find	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:kept_saved_marks.	
+q:G.late.writes:step:kept.mark_saved	step:kept.mark_saved	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:kept_saved_marks.	
+q:G.late.writes:step:kept.write_file	step:kept.write_file	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:kept_copy_file.	
 q:G.late.writes:step:login.choose	step:login.choose	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:login_item.	
 q:G.late.writes:step:start.fresh_verse	step:start.fresh_verse	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.late.writes:step:start.settings_backup	step:start.settings_backup	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:unreadable_backup.	
 q:G.late.writes:step:start.welcome	step:start.welcome	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:first_launch_flag.	
 q:G.late.writes:step:start.write_flag	step:start.write_flag	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:first_launch_flag.	
+q:G.less.calls:step:kept.choose_file	step:kept.choose_file	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:save_panel.	
+q:G.less.calls:step:kept.find	step:kept.find	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:app_group.	
 q:G.less.calls:step:login.choose	step:login.choose	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.less.calls:step:login.open_login_items	step:login.open_login_items	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:system_settings_login_items.	
 q:G.less.calls:step:login.read_status	step:login.read_status	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -369,8 +515,12 @@ q:G.less.calls:step:start.first_verse	step:start.first_verse	G.less.calls	violat
 q:G.less.calls:step:start.menubar	step:start.menubar	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:app_group.	
 q:G.less.calls:step:start.settings	step:start.settings	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:app_group.	
 q:G.less.calls:step:start.widget_reload	step:start.widget_reload	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:widgetkit.	
+q:G.less.deletes:step:kept.discard	step:kept.discard	G.less.deletes	violation			What happens if the deletes effect happens less often, or with less data, than expected? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.less.observes:step:reopen.request	step:reopen.request	G.less.observes	violation			What happens if the observes effect happens less often, or with less data, than expected? Targets: party:launchd.	
 q:G.less.observes:step:start.schedule	step:start.schedule	G.less.observes	violation			What happens if the observes effect happens less often, or with less data, than expected? Targets: actor:time.	
+q:G.less.reads:step:kept.choose_file	step:kept.choose_file	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.less.reads:step:kept.find	step:kept.find	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.less.reads:step:kept.mark_saved	step:kept.mark_saved	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:kept_saved_marks.	
 q:G.less.reads:step:login.read_status	step:login.read_status	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:login_item.	
 q:G.less.reads:step:start.card	step:start.card	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: party:screen_layout.	
 q:G.less.reads:step:start.first_launch_check	step:start.first_launch_check	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:first_launch_flag.	
@@ -380,6 +530,10 @@ q:G.less.reads:step:start.menubar	step:start.menubar	G.less.reads	violation			Wh
 q:G.less.reads:step:start.settings	step:start.settings	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:settings_app, state:settings_group.	
 q:G.less.reads:step:start.settings_backup	step:start.settings_backup	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:pools_app, state:pools_group.	
 q:G.less.registers:step:start.menus	step:start.menus	G.less.registers	violation			What happens if the registers effect happens less often, or with less data, than expected? Targets: party:menu_bar.	
+q:G.less.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: discard confirmation.	
+q:G.less.shows:step:kept.launch_alert	step:kept.launch_alert	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: launch alert.	
+q:G.less.shows:step:kept.settings_line	step:kept.settings_line	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: Settings line.	
+q:G.less.shows:step:kept.write_file	step:kept.write_file	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: save failure alert.	
 q:G.less.shows:step:login.show_result	step:login.show_result	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: Open Login Items button, login toggle.	
 q:G.less.shows:step:quit.choose	step:quit.choose	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: party:dock.	
 q:G.less.shows:step:quit.terminate	step:quit.terminate	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: party:menu_bar.	
@@ -391,18 +545,29 @@ q:G.less.shows:step:start.process	step:start.process	G.less.shows	violation			Wh
 q:G.less.shows:step:start.welcome	step:start.welcome	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: Settings window on About, party:dock.	
 q:G.less.shows:step:window.close	step:window.close	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: front own window closed.	
 q:G.less.shows:step:window.dock_hidden	step:window.dock_hidden	G.less.shows	violation			What happens if the shows effect happens less often, or with less data, than expected? Targets: party:dock, party:menu_bar.	
+q:G.less.takes_input:step:kept.choose_file	step:kept.choose_file	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
+q:G.less.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
+q:G.less.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
+q:G.less.takes_input:step:kept.settings_line	step:kept.settings_line	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
 q:G.less.takes_input:step:login.open_login_items	step:login.open_login_items	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
 q:G.less.takes_input:step:quit.choose	step:quit.choose	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: party:menu_bar.	
 q:G.less.takes_input:step:start.menubar	step:start.menubar	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
 q:G.less.takes_input:step:window.close_request	step:window.close_request	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
+q:G.less.time:step:kept.launch_alert	step:kept.launch_alert	G.less.time	violation			What happens if the time effect happens less often, or with less data, than expected? Targets: actor:time.	
 q:G.less.time:step:start.refresh_due	step:start.refresh_due	G.less.time	violation			What happens if the time effect happens less often, or with less data, than expected? Targets: actor:time.	
 q:G.less.time:step:start.schedule	step:start.schedule	G.less.time	violation			What happens if the time effect happens less often, or with less data, than expected? Targets: actor:time.	
 q:G.less.time:step:start.welcome	step:start.welcome	G.less.time	violation			What happens if the time effect happens less often, or with less data, than expected? Targets: actor:time.	
+q:G.less.writes:step:kept.discard	step:kept.discard	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.less.writes:step:kept.find	step:kept.find	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:kept_saved_marks.	
+q:G.less.writes:step:kept.mark_saved	step:kept.mark_saved	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:kept_saved_marks.	
+q:G.less.writes:step:kept.write_file	step:kept.write_file	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:kept_copy_file.	
 q:G.less.writes:step:login.choose	step:login.choose	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:login_item.	
 q:G.less.writes:step:start.fresh_verse	step:start.fresh_verse	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.less.writes:step:start.settings_backup	step:start.settings_backup	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:unreadable_backup.	
 q:G.less.writes:step:start.welcome	step:start.welcome	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:first_launch_flag.	
 q:G.less.writes:step:start.write_flag	step:start.write_flag	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:first_launch_flag.	
+q:G.more.calls:step:kept.choose_file	step:kept.choose_file	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:save_panel.	
+q:G.more.calls:step:kept.find	step:kept.find	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:app_group.	
 q:G.more.calls:step:login.choose	step:login.choose	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.more.calls:step:login.open_login_items	step:login.open_login_items	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:system_settings_login_items.	
 q:G.more.calls:step:login.read_status	step:login.read_status	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -413,8 +578,12 @@ q:G.more.calls:step:start.first_verse	step:start.first_verse	G.more.calls	violat
 q:G.more.calls:step:start.menubar	step:start.menubar	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:app_group.	
 q:G.more.calls:step:start.settings	step:start.settings	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:app_group.	
 q:G.more.calls:step:start.widget_reload	step:start.widget_reload	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:widgetkit.	
+q:G.more.deletes:step:kept.discard	step:kept.discard	G.more.deletes	violation			What happens if the deletes effect happens more often, or with more data, than expected? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.more.observes:step:reopen.request	step:reopen.request	G.more.observes	violation			What happens if the observes effect happens more often, or with more data, than expected? Targets: party:launchd.	
 q:G.more.observes:step:start.schedule	step:start.schedule	G.more.observes	violation			What happens if the observes effect happens more often, or with more data, than expected? Targets: actor:time.	
+q:G.more.reads:step:kept.choose_file	step:kept.choose_file	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.more.reads:step:kept.find	step:kept.find	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.more.reads:step:kept.mark_saved	step:kept.mark_saved	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:kept_saved_marks.	
 q:G.more.reads:step:login.read_status	step:login.read_status	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:login_item.	
 q:G.more.reads:step:start.card	step:start.card	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: party:screen_layout.	
 q:G.more.reads:step:start.first_launch_check	step:start.first_launch_check	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:first_launch_flag.	
@@ -424,6 +593,10 @@ q:G.more.reads:step:start.menubar	step:start.menubar	G.more.reads	violation			Wh
 q:G.more.reads:step:start.settings	step:start.settings	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:settings_app, state:settings_group.	
 q:G.more.reads:step:start.settings_backup	step:start.settings_backup	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:pools_app, state:pools_group.	
 q:G.more.registers:step:start.menus	step:start.menus	G.more.registers	violation			What happens if the registers effect happens more often, or with more data, than expected? Targets: party:menu_bar.	
+q:G.more.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: discard confirmation.	
+q:G.more.shows:step:kept.launch_alert	step:kept.launch_alert	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: launch alert.	
+q:G.more.shows:step:kept.settings_line	step:kept.settings_line	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: Settings line.	
+q:G.more.shows:step:kept.write_file	step:kept.write_file	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: save failure alert.	
 q:G.more.shows:step:login.show_result	step:login.show_result	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: Open Login Items button, login toggle.	
 q:G.more.shows:step:quit.choose	step:quit.choose	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: party:dock.	
 q:G.more.shows:step:quit.terminate	step:quit.terminate	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: party:menu_bar.	
@@ -435,18 +608,29 @@ q:G.more.shows:step:start.process	step:start.process	G.more.shows	violation			Wh
 q:G.more.shows:step:start.welcome	step:start.welcome	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: Settings window on About, party:dock.	
 q:G.more.shows:step:window.close	step:window.close	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: front own window closed.	
 q:G.more.shows:step:window.dock_hidden	step:window.dock_hidden	G.more.shows	violation			What happens if the shows effect happens more often, or with more data, than expected? Targets: party:dock, party:menu_bar.	
+q:G.more.takes_input:step:kept.choose_file	step:kept.choose_file	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
+q:G.more.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
+q:G.more.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
+q:G.more.takes_input:step:kept.settings_line	step:kept.settings_line	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
 q:G.more.takes_input:step:login.open_login_items	step:login.open_login_items	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
 q:G.more.takes_input:step:quit.choose	step:quit.choose	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: party:menu_bar.	
 q:G.more.takes_input:step:start.menubar	step:start.menubar	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
 q:G.more.takes_input:step:window.close_request	step:window.close_request	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
+q:G.more.time:step:kept.launch_alert	step:kept.launch_alert	G.more.time	violation			What happens if the time effect happens more often, or with more data, than expected? Targets: actor:time.	
 q:G.more.time:step:start.refresh_due	step:start.refresh_due	G.more.time	violation			What happens if the time effect happens more often, or with more data, than expected? Targets: actor:time.	
 q:G.more.time:step:start.schedule	step:start.schedule	G.more.time	violation			What happens if the time effect happens more often, or with more data, than expected? Targets: actor:time.	
 q:G.more.time:step:start.welcome	step:start.welcome	G.more.time	violation			What happens if the time effect happens more often, or with more data, than expected? Targets: actor:time.	
+q:G.more.writes:step:kept.discard	step:kept.discard	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.more.writes:step:kept.find	step:kept.find	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:kept_saved_marks.	
+q:G.more.writes:step:kept.mark_saved	step:kept.mark_saved	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:kept_saved_marks.	
+q:G.more.writes:step:kept.write_file	step:kept.write_file	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:kept_copy_file.	
 q:G.more.writes:step:login.choose	step:login.choose	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:login_item.	
 q:G.more.writes:step:start.fresh_verse	step:start.fresh_verse	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.more.writes:step:start.settings_backup	step:start.settings_backup	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:unreadable_backup.	
 q:G.more.writes:step:start.welcome	step:start.welcome	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:first_launch_flag.	
 q:G.more.writes:step:start.write_flag	step:start.write_flag	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:first_launch_flag.	
+q:G.none.calls:step:kept.choose_file	step:kept.choose_file	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:save_panel.	
+q:G.none.calls:step:kept.find	step:kept.find	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:app_group.	
 q:G.none.calls:step:login.choose	step:login.choose	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.none.calls:step:login.open_login_items	step:login.open_login_items	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:system_settings_login_items.	
 q:G.none.calls:step:login.read_status	step:login.read_status	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -457,8 +641,12 @@ q:G.none.calls:step:start.first_verse	step:start.first_verse	G.none.calls	violat
 q:G.none.calls:step:start.menubar	step:start.menubar	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:app_group.	
 q:G.none.calls:step:start.settings	step:start.settings	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:app_group.	
 q:G.none.calls:step:start.widget_reload	step:start.widget_reload	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:widgetkit.	
+q:G.none.deletes:step:kept.discard	step:kept.discard	G.none.deletes	violation			What happens if the deletes effect does not happen at all? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.none.observes:step:reopen.request	step:reopen.request	G.none.observes	violation			What happens if the observes effect does not happen at all? Targets: party:launchd.	
 q:G.none.observes:step:start.schedule	step:start.schedule	G.none.observes	violation			What happens if the observes effect does not happen at all? Targets: actor:time.	
+q:G.none.reads:step:kept.choose_file	step:kept.choose_file	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.none.reads:step:kept.find	step:kept.find	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.none.reads:step:kept.mark_saved	step:kept.mark_saved	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:kept_saved_marks.	
 q:G.none.reads:step:login.read_status	step:login.read_status	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:login_item.	
 q:G.none.reads:step:start.card	step:start.card	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: party:screen_layout.	
 q:G.none.reads:step:start.first_launch_check	step:start.first_launch_check	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:first_launch_flag.	
@@ -468,6 +656,10 @@ q:G.none.reads:step:start.menubar	step:start.menubar	G.none.reads	violation			Wh
 q:G.none.reads:step:start.settings	step:start.settings	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:settings_app, state:settings_group.	
 q:G.none.reads:step:start.settings_backup	step:start.settings_backup	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:pools_app, state:pools_group.	
 q:G.none.registers:step:start.menus	step:start.menus	G.none.registers	violation			What happens if the registers effect does not happen at all? Targets: party:menu_bar.	
+q:G.none.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: discard confirmation.	
+q:G.none.shows:step:kept.launch_alert	step:kept.launch_alert	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: launch alert.	
+q:G.none.shows:step:kept.settings_line	step:kept.settings_line	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: Settings line.	
+q:G.none.shows:step:kept.write_file	step:kept.write_file	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: save failure alert.	
 q:G.none.shows:step:login.show_result	step:login.show_result	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: Open Login Items button, login toggle.	
 q:G.none.shows:step:quit.choose	step:quit.choose	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: party:dock.	
 q:G.none.shows:step:quit.terminate	step:quit.terminate	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: party:menu_bar.	
@@ -479,18 +671,29 @@ q:G.none.shows:step:start.process	step:start.process	G.none.shows	violation			Wh
 q:G.none.shows:step:start.welcome	step:start.welcome	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: Settings window on About, party:dock.	
 q:G.none.shows:step:window.close	step:window.close	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: front own window closed.	
 q:G.none.shows:step:window.dock_hidden	step:window.dock_hidden	G.none.shows	violation			What happens if the shows effect does not happen at all? Targets: party:dock, party:menu_bar.	
+q:G.none.takes_input:step:kept.choose_file	step:kept.choose_file	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
+q:G.none.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
+q:G.none.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
+q:G.none.takes_input:step:kept.settings_line	step:kept.settings_line	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
 q:G.none.takes_input:step:login.open_login_items	step:login.open_login_items	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
 q:G.none.takes_input:step:quit.choose	step:quit.choose	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: party:menu_bar.	
 q:G.none.takes_input:step:start.menubar	step:start.menubar	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
 q:G.none.takes_input:step:window.close_request	step:window.close_request	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
+q:G.none.time:step:kept.launch_alert	step:kept.launch_alert	G.none.time	violation			What happens if the time effect does not happen at all? Targets: actor:time.	
 q:G.none.time:step:start.refresh_due	step:start.refresh_due	G.none.time	violation			What happens if the time effect does not happen at all? Targets: actor:time.	
 q:G.none.time:step:start.schedule	step:start.schedule	G.none.time	violation			What happens if the time effect does not happen at all? Targets: actor:time.	
 q:G.none.time:step:start.welcome	step:start.welcome	G.none.time	violation			What happens if the time effect does not happen at all? Targets: actor:time.	
+q:G.none.writes:step:kept.discard	step:kept.discard	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.none.writes:step:kept.find	step:kept.find	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:kept_saved_marks.	
+q:G.none.writes:step:kept.mark_saved	step:kept.mark_saved	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:kept_saved_marks.	
+q:G.none.writes:step:kept.write_file	step:kept.write_file	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:kept_copy_file.	
 q:G.none.writes:step:login.choose	step:login.choose	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:login_item.	
 q:G.none.writes:step:start.fresh_verse	step:start.fresh_verse	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.none.writes:step:start.settings_backup	step:start.settings_backup	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:unreadable_backup.	
 q:G.none.writes:step:start.welcome	step:start.welcome	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:first_launch_flag.	
 q:G.none.writes:step:start.write_flag	step:start.write_flag	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:first_launch_flag.	
+q:G.other_than.calls:step:kept.choose_file	step:kept.choose_file	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:save_panel.	
+q:G.other_than.calls:step:kept.find	step:kept.find	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:app_group.	
 q:G.other_than.calls:step:login.choose	step:login.choose	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.other_than.calls:step:login.open_login_items	step:login.open_login_items	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:system_settings_login_items.	
 q:G.other_than.calls:step:login.read_status	step:login.read_status	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -501,8 +704,12 @@ q:G.other_than.calls:step:start.first_verse	step:start.first_verse	G.other_than.
 q:G.other_than.calls:step:start.menubar	step:start.menubar	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:app_group.	
 q:G.other_than.calls:step:start.settings	step:start.settings	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:app_group.	
 q:G.other_than.calls:step:start.widget_reload	step:start.widget_reload	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:widgetkit.	
+q:G.other_than.deletes:step:kept.discard	step:kept.discard	G.other_than.deletes	violation			What happens if the deletes effect does something other than what was meant? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.other_than.observes:step:reopen.request	step:reopen.request	G.other_than.observes	violation			What happens if the observes effect does something other than what was meant? Targets: party:launchd.	
 q:G.other_than.observes:step:start.schedule	step:start.schedule	G.other_than.observes	violation			What happens if the observes effect does something other than what was meant? Targets: actor:time.	
+q:G.other_than.reads:step:kept.choose_file	step:kept.choose_file	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.other_than.reads:step:kept.find	step:kept.find	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.other_than.reads:step:kept.mark_saved	step:kept.mark_saved	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:kept_saved_marks.	
 q:G.other_than.reads:step:login.read_status	step:login.read_status	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:login_item.	
 q:G.other_than.reads:step:start.card	step:start.card	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: party:screen_layout.	
 q:G.other_than.reads:step:start.first_launch_check	step:start.first_launch_check	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:first_launch_flag.	
@@ -512,6 +719,10 @@ q:G.other_than.reads:step:start.menubar	step:start.menubar	G.other_than.reads	vi
 q:G.other_than.reads:step:start.settings	step:start.settings	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:settings_app, state:settings_group.	
 q:G.other_than.reads:step:start.settings_backup	step:start.settings_backup	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:pools_app, state:pools_group.	
 q:G.other_than.registers:step:start.menus	step:start.menus	G.other_than.registers	violation			What happens if the registers effect does something other than what was meant? Targets: party:menu_bar.	
+q:G.other_than.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: discard confirmation.	
+q:G.other_than.shows:step:kept.launch_alert	step:kept.launch_alert	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: launch alert.	
+q:G.other_than.shows:step:kept.settings_line	step:kept.settings_line	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: Settings line.	
+q:G.other_than.shows:step:kept.write_file	step:kept.write_file	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: save failure alert.	
 q:G.other_than.shows:step:login.show_result	step:login.show_result	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: Open Login Items button, login toggle.	
 q:G.other_than.shows:step:quit.choose	step:quit.choose	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: party:dock.	
 q:G.other_than.shows:step:quit.terminate	step:quit.terminate	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: party:menu_bar.	
@@ -523,18 +734,29 @@ q:G.other_than.shows:step:start.process	step:start.process	G.other_than.shows	vi
 q:G.other_than.shows:step:start.welcome	step:start.welcome	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: Settings window on About, party:dock.	
 q:G.other_than.shows:step:window.close	step:window.close	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: front own window closed.	
 q:G.other_than.shows:step:window.dock_hidden	step:window.dock_hidden	G.other_than.shows	violation			What happens if the shows effect does something other than what was meant? Targets: party:dock, party:menu_bar.	
+q:G.other_than.takes_input:step:kept.choose_file	step:kept.choose_file	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
+q:G.other_than.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
+q:G.other_than.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
+q:G.other_than.takes_input:step:kept.settings_line	step:kept.settings_line	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
 q:G.other_than.takes_input:step:login.open_login_items	step:login.open_login_items	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
 q:G.other_than.takes_input:step:quit.choose	step:quit.choose	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: party:menu_bar.	
 q:G.other_than.takes_input:step:start.menubar	step:start.menubar	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
 q:G.other_than.takes_input:step:window.close_request	step:window.close_request	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
+q:G.other_than.time:step:kept.launch_alert	step:kept.launch_alert	G.other_than.time	violation			What happens if the time effect does something other than what was meant? Targets: actor:time.	
 q:G.other_than.time:step:start.refresh_due	step:start.refresh_due	G.other_than.time	violation			What happens if the time effect does something other than what was meant? Targets: actor:time.	
 q:G.other_than.time:step:start.schedule	step:start.schedule	G.other_than.time	violation			What happens if the time effect does something other than what was meant? Targets: actor:time.	
 q:G.other_than.time:step:start.welcome	step:start.welcome	G.other_than.time	violation			What happens if the time effect does something other than what was meant? Targets: actor:time.	
+q:G.other_than.writes:step:kept.discard	step:kept.discard	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.other_than.writes:step:kept.find	step:kept.find	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:kept_saved_marks.	
+q:G.other_than.writes:step:kept.mark_saved	step:kept.mark_saved	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:kept_saved_marks.	
+q:G.other_than.writes:step:kept.write_file	step:kept.write_file	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:kept_copy_file.	
 q:G.other_than.writes:step:login.choose	step:login.choose	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:login_item.	
 q:G.other_than.writes:step:start.fresh_verse	step:start.fresh_verse	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.other_than.writes:step:start.settings_backup	step:start.settings_backup	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:unreadable_backup.	
 q:G.other_than.writes:step:start.welcome	step:start.welcome	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:first_launch_flag.	
 q:G.other_than.writes:step:start.write_flag	step:start.write_flag	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:first_launch_flag.	
+q:G.part_of.calls:step:kept.choose_file	step:kept.choose_file	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:save_panel.	
+q:G.part_of.calls:step:kept.find	step:kept.find	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:app_group.	
 q:G.part_of.calls:step:login.choose	step:login.choose	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.part_of.calls:step:login.open_login_items	step:login.open_login_items	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:system_settings_login_items.	
 q:G.part_of.calls:step:login.read_status	step:login.read_status	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -545,8 +767,12 @@ q:G.part_of.calls:step:start.first_verse	step:start.first_verse	G.part_of.calls	
 q:G.part_of.calls:step:start.menubar	step:start.menubar	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:app_group.	
 q:G.part_of.calls:step:start.settings	step:start.settings	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:app_group.	
 q:G.part_of.calls:step:start.widget_reload	step:start.widget_reload	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:widgetkit.	
+q:G.part_of.deletes:step:kept.discard	step:kept.discard	G.part_of.deletes	violation			What happens if the deletes effect only partly completes? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.part_of.observes:step:reopen.request	step:reopen.request	G.part_of.observes	violation			What happens if the observes effect only partly completes? Targets: party:launchd.	
 q:G.part_of.observes:step:start.schedule	step:start.schedule	G.part_of.observes	violation			What happens if the observes effect only partly completes? Targets: actor:time.	
+q:G.part_of.reads:step:kept.choose_file	step:kept.choose_file	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.part_of.reads:step:kept.find	step:kept.find	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.part_of.reads:step:kept.mark_saved	step:kept.mark_saved	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:kept_saved_marks.	
 q:G.part_of.reads:step:login.read_status	step:login.read_status	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:login_item.	
 q:G.part_of.reads:step:start.card	step:start.card	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: party:screen_layout.	
 q:G.part_of.reads:step:start.first_launch_check	step:start.first_launch_check	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:first_launch_flag.	
@@ -556,6 +782,10 @@ q:G.part_of.reads:step:start.menubar	step:start.menubar	G.part_of.reads	violatio
 q:G.part_of.reads:step:start.settings	step:start.settings	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:settings_app, state:settings_group.	
 q:G.part_of.reads:step:start.settings_backup	step:start.settings_backup	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:pools_app, state:pools_group.	
 q:G.part_of.registers:step:start.menus	step:start.menus	G.part_of.registers	violation			What happens if the registers effect only partly completes? Targets: party:menu_bar.	
+q:G.part_of.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: discard confirmation.	
+q:G.part_of.shows:step:kept.launch_alert	step:kept.launch_alert	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: launch alert.	
+q:G.part_of.shows:step:kept.settings_line	step:kept.settings_line	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: Settings line.	
+q:G.part_of.shows:step:kept.write_file	step:kept.write_file	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: save failure alert.	
 q:G.part_of.shows:step:login.show_result	step:login.show_result	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: Open Login Items button, login toggle.	
 q:G.part_of.shows:step:quit.choose	step:quit.choose	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: party:dock.	
 q:G.part_of.shows:step:quit.terminate	step:quit.terminate	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: party:menu_bar.	
@@ -567,18 +797,29 @@ q:G.part_of.shows:step:start.process	step:start.process	G.part_of.shows	violatio
 q:G.part_of.shows:step:start.welcome	step:start.welcome	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: Settings window on About, party:dock.	
 q:G.part_of.shows:step:window.close	step:window.close	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: front own window closed.	
 q:G.part_of.shows:step:window.dock_hidden	step:window.dock_hidden	G.part_of.shows	violation			What happens if the shows effect only partly completes? Targets: party:dock, party:menu_bar.	
+q:G.part_of.takes_input:step:kept.choose_file	step:kept.choose_file	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
+q:G.part_of.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
+q:G.part_of.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
+q:G.part_of.takes_input:step:kept.settings_line	step:kept.settings_line	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
 q:G.part_of.takes_input:step:login.open_login_items	step:login.open_login_items	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
 q:G.part_of.takes_input:step:quit.choose	step:quit.choose	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: party:menu_bar.	
 q:G.part_of.takes_input:step:start.menubar	step:start.menubar	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
 q:G.part_of.takes_input:step:window.close_request	step:window.close_request	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
+q:G.part_of.time:step:kept.launch_alert	step:kept.launch_alert	G.part_of.time	violation			What happens if the time effect only partly completes? Targets: actor:time.	
 q:G.part_of.time:step:start.refresh_due	step:start.refresh_due	G.part_of.time	violation			What happens if the time effect only partly completes? Targets: actor:time.	
 q:G.part_of.time:step:start.schedule	step:start.schedule	G.part_of.time	violation			What happens if the time effect only partly completes? Targets: actor:time.	
 q:G.part_of.time:step:start.welcome	step:start.welcome	G.part_of.time	violation			What happens if the time effect only partly completes? Targets: actor:time.	
+q:G.part_of.writes:step:kept.discard	step:kept.discard	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.part_of.writes:step:kept.find	step:kept.find	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:kept_saved_marks.	
+q:G.part_of.writes:step:kept.mark_saved	step:kept.mark_saved	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:kept_saved_marks.	
+q:G.part_of.writes:step:kept.write_file	step:kept.write_file	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:kept_copy_file.	
 q:G.part_of.writes:step:login.choose	step:login.choose	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:login_item.	
 q:G.part_of.writes:step:start.fresh_verse	step:start.fresh_verse	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.part_of.writes:step:start.settings_backup	step:start.settings_backup	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:unreadable_backup.	
 q:G.part_of.writes:step:start.welcome	step:start.welcome	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:first_launch_flag.	
 q:G.part_of.writes:step:start.write_flag	step:start.write_flag	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:first_launch_flag.	
+q:G.reverse.calls:step:kept.choose_file	step:kept.choose_file	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:save_panel.	
+q:G.reverse.calls:step:kept.find	step:kept.find	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:app_group.	
 q:G.reverse.calls:step:login.choose	step:login.choose	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:login_item_service, party:system_settings_login_items.	
 q:G.reverse.calls:step:login.open_login_items	step:login.open_login_items	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:system_settings_login_items.	
 q:G.reverse.calls:step:login.read_status	step:login.read_status	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:login_item_service, party:system_settings_login_items.	
@@ -589,8 +830,12 @@ q:G.reverse.calls:step:start.first_verse	step:start.first_verse	G.reverse.calls	
 q:G.reverse.calls:step:start.menubar	step:start.menubar	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:app_group.	
 q:G.reverse.calls:step:start.settings	step:start.settings	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:app_group.	
 q:G.reverse.calls:step:start.widget_reload	step:start.widget_reload	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:widgetkit.	
+q:G.reverse.deletes:step:kept.discard	step:kept.discard	G.reverse.deletes	violation			What happens if the deletes effect is undone, or runs in the opposite direction? Targets: state:kept_backup, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.reverse.observes:step:reopen.request	step:reopen.request	G.reverse.observes	violation			What happens if the observes effect is undone, or runs in the opposite direction? Targets: party:launchd.	
 q:G.reverse.observes:step:start.schedule	step:start.schedule	G.reverse.observes	violation			What happens if the observes effect is undone, or runs in the opposite direction? Targets: actor:time.	
+q:G.reverse.reads:step:kept.choose_file	step:kept.choose_file	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:kept_backup, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.reverse.reads:step:kept.find	step:kept.find	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:kept_backup, state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
+q:G.reverse.reads:step:kept.mark_saved	step:kept.mark_saved	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:kept_saved_marks.	
 q:G.reverse.reads:step:login.read_status	step:login.read_status	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:login_item.	
 q:G.reverse.reads:step:start.card	step:start.card	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: party:screen_layout.	
 q:G.reverse.reads:step:start.first_launch_check	step:start.first_launch_check	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:first_launch_flag.	
@@ -600,6 +845,10 @@ q:G.reverse.reads:step:start.menubar	step:start.menubar	G.reverse.reads	violatio
 q:G.reverse.reads:step:start.settings	step:start.settings	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:settings_app, state:settings_group.	
 q:G.reverse.reads:step:start.settings_backup	step:start.settings_backup	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:pools_app, state:pools_group.	
 q:G.reverse.registers:step:start.menus	step:start.menus	G.reverse.registers	violation			What happens if the registers effect is undone, or runs in the opposite direction? Targets: party:menu_bar.	
+q:G.reverse.shows:step:kept.confirm_discard	step:kept.confirm_discard	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: discard confirmation.	
+q:G.reverse.shows:step:kept.launch_alert	step:kept.launch_alert	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: launch alert.	
+q:G.reverse.shows:step:kept.settings_line	step:kept.settings_line	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: Settings line.	
+q:G.reverse.shows:step:kept.write_file	step:kept.write_file	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: save failure alert.	
 q:G.reverse.shows:step:login.show_result	step:login.show_result	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: Open Login Items button, login toggle.	
 q:G.reverse.shows:step:quit.choose	step:quit.choose	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: party:dock.	
 q:G.reverse.shows:step:quit.terminate	step:quit.terminate	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: party:menu_bar.	
@@ -611,19 +860,30 @@ q:G.reverse.shows:step:start.process	step:start.process	G.reverse.shows	violatio
 q:G.reverse.shows:step:start.welcome	step:start.welcome	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: Settings window on About, party:dock.	
 q:G.reverse.shows:step:window.close	step:window.close	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: front own window closed.	
 q:G.reverse.shows:step:window.dock_hidden	step:window.dock_hidden	G.reverse.shows	violation			What happens if the shows effect is undone, or runs in the opposite direction? Targets: party:dock, party:menu_bar.	
+q:G.reverse.takes_input:step:kept.choose_file	step:kept.choose_file	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
+q:G.reverse.takes_input:step:kept.confirm_discard	step:kept.confirm_discard	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
+q:G.reverse.takes_input:step:kept.launch_alert	step:kept.launch_alert	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
+q:G.reverse.takes_input:step:kept.settings_line	step:kept.settings_line	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
 q:G.reverse.takes_input:step:login.open_login_items	step:login.open_login_items	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
 q:G.reverse.takes_input:step:quit.choose	step:quit.choose	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: party:menu_bar.	
 q:G.reverse.takes_input:step:start.menubar	step:start.menubar	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
 q:G.reverse.takes_input:step:window.close_request	step:window.close_request	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
+q:G.reverse.time:step:kept.launch_alert	step:kept.launch_alert	G.reverse.time	violation			What happens if the time effect is undone, or runs in the opposite direction? Targets: actor:time.	
 q:G.reverse.time:step:start.refresh_due	step:start.refresh_due	G.reverse.time	violation			What happens if the time effect is undone, or runs in the opposite direction? Targets: actor:time.	
 q:G.reverse.time:step:start.schedule	step:start.schedule	G.reverse.time	violation			What happens if the time effect is undone, or runs in the opposite direction? Targets: actor:time.	
 q:G.reverse.time:step:start.welcome	step:start.welcome	G.reverse.time	violation			What happens if the time effect is undone, or runs in the opposite direction? Targets: actor:time.	
+q:G.reverse.writes:step:kept.discard	step:kept.discard	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:kept_saved_marks, state:pools_app, state:pools_group, state:settings_app, state:settings_group, state:shuffle_bag_app, state:shuffle_bag_group.	
+q:G.reverse.writes:step:kept.find	step:kept.find	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:kept_saved_marks.	
+q:G.reverse.writes:step:kept.mark_saved	step:kept.mark_saved	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:kept_saved_marks.	
+q:G.reverse.writes:step:kept.write_file	step:kept.write_file	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:kept_copy_file.	
 q:G.reverse.writes:step:login.choose	step:login.choose	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:login_item.	
 q:G.reverse.writes:step:start.fresh_verse	step:start.fresh_verse	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:shuffle_bag_app, state:shuffle_bag_group, state:verse_cache_app, state:verse_cache_group.	
 q:G.reverse.writes:step:start.settings_backup	step:start.settings_backup	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:unreadable_backup.	
 q:G.reverse.writes:step:start.welcome	step:start.welcome	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:first_launch_flag.	
 q:G.reverse.writes:step:start.write_flag	step:start.write_flag	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:first_launch_flag.	
 q:S.values:state:first_launch_flag	state:first_launch_flag	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
+q:S.values:state:kept_backup	state:kept_backup	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
+q:S.values:state:kept_saved_marks	state:kept_saved_marks	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:S.values:state:login_item	state:login_item	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:S.values:state:pools_app	state:pools_app	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:S.values:state:pools_group	state:pools_group	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
@@ -633,6 +893,13 @@ q:S.values:state:shuffle_bag_app	state:shuffle_bag_app	S.values	violation			What
 q:S.values:state:shuffle_bag_group	state:shuffle_bag_group	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:S.values:state:verse_cache_app	state:verse_cache_app	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:S.values:state:verse_cache_group	state:verse_cache_group	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
+q:T.denial_of_service:step:kept.choose_file	step:kept.choose_file	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
+q:T.denial_of_service:step:kept.confirm_discard	step:kept.confirm_discard	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
+q:T.denial_of_service:step:kept.discard	step:kept.discard	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
+q:T.denial_of_service:step:kept.find	step:kept.find	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
+q:T.denial_of_service:step:kept.launch_alert	step:kept.launch_alert	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
+q:T.denial_of_service:step:kept.mark_saved	step:kept.mark_saved	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
+q:T.denial_of_service:step:kept.settings_line	step:kept.settings_line	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
 q:T.denial_of_service:step:login.choose	step:login.choose	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
 q:T.denial_of_service:step:login.open_login_items	step:login.open_login_items	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
 q:T.denial_of_service:step:login.read_status	step:login.read_status	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
@@ -658,6 +925,13 @@ q:T.denial_of_service:step:start.widget_reload	step:start.widget_reload	T.denial
 q:T.denial_of_service:step:start.write_flag	step:start.write_flag	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
 q:T.denial_of_service:step:window.close_request	step:window.close_request	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
 q:T.denial_of_service:step:window.dock_hidden	step:window.dock_hidden	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
+q:T.elevation_of_privilege:step:kept.choose_file	step:kept.choose_file	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
+q:T.elevation_of_privilege:step:kept.confirm_discard	step:kept.confirm_discard	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
+q:T.elevation_of_privilege:step:kept.discard	step:kept.discard	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
+q:T.elevation_of_privilege:step:kept.find	step:kept.find	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
+q:T.elevation_of_privilege:step:kept.launch_alert	step:kept.launch_alert	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
+q:T.elevation_of_privilege:step:kept.mark_saved	step:kept.mark_saved	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
+q:T.elevation_of_privilege:step:kept.settings_line	step:kept.settings_line	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
 q:T.elevation_of_privilege:step:login.choose	step:login.choose	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
 q:T.elevation_of_privilege:step:login.open_login_items	step:login.open_login_items	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
 q:T.elevation_of_privilege:step:login.read_status	step:login.read_status	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
@@ -683,6 +957,13 @@ q:T.elevation_of_privilege:step:start.widget_reload	step:start.widget_reload	T.e
 q:T.elevation_of_privilege:step:start.write_flag	step:start.write_flag	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
 q:T.elevation_of_privilege:step:window.close_request	step:window.close_request	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
 q:T.elevation_of_privilege:step:window.dock_hidden	step:window.dock_hidden	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
+q:T.information_disclosure:step:kept.choose_file	step:kept.choose_file	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
+q:T.information_disclosure:step:kept.confirm_discard	step:kept.confirm_discard	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
+q:T.information_disclosure:step:kept.discard	step:kept.discard	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
+q:T.information_disclosure:step:kept.find	step:kept.find	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
+q:T.information_disclosure:step:kept.launch_alert	step:kept.launch_alert	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
+q:T.information_disclosure:step:kept.mark_saved	step:kept.mark_saved	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
+q:T.information_disclosure:step:kept.settings_line	step:kept.settings_line	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
 q:T.information_disclosure:step:login.choose	step:login.choose	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
 q:T.information_disclosure:step:login.open_login_items	step:login.open_login_items	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
 q:T.information_disclosure:step:login.read_status	step:login.read_status	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
@@ -708,6 +989,13 @@ q:T.information_disclosure:step:start.widget_reload	step:start.widget_reload	T.i
 q:T.information_disclosure:step:start.write_flag	step:start.write_flag	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
 q:T.information_disclosure:step:window.close_request	step:window.close_request	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
 q:T.information_disclosure:step:window.dock_hidden	step:window.dock_hidden	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
+q:T.repudiation:step:kept.choose_file	step:kept.choose_file	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
+q:T.repudiation:step:kept.confirm_discard	step:kept.confirm_discard	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
+q:T.repudiation:step:kept.discard	step:kept.discard	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
+q:T.repudiation:step:kept.find	step:kept.find	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
+q:T.repudiation:step:kept.launch_alert	step:kept.launch_alert	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
+q:T.repudiation:step:kept.mark_saved	step:kept.mark_saved	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
+q:T.repudiation:step:kept.settings_line	step:kept.settings_line	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
 q:T.repudiation:step:login.choose	step:login.choose	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
 q:T.repudiation:step:login.open_login_items	step:login.open_login_items	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
 q:T.repudiation:step:login.read_status	step:login.read_status	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
@@ -733,6 +1021,13 @@ q:T.repudiation:step:start.widget_reload	step:start.widget_reload	T.repudiation	
 q:T.repudiation:step:start.write_flag	step:start.write_flag	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
 q:T.repudiation:step:window.close_request	step:window.close_request	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
 q:T.repudiation:step:window.dock_hidden	step:window.dock_hidden	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
+q:T.spoofing:step:kept.choose_file	step:kept.choose_file	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
+q:T.spoofing:step:kept.confirm_discard	step:kept.confirm_discard	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
+q:T.spoofing:step:kept.discard	step:kept.discard	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
+q:T.spoofing:step:kept.find	step:kept.find	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
+q:T.spoofing:step:kept.launch_alert	step:kept.launch_alert	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
+q:T.spoofing:step:kept.mark_saved	step:kept.mark_saved	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
+q:T.spoofing:step:kept.settings_line	step:kept.settings_line	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
 q:T.spoofing:step:login.choose	step:login.choose	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
 q:T.spoofing:step:login.open_login_items	step:login.open_login_items	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
 q:T.spoofing:step:login.read_status	step:login.read_status	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
@@ -758,6 +1053,13 @@ q:T.spoofing:step:start.widget_reload	step:start.widget_reload	T.spoofing	violat
 q:T.spoofing:step:start.write_flag	step:start.write_flag	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
 q:T.spoofing:step:window.close_request	step:window.close_request	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
 q:T.spoofing:step:window.dock_hidden	step:window.dock_hidden	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
+q:T.tampering:step:kept.choose_file	step:kept.choose_file	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
+q:T.tampering:step:kept.confirm_discard	step:kept.confirm_discard	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
+q:T.tampering:step:kept.discard	step:kept.discard	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
+q:T.tampering:step:kept.find	step:kept.find	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
+q:T.tampering:step:kept.launch_alert	step:kept.launch_alert	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
+q:T.tampering:step:kept.mark_saved	step:kept.mark_saved	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
+q:T.tampering:step:kept.settings_line	step:kept.settings_line	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:T.tampering:step:login.choose	step:login.choose	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:T.tampering:step:login.open_login_items	step:login.open_login_items	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:T.tampering:step:login.read_status	step:login.read_status	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
@@ -783,9 +1085,33 @@ q:T.tampering:step:start.widget_reload	step:start.widget_reload	T.tampering	viol
 q:T.tampering:step:start.write_flag	step:start.write_flag	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:T.tampering:step:window.close_request	step:window.close_request	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:T.tampering:step:window.dock_hidden	step:window.dock_hidden	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
+q:X.after_teardown:step:kept.choose_file	step:kept.choose_file	X.after_teardown	violation	actor:other_process		What happens when a callback arrives after teardown?	
+q:X.after_teardown:step:kept.discard	step:kept.discard	X.after_teardown	violation	actor:other_process		What happens when a callback arrives after teardown?	
+q:X.after_teardown:step:kept.find	step:kept.find	X.after_teardown	violation	actor:other_process		What happens when a callback arrives after teardown?	
+q:X.after_teardown:step:kept.mark_saved	step:kept.mark_saved	X.after_teardown	violation	actor:other_process		What happens when a callback arrives after teardown?	
 q:X.after_teardown:step:start.menus	step:start.menus	X.after_teardown	violation	actor:other_process		What happens when a callback arrives after teardown?	
+q:X.post_observer_order:step:kept.choose_file	step:kept.choose_file	X.post_observer_order	violation	actor:other_process		What happens when a post and its observer run in a different order?	
+q:X.post_observer_order:step:kept.discard	step:kept.discard	X.post_observer_order	violation	actor:other_process		What happens when a post and its observer run in a different order?	
+q:X.post_observer_order:step:kept.find	step:kept.find	X.post_observer_order	violation	actor:other_process		What happens when a post and its observer run in a different order?	
+q:X.post_observer_order:step:kept.mark_saved	step:kept.mark_saved	X.post_observer_order	violation	actor:other_process		What happens when a post and its observer run in a different order?	
 q:X.post_observer_order:step:start.menus	step:start.menus	X.post_observer_order	violation	actor:other_process		What happens when a post and its observer run in a different order?	
+q:X.reentrancy:step:kept.choose_file	step:kept.choose_file	X.reentrancy	violation	actor:other_process		What happens when this node is entered again before it has finished?	
+q:X.reentrancy:step:kept.discard	step:kept.discard	X.reentrancy	violation	actor:other_process		What happens when this node is entered again before it has finished?	
+q:X.reentrancy:step:kept.find	step:kept.find	X.reentrancy	violation	actor:other_process		What happens when this node is entered again before it has finished?	
+q:X.reentrancy:step:kept.mark_saved	step:kept.mark_saved	X.reentrancy	violation	actor:other_process		What happens when this node is entered again before it has finished?	
 q:X.reentrancy:step:start.menus	step:start.menus	X.reentrancy	violation	actor:other_process		What happens when this node is entered again before it has finished?	
+q:X.two_flows:step:kept.choose_file	step:kept.choose_file	X.two_flows	violation	actor:other_process		What happens when two flows interleave here?	
+q:X.two_flows:step:kept.discard	step:kept.discard	X.two_flows	violation	actor:other_process		What happens when two flows interleave here?	
+q:X.two_flows:step:kept.find	step:kept.find	X.two_flows	violation	actor:other_process		What happens when two flows interleave here?	
+q:X.two_flows:step:kept.mark_saved	step:kept.mark_saved	X.two_flows	violation	actor:other_process		What happens when two flows interleave here?	
 q:X.two_flows:step:start.menus	step:start.menus	X.two_flows	violation	actor:other_process		What happens when two flows interleave here?	
+q:X.two_writers:step:kept.choose_file	step:kept.choose_file	X.two_writers	violation	actor:other_process		What happens when two writers touch the same state?	
+q:X.two_writers:step:kept.discard	step:kept.discard	X.two_writers	violation	actor:other_process		What happens when two writers touch the same state?	
+q:X.two_writers:step:kept.find	step:kept.find	X.two_writers	violation	actor:other_process		What happens when two writers touch the same state?	
+q:X.two_writers:step:kept.mark_saved	step:kept.mark_saved	X.two_writers	violation	actor:other_process		What happens when two writers touch the same state?	
 q:X.two_writers:step:start.menus	step:start.menus	X.two_writers	violation	actor:other_process		What happens when two writers touch the same state?	
+q:X.writer_reader:step:kept.choose_file	step:kept.choose_file	X.writer_reader	violation	actor:other_process		What happens when a writer and a reader touch the same state?	
+q:X.writer_reader:step:kept.discard	step:kept.discard	X.writer_reader	violation	actor:other_process		What happens when a writer and a reader touch the same state?	
+q:X.writer_reader:step:kept.find	step:kept.find	X.writer_reader	violation	actor:other_process		What happens when a writer and a reader touch the same state?	
+q:X.writer_reader:step:kept.mark_saved	step:kept.mark_saved	X.writer_reader	violation	actor:other_process		What happens when a writer and a reader touch the same state?	
 q:X.writer_reader:step:start.menus	step:start.menus	X.writer_reader	violation	actor:other_process		What happens when a writer and a reader touch the same state?	

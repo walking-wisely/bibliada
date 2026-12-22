@@ -4,6 +4,15 @@ flow:app_start	later_launch_ok	step:start.first_launch_check	not the first launc
 flow:app_start	ok_on_app_copy	step:start.settings	shared storage not granted	Running on the app's own copy; the widget will not see the settings
 flow:app_start	ok_on_defaults	step:start.settings_backup	stored settings cannot be read	Running on defaults; the stored data is kept and Settings says so (decided, not built)
 flow:app_start	welcome_may_repeat	step:start.write_flag	first launch and storing the flag fails	(draft-default) Running, verse shown, welcome window open; the flag is not stored, so a later launch may show the welcome window again
+flow:kept_copies	discard_cancelled	step:kept.confirm_discard	Cancel, from Settings	Nothing removed; the copy and its line stay
+flow:kept_copies	discarded	step:kept.discard		No copy of that kind is kept; its line and next launch's alert go
+flow:kept_copies	later	step:kept.launch_alert	Later, or Escape	The copy stays kept and its Settings line stays; the next launch asks again
+flow:kept_copies	nothing_kept	step:kept.find	no store keeps a copy, or every copy is saved	Nothing is shown; no alert and no Settings line
+flow:kept_copies	nothing_to_save	step:kept.choose_file	the copy is gone, or cannot be written as a property list	Nothing written and nothing said; the notices are read again
+flow:kept_copies	save_cancelled	step:kept.choose_file	the panel was cancelled, from Settings	Nothing written; the copy and its line stay
+flow:kept_copies	save_failed	step:kept.write_file	the write failed, from Settings	An alert says why; the copy and its line stay
+flow:kept_copies	saved	step:kept.mark_saved	the mark is stored	The file holds the kept value; the copy stays kept and is not told of again until a different value is kept
+flow:kept_copies	told_in_settings	step:kept.settings_line	the person leaves the line alone	The copy stays kept and its line stays
 flow:login_opt_in	disabled	step:login.show_result	person turned it off and macOS reports not registered	Will not start at next login
 flow:login_opt_in	enabled	step:login.show_result	macOS reports enabled	Will start at next login
 flow:login_opt_in	failed	step:login.show_result	register or remove fails	Toggle shows off and says it failed
