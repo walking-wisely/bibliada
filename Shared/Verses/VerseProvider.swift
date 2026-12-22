@@ -63,8 +63,8 @@ actor VerseProvider {
         TranslationCatalog.curatedVerses(translationID: translationID)
     }
 
-    /// The translations whose text is bundled, or the default translation when none is.
-    private static func bundled(_ translations: [String]) -> [String] {
+    /// The translations a draw over `translations` uses: those whose text is bundled, or the default translation when none is.
+    static func bundled(_ translations: [String]) -> [String] {
         let bundled = translations.filter { TranslationCatalog.document(id: $0) != nil }
         return bundled.isEmpty ? [BundledTranslations.defaultID] : bundled
     }
