@@ -20,9 +20,9 @@ import Observation
 /// fetches, whether manual, scheduled, on wake, for a new translation or for a new frequency, joins
 /// it and draws no verse of its own: the fetch in flight answers it, or else the next refresh to
 /// take its turn, which then fetches even when no refresh is due. One verse is drawn, shown and
-/// reloaded for both. Every fetch that begins is
-/// applied: it shows the verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to
-/// the overlay and asks the widget to reload exactly once. When polled settings change, a new
+/// reloaded for both. Every fetch that begins is applied: it shows the verse it fetched, stamps
+/// `lastFetchDate` from `now`, hands the verse to the overlay and asks the widget to reload
+/// exactly once. When polled settings change, a new
 /// translation fetches a verse and a new frequency re-arms the schedule; no other change fetches.
 ///
 /// The overlay is built on its first enable and shown or hidden as `overlayEnabled` says, at
