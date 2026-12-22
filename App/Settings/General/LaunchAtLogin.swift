@@ -57,6 +57,16 @@ final class LaunchAtLogin {
         self.service = service
         self.activations = activations
         status = service.status
+        // Posted on the main thread, and a nil queue runs the block synchronously on the poster's thread.
+        activationObserver = activations.addObserver(
+            forName: NSApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: nil
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.refresh()
+            }
+        }
     }
 
     deinit {
@@ -66,13 +76,17 @@ final class LaunchAtLogin {
     }
 
     /// The toggle's state: on only when macOS will start the app at the next login.
-    var isOn: Bool { status == .enabled || status == .requiresApproval }
+    var isOn: Bool { status == .enabled }
     /// Whether the login item waits for the person's approval in System Settings.
     var needsApproval: Bool { status == .requiresApproval }
 
     /// Re-reads the status, dropping the failure message when the status changed.
     func refresh() {
-        status = service.status
+        let current = service.status
+        if current != status {
+            lastError = nil
+        }
+        status = current
     }
 
     /// Registers or unregisters the login item, then re-reads the status, keeping any error message.
@@ -92,5 +106,6 @@ final class LaunchAtLogin {
 
     /// Opens System Settings at Login Items.
     func openLoginItems() {
+        service.openLoginItemsSettings()
     }
 }
