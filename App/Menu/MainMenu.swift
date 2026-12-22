@@ -7,9 +7,9 @@ import AppKit
 /// keeps alive for as long as the menu is in use. Quit has no key equivalent, so Command-Q never
 /// quits from the menu. Every other item sends the standard AppKit action up the responder chain,
 /// so text fields in Settings get undo, cut, copy, paste and select all, and windows get
-/// minimise, zoom and close, with their usual shortcuts. Settings… and Quit are in the language
-/// passed in; the other titles are in English. `build` touches no global state; `install` makes
-/// the menu the app's main menu and its Window menu the app's window list.
+/// minimise, zoom and close, with their usual shortcuts. Every title is in the language passed
+/// in, apart from the app's name, which is the same in every language. `build` touches no global
+/// state; `install` makes the menu the app's main menu and its Window menu the app's window list.
 @MainActor
 enum MainMenu {
     /// Selector target that runs a closure for a menu item.

@@ -25,6 +25,17 @@ struct MainMenuTests {
         #expect(Self.item(menu, sending: #selector(NSApplication.terminate(_:)))?.title == language.t(.quit))
     }
 
+    @Test func everyTitleIsInUkrainianWhenChosenApartFromTheAppName() {
+        let english = Self.items(of: MainMenu.build(language: .en, openSettings: {}))
+        let ukrainian = Self.items(of: MainMenu.build(language: .uk, openSettings: {}))
+        #expect(english.count == ukrainian.count)
+        let untranslated = zip(english, ukrainian)
+            .filter { $0.title == $1.title && $1.title != "Bibliada" }
+            .map(\.1.title)
+        #expect(untranslated.isEmpty)
+        #expect(ukrainian.allSatisfy { !$0.title.isEmpty })
+    }
+
     @Test func settingsRunsTheOpenSettingsItWasBuiltWithOnCommandComma() {
         var opened = 0
         let menu = MainMenu.build(language: .en, openSettings: { opened += 1 })
