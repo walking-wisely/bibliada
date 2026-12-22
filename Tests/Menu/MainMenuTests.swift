@@ -72,7 +72,7 @@ struct MainMenuTests {
         #expect(!Self.items(of: menu).contains { $0.keyEquivalent == "q" })
     }
 
-    @Test func editAndWindowItemsSendTheStandardActionsWithTheirUsualShortcuts() {
+    @Test func everyStandardItemIsThereAndSendsItsActionWithItsUsualShortcut() {
         let menu = MainMenu.build(language: .en, openSettings: {})
         let expected: [(Selector, String, NSEvent.ModifierFlags)] = [
             (Selector(("undo:")), "z", .command),
@@ -88,6 +88,7 @@ struct MainMenuTests {
         ]
         for (selector, key, modifiers) in expected {
             let item = Self.item(menu, sending: selector)
+            #expect(item != nil, "\(selector)")
             #expect(item?.target == nil, "\(selector)")
             #expect(item?.keyEquivalent == key, "\(selector)")
             #expect(item?.keyEquivalentModifierMask == modifiers, "\(selector)")
@@ -95,7 +96,9 @@ struct MainMenuTests {
         for selector in [#selector(NSWindow.performZoom(_:)), #selector(NSApplication.arrangeInFront(_:)),
                          #selector(NSApplication.unhideAllApplications(_:)),
                          #selector(NSApplication.orderFrontStandardAboutPanel(_:))] {
-            #expect(Self.item(menu, sending: selector)?.target == nil, "\(selector)")
+            let item = Self.item(menu, sending: selector)
+            #expect(item != nil, "\(selector)")
+            #expect(item?.target == nil, "\(selector)")
         }
     }
 
