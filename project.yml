@@ -102,6 +102,9 @@ targets:
       - path: App/Shared/KeptCopies
       - path: App/Settings/General/LaunchAtLogin.swift
       - path: App/Shared/Controls/NumericInput.swift
+      - path: App/Menu
+      - path: App/Popover/PopoverActions.swift
+      - path: App/Popover/StatusItemAppearance.swift
       - path: Tests
     settings:
       base:

@@ -1640,7 +1640,7 @@ failure	fl:G.other_than.reads:step:start.fresh_verse	claimed	open	inferred	fresh
 failure	fl:G.other_than.reads:step:start.menubar	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.settings	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
-failure	fl:G.other_than.registers:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.registers:step:start.menus	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:kept.launch_alert	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:kept.settings_line	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:kept.write_file	claimed	open	inferred	fresh	runner	
@@ -1648,7 +1648,7 @@ failure	fl:G.other_than.shows:step:login.show_result	claimed	handled	inferred	fr
 failure	fl:G.other_than.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:start.card	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
-failure	fl:G.other_than.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:start.menubar	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:window.dock_hidden	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.takes_input:step:kept.launch_alert	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.takes_input:step:kept.settings_line	claimed	open	inferred	fresh	runner	
@@ -1769,7 +1769,7 @@ failure	fl:X.two_writers:step:kept.discard	claimed	open	inferred	fresh	runner
 failure	fl:X.two_writers:step:kept.find	claimed	open	inferred	fresh	runner	
 failure	fl:X.writer_reader:step:kept.find	claimed	open	inferred	fresh	runner	
 failure	fl:X.writer_reader:step:kept.mark_saved	claimed	open	inferred	fresh	runner	
-failure	fl:X.writer_reader:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:X.writer_reader:step:start.menus	claimed	handled	inferred	fresh	runner	
 answer	q:A.reads:step:settings.open_window	claimed		inferred	fresh	runner	
 answer	q:A.shows:step:settings.open_window	claimed		inferred	fresh	runner	
 answer	q:A.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	

@@ -15,6 +15,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var appState: AppState?
     /// The status item and its popover; nil until launch finishes.
     private var menuBarController: MenuBarController?
+    /// Rebuilds the main menu when the interface language changes; nil until launch finishes.
+    private var menuLanguageFollower: MenuLanguageFollower?
     /// Token of the local key-down monitor that swallows ⌘Q; nil until launch finishes.
     private var quitShortcutMonitor: Any?
     /// The kept copies of data the stores could not read; nil until launch finishes.
@@ -34,14 +36,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Wires up and starts the main menu, app state, menu-bar controller and ⌘Q monitor, then imports held pool files.
+    /// Wires up and starts the main menu and its language, app state, menu-bar controller and ⌘Q monitor, then imports held pool files.
     private func launch(settingsStore: SettingsStore, poolStore: VersePoolStore, cache: VerseCache) {
         self.settingsStore = settingsStore
         self.poolStore = poolStore
-        NSApp.mainMenu = MainMenu.build(
-            language: settingsStore.settings.language,
-            openSettings: { [weak self] in self?.menuBarController?.openSettings() }
-        )
+        let openSettings: () -> Void = { [weak self] in self?.menuBarController?.openSettings() }
+        MainMenu.install(language: settingsStore.settings.language, openSettings: openSettings)
+        menuLanguageFollower = MenuLanguageFollower(settingsStore: settingsStore) {
+            MainMenu.install(language: $0, openSettings: openSettings)
+        }
         let provider = VerseProvider(
             activePool: { @MainActor in poolStore.activePool(settings: settingsStore.settings) },
             verseCache: VerseCache(),

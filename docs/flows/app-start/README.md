@@ -25,7 +25,7 @@ Out of scope: an administrator or root user, a compromised macOS, physical acces
 | ---- | ----- |
 | Process starts | AppKit `main.swift`, `LSUIElement`, sandboxed |
 | Settings are opened | App Group defaults, probed, app defaults as fallback |
-| Menus and quit key | main menu in the launch-time language; Command-Q dropped by a local monitor |
+| Menus and quit key | main menu in the chosen language, rebuilt when it changes; Command-Q dropped by a local monitor |
 | First verse shown | cached verse, else random curated |
 | Fresh verse drawn | every launch, from the active pool; widget reload requested |
 | Refresh schedule starts | full interval from launch; wake catch-up |
