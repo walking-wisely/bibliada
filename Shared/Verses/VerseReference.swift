@@ -27,10 +27,9 @@ struct VerseReference: Hashable, Sendable {
 
     /// Parses the "GEN.1.1" form; `nil` unless it is one verse written exactly as `key` writes it.
     init?(key: String) {
-        let parts = key.split(separator: ".")
-        guard parts.count == 3, let chapter = Int(parts[1]), let verse = Int(parts[2]) else { return nil }
-        book = String(parts[0])
-        self.chapter = chapter
-        self.verse = verse
+        guard let range = VerseRange(key: key), let chapter = range.chapter, let verses = range.verses,
+              verses.lowerBound == verses.upperBound else { return nil }
+        self.init(book: range.book, chapter: chapter, verse: verses.lowerBound)
+        guard self.key == key else { return nil }
     }
 }
