@@ -3,7 +3,7 @@ import Testing
 
 /// Pins how `OverlayPanel` sits on the desktop and what its lock does: one level above the
 /// desktop icons, on every Space and beside full-screen apps, out of the window cycle and the
-/// Windows menu, never main; locked it lets clicks through, unlocked it takes them.
+/// Windows menu, without a shadow, never main, key only when needed; locked it lets clicks through, unlocked it takes them.
 @MainActor
 struct OverlayPanelTests {
     /// A panel configured as the app configures it.
@@ -39,6 +39,8 @@ struct OverlayPanelTests {
         #expect(!panel.hidesOnDeactivate)
         #expect(!panel.canBecomeMain)
         #expect(panel.canBecomeKey)
+        #expect(panel.becomesKeyOnlyIfNeeded)
+        #expect(!panel.hasShadow)
         #expect(panel.isMovableByWindowBackground)
         #expect(!panel.isOpaque)
     }

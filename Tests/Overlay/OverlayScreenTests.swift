@@ -23,6 +23,11 @@ struct OverlayScreenTests {
         #expect(Self.screen().placed(straddling, near: cardOnPrimary) == CGRect(x: 1440, y: 300, width: 400, height: 300))
     }
 
+    @Test func mostMeansTheLargerAreaWhateverTheShapeOfEachPart() {
+        let straddling = CGRect(x: 1040, y: 800, width: 550, height: 360)
+        #expect(Self.screen().placed(straddling, near: nil) == CGRect(x: 1440, y: 720, width: 550, height: 360))
+    }
+
     @Test func aFrameOnTheFirstListedDisplayIsKeptThereWhenMostOfItIsThere() {
         let straddling = CGRect(x: 1140, y: 300, width: 400, height: 300)
         #expect(Self.screen().placed(straddling, near: nil) == CGRect(x: 1040, y: 300, width: 400, height: 300))

@@ -6,7 +6,8 @@ import AppKit
 ///
 /// Configured as a desktop overlay it sits one level above the desktop icons and below normal
 /// windows, joins every Space and full-screen Spaces, and stays out of the window cycle and the
-/// Windows menu; it never becomes main. Locked, it ignores the mouse, so clicks land on what is
+/// Windows menu; it has no shadow, never becomes main, and becomes key only when the view clicked
+/// needs it. Locked, it ignores the mouse, so clicks land on what is
 /// beneath it; unlocked, it takes them.
 final class OverlayPanel: NSPanel {
     /// Tracker told when a user drag or resize ends; weak, since the controller owns both.

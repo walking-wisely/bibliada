@@ -19,6 +19,27 @@ struct OverlayFrameTrackerTests {
         #expect(h.storedSettings.overlayFrame == CGRect(x: 300, y: 250, width: 360, height: 360))
     }
 
+    @Test func aLongDragOrResizeIsSavedAfterEachQuietPeriodWhileItRuns() {
+        let h = OverlayHarness()
+        defer { h.drop() }
+        let moved = CGRect(x: 300, y: 250, width: 360, height: 360)
+        let resized = CGRect(x: 300, y: 250, width: 500, height: 400)
+        var storedMidDrag: [CGRect] = []
+
+        h.panel.trackUserInteraction {
+            h.panel.setFrame(moved, display: false)
+            h.tracker.windowDidMove(Notification(name: NSWindow.didMoveNotification, object: h.panel))
+            h.runScheduledSaves()
+            storedMidDrag.append(h.storedSettings.overlayFrame)
+            h.panel.setFrame(resized, display: false)
+            h.tracker.windowDidResize(Notification(name: NSWindow.didResizeNotification, object: h.panel))
+            h.runScheduledSaves()
+            storedMidDrag.append(h.storedSettings.overlayFrame)
+        }
+
+        #expect(storedMidDrag == [moved, resized])
+    }
+
     @Test func aClickThatDoesNotMoveTheCardWritesNothing() throws {
         let stored = try OverlayHarness.settings(withFrame: CGRect(x: -3000, y: 200, width: 400, height: 300))
         let h = OverlayHarness(stored: stored, frame: CGRect(x: 0, y: 200, width: 400, height: 300))
@@ -99,6 +120,20 @@ struct OverlayFrameTrackerTests {
         h.displays.all = [FixedDisplays.primary, FixedDisplays.right]
         h.displaysChanged()
         #expect(h.panel.frame == Self.onRight)
+        #expect(h.storedBytes == stored)
+    }
+
+    @Test func withNoDisplayAttachedTheCardIsPlacedOnceOneIs() throws {
+        let stored = try OverlayHarness.settings(withFrame: CGRect(x: -3000, y: 200, width: 400, height: 300))
+        let h = OverlayHarness(stored: stored, displays: FixedDisplays([]), frame: CGRect(x: -3000, y: 200, width: 400, height: 300))
+        defer { h.drop() }
+
+        h.displaysChanged()
+        #expect(h.panel.frame == CGRect(x: -3000, y: 200, width: 400, height: 300))
+
+        h.displays.all = [FixedDisplays.primary]
+        h.displaysChanged()
+        #expect(h.panel.frame == CGRect(x: 0, y: 200, width: 400, height: 300))
         #expect(h.storedBytes == stored)
     }
 

@@ -107,6 +107,7 @@ final class OverlayHarness {
     func systemMove(to frame: CGRect) {
         panel.setFrame(frame, display: false)
         tracker.windowDidMove(Notification(name: NSWindow.didMoveNotification, object: panel))
+        tracker.windowDidResize(Notification(name: NSWindow.didResizeNotification, object: panel))
         tracker.windowDidChangeScreen(Notification(name: NSWindow.didChangeScreenNotification, object: panel))
     }
 

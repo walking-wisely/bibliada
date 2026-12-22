@@ -3,8 +3,8 @@ import AppKit
 /// The overlay panel's window delegate: saves the person's own moves and resizes, keeps the card
 /// on an attached display, and applies stored frames without echoing them back into settings.
 ///
-/// Only the person's drags and resizes are saved: a drag that moved the card is saved as soon as
-/// it ends, and a live resize when it ends. A click that does not move the card writes nothing.
+/// Only the person's drags and resizes are saved: while one runs, after each quiet period, and a
+/// drag that moved the card as soon as it ends, a live resize when it ends. A click that does not move the card writes nothing.
 /// Moves the app or the system makes, applying a stored frame, keeping the card on a display or
 /// the system moving it off a removed display, are never saved, so a stored frame that is off
 /// every display, or that settings could not read, stays as stored until the person moves the card.
