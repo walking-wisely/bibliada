@@ -67,8 +67,8 @@ sync when presets are added or renamed. A reserved sentinel id (`__useAppSetting
 
 ### Intent-vs-app-settings precedence
 
-`effectiveSettings(for:reloadFirst:)` in `VerseTimelineProvider` starts from
-`SettingsStore.shared.settings` and overlays the per-instance choices:
+`effectiveSettings(for:request:)` in `VerseTimelineProvider` starts from the settings
+`WidgetStoreReader` gives for the request and overlays the per-instance choices:
 
 - **Theme** — `ThemeEntity.resolvedTheme()`. Falls back to the app's theme for the sentinel
   *or* for a preset name that no longer exists (e.g. presets changed across an update).
@@ -87,7 +87,7 @@ widget corner radius and size come from the system.
 |---|---|
 | `placeholder` | `VerseProvider.bundledRandom()` — offline and instant |
 | `snapshot` | `VerseCache.load()?.verse`, else `bundledRandom()`. **Never** hits the network |
-| `timeline` | Calls `SettingsStore.shared.reload()` first, then `await VerseProvider.shared.nextVerse()` |
+| `timeline` | `WidgetStoreReader` re-reads the settings and pool stores first, then `WidgetStores.verseProvider.nextVerse` draws from the pool the app stored last when a new verse is due |
 
 `timeline` builds **multiple** entries — one per interval, capped at 24, covering roughly the
 next 24 hours — with distinct verses drawn from `VerseProvider.catalog` for the future
