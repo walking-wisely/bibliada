@@ -38,8 +38,19 @@ struct ReferenceParseResult: Hashable, Sendable {
 /// and plain-text import alike.
 ///
 /// Accepts forms such as `Ps 23`, `Psalm 23:1-6`, `1Cor13:4-7`, `PSA.23.1` and each bundled
-/// translation's book names (`Пс 23`). Fragments are split on `;`, newlines and commas; after a
-/// comma a bare number continues the previous book and chapter (`Rom 8:28, 31`).
+/// translation's book names (`Пс 23`). Fragments are split on `;`, commas and line breaks of any
+/// kind (LF, CR, CRLF); after a comma a bare number continues the previous book and chapter
+/// (`Rom 8:28, 31`).
+///
+/// A book matches by canon id, a bundled translation's name or an alias, exactly or by a prefix
+/// only one book has, ignoring case, diacritics, spaces and punctuation; anything else fails as
+/// `unknownBook`. Chapter and verse are ASCII digits, and a span's two ends are joined by any dash
+/// (`-`, `–`, `—`, the other Unicode dashes, `−`), with spaces allowed around `:` and the dash. A
+/// chapter the book lacks, or a verse 0 or past the chapter's end, fails as `outOfRange`; a span
+/// starting inside the chapter and running past its end is clipped to it. A reversed span, a span
+/// across chapters, a dangling dash and anything else that is not one of these forms fail as
+/// `malformed`. Every range it returns is in the canon and reads back from its `VerseRange.key`, and
+/// `displayString` of any canon range parses back to that range in every bundled translation.
 enum ReferenceParser {
     /// Parses every fragment of `input`, carrying book and chapter across commas.
     static func parse(_ input: String) -> ReferenceParseResult {
