@@ -33,7 +33,7 @@ covers:
 ## Main menu is built
 
 - Comes after: Settings store opens (`applicationWillFinishLaunching`).
-- Does: builds the app, Edit and Window menus with titles in the stored language at that moment. The Quit item has no key equivalent. The Settings item calls the menu bar controller, which does not exist yet and is reached through a weak reference.
+- Does: builds the app, Edit and Window menus with every title but the app name in the stored language, and rebuilds them each time the interface language changes while the app runs. The Quit item has no key equivalent. The Settings item calls the menu bar controller, which does not exist yet and is reached through a weak reference.
 - Runs as: main thread.
 - Reads / writes: settings language (read).
 - State move: none persisted.

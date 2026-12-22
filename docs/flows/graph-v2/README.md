@@ -246,3 +246,73 @@ purpose does not have. By invariant, with the gap that asks the owner:
 | `start.menus` has no input for the launch-time language | Not known where it comes from (gap:2a.19) |
 
 The page was rendered with `flowgraph page` to a scratch file; it is not committed.
+
+## Settings flow (`flow:settings_change`)
+
+Written from the code at `fe6af77` (App/Settings, Shared/Settings, Shared/Platform, App/Refresh, App/Overlay,
+Widget), not from `../settings/`, whose trace predates the store split. Every row is claimed; the owner has
+answered nothing yet.
+
+| Table | Rows | What |
+|---|---|---|
+| `node.tsv` | 22 | 18 steps `step:settings.*`; states `settings_kept`, `settings_widget_own`, `widget_config`, `widget_timeline` |
+| `flow.tsv`, `flow_step.tsv`, `edge.tsv`, `flow_end.tsv` | 1, 18, 22, 7 | the walk, app side then widget side |
+| `invariant.tsv` | 8 | `inv:settings.*`, all drafts; each is asked in `gap:settings.01` to `.08` |
+| `invariant_node.tsv`, `invariant_ref.tsv` | 144, 14 | every invariant against every step |
+| `intends.tsv`, `state_home.tsv`, `state_value.tsv`, `outside_use.tsv` | 70, 4, 10, 2 | contracts and the new states |
+| `question.tsv`, `pruned.tsv` | 586 + 18, 1884 | catalog questions, and 18 owner questions `q:owner:settings.*` |
+| `answer.tsv` | 586 | one per catalog question |
+| `failure.tsv` | 66 | 51 open, 15 handled and pinned by tests in `handled_by` |
+| `assumption.tsv` | 25 | per-step targets `as:settings.<step>.aN` |
+| `verdict.tsv` | 677 | answers, failures and assumptions, all `claimed` |
+| `gap.tsv`, `clarification.tsv`, `clarification_option.tsv` | 18, 18, 51 | the owner questions, status `unanswered`, cards `card:setNN` in round 4, the recommended option marked |
+
+The catalog predicates were applied by hand: `control` is a step that takes input, shows or calls;
+`boundary or foreign_state` one that reads, writes, shows or calls a state or party, or takes input; `races`
+the four steps where app and widget touch the same state (`persist`, `widget_read`, `translation_fetch`,
+`widget_timeline`). Answers come from three walkers and a breaker, and a verifier checked the serious failures,
+the eight breaker routes, and a sample of handled and n/a answers. One breaker route was refuted and left out: a
+dragged card's frame is saved as soon as the drag ends. Mechanisms that start with `(untested)` are theories.
+Two failures were observed with a script copying `NumericInput`, and carry `observed`.
+
+`inv:settings.usable` is an eighth draft, over the skill's seven, because twelve accessibility and language
+findings break no other invariant; `gap:settings.08` recommends making it app-wide instead.
+
+## Release flows
+
+Written from the code on 2026-12-23 (`release.yml`, `ci.yml`, `scripts/release.sh`, `build.sh`,
+`project.yml`, both entitlements files, both `Info.plist` files, the export options and
+`scripts/generate_*.py`), with `../release/README.md` and `../release/macos/` as the step list.
+Nothing was built, signed or run; repository facts come from read-only `gh` queries. The owner was not
+available: every invariant is a draft and every owner question is a `needs_owner` gap with a
+recommended option and its reason.
+
+| Flow | Steps | Ends |
+|---|---|---|
+| `flow:release` | 24 `step:rel.*`: three triggers, runner setup, `release.sh` stages, publish, cleanup | `published`, `not_published`, `by_hand_built`, `by_hand_refused`, `by_hand_failed` |
+| `flow:release_app_store` | 5 `step:as.*`, by hand only | `uploaded`, `pkg_kept`, `refused` |
+| `flow:ci_checks` | 4 `step:ci.*`, the three jobs drawn in order | `reported`, `cancelled` |
+| `flow:resources_regen` | 1 `step:gen.regenerate` | `regenerated` |
+
+New nodes: 5 actors for the release attackers (`repo_writer`, `third_party_code`, `public_reader`,
+`owner`, `network_attacker`), 9 parties, 3 resources and 19 states. The app's actors are kept for
+the catalog's own actor tags; a failure names the release actor that fits in `failure.actor`.
+
+Draft invariants (11): `inv:rel.signed_notarized`, `inv:rel.owner_chose`, `inv:rel.one_commit`,
+`inv:rel.secrets_contained`, `inv:rel.entitlements`, `inv:rel.checksums`,
+`inv:rel.right_to_distribute` (the release README's seven), `inv:as.entitlements_match`,
+`inv:as.owner_uploads`, `inv:ci.checks_run`, `inv:gen.indexes_match`. Each has an approval gap,
+`gap:2a.rel01` to `gap:2a.rel11`; the README's open questions and the supply chain questions are
+`gap:2a.rel12` to `gap:2a.rel24`. The two system invariants get `none` rows for every release step.
+
+Pass 3 was generated with the tool's `generate` on these steps only (1338 questions, 3320 pruned);
+the gate is not green, so the tool's own command would have refused. Six walkers answered every
+question (276 failures, 587 handled, 475 n/a), a breaker that saw only the invariants, the attackers
+and the code added 19 free failures (`fl:free:*`), and a verifier checked 35 findings and 35 answers.
+Its corrections are in the rows: one finding changed to n/a, one narrowed, nine answers changed and three reasons rewritten,
+and `ci.yml` is on `dev` (without the test job), not only on feature branches. Every row is
+`claimed`, set by the runner; every failure is `open`.
+
+Rows marked `draft-default`: the 14 `as:rel.*` and `as:ci.*` assumptions and
+`state:generated_indexes`. Not modelled: `build.sh` (local install, publishes nothing),
+`regenerate_verses.py`, `docs/publishing/`.

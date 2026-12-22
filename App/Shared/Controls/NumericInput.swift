@@ -3,15 +3,16 @@ import Foundation
 /// Parsing, rounding, clamping and formatting of the numbers typed into the
 /// settings rows' value fields.
 enum NumericInput {
-    /// The number in `text`, ignoring surrounding spaces.
+    /// The finite number in `text`, ignoring surrounding spaces; `nan` and `inf` are not numbers here.
     static func parse(_ text: String) -> Double? {
-        Double(text.trimmingCharacters(in: .whitespaces))
+        guard let parsed = Double(text.trimmingCharacters(in: .whitespaces)), parsed.isFinite else { return nil }
+        return parsed
     }
 
-    /// The whole number in `text`, rounding a fractional entry rather than rejecting it.
+    /// The whole number in `text`, rounding a fractional entry rather than rejecting it; nil when it does not fit an `Int`.
     static func parseInt(_ text: String) -> Int? {
-        guard let parsed = parse(text) else { return nil }
-        return Int(parsed.rounded())
+        guard let parsed = parse(text)?.rounded() else { return nil }
+        return Int(exactly: parsed)
     }
 
     /// `value` rounded to `decimals` places.

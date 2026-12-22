@@ -4,8 +4,8 @@ One folder per product flow, with one subfolder per OS that realizes it: its ste
 failure modes, threats, data handling and assumptions. Written and re-verified with the
 `flow-docs` skill.
 
-Eight flows are traced, with draft invariants. None has been analysed for failure modes,
-security threats, data handling or assumptions yet.
+Nine flows are traced, with draft invariants. The failure modes of app-start and kept-copies are
+recorded as rows in `graph-v2/`; none other has been analysed yet.
 
 ## The flows
 
@@ -24,6 +24,7 @@ the `dev` branch after this list was first written.
 | A verse pool is built and chosen              | pools: Verses tab, editor window, omnibar, browser, search, add or exclude from popover and card | pools `App/VersesSettingsTab`, `PoolEditor*`, `PoolBrowserView`, `PoolSearchView`, `ReferenceOmnibar`, `PoolRuleTable`, `Shared/VerseSearch`; `VersePool`, `VersePoolStore`, `ReferenceParser`, `BibleCanon` |
 | A verse pool is imported or exported          | pools: open and save panels, clipboard, opening a `.bibliadapool` file                    | pools `App/PoolImportExport`, `AppDelegate` open hook, `Info.plist` document type; `Shared/PoolDocument`, `PoolTextFormat`, `VersePoolStore`             |
 | A release is built and published              | built: CI on a `v*` tag (Developer ID, notarized) or by hand (App Store variant)              | `build.sh`, `scripts/release.sh`, `.github/workflows/release.yml`, `project.yml`, both entitlements files, `scripts/generate_*.py`                        |
+| Unreadable stored data is kept, shown, saved or discarded ([kept-copies](kept-copies/README.md)) | built: launch alert for settings and pools, a Settings line for every kept copy, save panel, discard | `Shared/Platform/KeptCopy`, `JSONIngest`, `App/Shared/KeptCopies`, `AppDelegate`, `GeneralSettingsTab`, `VersesSettingsTab`, the four stores |
 
 ### For the owner before a flow is picked
 

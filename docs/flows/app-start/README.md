@@ -25,7 +25,7 @@ Out of scope: an administrator or root user, a compromised macOS, physical acces
 | ---- | ----- |
 | Process starts | AppKit `main.swift`, `LSUIElement`, sandboxed |
 | Settings are opened | App Group defaults, probed, app defaults as fallback |
-| Menus and quit key | main menu in the launch-time language; Command-Q closes the key own window, never quits |
+| Menus and quit key | main menu in the chosen language, rebuilt when it changes; Command-Q closes the key own window, never quits |
 | First verse shown | cached verse, else random curated |
 | Fresh verse drawn | every launch, from the active pool; widget reload requested |
 | Refresh schedule starts | full interval from launch; wake catch-up |
@@ -39,13 +39,16 @@ Out of scope: an administrator or root user, a compromised macOS, physical acces
 The steps and the `macos/` pages describe the code as it is; these change it.
 
 - The first-launch window has an "Open Bibliada at login" button that turns it on directly. It is off until clicked, and the person is not prompted again.
-- When macOS reports that the login item requires approval, the toggle shows off and an "Open Login Items…" button sits beside it (`SMAppService.openSystemSettingsLoginItems()`). Today the toggle shows on, which breaks invariant 4.
 - A launch keeps the cached verse until its refresh interval has passed.
 - Opening the app while it runs opens Settings. Built: `macos/05-quit-reopen-close.md`.
 - Command-Q closes the front window and leaves the app running. Built for Settings and the pool editors; the desktop card is not closed by it.
 - A launch by opening a pool file finishes starting before it imports.
 - Stored data the app cannot read is left untouched in a backup, the app runs on defaults, and Settings says so.
 - The main menu changes language at once.
+
+## Decided and built
+
+- When macOS reports that the login item requires approval, the toggle shows off and an "Open Login Items…" button sits beside it (`SMAppService.openSystemSettingsLoginItems()`).
 
 ## Accepted
 
