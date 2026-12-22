@@ -83,6 +83,14 @@ struct WidgetTimelineTests {
         }
     }
 
+    @Test func aCachedVerseInTheDefaultTranslationIsKeptWhenTheSettingsTranslationIsNotBundled() async {
+        let draws = Draws()
+        let cached = Self.cached(Self.verse(500, BundledTranslations.defaultID))
+        let timeline = await Self.build(translationID: "NOT-BUNDLED", cached: cached, draws: draws)
+        #expect(timeline.entries[0].verse == cached.verse)
+        #expect(draws.count == 0)
+    }
+
     @Test func laterEntriesComeAtEachRefreshCountedFromTheLastFetch() async {
         let timeline = await Self.build(interval: 3 * Self.hour, cached: Self.cached(), elapsed: 600)
         #expect(timeline.entries.map(\.date) == [Self.fetchedAt.addingTimeInterval(600)]
@@ -140,5 +148,18 @@ struct WidgetTimelineTests {
             #expect(timeline.entries.count == 24)
             #expect(timeline.entries.allSatisfy { $0.verse == first })
         }
+    }
+
+    @Test func theNextTimelineIsAskedForAtTheRefreshAfterTheLastEntry() async {
+        for interval in [Self.hour, 12 * Self.hour] {
+            let timeline = await Self.build(interval: interval, cached: Self.cached(), elapsed: 600)
+            #expect(timeline.reloadDate == timeline.entries[timeline.entries.count - 1].date.addingTimeInterval(interval))
+        }
+    }
+
+    @Test func aOneEntryTimelineIsNotAskedForAgainAtOnce() async {
+        let timeline = await Self.build(interval: 24 * Self.hour, cached: Self.cached(), elapsed: 600)
+        #expect(timeline.entries.count == 1)
+        #expect(timeline.reloadDate == Self.fetchedAt.addingTimeInterval(24 * Self.hour))
     }
 }
