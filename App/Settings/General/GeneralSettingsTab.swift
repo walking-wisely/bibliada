@@ -16,8 +16,8 @@ struct GeneralSettingsTab: View {
     /// nil when no offer is shown.
     @State private var suggestedTranslation: TranslationMeta?
 
-    /// The login item's state, re-read each time the tab appears.
-    @State private var launchAtLogin = LaunchAtLogin()
+    /// The login item's state, re-read each time the tab appears and each time the app becomes active.
+    @State private var launchAtLogin = LaunchAtLogin(service: SystemLoginItem(), activations: .default)
 
     /// The interface language the tab's text is shown in.
     private var language: AppLanguage { settings.language }
@@ -41,13 +41,16 @@ struct GeneralSettingsTab: View {
 
             Section {
                 Toggle(language.t(.launchAtLogin), isOn: Binding(
-                    get: { launchAtLogin.isEnabled },
+                    get: { launchAtLogin.isOn },
                     set: { launchAtLogin.setEnabled($0) }
                 ))
                 if launchAtLogin.needsApproval {
                     Text(language.t(.launchAtLoginApprovalHint))
                         .font(.caption)
                         .foregroundStyle(.orange)
+                    Button(language.t(.openLoginItems)) {
+                        launchAtLogin.openLoginItems()
+                    }
                 }
                 if let error = launchAtLogin.lastError {
                     Text(language.t(.launchAtLoginFailedHint, error))
