@@ -118,6 +118,7 @@ final class AppState {
 
     /// Call when the app is about to quit: has the overlay write a frame save that is still pending.
     func prepareForQuit() {
+        overlayHost.savePendingFrame()
     }
 
     /// Fetches a new verse once any fetch in flight is done, or joins the "New verse now" refresh already pending.

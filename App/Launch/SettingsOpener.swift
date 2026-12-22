@@ -14,9 +14,19 @@ final class SettingsOpener {
 
     /// Gives the opener its way to open Settings and runs a held request.
     func attach(_ open: @escaping () -> Void) {
+        self.open = open
+        if isRequestHeld {
+            isRequestHeld = false
+            open()
+        }
     }
 
     /// Opens Settings now, or once `attach` comes.
     func request() {
+        guard let open else {
+            isRequestHeld = true
+            return
+        }
+        open()
     }
 }

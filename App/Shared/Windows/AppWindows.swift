@@ -42,25 +42,40 @@ final class AppWindows {
 
     /// Counts `window` as open, asks for the Dock icon and brings the window front; does nothing when it has no window.
     func show(_ window: any AppWindow) {
+        guard window.hasWindow else { return }
+        if !openWindows.contains(where: { $0 === window }) {
+            openWindows.append(window)
+        }
+        showDockIcon(true)
+        window.bringToFront()
     }
 
     /// Counts `window` as closed and asks for the Dock state the remaining windows need.
     func didClose(_ window: any AppWindow) {
+        openWindows.removeAll { $0 === window }
+        showDockIcon(!openWindows.isEmpty)
     }
 
     /// Closes the open own window that is key; returns whether one was closed.
     @discardableResult
     func closeKeyWindow() -> Bool {
-        false
+        guard let key = openWindows.first(where: { $0.isKey }) else { return false }
+        key.closeWindow()
+        return true
     }
 
     /// Whether a key press is Command-Q: Command with no other modifier and the Q key, in either case.
     static func isCommandQ(modifiers: NSEvent.ModifierFlags, characters: String?) -> Bool {
-        false
+        modifiers.intersection([.command, .shift, .option, .control]) == .command
+            && characters?.lowercased() == "q"
     }
 
     /// The local key-down monitor's handler: Command-Q closes the key own window and is consumed; any other event passes on.
     func handleKeyDown(_ event: NSEvent) -> NSEvent? {
-        event
+        guard Self.isCommandQ(modifiers: event.modifierFlags, characters: event.charactersIgnoringModifiers) else {
+            return event
+        }
+        closeKeyWindow()
+        return nil
     }
 }

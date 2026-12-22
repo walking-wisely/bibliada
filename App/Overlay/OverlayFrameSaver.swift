@@ -36,6 +36,8 @@ final class OverlayFrameSaver {
 
     /// Writes a pending save at once, as at quit; does nothing when none is pending.
     func savePendingNow() {
+        guard pendingSave != nil else { return }
+        saveNow()
     }
 
     /// Writes the current frame immediately if it differs from the stored one.
