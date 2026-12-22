@@ -33,7 +33,7 @@ struct PoolEditorModel {
     let store: VersePoolStore
 
     /// The pool as stored now, or nil once it has been deleted.
-    var pool: VersePool? { store.pool(id: poolID) ?? .curated }
+    var pool: VersePool? { store.pool(id: poolID) }
 
     /// Whether the pool was deleted while the window is open.
     var isDeleted: Bool { pool == nil }

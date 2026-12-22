@@ -3,7 +3,8 @@ import Foundation
 /// The widget extension's settings and pool stores and its verse provider, one of each per process.
 /// The stores are built on first use over defaults resolved with `SharedDefaults.resolveDetached()`,
 /// so the shared-defaults probe never runs on the main actor; calls made while that runs wait for it.
-/// The pool store is never reloaded, so the widget draws from the pools stored when it was built.
+/// The pool store is read again before each draw, so the widget draws from the pools as the app
+/// last saved them, the same as the settings it reloads for each timeline.
 @MainActor
 final class WidgetStores {
     /// The holder of this extension process.
@@ -24,9 +25,10 @@ final class WidgetStores {
         await stores().settings
     }
 
-    /// The pool named by the stored settings, or the curated one.
+    /// The pool named by the stored settings, or the curated one, from the pools as stored now.
     func activePool() async -> VersePool {
         let stores = await stores()
+        stores.pools.reload()
         return stores.pools.activePool(settings: stores.settings.settings)
     }
 

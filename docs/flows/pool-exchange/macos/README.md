@@ -24,6 +24,8 @@ Export… ─> NSSavePanel ─> JSON rules | resolved verse list ─> write file
   Report the outcome.
 - [Export](03-export.md): Export a pool.
 
+Failure modes are listed with pool building: [../../pool-build/macos/failures.md](../../pool-build/macos/failures.md).
+
 ## Out of scope
 
 Building and editing pools, choosing the active pool and how the widget draws from it: see

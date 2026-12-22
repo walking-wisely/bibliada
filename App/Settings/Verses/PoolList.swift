@@ -17,7 +17,7 @@ struct PoolList {
 
     /// The row to highlight when the tab opens: the active pool if it is stored, else the curated pool.
     func initialSelection(settings: AppSettings) -> UUID {
-        settings.activePoolID ?? VersePool.curatedID
+        store.pool(id: settings.activePoolID)?.id ?? VersePool.curatedID
     }
 
     /// Whether the row of `pool` is checked as the one verses are drawn from.

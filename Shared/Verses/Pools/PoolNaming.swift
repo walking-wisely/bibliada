@@ -22,12 +22,15 @@ enum PoolNaming {
 
     /// The name an exported document carries: the stored name, or the untitled name when it is blank.
     static func exportedName(of pool: VersePool, in language: AppLanguage) -> String {
-        pool.name
+        pool.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? language.t(PoolLoc.untitledPoolName)
+            : pool.name
     }
 
     /// The file name the save panel suggests for exporting `pool` as `format`, extension included.
     static func suggestedFileName(for pool: VersePool, as format: PoolExportFormat, in language: AppLanguage) -> String {
-        "\(pool.name).\(format.fileExtension)"
+        let base = safeFileBase(exportedName(of: pool, in: language))
+        return "\(base.isEmpty ? safeFileBase(language.t(PoolLoc.untitledPoolName)) : base).\(format.fileExtension)"
     }
 
     /// `name` with separators, colons and control characters replaced, leading dots and outer

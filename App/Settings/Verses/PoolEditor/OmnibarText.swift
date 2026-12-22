@@ -37,7 +37,7 @@ enum OmnibarText {
 
     /// The field after a commit: the failed fragments when the parsed ones were added, else `typed` unchanged.
     static func text(afterCommitting result: ReferenceParseResult, typed: String, accepted: Bool) -> String {
-        remainder(after: result)
+        accepted ? remainder(after: result) : typed
     }
 
     /// Localized message for a parse failure.
