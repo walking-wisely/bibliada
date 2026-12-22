@@ -6,16 +6,20 @@ import AppKit
 @MainActor
 final class OverlayFrameTracker: NSObject, NSWindowDelegate {
     /// Panel whose moves, resizes and screen changes are tracked.
-    private let panel: NSPanel
+    private let panel: OverlayPanel
     /// Writes the panel's frame to settings.
     private let frameSaver: OverlayFrameSaver
+    /// Keeps the panel's frame on an attached display.
+    private let screen: OverlayScreen
 
     /// True from applying a stored frame until the next main-queue turn; moves and resizes are not saved meanwhile.
     private var isApplyingStoredFrame = false
 
-    init(panel: NSPanel, frameSaver: OverlayFrameSaver) {
+    /// Tracks `panel`, saving through `frameSaver` and placing frames on `screen`'s displays.
+    init(panel: OverlayPanel, frameSaver: OverlayFrameSaver, screen: OverlayScreen) {
         self.panel = panel
         self.frameSaver = frameSaver
+        self.screen = screen
     }
 
     /// Moves the panel to a stored frame without saving the resulting move events.
@@ -55,7 +59,7 @@ final class OverlayFrameTracker: NSObject, NSWindowDelegate {
 
     /// Clamps the frame onto the new screen and saves it if it moved.
     func windowDidChangeScreen(_ notification: Notification) {
-        let clamped = OverlayScreen.clampedFrame(panel.frame, forFrameOf: panel.screen)
+        let clamped = screen.clampedFrame(panel.frame, on: screen.display(holdingMostOf: panel.frame))
         if clamped != panel.frame {
             panel.setFrame(clamped, display: true)
             frameSaver.scheduleSave()

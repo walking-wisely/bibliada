@@ -27,14 +27,16 @@ final class OverlayWindowController {
         poolStore: VersePoolStore,
         workspaceNotificationCenter: NotificationCenter,
         currentVerse: @escaping () -> Verse,
-        refreshNow: @escaping () -> Void
+        refreshNow: @escaping () -> Void,
+        displays: any OverlayDisplays = ScreenDisplays()
     ) {
         self.settingsStore = settingsStore
+        let screen = OverlayScreen(displays: displays)
 
         let settings = settingsStore.settings
         let verse = currentVerse()
 
-        let initialFrame = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: nil)
+        let initialFrame = screen.clampedFrame(settings.overlayFrame, on: nil)
 
         card = OverlayCardRenderer(
             verse: verse,
@@ -54,7 +56,8 @@ final class OverlayWindowController {
         panel = newPanel
         frameTracker = OverlayFrameTracker(
             panel: newPanel,
-            frameSaver: OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame })
+            frameSaver: OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame }),
+            screen: screen
         )
         let visibility = OverlayVisibility(panel: newPanel)
         self.visibility = visibility
@@ -62,7 +65,8 @@ final class OverlayWindowController {
             panel: newPanel,
             card: card,
             frameTracker: frameTracker,
-            currentVerse: currentVerse
+            currentVerse: currentVerse,
+            screen: screen
         )
 
         newPanel.configureAsDesktopOverlay()
@@ -75,7 +79,7 @@ final class OverlayWindowController {
         ) { [weak visibility] isSuppressed in
             visibility?.isSuppressedByExpose = isSuppressed
         }
-        newPanel.overlayController = self
+        newPanel.frameTracker = frameTracker
     }
 
     /// Applies the position lock and shows the panel.
@@ -95,9 +99,5 @@ final class OverlayWindowController {
     /// Redraws the card for a new verse without touching the frame.
     func applyVerseChange(_ verse: Verse) {
         card.render(verse: verse, settings: settingsStore.settings)
-    }
-
-    func persistFrameNow() {
-        frameTracker.persistFrameNow()
     }
 }
