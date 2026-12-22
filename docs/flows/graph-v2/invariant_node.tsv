@@ -1,4 +1,12 @@
 invariant	node	role	reason
+inv:app.findable	step:kept.choose_file	preserves	
+inv:app.findable	step:kept.confirm_discard	preserves	
+inv:app.findable	step:kept.discard	none	removes stored data; shows nothing
+inv:app.findable	step:kept.find	none	reads stores; shows nothing
+inv:app.findable	step:kept.launch_alert	preserves	
+inv:app.findable	step:kept.mark_saved	none	writes a mark; shows nothing
+inv:app.findable	step:kept.settings_line	preserves	
+inv:app.findable	step:kept.write_file	preserves	
 inv:app.findable	step:login.choose	none	the control is in a window already open; no change to the menu bar item or the Dock
 inv:app.findable	step:login.open_login_items	none	opens another app's window; Bibliada's menu bar item and Dock icon do not change
 inv:app.findable	step:login.read_status	none	reads a status; no UI
@@ -27,6 +35,62 @@ inv:app.findable	step:window.close	none	the Dock icon is decided by the next ste
 inv:app.findable	step:window.close_request	preserves	
 inv:app.findable	step:window.dock_hidden	establishes	
 inv:app.findable	step:window.last_check	preserves	
+inv:data.malformed_json	step:kept.choose_file	preserves	
+inv:data.malformed_json	step:kept.confirm_discard	preserves	
+inv:data.malformed_json	step:kept.discard	preserves	
+inv:data.malformed_json	step:kept.find	establishes	
+inv:data.malformed_json	step:kept.launch_alert	establishes	
+inv:data.malformed_json	step:kept.mark_saved	preserves	
+inv:data.malformed_json	step:kept.settings_line	establishes	
+inv:data.malformed_json	step:kept.write_file	establishes	
+inv:kept.discard_only_kept	step:kept.choose_file	none	concerns saving; removes nothing
+inv:kept.discard_only_kept	step:kept.confirm_discard	preserves	
+inv:kept.discard_only_kept	step:kept.discard	establishes	
+inv:kept.discard_only_kept	step:kept.find	none	reads only; removes nothing
+inv:kept.discard_only_kept	step:kept.launch_alert	preserves	
+inv:kept.discard_only_kept	step:kept.mark_saved	none	writes only the saved marks
+inv:kept.discard_only_kept	step:kept.settings_line	preserves	
+inv:kept.discard_only_kept	step:kept.write_file	none	writes only the chosen file
+inv:kept.reachable	step:kept.choose_file	preserves	
+inv:kept.reachable	step:kept.confirm_discard	establishes	
+inv:kept.reachable	step:kept.discard	none	shows nothing
+inv:kept.reachable	step:kept.find	none	shows nothing
+inv:kept.reachable	step:kept.launch_alert	establishes	
+inv:kept.reachable	step:kept.mark_saved	none	shows nothing
+inv:kept.reachable	step:kept.settings_line	establishes	
+inv:kept.reachable	step:kept.write_file	preserves	
+inv:kept.saved_exactly	step:kept.choose_file	preserves	
+inv:kept.saved_exactly	step:kept.confirm_discard	none	concerns discarding, not saving
+inv:kept.saved_exactly	step:kept.discard	none	concerns discarding, not saving
+inv:kept.saved_exactly	step:kept.find	none	reads only; saves nothing
+inv:kept.saved_exactly	step:kept.launch_alert	preserves	
+inv:kept.saved_exactly	step:kept.mark_saved	preserves	
+inv:kept.saved_exactly	step:kept.settings_line	preserves	
+inv:kept.saved_exactly	step:kept.write_file	establishes	
+inv:kept.stays_local	step:kept.choose_file	preserves	
+inv:kept.stays_local	step:kept.confirm_discard	preserves	
+inv:kept.stays_local	step:kept.discard	preserves	
+inv:kept.stays_local	step:kept.find	preserves	
+inv:kept.stays_local	step:kept.launch_alert	preserves	
+inv:kept.stays_local	step:kept.mark_saved	preserves	
+inv:kept.stays_local	step:kept.settings_line	preserves	
+inv:kept.stays_local	step:kept.write_file	preserves	
+inv:kept.told	step:kept.choose_file	preserves	
+inv:kept.told	step:kept.confirm_discard	preserves	
+inv:kept.told	step:kept.discard	preserves	
+inv:kept.told	step:kept.find	establishes	
+inv:kept.told	step:kept.launch_alert	establishes	
+inv:kept.told	step:kept.mark_saved	preserves	
+inv:kept.told	step:kept.settings_line	establishes	
+inv:kept.told	step:kept.write_file	preserves	
+inv:kept.unchanged_until_discard	step:kept.choose_file	preserves	
+inv:kept.unchanged_until_discard	step:kept.confirm_discard	preserves	
+inv:kept.unchanged_until_discard	step:kept.discard	establishes	
+inv:kept.unchanged_until_discard	step:kept.find	preserves	
+inv:kept.unchanged_until_discard	step:kept.launch_alert	preserves	
+inv:kept.unchanged_until_discard	step:kept.mark_saved	preserves	
+inv:kept.unchanged_until_discard	step:kept.settings_line	preserves	
+inv:kept.unchanged_until_discard	step:kept.write_file	preserves	
 inv:login.opt_in	step:login.choose	establishes	
 inv:login.opt_in	step:login.open_login_items	preserves	
 inv:login.opt_in	step:login.read_status	establishes	
@@ -107,3 +171,398 @@ inv:start.welcome_once	step:start.settings_backup	preserves
 inv:start.welcome_once	step:start.welcome	establishes	
 inv:start.welcome_once	step:start.widget_reload	none	opens no window of the app
 inv:start.welcome_once	step:start.write_flag	establishes	
+inv:settings.card_live	step:settings.open_window	none	opens the window the change is made in; changes no setting
+inv:settings.card_live	step:settings.edit	establishes	the change starts here; the binding writes straight through to the store
+inv:settings.card_live	step:settings.commit_number	establishes	a typed number reaches the store only when committed
+inv:settings.card_live	step:settings.other_surface	establishes	popover, card menu and drag write the store directly
+inv:settings.card_live	step:settings.persist	preserves	saving must not delay or undo the in-memory change the views read
+inv:settings.card_live	step:settings.views_redraw	establishes	Settings, the preview and the popover follow the observed store
+inv:settings.card_live	step:settings.shared_warning	none	shows a notice; changes nothing the card shows
+inv:settings.card_live	step:settings.poll	establishes	the card hears of a change only through this 500 ms poll
+inv:settings.card_live	step:settings.rearm	preserves	re-arming must not block the main actor the card redraws on
+inv:settings.card_live	step:settings.overlay_apply	establishes	the card is restyled, shown, hidden or moved here
+inv:settings.card_live	step:settings.translation_fetch	establishes	a new translation shows on the card only after this draw
+inv:settings.card_live	step:settings.widget_reload	none	widget only
+inv:settings.card_live	step:settings.widget_configure	none	widget only
+inv:settings.card_live	step:settings.widget_open	none	widget process
+inv:settings.card_live	step:settings.widget_read	none	widget process
+inv:settings.card_live	step:settings.widget_overlay	none	widget process
+inv:settings.card_live	step:settings.widget_timeline	none	widget process
+inv:settings.card_live	step:settings.widget_render	none	widget process
+inv:settings.widget_follows	step:settings.open_window	none	changes no setting
+inv:settings.widget_follows	step:settings.edit	none	the in-memory change; reaching the widget starts at persist
+inv:settings.widget_follows	step:settings.commit_number	none	as edit
+inv:settings.widget_follows	step:settings.other_surface	none	as edit
+inv:settings.widget_follows	step:settings.persist	establishes	the widget can read only what is stored
+inv:settings.widget_follows	step:settings.views_redraw	none	app views only
+inv:settings.widget_follows	step:settings.shared_warning	none	tells; does not carry the setting
+inv:settings.widget_follows	step:settings.poll	none	app only
+inv:settings.widget_follows	step:settings.rearm	none	app schedule only
+inv:settings.widget_follows	step:settings.overlay_apply	none	card only
+inv:settings.widget_follows	step:settings.translation_fetch	preserves	the draw it starts must leave the widget able to show the new translation
+inv:settings.widget_follows	step:settings.widget_reload	establishes	the only request the app sends for the widget to read again
+inv:settings.widget_follows	step:settings.widget_configure	preserves	Match the app must keep following the app
+inv:settings.widget_follows	step:settings.widget_open	establishes	the widget must open the same store the app writes
+inv:settings.widget_follows	step:settings.widget_read	establishes	the widget reads the stored settings again before each timeline
+inv:settings.widget_follows	step:settings.widget_overlay	establishes	on Match the app the app's theme and frequency must pass through
+inv:settings.widget_follows	step:settings.widget_timeline	establishes	entries carry the settings read at build time until the next reload
+inv:settings.widget_follows	step:settings.widget_render	establishes	what the person sees on the widget
+inv:settings.survive	step:settings.open_window	none	changes no setting
+inv:settings.survive	step:settings.edit	none	in memory
+inv:settings.survive	step:settings.commit_number	none	in memory
+inv:settings.survive	step:settings.other_surface	none	in memory
+inv:settings.survive	step:settings.persist	establishes	every change is written at once, so a quit loses nothing
+inv:settings.survive	step:settings.views_redraw	none	reads only
+inv:settings.survive	step:settings.shared_warning	none	reads only
+inv:settings.survive	step:settings.poll	none	reads only
+inv:settings.survive	step:settings.rearm	none	writes no setting
+inv:settings.survive	step:settings.overlay_apply	preserves	applying a stored frame must not write back a different one
+inv:settings.survive	step:settings.translation_fetch	none	writes the verse cache and bag, not settings
+inv:settings.survive	step:settings.widget_reload	none	no data
+inv:settings.survive	step:settings.widget_configure	none	WidgetKit keeps the widget's options
+inv:settings.survive	step:settings.widget_open	preserves	opening the store must write nothing over the settings
+inv:settings.survive	step:settings.widget_read	preserves	reading must write nothing
+inv:settings.survive	step:settings.widget_overlay	none	in memory
+inv:settings.survive	step:settings.widget_timeline	none	writes the cache and bag, not settings
+inv:settings.survive	step:settings.widget_render	none	draws only
+inv:settings.no_silent_reset	step:settings.open_window	preserves	the window reads the kept copies again so Settings can say so
+inv:settings.no_silent_reset	step:settings.edit	none	writes the value the person chose
+inv:settings.no_silent_reset	step:settings.commit_number	none	as edit
+inv:settings.no_silent_reset	step:settings.other_surface	preserves	a pool deletion may reset only activePoolID, not other fields
+inv:settings.no_silent_reset	step:settings.persist	establishes	the copy a rewrite would lose is kept before the write
+inv:settings.no_silent_reset	step:settings.views_redraw	none	reads only
+inv:settings.no_silent_reset	step:settings.shared_warning	none	about sharing, not unreadable data
+inv:settings.no_silent_reset	step:settings.poll	none	reads only
+inv:settings.no_silent_reset	step:settings.rearm	none	no setting
+inv:settings.no_silent_reset	step:settings.overlay_apply	preserves	must not write a frame that differs from what the person set
+inv:settings.no_silent_reset	step:settings.translation_fetch	none	no setting
+inv:settings.no_silent_reset	step:settings.widget_reload	none	no data
+inv:settings.no_silent_reset	step:settings.widget_configure	none	widget options only
+inv:settings.no_silent_reset	step:settings.widget_open	preserves	builds the store; must write nothing
+inv:settings.no_silent_reset	step:settings.widget_read	preserves	reading must write nothing, so the widget cannot overwrite the app's settings
+inv:settings.no_silent_reset	step:settings.widget_overlay	none	in memory
+inv:settings.no_silent_reset	step:settings.widget_timeline	none	no setting
+inv:settings.no_silent_reset	step:settings.widget_render	none	draws only
+inv:settings.widget_own	step:settings.open_window	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.edit	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.commit_number	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.other_surface	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.persist	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.views_redraw	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.shared_warning	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.poll	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.rearm	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.overlay_apply	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.translation_fetch	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.widget_reload	none	app side; the widget's own options are not touched
+inv:settings.widget_own	step:settings.widget_configure	establishes	the person sets the widget's own options here
+inv:settings.widget_own	step:settings.widget_open	none	no options read
+inv:settings.widget_own	step:settings.widget_read	none	app settings only
+inv:settings.widget_own	step:settings.widget_overlay	establishes	the widget's own theme, frequency and reference win over the app's
+inv:settings.widget_own	step:settings.widget_timeline	preserves	entry dates follow the widget's own frequency
+inv:settings.widget_own	step:settings.widget_render	preserves	draws the overlaid settings
+inv:settings.sharing_told	step:settings.open_window	preserves	the window must show the General tab's state as it is
+inv:settings.sharing_told	step:settings.edit	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.commit_number	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.other_surface	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.persist	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.views_redraw	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.shared_warning	establishes	the only place the app says the widget cannot read the settings
+inv:settings.sharing_told	step:settings.poll	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.rearm	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.overlay_apply	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.translation_fetch	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.widget_reload	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.widget_configure	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.widget_open	establishes	the widget's own probe decides what it sees; the app's warning must follow it
+inv:settings.sharing_told	step:settings.widget_read	preserves	reads the domain the probe chose
+inv:settings.sharing_told	step:settings.widget_overlay	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.widget_timeline	none	no part in telling the person whether the widget sees the settings
+inv:settings.sharing_told	step:settings.widget_render	none	no part in telling the person whether the widget sees the settings
+inv:settings.on_device	step:settings.open_window	none	shows the window; stores and sends nothing
+inv:settings.on_device	step:settings.edit	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.commit_number	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.other_surface	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.persist	establishes	the only step that stores settings; it must store them only in the App Group or the app's own container
+inv:settings.on_device	step:settings.views_redraw	none	draws only
+inv:settings.on_device	step:settings.shared_warning	none	shows text only
+inv:settings.on_device	step:settings.poll	none	in memory
+inv:settings.on_device	step:settings.rearm	none	in memory
+inv:settings.on_device	step:settings.overlay_apply	none	draws only
+inv:settings.on_device	step:settings.translation_fetch	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.widget_reload	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.widget_configure	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.widget_open	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.widget_read	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.widget_overlay	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.widget_timeline	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.on_device	step:settings.widget_render	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.usable	step:settings.open_window	establishes	the window and its tabs must be reachable and named for VoiceOver and the keyboard
+inv:settings.usable	step:settings.edit	establishes	each control must say what it is and which value is chosen, and work from the keyboard
+inv:settings.usable	step:settings.commit_number	establishes	a number field must take what the person types and show what was stored
+inv:settings.usable	step:settings.other_surface	preserves	popover and card controls must stay usable the same way
+inv:settings.usable	step:settings.persist	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.views_redraw	establishes	what is shown must follow the language and the stored value
+inv:settings.usable	step:settings.shared_warning	establishes	the warning must be readable and found where the person looks
+inv:settings.usable	step:settings.poll	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.rearm	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.overlay_apply	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.translation_fetch	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_reload	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_configure	establishes	Edit Widget must read in the person's language
+inv:settings.usable	step:settings.widget_open	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_read	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_overlay	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_timeline	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_render	preserves	the widget must show what was chosen
+inv:rel.signed_notarized	step:rel.tag_push	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.dispatch	preserves	
+inv:rel.signed_notarized	step:rel.by_hand	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.checkout	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.install_xcodegen	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.import_cert	preserves	
+inv:rel.signed_notarized	step:rel.write_api_key	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.derive_version	preserves	
+inv:rel.signed_notarized	step:rel.preflight	preserves	
+inv:rel.signed_notarized	step:rel.prepare_dir	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.generate_project	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.archive	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.export	establishes	
+inv:rel.signed_notarized	step:rel.verify_signature	preserves	
+inv:rel.signed_notarized	step:rel.notarize_app	establishes	
+inv:rel.signed_notarized	step:rel.staple_app	establishes	
+inv:rel.signed_notarized	step:rel.zip	preserves	
+inv:rel.signed_notarized	step:rel.make_dmg	establishes	
+inv:rel.signed_notarized	step:rel.notarize_dmg	establishes	
+inv:rel.signed_notarized	step:rel.manifest	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.locate	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.upload_artifact	none	signs, notarizes, packages or publishes nothing
+inv:rel.signed_notarized	step:rel.publish	establishes	
+inv:rel.signed_notarized	step:rel.cleanup	none	signs, notarizes, packages or publishes nothing
+inv:rel.owner_chose	step:rel.tag_push	establishes	
+inv:rel.owner_chose	step:rel.dispatch	establishes	
+inv:rel.owner_chose	step:rel.by_hand	preserves	
+inv:rel.owner_chose	step:rel.checkout	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.install_xcodegen	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.import_cert	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.write_api_key	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.derive_version	preserves	
+inv:rel.owner_chose	step:rel.preflight	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.prepare_dir	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.generate_project	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.archive	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.export	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.verify_signature	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.notarize_app	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.staple_app	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.zip	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.make_dmg	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.notarize_dmg	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.manifest	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.locate	none	neither starts a run nor decides whether anything is published
+inv:rel.owner_chose	step:rel.upload_artifact	preserves	
+inv:rel.owner_chose	step:rel.publish	establishes	
+inv:rel.owner_chose	step:rel.cleanup	none	neither starts a run nor decides whether anything is published
+inv:rel.one_commit	step:rel.tag_push	preserves	
+inv:rel.one_commit	step:rel.dispatch	preserves	
+inv:rel.one_commit	step:rel.by_hand	preserves	
+inv:rel.one_commit	step:rel.checkout	establishes	
+inv:rel.one_commit	step:rel.install_xcodegen	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.import_cert	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.write_api_key	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.derive_version	establishes	
+inv:rel.one_commit	step:rel.preflight	establishes	
+inv:rel.one_commit	step:rel.prepare_dir	preserves	
+inv:rel.one_commit	step:rel.generate_project	preserves	
+inv:rel.one_commit	step:rel.archive	establishes	
+inv:rel.one_commit	step:rel.export	preserves	
+inv:rel.one_commit	step:rel.verify_signature	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.notarize_app	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.staple_app	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.zip	preserves	
+inv:rel.one_commit	step:rel.make_dmg	preserves	
+inv:rel.one_commit	step:rel.notarize_dmg	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.one_commit	step:rel.manifest	establishes	
+inv:rel.one_commit	step:rel.locate	preserves	
+inv:rel.one_commit	step:rel.upload_artifact	preserves	
+inv:rel.one_commit	step:rel.publish	establishes	
+inv:rel.one_commit	step:rel.cleanup	none	neither fixes nor changes the version, the commit or the files of a release
+inv:rel.secrets_contained	step:rel.tag_push	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.dispatch	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.by_hand	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.checkout	preserves	
+inv:rel.secrets_contained	step:rel.install_xcodegen	preserves	
+inv:rel.secrets_contained	step:rel.import_cert	establishes	
+inv:rel.secrets_contained	step:rel.write_api_key	establishes	
+inv:rel.secrets_contained	step:rel.derive_version	preserves	
+inv:rel.secrets_contained	step:rel.preflight	preserves	
+inv:rel.secrets_contained	step:rel.prepare_dir	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.generate_project	preserves	
+inv:rel.secrets_contained	step:rel.archive	preserves	
+inv:rel.secrets_contained	step:rel.export	preserves	
+inv:rel.secrets_contained	step:rel.verify_signature	preserves	
+inv:rel.secrets_contained	step:rel.notarize_app	preserves	
+inv:rel.secrets_contained	step:rel.staple_app	preserves	
+inv:rel.secrets_contained	step:rel.zip	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.make_dmg	preserves	
+inv:rel.secrets_contained	step:rel.notarize_dmg	preserves	
+inv:rel.secrets_contained	step:rel.manifest	preserves	
+inv:rel.secrets_contained	step:rel.locate	none	runs before any secret is decoded, or touches no secret, log or credential file
+inv:rel.secrets_contained	step:rel.upload_artifact	preserves	
+inv:rel.secrets_contained	step:rel.publish	preserves	
+inv:rel.secrets_contained	step:rel.cleanup	establishes	
+inv:rel.entitlements	step:rel.tag_push	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.dispatch	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.by_hand	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.checkout	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.install_xcodegen	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.import_cert	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.write_api_key	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.derive_version	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.preflight	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.prepare_dir	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.generate_project	preserves	
+inv:rel.entitlements	step:rel.archive	establishes	
+inv:rel.entitlements	step:rel.export	establishes	
+inv:rel.entitlements	step:rel.verify_signature	preserves	
+inv:rel.entitlements	step:rel.notarize_app	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.staple_app	preserves	
+inv:rel.entitlements	step:rel.zip	preserves	
+inv:rel.entitlements	step:rel.make_dmg	preserves	
+inv:rel.entitlements	step:rel.notarize_dmg	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.manifest	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.locate	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.upload_artifact	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.publish	none	does not build, sign or repackage the app
+inv:rel.entitlements	step:rel.cleanup	none	does not build, sign or repackage the app
+inv:rel.checksums	step:rel.tag_push	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.dispatch	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.by_hand	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.checkout	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.install_xcodegen	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.import_cert	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.write_api_key	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.derive_version	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.preflight	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.prepare_dir	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.generate_project	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.archive	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.export	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.verify_signature	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.notarize_app	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.staple_app	none	writes no file that is hashed or published
+inv:rel.checksums	step:rel.zip	preserves	
+inv:rel.checksums	step:rel.make_dmg	preserves	
+inv:rel.checksums	step:rel.notarize_dmg	preserves	
+inv:rel.checksums	step:rel.manifest	establishes	
+inv:rel.checksums	step:rel.locate	preserves	
+inv:rel.checksums	step:rel.upload_artifact	preserves	
+inv:rel.checksums	step:rel.publish	establishes	
+inv:rel.checksums	step:rel.cleanup	none	writes no file that is hashed or published
+inv:rel.right_to_distribute	step:rel.tag_push	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.dispatch	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.by_hand	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.checkout	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.install_xcodegen	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.import_cert	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.write_api_key	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.derive_version	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.preflight	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.prepare_dir	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.generate_project	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.archive	establishes	
+inv:rel.right_to_distribute	step:rel.export	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.verify_signature	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.notarize_app	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.staple_app	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.zip	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.make_dmg	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.notarize_dmg	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.manifest	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.locate	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.upload_artifact	none	adds nothing to what is distributed
+inv:rel.right_to_distribute	step:rel.publish	establishes	
+inv:rel.right_to_distribute	step:rel.cleanup	none	adds nothing to what is distributed
+inv:as.entitlements_match	step:as.by_hand	none	does not build or sign the app
+inv:as.entitlements_match	step:as.preflight	preserves	
+inv:as.entitlements_match	step:as.archive_export	establishes	
+inv:as.entitlements_match	step:as.keep_pkg	none	does not build or sign the app
+inv:as.entitlements_match	step:as.manifest	none	does not build or sign the app
+inv:as.owner_uploads	step:as.by_hand	establishes	
+inv:as.owner_uploads	step:as.preflight	none	uploads nothing
+inv:as.owner_uploads	step:as.archive_export	establishes	
+inv:as.owner_uploads	step:as.keep_pkg	none	uploads nothing
+inv:as.owner_uploads	step:as.manifest	none	uploads nothing
+inv:ci.checks_run	step:ci.pr_opened	establishes	
+inv:ci.checks_run	step:ci.checks	establishes	
+inv:ci.checks_run	step:ci.build	establishes	
+inv:ci.checks_run	step:ci.test	establishes	
+inv:gen.indexes_match	step:gen.regenerate	establishes	
+inv:app.findable	step:rel.tag_push	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.dispatch	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.by_hand	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.checkout	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.install_xcodegen	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.import_cert	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.write_api_key	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.derive_version	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.preflight	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.prepare_dir	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.generate_project	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.archive	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.export	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.verify_signature	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.notarize_app	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.staple_app	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.zip	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.make_dmg	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.notarize_dmg	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.manifest	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.locate	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.upload_artifact	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.publish	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:rel.cleanup	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.by_hand	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.preflight	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.archive_export	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.keep_pkg	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:as.manifest	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.pr_opened	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.checks	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.build	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:ci.test	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:app.findable	step:gen.regenerate	none	a release or CI step on a build machine, not part of the running app; it changes no menu bar item or Dock icon
+inv:data.malformed_json	step:rel.tag_push	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.dispatch	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.by_hand	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.checkout	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.install_xcodegen	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.import_cert	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.write_api_key	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.derive_version	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.preflight	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.prepare_dir	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.generate_project	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.archive	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.export	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.verify_signature	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.notarize_app	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.staple_app	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.zip	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.make_dmg	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.notarize_dmg	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.manifest	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.locate	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.upload_artifact	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.publish	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:rel.cleanup	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.by_hand	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.preflight	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.archive_export	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.keep_pkg	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:as.manifest	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.pr_opened	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.checks	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.build	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:ci.test	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:gen.regenerate	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores

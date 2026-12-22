@@ -36,4 +36,8 @@ final class OverlayHost {
     func applySettingsChange(_ settings: AppSettings, applyFrame: Bool) {
         controller?.applySettingsChange(settings, applyFrame: applyFrame)
     }
+
+    func savePendingFrame() {
+        controller?.savePendingFrame()
+    }
 }

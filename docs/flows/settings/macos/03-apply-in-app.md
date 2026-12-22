@@ -18,7 +18,7 @@ covers:
 - Does: SwiftUI views that read the `@Observable` store (Settings tabs, the Appearance preview, the menu bar popover card) redraw with the new value
 - Runs as: app process, main thread
 - Reads / writes: in-memory settings
-- State move: none persisted; the app menu and the Settings window title are built from `language` only when created or shown, so they do not follow a language change at once
+- State move: none persisted; the app menu is rebuilt in the new language at once; the Settings window title is built from `language` only when created or shown, so it does not follow a language change at once
 
 ## The app poller notices a change
 

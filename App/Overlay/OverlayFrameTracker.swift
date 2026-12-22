@@ -37,6 +37,11 @@ final class OverlayFrameTracker: NSObject, NSWindowDelegate {
         frameSaver.saveNow()
     }
 
+    /// Writes a debounced save that has not run yet.
+    func savePendingFrame() {
+        frameSaver.savePendingNow()
+    }
+
     /// Schedules a save for user moves.
     func windowDidMove(_ notification: Notification) {
         guard !isApplyingStoredFrame else { return }
