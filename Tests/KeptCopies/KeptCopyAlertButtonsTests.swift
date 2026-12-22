@@ -23,4 +23,9 @@ struct KeptCopyAlertButtonsTests {
         #expect(keys[.later] == KeptCopyAlertButtons.escapeKey)
         #expect(keys[.discard]?.isEmpty == true)
     }
+
+    @Test(arguments: AppLanguage.allCases)
+    func noButtonOfTheLaunchAlertIsDrawnDestructive(_ language: AppLanguage) {
+        #expect(KeptCopyAlertButtons.launchAlert(language).allSatisfy { !$0.button.isDestructive })
+    }
 }
