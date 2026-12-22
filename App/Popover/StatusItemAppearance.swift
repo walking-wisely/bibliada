@@ -15,8 +15,9 @@ enum StatusItemAppearance {
         return image
     }
 
-    /// Shows `symbol` on `button`.
+    /// Shows `symbol` on `button`, or the app's name when there is no symbol.
     static func apply(_ symbol: NSImage?, to button: NSButton) {
         button.image = symbol
+        button.title = symbol == nil ? name : ""
     }
 }

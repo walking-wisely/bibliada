@@ -8,8 +8,10 @@ struct StatusItemAppearanceTests {
         #expect(symbol.isTemplate)
         #expect(symbol.accessibilityDescription == "Bibliada")
         let button = NSButton(frame: .zero)
+        button.title = "Bibliada"
         StatusItemAppearance.apply(symbol, to: button)
         #expect(button.image === symbol)
+        #expect(button.title.isEmpty)
     }
 
     @Test func withoutASymbolTheItemShowsTheAppsNameSoItIsNeverBlank() {
