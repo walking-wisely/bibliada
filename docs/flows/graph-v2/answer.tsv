@@ -779,3 +779,589 @@ q:X.reentrancy:step:start.menus	handled	code:App/AppDelegate.swift:8
 q:X.two_flows:step:start.menus	n/a		Menu quit by mouse and the Command-Q monitor are independent inputs that do not share state, so they do not interleave harmfully.
 q:X.two_writers:step:start.menus	n/a		The step writes no settings or pools and only reads the language, so no second writer can collide with it.
 q:X.writer_reader:step:start.menus	failure	fl:X.writer_reader:step:start.menus	
+q:A.reads:step:settings.open_window	handled	code:App/Shared/KeptCopies/KeptCopies.swift:135-148;code:Shared/Platform/KeptCopy.swift:47-56	reads the backup key, else a settings value that did not all load; writes only saved marks
+q:A.shows:step:settings.open_window	failure	fl:A.shows:step:settings.open_window	
+q:A.takes_input:step:settings.open_window	handled	code:App/Popover/MenuBarContentView.swift:45-48;code:App/Menu/MainMenu.swift:29-30;code:App/Popover/MenuBarController.swift:89-92	input is a click or Command-comma; no value
+q:C.applied_long:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:89-91	regular policy and Dock icon end when the window closes
+q:C.belief:step:settings.open_window	handled	code:App/Settings/SettingsView.swift:35;code:App/Settings/SettingsView.swift:66-71;code:Shared/Settings/SettingsStore.swift:23-24	tabs read the observed store live; a stale kept-copy notice is under G.early.reads
+q:C.not_provided:step:settings.open_window	handled	code:App/Launch/AppDelegate.swift:41-44;code:App/Launch/AppDelegate.swift:73-87;code:App/Popover/MenuBarController.swift:89-92	every entry point exists from launch and always calls show()
+q:C.provided_unsafe:step:settings.open_window	n/a		Opening Settings changes no setting; it only shows the window, flips the activation policy and re-reads kept copies.
+q:C.stopped_early:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:89-91	closing restores accessory policy; a typed number left pending is under commit_number C.not_provided
+q:C.wrong_timing:step:settings.open_window	handled	code:App/Popover/MenuBarController.swift:61-66;code:App/Launch/AppDelegate.swift:88-91	first-launch open waits 0.3 s for activation to work
+q:G.after.reads:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:76-85	title and kept copies are read before the window is ordered front
+q:G.after.shows:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:81-85	policy is set before activation and ordering front
+q:G.after.takes_input:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:75-86;code:App/Popover/MenuBarController.swift:37	a later open reuses the one window and reads again
+q:G.as_well_as.reads:step:settings.open_window	handled	code:App/Shared/KeptCopies/KeptCopies.swift:135-147	the only write is dropping saved marks of copies no longer kept
+q:G.as_well_as.shows:step:settings.open_window	n/a		Activation also shows the main menu built at launch; its language is the views_redraw step's draft default, not this step's.
+q:G.as_well_as.takes_input:step:settings.open_window	n/a		Command-Q is swallowed on purpose while the window is key (AppDelegate.swift:92-96); quitting is the General tab's Quit button.
+q:G.before.reads:step:settings.open_window	handled	code:App/Launch/AppDelegate.swift:70-87	kept copies exist before the window can be made
+q:G.before.shows:step:settings.open_window	handled	code:App/Launch/AppDelegate.swift:26-34;code:App/Launch/AppDelegate.swift:73-87	window is built only after the stores exist
+q:G.before.takes_input:step:settings.open_window	handled	code:App/Launch/AppDelegate.swift:41-44;code:App/Launch/AppDelegate.swift:73-87	status item and menu are created only in launch
+q:G.early.reads:step:settings.open_window	failure	fl:G.early.reads:step:settings.open_window	
+q:G.early.shows:step:settings.open_window	handled	code:App/Popover/MenuBarController.swift:61-66	first-launch open delayed past the no-op activation window
+q:G.early.takes_input:step:settings.open_window	n/a		No entry point to open Settings exists before launch builds the stores (see G.before.takes_input).
+q:G.late.reads:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:77	the read runs synchronously inside show()
+q:G.late.shows:step:settings.open_window	failure	fl:G.late.shows:step:settings.open_window	
+q:G.late.takes_input:step:settings.open_window	n/a		A late click only opens the window later; nothing waits on it.
+q:G.less.reads:step:settings.open_window	handled	code:App/Shared/KeptCopies/KeptCopies.swift:138-145	every source is read; a missing copy clears its mark
+q:G.less.shows:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:48-53;code:App/Settings/SettingsWindowController.swift:66-72;code:App/Settings/TabBar.swift:14-17	degenerate saved frame falls back; narrow window drops tab labels
+q:G.less.takes_input:step:settings.open_window	n/a		Opening takes a single click with no data.
+q:G.more.reads:step:settings.open_window	handled	code:App/Shared/KeptCopies/KeptCopies.swift:135-148	one read per open; size of the stored value is under T.denial_of_service
+q:G.more.shows:step:settings.open_window	handled	code:App/Popover/MenuBarController.swift:37;code:App/Settings/SettingsWindowController.swift:47	one window made once and never released
+q:G.more.takes_input:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:75-86;code:App/Popover/MenuBarController.swift:89-92	repeated opens re-show the same window
+q:G.none.reads:step:settings.open_window	handled	code:App/Shared/KeptCopies/KeptCopies.swift:131;code:App/Settings/SettingsWindowController.swift:77	read at init and on every show
+q:G.none.shows:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:81-85	orderFrontRegardless shows the window even when activation is declined
+q:G.none.takes_input:step:settings.open_window	n/a		Without a click nothing is due; the window stays closed.
+q:G.other_than.reads:step:settings.open_window	handled	code:App/Launch/AppDelegate.swift:105-117;code:App/Settings/General/GeneralSettingsTab.swift:27	each source is bound to its own store and kind
+q:G.other_than.shows:step:settings.open_window	handled	code:App/Settings/SettingsView.swift:17-31;code:App/Popover/MenuBarController.swift:37	About on first launch, then the last tab of the reused window
+q:G.other_than.takes_input:step:settings.open_window	n/a		The only input is the open action; no value can be other than meant.
+q:G.part_of.reads:step:settings.open_window	handled	code:App/Shared/KeptCopies/KeptCopies.swift:143-144	a copy that cannot be written out is still listed
+q:G.part_of.shows:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:84-85	
+q:G.part_of.takes_input:step:settings.open_window	n/a		The open action has no parts.
+q:G.reverse.reads:step:settings.open_window	n/a		The read changes nothing that could be undone; saved marks dropped are only for copies no longer kept.
+q:G.reverse.shows:step:settings.open_window	failure	fl:G.reverse.shows:step:settings.open_window	
+q:G.reverse.takes_input:step:settings.open_window	handled	code:App/Settings/SettingsWindowController.swift:89-91	closing is the reverse and restores accessory policy
+q:T.denial_of_service:step:settings.open_window	failure	fl:T.denial_of_service:step:settings.open_window	
+q:T.elevation_of_privilege:step:settings.open_window	n/a		Opening Settings needs and grants no privilege; no input of another party reaches show().
+q:T.information_disclosure:step:settings.open_window	n/a		The window shows the person's own settings on their screen and logs nothing.
+q:T.repudiation:step:settings.open_window	failure	fl:T.repudiation:step:settings.open_window	
+q:T.spoofing:step:settings.open_window	n/a		Only the app's own status item, popover and main menu call show(); the app declares no URL scheme or IPC that opens it.
+q:T.tampering:step:settings.open_window	handled	code:App/Shared/KeptCopies/KeptCopies.swift:135-148;code:Shared/Settings/SettingsStore.swift:67-73	a planted backup is only listed; discard removes only the backup
+q:A.shows:step:settings.edit	failure	fl:A.shows:step:settings.edit	
+q:A.takes_input:step:settings.edit	failure	fl:A.takes_input:step:settings.edit	
+q:C.applied_long:step:settings.edit	handled	code:App/Refresh/SettingsChangeObserver.swift:34-44;code:Shared/Settings/SettingsStore.swift:85-92	a long drag writes small whole values; the poll applies at most one change per 500 ms
+q:C.belief:step:settings.edit	handled	code:App/Settings/SettingsView.swift:66-71;code:App/Settings/General/GeneralSettingsTab.swift:74-77	controls read the store; per-widget reference override is stated
+q:C.not_provided:step:settings.edit	handled	code:App/Settings/General/GeneralSettingsTab.swift:62-72	lock is disabled only with the card hidden, and a hint says why
+q:C.provided_unsafe:step:settings.edit	handled	code:App/Settings/VerseChanges/VerseChangesSettingsTab.swift:66-70;code:Shared/Settings/SettingsStore.swift:87-90	zero interval refused; an edit over a value it cannot keep copies it first
+q:C.stopped_early:step:settings.edit	handled	code:App/Shared/Controls/SliderSettingRow.swift:71-76	every slider tick is a complete snapped value
+q:C.wrong_timing:step:settings.edit	handled	code:App/Settings/General/GeneralSettingsTab.swift:35-37;code:App/Settings/General/GeneralSettingsTab.swift:117-131	translation offer follows the written language and needs a confirm
+q:G.after.shows:step:settings.edit	handled	code:Shared/Settings/SettingsStore.swift:23-24;code:App/Settings/SettingsView.swift:66-71	observed store redraws the control after the write
+q:G.after.takes_input:step:settings.edit	handled	code:App/Settings/SettingsView.swift:66-71;code:App/Overlay/OverlayFrameSaver.swift:40-42	every writer builds its whole value from the store at write time on the main actor
+q:G.as_well_as.shows:step:settings.edit	handled	code:App/Settings/Appearance/AppearanceSettingsTab.swift:103-105	preview verse rerolls only on a translation change
+q:G.as_well_as.takes_input:step:settings.edit	handled	code:App/Settings/VerseChanges/VerseChangesSettingsTab.swift:57-70;code:App/Settings/General/GeneralSettingsTab.swift:117-131	hours and minutes combine into one clamped total; a second field changes only on confirm
+q:G.before.shows:step:settings.edit	n/a		Controls show the store's value from their first body; nothing they show depends on an earlier step.
+q:G.before.takes_input:step:settings.edit	handled	code:App/Launch/AppDelegate.swift:73-87	the window and its controls exist only after the store is built
+q:G.early.shows:step:settings.edit	n/a		A control's value is read from the store on each body; there is no earlier value to show.
+q:G.early.takes_input:step:settings.edit	n/a		No control exists before the store is built (see G.before.takes_input).
+q:G.late.shows:step:settings.edit	handled	code:Shared/Settings/SettingsStore.swift:23-24	Observation redraws in the same run-loop turn
+q:G.late.takes_input:step:settings.edit	n/a		A late change, such as the colour panel after the window closes, writes the same whole value as any change.
+q:G.less.shows:step:settings.edit	failure	fl:G.less.shows:step:settings.edit	
+q:G.less.takes_input:step:settings.edit	n/a		Every control writes a complete value of its field; there is no partial input.
+q:G.more.shows:step:settings.edit	n/a		Each control shows one field; there is nothing extra to show.
+q:G.more.takes_input:step:settings.edit	handled	code:App/Refresh/SettingsChangeObserver.swift:34-44	rapid writes coalesce into one applied change per poll
+q:G.none.shows:step:settings.edit	n/a		Controls read the observed store on every body, so a write is always redrawn.
+q:G.none.takes_input:step:settings.edit	n/a		Without input no value is written and nothing is due.
+q:G.other_than.shows:step:settings.edit	failure	fl:G.other_than.shows:step:settings.edit	
+q:G.other_than.takes_input:step:settings.edit	handled	code:Shared/Settings/GradientTheme+SwiftUI.swift:7-18	a colour that has no sRGB form becomes opaque black instead of failing
+q:G.part_of.shows:step:settings.edit	n/a		A control shows one value; it cannot be partly drawn by this code.
+q:G.part_of.takes_input:step:settings.edit	handled	code:App/Settings/SettingsView.swift:69;code:Shared/Settings/SettingsStore.swift:85-92	a write is one assignment of the whole value
+q:G.reverse.shows:step:settings.edit	n/a		Showing a value cannot run backwards; undoing the change is G.reverse.takes_input.
+q:G.reverse.takes_input:step:settings.edit	failure	fl:G.reverse.takes_input:step:settings.edit	
+q:T.denial_of_service:step:settings.edit	handled	code:Shared/Settings/SettingsStore.swift:85-92	the rewrite check runs on a planted value once, then the app's small value replaces it
+q:T.elevation_of_privilege:step:settings.edit	n/a		An edit writes only the app's own settings key; no other party's input steers it.
+q:T.information_disclosure:step:settings.edit	handled	code:Shared/Settings/SettingsStore.swift:85-92;code:Shared/Platform/SharedDefaults.swift:53-60	written only to the App Group or the app's own preferences; nothing logged
+q:T.repudiation:step:settings.edit	n/a		Setting changes carry no author and nothing depends on proving who made one.
+q:T.spoofing:step:settings.edit	n/a		Edits come only from the app's own views; there is no inbound channel to pose as.
+q:T.tampering:step:settings.edit	handled	code:Shared/Settings/SettingsStore.swift:85-92	the app does not re-read during a run, so an edit writes over a rewritten value, copying it first when it would lose data
+q:A.shows:step:settings.commit_number	failure	fl:A.shows:step:settings.commit_number	
+q:A.takes_input:step:settings.commit_number	failure	fl:A.takes_input:step:settings.commit_number	
+q:C.applied_long:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:70-83;code:App/Settings/VerseChanges/IntField.swift:49-53	each arrow step writes a clamped value; arrows disable at the bounds
+q:C.belief:step:settings.commit_number	handled	code:App/Settings/SizePosition/SizePositionSettingsTab.swift:118-124;code:App/Overlay/OverlaySettingsApplier.swift:23	a stored position past the edge is pulled back on the card and the footer says so
+q:C.not_provided:step:settings.commit_number	failure	fl:C.not_provided:step:settings.commit_number	
+q:C.provided_unsafe:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:86-91;code:App/Settings/VerseChanges/IntField.swift:60-64	a focus change with no edit re-displays and writes nothing
+q:C.stopped_early:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:50-53;code:App/Settings/VerseChanges/IntField.swift:40-43	partial text is held until Return or focus loss, not committed per keystroke
+q:C.wrong_timing:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:43-58	commit only on Return or focus loss, so partial numbers are not clamped
+q:G.after.shows:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:100-104;code:App/Settings/VerseChanges/IntField.swift:73-77	the field re-reads the written value
+q:G.after.takes_input:step:settings.commit_number	failure	fl:G.after.takes_input:step:settings.commit_number	
+q:G.as_well_as.shows:step:settings.commit_number	n/a		The field shows only its own text and the unit suffix.
+q:G.as_well_as.takes_input:step:settings.commit_number	handled	code:App/Settings/VerseChanges/VerseChangesSettingsTab.swift:57-70;code:App/Settings/VerseChanges/IntField.swift:45-47	a clamped total updates the other field when it has no pending edit
+q:G.before.shows:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:54;code:App/Settings/VerseChanges/IntField.swift:44	the field shows the stored value on appear
+q:G.before.takes_input:step:settings.commit_number	n/a		Typing needs the field on screen, which already shows the stored value.
+q:G.early.shows:step:settings.commit_number	n/a		The field shows only the stored value or the person's own typing; there is nothing to show early.
+q:G.early.takes_input:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:69-83	the stepper steps from the typed value before commit
+q:G.late.shows:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:55-58	an outside change shows once no edit is pending
+q:G.late.takes_input:step:settings.commit_number	failure	fl:G.after.takes_input:step:settings.commit_number	
+q:G.less.shows:step:settings.commit_number	handled	code:App/Shared/Controls/NumericInput.swift:29-31;code:App/Shared/Controls/NumericInput.swift:41-43	rounded to the decimals shown
+q:G.less.takes_input:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:92-95;code:App/Settings/VerseChanges/IntField.swift:65-68	empty or unparsable text restores the stored value
+q:G.more.shows:step:settings.commit_number	n/a		The field shows one number; nothing extra can be shown.
+q:G.more.takes_input:step:settings.commit_number	failure	fl:A.takes_input:step:settings.commit_number	
+q:G.none.shows:step:settings.commit_number	n/a		display() runs on appear and after every write, so the field always has text.
+q:G.none.takes_input:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:88-91	no edit means no write
+q:G.other_than.shows:step:settings.commit_number	failure	fl:G.other_than.takes_input:step:settings.commit_number	
+q:G.other_than.takes_input:step:settings.commit_number	failure	fl:G.other_than.takes_input:step:settings.commit_number	
+q:G.part_of.shows:step:settings.commit_number	n/a		The field text is set whole by display(); it cannot be partly set.
+q:G.part_of.takes_input:step:settings.commit_number	handled	code:App/Shared/Controls/NumericInput.swift:12-15	a fraction in a whole-number field is rounded, not refused
+q:G.reverse.shows:step:settings.commit_number	failure	fl:G.reverse.shows:step:settings.commit_number	
+q:G.reverse.takes_input:step:settings.commit_number	n/a		Undo in the field editor reverts typing only; a committed number is a new change, like any other edit.
+q:T.denial_of_service:step:settings.commit_number	n/a		The field's value comes from stored settings any local process can write without a range check, but the field only formats and clamps it; nothing it does can be exhausted or wedged
+q:T.elevation_of_privilege:step:settings.commit_number	n/a		The field writes one setting the person could set anyway.
+q:T.information_disclosure:step:settings.commit_number	n/a		The field shows a number the person set, on their screen; nothing is logged.
+q:T.repudiation:step:settings.commit_number	n/a		Nothing depends on who typed a number.
+q:T.spoofing:step:settings.commit_number	n/a		Only the person's keyboard input reaches the field.
+q:T.tampering:step:settings.commit_number	handled	code:App/Shared/Controls/InlineNumericField.swift:70-75;code:App/Shared/Controls/InlineNumericField.swift:100-104	an out-of-range stored value is shown, and the next commit or step clamps it into range
+q:A.observes:step:settings.other_surface	handled	code:App/Overlay/OverlayPanel.swift:21-27;code:App/Overlay/OverlayFrameTracker.swift:41-54;code:App/Overlay/OverlayFrameSaver.swift:20-27	AppKit move and resize events, once per event, debounced; drag end saves at once
+q:A.takes_input:step:settings.other_surface	handled	code:App/Popover/MenuBarContentView.swift:59-68;code:App/Overlay/OverlayCardView.swift:78-87	booleans written as whole values
+q:A.time:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameSaver.swift:26	DispatchTime is monotonic uptime
+q:C.applied_long:step:settings.other_surface	handled	code:App/Popover/MenuBarContentView.swift:31-33	a lock left on can be undone from the popover
+q:C.belief:step:settings.other_surface	handled	code:App/Popover/MenuBarContentView.swift:31-33;code:App/Overlay/OverlayPanel.swift:61-64	card menu is unreachable while locked; unlock lives in the popover
+q:C.not_provided:step:settings.other_surface	handled	code:App/Popover/MenuBarContentView.swift:32-33	lock is disabled only while the card is hidden
+q:C.provided_unsafe:step:settings.other_surface	handled	code:App/Overlay/OverlayPanel.swift:61-64	a locked card ignores the mouse, so no drag writes a frame
+q:C.stopped_early:step:settings.other_surface	handled	code:App/Overlay/OverlayPanel.swift:21-27;code:App/Overlay/OverlayFrameTracker.swift:52-54	the frame is saved when the drag or resize ends
+q:C.wrong_timing:step:settings.other_surface	handled	code:App/Overlay/OverlaySettingsApplier.swift:21-24	a poll during a drag does not move the card
+q:G.after.observes:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameTracker.swift:22-33;code:App/Overlay/OverlayFrameTracker.swift:41-50	moves caused by applying a stored frame are not saved
+q:G.after.takes_input:step:settings.other_surface	handled	code:Shared/Verses/Pools/VersePoolStore.swift:105-110;code:App/Settings/Verses/VersesSettingsTab.swift:145-150	a deleted pool's id resolves to curated until settings follow
+q:G.after.time:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameTracker.swift:26-28	a pending save is cancelled when a stored frame is applied
+q:G.as_well_as.observes:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameTracker.swift:41-50	programmatic stored-frame moves are excluded; moves made by macOS are under G.other_than.observes
+q:G.as_well_as.takes_input:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameSaver.swift:36-43	the save changes only the frame of the current whole value
+q:G.as_well_as.time:step:settings.other_surface	n/a		The only timer is the 0.4 s save; nothing else runs on it.
+q:G.before.observes:step:settings.other_surface	n/a		Move events come only from the panel, which exists before its delegate is set.
+q:G.before.takes_input:step:settings.other_surface	n/a		The popover and card exist only after launch builds the store.
+q:G.before.time:step:settings.other_surface	n/a		The save timer starts only after a move event.
+q:G.early.observes:step:settings.other_surface	n/a		A move event cannot arrive before the move it reports.
+q:G.early.takes_input:step:settings.other_surface	n/a		Toggles act only when clicked; there is no earlier moment for them.
+q:G.early.time:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameTracker.swift:52-54;code:App/Overlay/OverlayPanel.swift:26	a save mid-resize is followed by one at the end
+q:G.late.observes:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameSaver.swift:20-27	a late event only restarts the 0.4 s wait
+q:G.late.takes_input:step:settings.other_surface	n/a		A late toggle writes the same whole value as an early one.
+q:G.late.time:step:settings.other_surface	handled	code:App/Overlay/OverlayScreen.swift:8-19	a save lost to quitting within 0.4 s is redone by clamping at next apply
+q:G.less.observes:step:settings.other_surface	handled	code:App/Overlay/OverlayPanel.swift:26	the drag end saves even without move events
+q:G.less.takes_input:step:settings.other_surface	n/a		Each toggle writes one complete boolean.
+q:G.less.time:step:settings.other_surface	n/a		The 0.4 s save runs once per quiet period; firing less only merges saves.
+q:G.more.observes:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameSaver.swift:20-27	many events during a drag debounce into one save
+q:G.more.takes_input:step:settings.other_surface	handled	code:App/Refresh/SettingsChangeObserver.swift:34-44	rapid toggles coalesce per poll
+q:G.more.time:step:settings.other_surface	n/a		Each scheduleSave cancels the previous work item, so the timer cannot fire more than once per quiet period.
+q:G.none.observes:step:settings.other_surface	handled	code:App/Overlay/OverlayPanel.swift:26	no events, no change; a drag still saves on mouse-up
+q:G.none.takes_input:step:settings.other_surface	n/a		Without a click nothing is written.
+q:G.none.time:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameTracker.swift:27	a save is dropped only when a stored frame replaces it
+q:G.other_than.observes:step:settings.other_surface	failure	fl:G.other_than.observes:step:settings.other_surface	
+q:G.other_than.takes_input:step:settings.other_surface	n/a		Each control writes only the field it names.
+q:G.other_than.time:step:settings.other_surface	n/a		The timer only delays the save; nothing reads the time it fires.
+q:G.part_of.observes:step:settings.other_surface	n/a		A move event is one notification; it carries no data to arrive in part.
+q:G.part_of.takes_input:step:settings.other_surface	handled	code:Shared/Verses/Pools/VersePoolStore.swift:105-110	a pool deleted without the settings write resolves to curated
+q:G.part_of.time:step:settings.other_surface	n/a		The save is one work item; it runs whole or not at all.
+q:G.reverse.observes:step:settings.other_surface	n/a		A move back is just another move and is saved the same way.
+q:G.reverse.takes_input:step:settings.other_surface	n/a		Toggling back writes the earlier value again like any change.
+q:G.reverse.time:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameSaver.swift:26	uptime clock is not moved by wall-clock changes
+q:T.denial_of_service:step:settings.other_surface	n/a		Nothing another party controls feeds the toggles or the frame save.
+q:T.elevation_of_privilege:step:settings.other_surface	n/a		These surfaces write only the app's own settings.
+q:T.information_disclosure:step:settings.other_surface	n/a		The card frame and toggles are written only to the settings domain and logged nowhere.
+q:T.repudiation:step:settings.other_surface	n/a		Nothing depends on who moved or locked the card.
+q:T.spoofing:step:settings.other_surface	n/a		Moving another app's window needs Accessibility permission, which the attacker in scope does not have; no IPC reaches these writers.
+q:T.tampering:step:settings.other_surface	handled	code:App/Overlay/OverlayFrameSaver.swift:36-43	writes from the in-memory value; a value rewritten in storage during the run is not read
+q:A.shows:step:settings.shared_warning	failure	fl:A.shows:step:settings.shared_warning	
+q:C.applied_long:step:settings.shared_warning	handled	code:Shared/Settings/SettingsStore.swift:36;code:App/Settings/General/GeneralSettingsTab.swift:90	the store stays on standard defaults all run, so the warning stays true
+q:C.belief:step:settings.shared_warning	failure	fl:C.belief:step:settings.shared_warning	
+q:C.not_provided:step:settings.shared_warning	failure	fl:C.not_provided:step:settings.shared_warning	
+q:C.provided_unsafe:step:settings.shared_warning	handled	code:App/Settings/General/GeneralSettingsTab.swift:90-99;code:Shared/Platform/SharedDefaults.swift:53-60	shown only when this app writes outside the App Group, where the widget cannot read its settings
+q:C.stopped_early:step:settings.shared_warning	n/a		The warning is a static section; it has no duration to cut short.
+q:C.wrong_timing:step:settings.shared_warning	handled	code:App/Launch/AppDelegate.swift:26-30	isShared is known before any window exists
+q:G.after.shows:step:settings.shared_warning	n/a		Nothing follows the warning that it must precede.
+q:G.as_well_as.shows:step:settings.shared_warning	n/a		The section holds only the warning label.
+q:G.before.shows:step:settings.shared_warning	handled	code:App/Launch/AppDelegate.swift:26-30	the probe finishes before the store and window are built
+q:G.early.shows:step:settings.shared_warning	n/a		isShared is fixed before the tab can be drawn; there is no earlier state to show.
+q:G.late.shows:step:settings.shared_warning	failure	fl:G.late.shows:step:settings.shared_warning	
+q:G.less.shows:step:settings.shared_warning	n/a		The warning is about the settings domain, which is what this flow's invariant asks for; pool sharing is not a setting.
+q:G.more.shows:step:settings.shared_warning	n/a		One section, drawn once per body; it cannot repeat.
+q:G.none.shows:step:settings.shared_warning	failure	fl:C.not_provided:step:settings.shared_warning	
+q:G.other_than.shows:step:settings.shared_warning	failure	fl:C.belief:step:settings.shared_warning	
+q:G.part_of.shows:step:settings.shared_warning	n/a		The label is one localized string with an icon; it is drawn whole.
+q:G.reverse.shows:step:settings.shared_warning	n/a		isShared is a constant for the run, so the warning never appears or disappears mid-run.
+q:A.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87;code:Shared/Settings/StoredSettings.swift:197-199;code:Shared/Platform/JSONIngest.swift:78-84	reads the stored value only to decide on a backup; any shape is accepted
+q:A.writes:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:85-92	relies on the writes landing and on no other writer; see as:settings.persist.a1 and a2
+q:G.after.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87-91	read and write run back to back on the main actor
+q:G.after.writes:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:47-51;code:App/Refresh/SettingsChangeObserver.swift:37	saved synchronously in didSet before any poll or widget read
+q:G.as_well_as.reads:step:settings.persist	handled	code:Shared/Platform/JSONIngest.swift:52-56;code:Shared/Settings/SettingsStore.swift:87	the rewrite check runs only when something is stored; cost per change only
+q:G.as_well_as.writes:step:settings.persist	failure	fl:G.as_well_as.writes:step:settings.persist	
+q:G.before.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:54-60;code:Shared/Settings/SettingsStore.swift:75-82	init and reload assign without persisting
+q:G.before.writes:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87-91	backup is written before the settings key
+q:G.early.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:54-60	nothing persists before the store has read
+q:G.early.writes:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:47-51;code:App/Overlay/OverlayFrameSaver.swift:20-28	intermediate slider values are whole valid values; frame writes are debounced
+q:G.late.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87	
+q:G.late.writes:step:settings.persist	handled	code:App/Overlay/OverlayPanel.swift:21-27;code:App/Overlay/OverlayFrameTracker.swift:52-54;code:Shared/Settings/SettingsStore.swift:91	drag and live resize end save at once; cfprefsd flush is as:settings.persist.a1
+q:G.less.reads:step:settings.persist	failure	fl:G.less.reads:step:settings.persist	
+q:G.less.writes:step:settings.persist	failure	fl:G.less.writes:step:settings.persist	
+q:G.more.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87	one read per change
+q:G.more.writes:step:settings.persist	handled	code:App/Overlay/OverlayFrameSaver.swift:20-28;code:Shared/Settings/SettingsStore.swift:91	each write is a whole valid value; frame saves debounced 0.4 s
+q:G.none.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87;code:Shared/Platform/JSONIngest.swift:66-68	nothing stored means no backup and a plain write
+q:G.none.writes:step:settings.persist	failure	fl:G.none.writes:step:settings.persist	
+q:G.other_than.reads:step:settings.persist	handled	code:Shared/Platform/JSONIngest.swift:66-68;code:Shared/Settings/SettingsStore.swift:87-88;code:Shared/Platform/KeptCopy.swift:37-40	a non-Data value loads nothing and is kept as stored
+q:G.other_than.writes:step:settings.persist	failure	fl:G.other_than.writes:step:settings.persist	
+q:G.part_of.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87	one key read
+q:G.part_of.writes:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87-91;code:Shared/Settings/SettingsStore.swift:95-99	a crash between backup and write leaves both readable and the backup still reported
+q:G.reverse.reads:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87	read has no direction
+q:G.reverse.writes:step:settings.persist	failure	fl:X.two_writers:step:settings.persist	
+q:T.denial_of_service:step:settings.persist	failure	fl:T.denial_of_service:step:settings.persist	
+q:T.elevation_of_privilege:step:settings.persist	n/a		persist writes only the app's own value into its own domains; anything it could be made to write the attacker can already write
+q:T.information_disclosure:step:settings.persist	handled	code:App/Bibliada.entitlements:5-10	stored in the sandboxed App Group or the app container; no network entitlement
+q:T.repudiation:step:settings.persist	n/a		settings changes are the person's own and nothing relies on knowing who made one
+q:T.spoofing:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:87-88;code:Shared/Settings/StoredSettings.swift:82-110	the stored value is trusted only to decide on a backup; fields are salvaged one by one
+q:T.tampering:step:settings.persist	failure	fl:T.tampering:step:settings.overlay_apply	
+q:X.after_teardown:step:settings.persist	handled	code:App/Launch/AppDelegate.swift:8-9;code:App/Overlay/OverlayFrameSaver.swift:22-24	store lives for the process; pending frame save holds it weakly
+q:X.post_observer_order:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:47-51;code:App/Refresh/SettingsChangeObserver.swift:37	poll reads the in-memory value set before persist
+q:X.reentrancy:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:47-51;code:Shared/Settings/SettingsStore.swift:85-92	persist changes only keepsUnreadableSettings, never settings
+q:X.two_flows:step:settings.persist	handled	code:App/Overlay/OverlayFrameSaver.swift:36-43;code:App/Overlay/OverlayCardView.swift:78-86;code:Shared/Settings/SettingsStore.swift:67-73	all writers start from store.settings on the main actor
+q:X.two_writers:step:settings.persist	failure	fl:X.two_writers:step:settings.persist	
+q:X.writer_reader:step:settings.persist	handled	code:Shared/Settings/SettingsStore.swift:91;code:Shared/Settings/StoredSettings.swift:197-199	one key holds the whole value; a reader sees old or new whole
+q:A.shows:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:35-41;code:App/Popover/MenuBarContentView.swift:17-29	tabs and popover read language and look from the observed store; main menu by draft-default only at launch
+q:C.applied_long:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:66-71	redraw follows each value; nothing is held
+q:C.belief:step:settings.views_redraw	failure	fl:X.two_writers:step:settings.persist	
+q:C.not_provided:step:settings.views_redraw	failure	fl:C.not_provided:step:settings.views_redraw	
+q:C.provided_unsafe:step:settings.views_redraw	handled	code:App/Shared/Controls/InlineNumericField.swift:24-37	typed text is held by the field until commit, so a redraw does not replace it
+q:C.stopped_early:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:37-48	SwiftUI redraws the whole body
+q:C.wrong_timing:step:settings.views_redraw	failure	fl:C.not_provided:step:settings.views_redraw	
+q:G.after.shows:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:35-39	Observation redraws on the next frame
+q:G.as_well_as.shows:step:settings.views_redraw	handled	code:App/Settings/Appearance/AppearanceSettingsTab.swift:103-105	only a translation change redraws the preview verse
+q:G.before.shows:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:66-71	
+q:G.early.shows:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:66-71	
+q:G.late.shows:step:settings.views_redraw	failure	fl:C.not_provided:step:settings.views_redraw	
+q:G.less.shows:step:settings.views_redraw	failure	fl:C.not_provided:step:settings.views_redraw	
+q:G.more.shows:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:66-71	each slider tick redraws a whole valid value
+q:G.none.shows:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:35;code:App/Popover/MenuBarContentView.swift:17-21	a closed window or popover reads the store again when shown
+q:G.other_than.shows:step:settings.views_redraw	failure	fl:T.tampering:step:settings.overlay_apply	
+q:G.part_of.shows:step:settings.views_redraw	handled	code:App/Popover/MenuBarController.swift:79-84	popover is measured before each show and closes before Settings opens
+q:G.reverse.shows:step:settings.views_redraw	handled	code:App/Settings/SettingsView.swift:66-71	
+q:T.denial_of_service:step:settings.views_redraw	failure	fl:T.tampering:step:settings.overlay_apply	
+q:T.elevation_of_privilege:step:settings.views_redraw	n/a		views only draw and write the in-process store through the person's controls
+q:T.information_disclosure:step:settings.views_redraw	n/a		the views show the person's own settings on their own screen; nothing is logged
+q:T.repudiation:step:settings.views_redraw	n/a		no action here needs attribution
+q:T.spoofing:step:settings.views_redraw	n/a		the views trust only the in-process store, which no other process can reach
+q:T.tampering:step:settings.views_redraw	failure	fl:T.tampering:step:settings.overlay_apply	
+q:A.time:step:settings.poll	handled	code:App/Refresh/SettingsChangeObserver.swift:35;code:App/Launch/AppDelegate.swift:56	Duration sleep, not the wall clock; needs the main actor free, see as:settings.poll.a1
+q:G.after.time:step:settings.poll	handled	code:App/Overlay/OverlaySettingsApplier.swift:21-22	a change seen during a drag does not move the card
+q:G.as_well_as.time:step:settings.poll	handled	code:App/Overlay/OverlaySettingsApplier.swift:21-22;code:App/Refresh/SettingsChangeObserver.swift:39-40	an unchanged tick does nothing
+q:G.before.time:step:settings.poll	handled	code:App/Refresh/AppState.swift:112-116;code:App/Refresh/SettingsChangeObserver.swift:32	baseline taken at start, after the stores exist
+q:G.early.time:step:settings.poll	handled	code:Shared/Settings/SettingsStore.swift:47-51;code:App/Refresh/SettingsChangeObserver.swift:37	the value read is already in memory
+q:G.late.time:step:settings.poll	handled	code:App/Refresh/SettingsChangeObserver.swift:35	late only while the main actor is busy; see as:settings.poll.a1
+q:G.less.time:step:settings.poll	handled	code:App/Refresh/SettingsChangeObserver.swift:40-44	coalesced changes report the latest value against the last seen
+q:G.more.time:step:settings.poll	failure	fl:G.more.time:step:settings.poll	
+q:G.none.time:step:settings.poll	handled	code:App/Refresh/AppState.swift:115;code:App/Refresh/SettingsChangeObserver.swift:30-47	started once at launch; the loop exits only on cancel
+q:G.other_than.time:step:settings.poll	handled	code:App/Refresh/SettingsChangeObserver.swift:35	sleep counts a Duration, so wall-clock changes do not matter
+q:G.part_of.time:step:settings.poll	handled	code:App/Refresh/SettingsChangeObserver.swift:35-36	an interrupted sleep is checked for cancellation and the loop goes on
+q:G.reverse.time:step:settings.poll	handled	code:App/Refresh/SettingsChangeObserver.swift:35	a clock set back does not affect the Duration sleep
+q:A.time:step:settings.rearm	handled	code:Shared/Verses/RefreshTiming.swift:16-37;code:App/Refresh/RefreshScheduler.swift:83-91	counts from lastFetchDate by the wall clock; behind or ahead handled
+q:G.after.time:step:settings.rearm	handled	code:App/Refresh/AppState.swift:162-170;code:App/Refresh/AppState.swift:151	a fetch queued by the same change re-arms again from its own date
+q:G.as_well_as.time:step:settings.rearm	handled	code:App/Refresh/RefreshScheduler.swift:94-96	each arm replaces the timer
+q:G.before.time:step:settings.rearm	handled	code:App/Refresh/AppState.swift:151;code:App/Refresh/RefreshScheduler.swift:83-91	re-arm before a pending fetch is redone after it
+q:G.early.time:step:settings.rearm	failure	fl:G.early.time:step:settings.rearm	
+q:G.late.time:step:settings.rearm	failure	fl:G.late.time:step:settings.rearm	
+q:G.less.time:step:settings.rearm	handled	code:App/Refresh/RefreshScheduler.swift:109-115	a sleep across system sleep is re-checked on wake
+q:G.more.time:step:settings.rearm	failure	fl:G.more.time:step:settings.rearm	
+q:G.none.time:step:settings.rearm	handled	code:App/Refresh/SettingsChangeObserver.swift:39-44	an interval changed and changed back is no change
+q:G.other_than.time:step:settings.rearm	handled	code:Shared/Settings/AppSettings.swift:86-90;code:Shared/Verses/RefreshTiming.swift:32-37	an out-of-range stored interval is clamped
+q:G.part_of.time:step:settings.rearm	handled	code:App/Refresh/RefreshScheduler.swift:99-105	a replaced timer whose refresh is in flight still applies it but arms nothing
+q:G.reverse.time:step:settings.rearm	handled	code:Shared/Verses/RefreshTiming.swift:26-35;code:App/Refresh/RefreshScheduler.swift:83-91	clock behind the last fetch arms one interval from now
+q:A.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayScreen.swift:8-18	needs the panel's screen to be the display the frame is for; see as:settings.overlay_apply.a1
+q:A.shows:step:settings.overlay_apply	handled	code:Shared/Verses/VerseCardView.swift:22-23;code:App/Overlay/OverlayCardView.swift:22-31	text scales with the card and menus follow the language; no contrast check on chosen colours
+q:C.applied_long:step:settings.overlay_apply	handled	code:App/Popover/MenuBarContentView.swift:31-33;code:App/Overlay/OverlayPanel.swift:61-64	a locked card can be unlocked from the popover
+q:C.belief:step:settings.overlay_apply	failure	fl:G.other_than.reads:step:settings.overlay_apply	
+q:C.not_provided:step:settings.overlay_apply	handled	code:App/Overlay/OverlaySettingsApplier.swift:21-22;code:App/Overlay/OverlayPanel.swift:21-27	a frame skipped during a drag is replaced by the drag's own saved frame
+q:C.provided_unsafe:step:settings.overlay_apply	handled	code:App/Overlay/OverlaySettingsApplier.swift:21-22	no frame is applied during a drag or live resize
+q:C.stopped_early:step:settings.overlay_apply	handled	code:App/Overlay/OverlaySettingsApplier.swift:17-25	apply is synchronous
+q:C.wrong_timing:step:settings.overlay_apply	handled	code:App/Overlay/OverlayWindowController.swift:82-85;code:App/Refresh/AppState.swift:165-171	lock applied before show; enable handled before restyle
+q:G.after.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayFrameTracker.swift:57-63	a screen change after the clamp is clamped again
+q:G.after.shows:step:settings.overlay_apply	handled	code:App/Overlay/OverlaySettingsApplier.swift:17-19	
+q:G.as_well_as.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayScreen.swift:8-18	
+q:G.as_well_as.shows:step:settings.overlay_apply	failure	fl:G.as_well_as.shows:step:settings.overlay_apply	
+q:G.before.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayScreen.swift:14-16	with no screen the frame is used as stored
+q:G.before.shows:step:settings.overlay_apply	handled	code:App/Overlay/OverlayHost.swift:20-29;code:App/Overlay/OverlayWindowController.swift:34-37	the card is built from the settings of the moment
+q:G.early.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayWindowController.swift:37	
+q:G.early.shows:step:settings.overlay_apply	handled	code:App/Overlay/OverlayHost.swift:36-38	a change before the card exists is a no-op; the card is built from current settings
+q:G.late.reads:step:settings.overlay_apply	handled	code:App/Refresh/SettingsChangeObserver.swift:35	
+q:G.late.shows:step:settings.overlay_apply	handled	code:App/Refresh/SettingsChangeObserver.swift:35;code:App/Refresh/AppState.swift:171	within one poll
+q:G.less.reads:step:settings.overlay_apply	failure	fl:G.less.reads:step:settings.overlay_apply	
+q:G.less.shows:step:settings.overlay_apply	handled	code:App/Overlay/OverlayVisibility.swift:15-20;code:App/Overlay/MissionControlObserver.swift:32-42	fade under Mission Control clears on the next activation or Space change
+q:G.more.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayScreen.swift:8-18	
+q:G.more.shows:step:settings.overlay_apply	handled	code:App/Refresh/SettingsChangeObserver.swift:39-40	only changed values redraw
+q:G.none.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayScreen.swift:14-16	
+q:G.none.shows:step:settings.overlay_apply	handled	code:App/Overlay/OverlayHost.swift:20-29;code:App/Overlay/OverlayHost.swift:36-38	no card until first enable, then built from current settings
+q:G.other_than.reads:step:settings.overlay_apply	failure	fl:G.other_than.reads:step:settings.overlay_apply	
+q:G.other_than.shows:step:settings.overlay_apply	failure	fl:T.tampering:step:settings.overlay_apply	
+q:G.part_of.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayScreen.swift:8-18	
+q:G.part_of.shows:step:settings.overlay_apply	handled	code:App/Overlay/OverlaySettingsApplier.swift:17-25	
+q:G.reverse.reads:step:settings.overlay_apply	handled	code:App/Overlay/OverlayFrameTracker.swift:57-63	
+q:G.reverse.shows:step:settings.overlay_apply	handled	code:App/Overlay/OverlayHost.swift:20-30	off then on hides and shows the same panel
+q:T.denial_of_service:step:settings.overlay_apply	failure	fl:T.tampering:step:settings.overlay_apply	
+q:T.elevation_of_privilege:step:settings.overlay_apply	n/a		applying settings draws and positions the app's own panel only
+q:T.information_disclosure:step:settings.overlay_apply	n/a		the card shows only a Bible verse on the person's own desktop
+q:T.repudiation:step:settings.overlay_apply	n/a		no action here needs attribution
+q:T.spoofing:step:settings.overlay_apply	n/a		the overlay trusts only values polled from the in-process store
+q:T.tampering:step:settings.overlay_apply	failure	fl:T.tampering:step:settings.overlay_apply	
+q:A.reads:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:66-70;code:Shared/Verses/Pools/VersePoolStore.swift:105-111;code:Shared/Verses/ShuffleBag+Storage.swift:117-124	unbundled ids fall back to the default; a missing pool is the curated one
+q:A.shows:step:settings.translation_fetch	handled	code:App/Overlay/OverlayWindowController.swift:96-98;code:App/Refresh/AppState.swift:145-150	
+q:A.writes:step:settings.translation_fetch	handled	code:Shared/Platform/SharedDefaults.swift:97-110;code:Shared/Verses/VerseCache.swift:88-97;code:Shared/Verses/ShuffleBag+Storage.swift:127-136	writes copy lossy stored values first; domain memo keeps one domain once shared
+q:C.applied_long:step:settings.translation_fetch	failure	fl:C.applied_long:step:settings.translation_fetch	
+q:C.belief:step:settings.translation_fetch	failure	fl:C.belief:step:settings.translation_fetch	
+q:C.not_provided:step:settings.translation_fetch	failure	fl:C.not_provided:step:settings.translation_fetch	
+q:C.provided_unsafe:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:160;code:App/Refresh/AppState.swift:168-170	only a changed translation id fetches
+q:C.stopped_early:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:182;code:Shared/Verses/RefreshTiming.swift:40-43	a fetch cut short leaves the cache in the old translation, which the widget redraws itself
+q:C.wrong_timing:step:settings.translation_fetch	failure	fl:C.wrong_timing:step:settings.translation_fetch	
+q:G.after.reads:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:146	translation is read when the fetch runs, so the latest wins
+q:G.after.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:147-149	
+q:G.after.writes:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:182;code:App/Refresh/AppState.swift:150	cache saved before the widget reload
+q:G.as_well_as.reads:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:72-79	
+q:G.as_well_as.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:168-170	a new verse is drawn by design
+q:G.as_well_as.writes:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:11-12;code:Shared/Verses/ShuffleBag+Storage.swift:127-136	a new translation set may start a new round, as the provider states
+q:G.before.reads:step:settings.translation_fetch	handled	code:App/Launch/AppDelegate.swift:45-49	
+q:G.before.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:145-150	
+q:G.before.writes:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:177-183	
+q:G.early.reads:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:146	
+q:G.early.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:147-149	
+q:G.early.writes:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:182	
+q:G.late.reads:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:131-133	
+q:G.late.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:131-133	
+q:G.late.writes:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:131-133	
+q:G.less.reads:step:settings.translation_fetch	failure	fl:C.belief:step:settings.translation_fetch	
+q:G.less.shows:step:settings.translation_fetch	handled	code:App/Overlay/OverlayHost.swift:32-34;code:App/Popover/MenuBarContentView.swift:21	with the card off the verse still shows in the popover
+q:G.less.writes:step:settings.translation_fetch	handled	code:Shared/Verses/VerseCache.swift:88-97;code:Shared/Verses/RefreshTiming.swift:40-43	a cache left in the old translation makes the widget draw in the new one
+q:G.more.reads:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:72-79	the deck is rebuilt only when pool or translations change
+q:G.more.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:130-142	two quick changes show two verses in turn, the last in the latest translation
+q:G.more.writes:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:130-142;code:Shared/Verses/ShuffleBag+Storage.swift:127-136	each queued fetch spends one draw; nothing is lost
+q:G.none.reads:step:settings.translation_fetch	handled	code:Shared/Verses/ShuffleBag+Storage.swift:117-124;code:Shared/Verses/ShuffleBag+Storage.swift:130-131;code:Shared/Verses/VerseProvider.swift:19	an unreadable bag is kept and a new round dealt
+q:G.none.shows:step:settings.translation_fetch	handled	code:App/Overlay/OverlayHost.swift:32-34;code:App/Popover/MenuBarContentView.swift:21	
+q:G.none.writes:step:settings.translation_fetch	handled	code:Shared/Verses/RefreshTiming.swift:40-43;code:Widget/VerseTimelineProvider.swift:76-80	without the cache write the widget draws in the new translation itself
+q:G.other_than.reads:step:settings.translation_fetch	handled	code:Shared/Verses/Pools/VersePoolStore.swift:105-111	a deleted or empty pool reads as the curated one
+q:G.other_than.shows:step:settings.translation_fetch	failure	fl:C.belief:step:settings.translation_fetch	
+q:G.other_than.writes:step:settings.translation_fetch	handled	code:Shared/Platform/SharedDefaults.swift:52-60;code:Shared/Verses/RefreshTiming.swift:40-43	cache in another domain only makes the widget draw its own verse in the right translation
+q:G.part_of.reads:step:settings.translation_fetch	handled	code:Shared/Verses/ShuffleBag.swift:115-134	a round that is not a full permutation does not decode
+q:G.part_of.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:145-150	
+q:G.part_of.writes:step:settings.translation_fetch	handled	code:Shared/Verses/ShuffleBag+Storage.swift:127-136;code:Shared/Verses/VerseCache.swift:88-97	bag and cache are separate whole-value keys
+q:G.reverse.reads:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:160;code:App/Refresh/AppState.swift:168-170	switching back is another change and fetches again
+q:G.reverse.shows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:168-170	
+q:G.reverse.writes:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:168-170	
+q:T.denial_of_service:step:settings.translation_fetch	failure	fl:T.denial_of_service:step:settings.translation_fetch	
+q:T.elevation_of_privilege:step:settings.translation_fetch	n/a		the fetch reads bundled text and writes only the app's own cache and bag
+q:T.information_disclosure:step:settings.translation_fetch	n/a		it stores only a Bible verse and a shuffle order in the sandboxed App Group
+q:T.repudiation:step:settings.translation_fetch	n/a		no action here needs attribution
+q:T.spoofing:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:48;code:Shared/Verses/VerseProvider.swift:89-95	the cached verse is used only as the reference to avoid
+q:T.tampering:step:settings.translation_fetch	handled	code:Shared/Verses/ShuffleBag.swift:69-80;code:Shared/Verses/ShuffleBag.swift:115-134;code:Shared/Verses/ShuffleBag.swift:216-219	a crafted round must be a full permutation with position in range, else a new round
+q:X.after_teardown:step:settings.translation_fetch	handled	code:App/Launch/AppDelegate.swift:69	AppState lives for the process
+q:X.post_observer_order:step:settings.translation_fetch	handled	code:Shared/Verses/VerseProvider.swift:182;code:App/Refresh/AppState.swift:150;code:Shared/Verses/RefreshTiming.swift:40-43	if the widget reads before the cache write lands it draws in the new translation itself
+q:X.reentrancy:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:126-142	each refresh waits for the one before
+q:X.two_flows:step:settings.translation_fetch	handled	code:App/Refresh/AppState.swift:126-142	timer, manual and translation refreshes share one queue
+q:X.two_writers:step:settings.translation_fetch	handled	code:Shared/Verses/ShuffleBag+Storage.swift:3-6;code:Shared/Verses/VerseProvider.swift:19	simultaneous app and widget draws can repeat a verse, as documented; no setting is affected
+q:X.writer_reader:step:settings.translation_fetch	handled	code:Shared/Verses/VerseCache.swift:84-97	the cache is one whole-value key
+q:A.calls:step:settings.widget_reload	handled	code:App/Refresh/WidgetReloader.swift:3-16	fire and forget; relies on WidgetKit, see as:settings.widget_reload.a1
+q:C.applied_long:step:settings.widget_reload	handled	code:App/Refresh/WidgetReloader.swift:13-15	one request, nothing held
+q:C.belief:step:settings.widget_reload	failure	fl:G.more.calls:step:settings.widget_reload	
+q:C.not_provided:step:settings.widget_reload	failure	fl:C.not_provided:step:settings.widget_reload	
+q:C.provided_unsafe:step:settings.widget_reload	failure	fl:C.provided_unsafe:step:settings.widget_reload	
+q:C.stopped_early:step:settings.widget_reload	handled	code:App/Refresh/WidgetReloader.swift:13-15	one call
+q:C.wrong_timing:step:settings.widget_reload	handled	code:App/Refresh/AppState.swift:146-150	reload asked after the cache is saved
+q:G.after.calls:step:settings.widget_reload	handled	code:Widget/VerseTimelineProvider.swift:96-101	a late reload re-reads settings then
+q:G.as_well_as.calls:step:settings.widget_reload	failure	fl:C.provided_unsafe:step:settings.widget_reload	
+q:G.before.calls:step:settings.widget_reload	handled	code:App/Refresh/AppState.swift:146-150	
+q:G.early.calls:step:settings.widget_reload	handled	code:App/Refresh/AppState.swift:146-150	
+q:G.late.calls:step:settings.widget_reload	failure	fl:G.more.calls:step:settings.widget_reload	
+q:G.less.calls:step:settings.widget_reload	failure	fl:G.more.calls:step:settings.widget_reload	
+q:G.more.calls:step:settings.widget_reload	failure	fl:G.more.calls:step:settings.widget_reload	
+q:G.none.calls:step:settings.widget_reload	failure	fl:C.not_provided:step:settings.widget_reload	
+q:G.other_than.calls:step:settings.widget_reload	handled	code:App/Refresh/WidgetReloader.swift:8;code:Widget/BibliadaWidgetBundle.swift:18	kinds match
+q:G.part_of.calls:step:settings.widget_reload	handled	code:App/Refresh/WidgetReloader.swift:13-15	a single request
+q:G.reverse.calls:step:settings.widget_reload	n/a		a reload request cannot be undone or reversed
+q:T.denial_of_service:step:settings.widget_reload	failure	fl:G.more.calls:step:settings.widget_reload	
+q:T.elevation_of_privilege:step:settings.widget_reload	n/a		the request names only the app's own widget kind
+q:T.information_disclosure:step:settings.widget_reload	n/a		the request carries only a constant kind string
+q:T.repudiation:step:settings.widget_reload	n/a		no action here needs attribution
+q:T.spoofing:step:settings.widget_reload	n/a		WidgetCenter reloads only the calling app's own widgets, so no other app can pose as this one
+q:T.tampering:step:settings.widget_reload	n/a		the request carries a constant kind with no data to alter
+q:S.values:state:settings_kept	handled	code:Shared/Settings/SettingsStore.swift:95-99;code:Shared/Platform/KeptCopy.swift:30-56;code:App/Shared/KeptCopies/KeptCopies.swift:143;code:App/Shared/KeptCopies/KeptCopies.swift:164	absent: none kept; any value present, readable or not, Data or plist, is reported and saved as stored; a value with no bytes cannot be saved but stays
+q:A.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:66-67;code:Widget/VerseTimelineProvider.swift:96-107	each call uses the configuration WidgetKit passes; when it calls is assumption a1
+q:A.takes_input:step:settings.widget_configure	failure	fl:A.takes_input:step:settings.widget_configure	
+q:A.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	WidgetKit stores the three parameters; each has a default
+q:C.applied_long:step:settings.widget_configure	n/a		Choosing an option is one discrete edit; nothing is held on over time
+q:C.belief:step:settings.widget_configure	failure	fl:G.late.writes:step:settings.widget_timeline	
+q:C.not_provided:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119;code:Widget/VerseTimelineProvider.swift:102-106	untouched options default to Match the app and shown reference
+q:C.provided_unsafe:step:settings.widget_configure	failure	fl:G.as_well_as.reads:step:settings.widget_timeline	
+q:C.stopped_early:step:settings.widget_configure	n/a		Each option is one value WidgetKit stores whole; the app's code runs no sequence that could stop part way
+q:C.wrong_timing:step:settings.widget_configure	failure	fl:G.late.reads:step:settings.widget_read	
+q:G.after.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	the configuration is read fresh on every call, in any order
+q:G.after.takes_input:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	the configuration is read fresh on every call, in any order
+q:G.after.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	the configuration is read fresh on every call, in any order
+q:G.as_well_as.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:76-80	the timeline WidgetKit asks for keeps the cached verse unless due
+q:G.as_well_as.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	the three parameters are independent
+q:G.as_well_as.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:101-106	the overlay changes a copy; app settings are not written
+q:G.before.calls:step:settings.widget_configure	handled	code:Widget/WidgetStores.swift:35-45	a call before the stores exist waits for them
+q:G.before.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119;code:Shared/Settings/SettingsStore.swift:95-98	before the app stored anything the widget uses defaults
+q:G.before.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	defaults stand in for an unset configuration
+q:G.early.calls:step:settings.widget_configure	handled	code:Widget/WidgetStores.swift:35-45	
+q:G.early.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.early.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.late.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	a late call still uses the latest configuration; WidgetKit's latency is assumption a1
+q:G.late.takes_input:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	a late call still uses the latest configuration; WidgetKit's latency is assumption a1
+q:G.late.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	a late call still uses the latest configuration; WidgetKit's latency is assumption a1
+q:G.less.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:91	the timeline's own policy asks for the next reload
+q:G.less.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.less.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.more.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:76-80	repeated calls draw nothing unless due
+q:G.more.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:65-96;code:Widget/VerseWidgetConfiguration.swift:110-119	only three bounded parameters
+q:G.more.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.none.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:91	the previous timeline's policy still brings a reload
+q:G.none.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.none.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.other_than.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:58-63	a snapshot instead of a timeline draws nothing
+q:G.other_than.takes_input:step:settings.widget_configure	failure	fl:G.other_than.reads:step:settings.widget_overlay	
+q:G.other_than.writes:step:settings.widget_configure	failure	fl:G.other_than.reads:step:settings.widget_overlay	
+q:G.part_of.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:91	the timeline is returned whole
+q:G.part_of.takes_input:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:102-106	each option is applied on its own
+q:G.part_of.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:102-106	
+q:G.reverse.calls:step:settings.widget_configure	n/a		WidgetKit's request for a timeline runs one way; the code holds nothing it could undo
+q:G.reverse.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:31-33;code:Widget/VerseWidgetConfiguration.swift:89	choosing Match the app again returns to the app's values
+q:G.reverse.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:31-33;code:Widget/VerseWidgetConfiguration.swift:89	
+q:T.denial_of_service:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:42-58	the picker lists are built in memory from presets, no I/O
+q:T.elevation_of_privilege:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/BibliadaWidget.entitlements:5	options only pick among presets in a sandboxed extension
+q:T.information_disclosure:step:settings.widget_configure	handled	code:Widget/VerseWidgetEntryView.swift:15-28	the configuration holds a preset name, a frequency and a flag; only a debug build logs the widget size
+q:T.repudiation:step:settings.widget_configure	n/a		The person's own widget options involve no other party who could deny them
+q:T.spoofing:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:30-36	the provider takes the configuration only from WidgetKit; an unknown id falls back
+q:T.tampering:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/VerseWidgetConfiguration.swift:87-96	a rewritten configuration can only pick a preset, the app theme or a fixed frequency
+q:A.calls:step:settings.widget_open	handled	code:Shared/Platform/SharedDefaults.swift:69-77;code:Widget/WidgetStores.swift:37-38	the App Group must accept and read back the probe; assumptions a1-a3
+q:C.applied_long:step:settings.widget_open	failure	fl:G.none.calls:step:settings.widget_open	
+q:C.belief:step:settings.widget_open	failure	fl:G.late.reads:step:settings.widget_timeline	
+q:C.not_provided:step:settings.widget_open	handled	code:Widget/WidgetStores.swift:22-31	every entry point awaits stores()
+q:C.provided_unsafe:step:settings.widget_open	handled	code:Shared/Platform/SharedDefaults.swift:72-76	the probe touches only its own per-process key
+q:C.stopped_early:step:settings.widget_open	handled	code:Shared/Platform/SharedDefaults.swift:28-30;code:Shared/Platform/SharedDefaults.swift:72-76	a kill mid-probe leaves only a per-process probe key no reader uses
+q:C.wrong_timing:step:settings.widget_open	handled	code:Widget/WidgetStores.swift:35	calls during the build wait for it
+q:G.after.calls:step:settings.widget_open	handled	code:Widget/WidgetStores.swift:35-45	
+q:G.as_well_as.calls:step:settings.widget_open	handled	code:Shared/Platform/SharedDefaults.swift:72-76	
+q:G.before.calls:step:settings.widget_open	failure	fl:G.none.calls:step:settings.widget_open	
+q:G.early.calls:step:settings.widget_open	failure	fl:G.none.calls:step:settings.widget_open	
+q:G.late.calls:step:settings.widget_open	failure	fl:G.late.calls:step:settings.widget_open	
+q:G.less.calls:step:settings.widget_open	failure	fl:G.late.reads:step:settings.widget_timeline	
+q:G.more.calls:step:settings.widget_open	handled	code:Widget/WidgetStores.swift:35;code:Shared/Platform/SharedDefaults.swift:104-110	one build per process; a shared result is remembered
+q:G.none.calls:step:settings.widget_open	failure	fl:G.none.calls:step:settings.widget_open	
+q:G.other_than.calls:step:settings.widget_open	failure	fl:G.other_than.calls:step:settings.widget_open	
+q:G.part_of.calls:step:settings.widget_open	failure	fl:G.none.calls:step:settings.widget_open	
+q:G.reverse.calls:step:settings.widget_open	handled	code:Shared/Platform/SharedDefaults.swift:100-110	a remembered shared suite is never dropped; the widget never writes settings there
+q:T.denial_of_service:step:settings.widget_open	failure	fl:G.none.calls:step:settings.widget_open	
+q:T.elevation_of_privilege:step:settings.widget_open	handled	code:Widget/BibliadaWidget.entitlements:5	the extension is sandboxed with only the App Group
+q:T.information_disclosure:step:settings.widget_open	handled	code:Shared/Platform/SharedDefaults.swift:116-118	the probe value is a pid and time, removed after; nothing is logged
+q:T.repudiation:step:settings.widget_open	n/a		Opening the stores is no act anyone could later deny
+q:T.spoofing:step:settings.widget_open	handled	code:Shared/Platform/AppGroup.swift:11-25	the suite name comes from the extension's own signature
+q:T.tampering:step:settings.widget_open	handled	code:Shared/Settings/StoredSettings.swift:82-110;code:Shared/Platform/JSONIngest.swift:78-84	values found in the suite are read through the settings salvage at widget_read
+q:A.reads:step:settings.widget_read	failure	fl:A.reads:step:settings.widget_read	
+q:G.after.reads:step:settings.widget_read	failure	fl:G.after.reads:step:settings.widget_read	
+q:G.as_well_as.reads:step:settings.widget_read	failure	fl:G.as_well_as.reads:step:settings.widget_read	
+q:G.before.reads:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:98	nothing stored reads as defaults
+q:G.early.reads:step:settings.widget_read	handled	code:Widget/VerseTimelineProvider.swift:98-100	
+q:G.late.reads:step:settings.widget_read	failure	fl:G.late.reads:step:settings.widget_read	
+q:G.less.reads:step:settings.widget_read	handled	code:Shared/Settings/StoredSettings.swift:82-110	each missing field takes its fallback
+q:G.more.reads:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:76-82	reloading is idempotent
+q:G.none.reads:step:settings.widget_read	failure	fl:G.none.calls:step:settings.widget_open	
+q:G.other_than.reads:step:settings.widget_read	failure	fl:G.other_than.reads:step:settings.widget_timeline	
+q:G.part_of.reads:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:91;code:Shared/Settings/SettingsStore.swift:96	the settings are one value under one key, read whole
+q:G.reverse.reads:step:settings.widget_read	n/a		A read changes nothing to undo, and the widget never writes the settings
+q:T.denial_of_service:step:settings.widget_read	failure	fl:T.denial_of_service:step:settings.widget_read	
+q:T.elevation_of_privilege:step:settings.widget_read	handled	code:Shared/Verses/VerseCardView.swift:62-69	values only parameterise drawing; a font name only names a font
+q:T.information_disclosure:step:settings.widget_read	handled	code:Widget/VerseWidgetEntryView.swift:15-28	the widget logs nothing about settings
+q:T.repudiation:step:settings.widget_read	n/a		Reading settings is no act anyone could later deny
+q:T.spoofing:step:settings.widget_read	handled	code:Shared/Platform/JSONIngest.swift:78-84	a value written by another process is read only as the settings shape
+q:T.tampering:step:settings.widget_read	failure	fl:T.tampering:step:settings.widget_render	
+q:X.after_teardown:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:76-82	no callbacks; the read is synchronous inside the timeline call
+q:X.post_observer_order:step:settings.widget_read	n/a		The widget observes no notification; it reads on each timeline call
+q:X.reentrancy:step:settings.widget_read	handled	code:Widget/VerseTimelineProvider.swift:95-100	main-actor isolated, so calls run one at a time
+q:X.two_flows:step:settings.widget_read	handled	code:Widget/VerseTimelineProvider.swift:58-59;code:Widget/VerseTimelineProvider.swift:96-100	snapshot and timeline read the same store on the main actor
+q:X.two_writers:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:47-51;code:Shared/Settings/SettingsStore.swift:76-80	the widget is not a writer; only the app writes
+q:X.writer_reader:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:91;code:Shared/Settings/SettingsStore.swift:96	one defaults value under one key, read whole
+q:A.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107;code:Widget/VerseWidgetConfiguration.swift:110-119	every parameter has a default
+q:G.after.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	
+q:G.as_well_as.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:101-106	only theme, showReference and refreshMinutes of a copy change
+q:G.before.reads:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.early.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	
+q:G.late.reads:step:settings.widget_overlay	failure	fl:G.late.writes:step:settings.widget_timeline	
+q:G.less.reads:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.more.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	
+q:G.none.reads:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
+q:G.other_than.reads:step:settings.widget_overlay	failure	fl:G.other_than.reads:step:settings.widget_overlay	
+q:G.part_of.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:102-106	
+q:G.reverse.reads:step:settings.widget_overlay	n/a		Laying options over a copy changes nothing stored that could be undone
+q:T.denial_of_service:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36	a search over eight presets
+q:T.elevation_of_privilege:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/VerseWidgetConfiguration.swift:86-96	only bounded choices
+q:T.information_disclosure:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	nothing is logged or stored
+q:T.repudiation:step:settings.widget_overlay	n/a		Laying options over settings is no act anyone could later deny
+q:T.spoofing:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36	
+q:T.tampering:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/VerseWidgetConfiguration.swift:86-96;code:Shared/Settings/AppSettings.swift:93-100	any frequency maps back to a fixed step
+q:A.reads:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:84-86;code:Widget/VerseTimelineProvider.swift:76-80;code:Widget/VerseTimelineProvider.swift:87	no cache means a draw; no curated verses means the first verse repeats
+q:A.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:17-37;code:Widget/VerseTimelineProvider.swift:74	elapsed below zero counts as a clock behind
+q:A.writes:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:89-97;code:Shared/Verses/ShuffleBag+Storage.swift:127-136	each write keeps an unreadable value first
+q:G.after.reads:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:73-80	
+q:G.after.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:31-37	a clock behind gives one interval from now
+q:G.after.writes:step:settings.widget_timeline	failure	fl:X.two_writers:step:settings.widget_timeline	
+q:G.as_well_as.reads:step:settings.widget_timeline	failure	fl:G.as_well_as.reads:step:settings.widget_timeline	
+q:G.as_well_as.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:45-50	
+q:G.as_well_as.writes:step:settings.widget_timeline	failure	fl:G.late.reads:step:settings.widget_timeline	
+q:G.before.reads:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:76-80	nothing cached draws
+q:G.before.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:26-37	
+q:G.before.writes:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:89-97	
+q:G.early.reads:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:76-80	
+q:G.early.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:21-24	a clock moved forward makes it due as time passing would
+q:G.early.writes:step:settings.widget_timeline	failure	fl:G.other_than.reads:step:settings.widget_timeline	
+q:G.late.reads:step:settings.widget_timeline	failure	fl:G.late.reads:step:settings.widget_timeline	
+q:G.late.time:step:settings.widget_timeline	failure	fl:G.less.writes:step:settings.widget_timeline	
+q:G.late.writes:step:settings.widget_timeline	failure	fl:G.late.writes:step:settings.widget_timeline	
+q:G.less.reads:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:87	an empty curated list repeats the first verse
+q:G.less.time:step:settings.widget_timeline	failure	fl:G.less.writes:step:settings.widget_timeline	
+q:G.less.writes:step:settings.widget_timeline	failure	fl:G.less.writes:step:settings.widget_timeline	
+q:G.more.reads:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:82-83	the curated list is bundled and small
+q:G.more.time:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:68;code:Widget/VerseTimelineProvider.swift:76-80	interval at least 60 s; calls draw only when due
+q:G.more.writes:step:settings.widget_timeline	failure	fl:G.other_than.reads:step:settings.widget_timeline	
+q:G.none.reads:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:76-80;code:Widget/VerseTimelineProvider.swift:87	
+q:G.none.time:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:91	no timer: the policy date asks for the next reload
+q:G.none.writes:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:91;code:Shared/Verses/VerseProvider.swift:47-54	a failed save still returns the verse
+q:G.other_than.reads:step:settings.widget_timeline	failure	fl:G.other_than.reads:step:settings.widget_timeline	
+q:G.other_than.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:17-19	absolute dates, so time zone and DST do not count
+q:G.other_than.writes:step:settings.widget_timeline	failure	fl:G.part_of.reads:step:settings.widget_timeline	
+q:G.part_of.reads:step:settings.widget_timeline	failure	fl:G.part_of.reads:step:settings.widget_timeline	
+q:G.part_of.time:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:74	the clock is read once per timeline
+q:G.part_of.writes:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:96;code:Shared/Verses/ShuffleBag+Storage.swift:135;code:Widget/VerseTimelineProvider.swift:91	single-key writes; the timeline is returned whole
+q:G.reverse.reads:step:settings.widget_timeline	n/a		Reading the cache, pools and curated list changes nothing to undo
+q:G.reverse.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:26-37	a clock set back is a clock behind: nothing due, next in one interval
+q:G.reverse.writes:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:89-97	last writer wins; an unreadable value is kept first
+q:T.denial_of_service:step:settings.widget_timeline	failure	fl:T.denial_of_service:step:settings.widget_read	
+q:T.elevation_of_privilege:step:settings.widget_timeline	handled	code:Shared/Verses/VerseProvider.swift:67-70	draws only from bundled text
+q:T.information_disclosure:step:settings.widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:66-92	nothing is logged
+q:T.repudiation:step:settings.widget_timeline	n/a		Building a timeline is no act anyone could later deny
+q:T.spoofing:step:settings.widget_timeline	failure	fl:T.spoofing:step:settings.widget_timeline	
+q:T.tampering:step:settings.widget_timeline	failure	fl:T.spoofing:step:settings.widget_timeline	
+q:X.after_teardown:step:settings.widget_timeline	handled	code:Shared/Verses/VerseProvider.swift:47-54	a draw finished after WidgetKit gave up only leaves a saved verse
+q:X.post_observer_order:step:settings.widget_timeline	n/a		No notification is posted or observed in building a timeline
+q:X.reentrancy:step:settings.widget_timeline	failure	fl:X.two_writers:step:settings.widget_timeline	
+q:X.two_flows:step:settings.widget_timeline	failure	fl:G.as_well_as.reads:step:settings.widget_timeline	
+q:X.two_writers:step:settings.widget_timeline	failure	fl:X.two_writers:step:settings.widget_timeline	
+q:X.writer_reader:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:85;code:Shared/Verses/VerseCache.swift:96	single-key values read whole
+q:A.reads:step:settings.widget_render	handled	code:Shared/Verses/RefreshTiming.swift:45-50;code:Widget/VerseTimelineProvider.swift:71	a timeline always has at least one entry
+q:A.shows:step:settings.widget_render	failure	fl:A.shows:step:settings.widget_render	
+q:C.applied_long:step:settings.widget_render	failure	fl:G.late.writes:step:settings.widget_timeline	
+q:C.belief:step:settings.widget_render	failure	fl:G.late.writes:step:settings.widget_timeline	
+q:C.not_provided:step:settings.widget_render	failure	fl:G.less.writes:step:settings.widget_timeline	
+q:C.provided_unsafe:step:settings.widget_render	failure	fl:T.tampering:step:settings.widget_render	
+q:C.stopped_early:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:91	after the last entry the policy asks for a reload
+q:C.wrong_timing:step:settings.widget_render	failure	fl:G.less.writes:step:settings.widget_timeline	
+q:G.after.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.after.shows:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.as_well_as.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.as_well_as.shows:step:settings.widget_render	handled	code:Widget/BibliadaWidgetBundle.swift:32-34;code:Widget/VerseWidgetEntryView.swift:7-8	the background is the theme; the card's frame is not used
+q:G.before.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:53-55	the placeholder needs no stored data
+q:G.before.shows:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:53-55	
+q:G.early.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.early.shows:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.late.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.late.shows:step:settings.widget_render	failure	fl:G.late.writes:step:settings.widget_timeline	
+q:G.less.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:87	
+q:G.less.shows:step:settings.widget_render	handled	code:Shared/Verses/VerseCardView.swift:22-23;code:Shared/Verses/VerseCardView.swift:35-36	text scales down to half before it is cut
+q:G.more.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:71	at most 24 entries
+q:G.more.shows:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:71	
+q:G.none.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:53-55	
+q:G.none.shows:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:53-55	
+q:G.other_than.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.other_than.shows:step:settings.widget_render	failure	fl:A.shows:step:settings.widget_render	
+q:G.part_of.reads:step:settings.widget_render	handled	code:Widget/VerseTimelineProvider.swift:86-89	
+q:G.part_of.shows:step:settings.widget_render	handled	code:Shared/Verses/VerseCardView.swift:16-58	one view per entry
+q:G.reverse.reads:step:settings.widget_render	n/a		Drawing reads the entry and changes nothing to undo
+q:G.reverse.shows:step:settings.widget_render	n/a		A drawn entry is replaced by the next, never undone by the code
+q:T.denial_of_service:step:settings.widget_render	failure	fl:T.tampering:step:settings.widget_render	
+q:T.elevation_of_privilege:step:settings.widget_render	handled	code:Shared/Verses/VerseCardView.swift:62-69	a font name only names a font
+q:T.information_disclosure:step:settings.widget_render	handled	code:Widget/VerseWidgetEntryView.swift:15-28	only debug builds log, and only the size
+q:T.repudiation:step:settings.widget_render	n/a		Drawing is no act anyone could later deny
+q:T.spoofing:step:settings.widget_render	failure	fl:T.spoofing:step:settings.widget_timeline	
+q:T.tampering:step:settings.widget_render	failure	fl:T.tampering:step:settings.widget_render	
+q:S.values:state:settings_widget_own	handled	code:Shared/Settings/SettingsStore.swift:95-98;code:Shared/Settings/StoredSettings.swift:82-110;code:Shared/Platform/JSONIngest.swift:78-84	read only by the widget on fallback, as the group is: absent defaults, bad field its fallback, not an object defaults; nothing writes it
+q:S.values:state:widget_config	failure	fl:G.other_than.reads:step:settings.widget_overlay	
+q:S.values:state:widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:66-91	built fresh at each call; the code never decodes a stored timeline

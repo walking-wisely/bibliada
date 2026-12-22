@@ -14,3 +14,4 @@ inv:settings.no_silent_reset	flow	flow:settings_change	No action of the widget a
 inv:settings.widget_own	flow	flow:settings_change	A widget given its own colours, schedule or reference choice keeps them whatever the app's settings are	safety		0
 inv:settings.sharing_told	flow	flow:settings_change	When the widget cannot see the app's settings, Settings says so; when it can, Settings does not claim otherwise	safety		0
 inv:settings.on_device	flow	flow:settings_change	Settings stay on the Mac: nothing in this flow sends them off the device or stores them where an app outside the App Group can read them through the sandbox	safety		1
+inv:settings.usable	flow	flow:settings_change	Every setting can be found, read and changed with the keyboard and with VoiceOver, in the interface language the person chose, and the controls show the value that was stored	safety		0

@@ -1231,3 +1231,680 @@ failure	fl:T.tampering:step:start.settings	claimed	handled	inferred	fresh	runner
 failure	fl:T.tampering:step:start.settings_backup	claimed	handled	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.widget_reload	claimed	open	inferred	fresh	runner	
 failure	fl:X.writer_reader:step:start.menus	claimed	open	inferred	fresh	runner	
+answer	q:A.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.open_window	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.edit	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.commit_number	claimed		inferred	fresh	runner	
+answer	q:A.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:A.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.after.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.after.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.before.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.before.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.early.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.early.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.late.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.late.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.less.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.less.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.more.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.more.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.none.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.none.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.other_than.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.other_than.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.part_of.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.part_of.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.reverse.observes:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:G.reverse.time:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.other_surface	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.shared_warning	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:X.after_teardown:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:X.post_observer_order:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:X.reentrancy:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:X.two_flows:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:X.two_writers:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:X.writer_reader:step:settings.persist	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.views_redraw	claimed		inferred	fresh	runner	
+answer	q:A.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.after.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.before.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.early.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.late.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.less.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.more.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.none.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.other_than.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.part_of.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:G.reverse.time:step:settings.poll	claimed		inferred	fresh	runner	
+answer	q:A.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.after.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.before.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.early.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.late.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.less.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.more.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.none.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.other_than.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.part_of.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:G.reverse.time:step:settings.rearm	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.overlay_apply	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:X.after_teardown:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:X.post_observer_order:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:X.reentrancy:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:X.two_flows:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:X.two_writers:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:X.writer_reader:step:settings.translation_fetch	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.widget_reload	claimed		inferred	fresh	runner	
+answer	q:S.values:state:settings_kept	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:A.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.after.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.before.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.early.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.late.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.less.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.more.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.none.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.other_than.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.part_of.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.reverse.takes_input:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.widget_configure	claimed		inferred	fresh	runner	
+answer	q:A.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.after.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.before.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.early.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.late.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.less.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.more.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.none.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.other_than.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.part_of.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:G.reverse.calls:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.widget_open	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:X.after_teardown:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:X.post_observer_order:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:X.reentrancy:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:X.two_flows:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:X.two_writers:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:X.writer_reader:step:settings.widget_read	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.widget_overlay	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:A.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:A.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.after.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.after.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.before.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.before.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.early.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.early.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.late.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.late.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.less.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.less.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.more.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.more.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.none.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.none.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.other_than.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.other_than.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.part_of.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.part_of.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.reverse.time:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:G.reverse.writes:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:X.after_teardown:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:X.post_observer_order:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:X.reentrancy:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:X.two_flows:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:X.two_writers:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:X.writer_reader:step:settings.widget_timeline	claimed		inferred	fresh	runner	
+answer	q:A.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:A.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:C.applied_long:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:C.belief:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:C.not_provided:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:C.provided_unsafe:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:C.stopped_early:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:C.wrong_timing:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.after.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.after.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.as_well_as.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.before.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.before.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.early.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.early.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.late.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.late.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.less.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.less.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.more.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.more.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.none.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.none.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.other_than.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.other_than.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.part_of.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.part_of.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.reverse.reads:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:G.reverse.shows:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:T.denial_of_service:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:T.elevation_of_privilege:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:T.information_disclosure:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:T.repudiation:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:T.spoofing:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:T.tampering:step:settings.widget_render	claimed		inferred	fresh	runner	
+answer	q:S.values:state:settings_widget_own	claimed		inferred	fresh	runner	
+answer	q:S.values:state:widget_config	claimed		inferred	fresh	runner	
+answer	q:S.values:state:widget_timeline	claimed		inferred	fresh	runner	
+failure	fl:A.shows:step:settings.open_window	claimed	open	inferred	fresh	runner	
+failure	fl:G.early.reads:step:settings.open_window	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.shows:step:settings.open_window	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.shows:step:settings.open_window	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:settings.open_window	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:settings.edit	claimed	open	inferred	fresh	runner	
+failure	fl:A.takes_input:step:settings.edit	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.shows:step:settings.edit	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:settings.edit	claimed	open	inferred	fresh	runner	
+failure	fl:G.reverse.takes_input:step:settings.edit	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:settings.commit_number	claimed	open	inferred	fresh	runner	
+failure	fl:A.takes_input:step:settings.commit_number	claimed	open	observed	fresh	runner	
+failure	fl:C.not_provided:step:settings.commit_number	claimed	open	inferred	fresh	runner	
+failure	fl:G.after.takes_input:step:settings.commit_number	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.takes_input:step:settings.commit_number	claimed	open	observed	fresh	runner	
+failure	fl:G.reverse.shows:step:settings.commit_number	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.observes:step:settings.other_surface	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:settings.shared_warning	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:settings.shared_warning	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:settings.shared_warning	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.shows:step:settings.shared_warning	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.writes:step:settings.persist	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.writes:step:settings.persist	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:settings.persist	claimed	open	inferred	fresh	runner	
+failure	fl:X.two_writers:step:settings.persist	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:settings.views_redraw	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:settings.overlay_apply	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:settings.overlay_apply	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:settings.overlay_apply	claimed	open	inferred	fresh	runner	
+failure	fl:C.belief:step:settings.translation_fetch	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:settings.translation_fetch	claimed	open	inferred	fresh	runner	
+failure	fl:C.not_provided:step:settings.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:C.provided_unsafe:step:settings.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.more.calls:step:settings.widget_reload	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.writes:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.writes:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:T.tampering:step:settings.widget_render	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:G.part_of.reads:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:G.none.calls:step:settings.widget_open	claimed	open	inferred	fresh	runner	
+failure	fl:X.two_writers:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.reads:step:settings.widget_overlay	claimed	open	inferred	fresh	runner	
+failure	fl:G.late.reads:step:settings.widget_read	claimed	open	inferred	fresh	runner	
+failure	fl:A.takes_input:step:settings.widget_configure	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:settings.widget_render	claimed	open	inferred	fresh	runner	
+failure	fl:T.denial_of_service:step:settings.widget_read	claimed	open	inferred	fresh	runner	
+failure	fl:T.spoofing:step:settings.widget_timeline	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.writes:step:settings.persist	claimed	open	inferred	fresh	runner	
+failure	fl:T.repudiation:step:settings.open_window	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:settings.persist	claimed	handled	inferred	fresh	runner	
+failure	fl:G.less.writes:step:settings.persist	claimed	handled	inferred	fresh	runner	
+failure	fl:G.as_well_as.reads:step:settings.widget_read	claimed	handled	inferred	fresh	runner	
+failure	fl:G.after.reads:step:settings.widget_read	claimed	handled	inferred	fresh	runner	
+failure	fl:A.reads:step:settings.widget_read	claimed	handled	inferred	fresh	runner	
+failure	fl:G.other_than.calls:step:settings.widget_open	claimed	handled	inferred	fresh	runner	
+failure	fl:G.late.calls:step:settings.widget_open	claimed	handled	inferred	fresh	runner	
+failure	fl:G.more.time:step:settings.poll	claimed	handled	inferred	fresh	runner	
+failure	fl:G.as_well_as.shows:step:settings.overlay_apply	claimed	handled	inferred	fresh	runner	
+failure	fl:G.late.time:step:settings.rearm	claimed	handled	inferred	fresh	runner	
+failure	fl:G.early.time:step:settings.rearm	claimed	handled	inferred	fresh	runner	
+failure	fl:G.more.time:step:settings.rearm	claimed	handled	inferred	fresh	runner	
+failure	fl:C.not_provided:step:settings.translation_fetch	claimed	handled	inferred	fresh	runner	
+failure	fl:C.wrong_timing:step:settings.translation_fetch	claimed	handled	inferred	fresh	runner	
+failure	fl:C.applied_long:step:settings.translation_fetch	claimed	handled	inferred	fresh	runner	
+assumption	as:settings.open_window.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.open_window.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.edit.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.edit.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.commit_number.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.other_surface.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.other_surface.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.shared_warning.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.shared_warning.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.persist.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.persist.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.poll.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.overlay_apply.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.translation_fetch.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_reload.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_reload.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_configure.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_configure.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_open.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_open.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_open.a3	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_read.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_timeline.a1	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_timeline.a2	claimed		inferred	fresh	runner	
+assumption	as:settings.widget_render.a1	claimed		inferred	fresh	runner	

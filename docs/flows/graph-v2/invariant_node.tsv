@@ -233,3 +233,21 @@ inv:settings.on_device	step:settings.widget_read	preserves	must not send or copy
 inv:settings.on_device	step:settings.widget_overlay	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.on_device	step:settings.widget_timeline	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.on_device	step:settings.widget_render	preserves	must not send or copy settings off the device or outside the App Group
+inv:settings.usable	step:settings.open_window	establishes	the window and its tabs must be reachable and named for VoiceOver and the keyboard
+inv:settings.usable	step:settings.edit	establishes	each control must say what it is and which value is chosen, and work from the keyboard
+inv:settings.usable	step:settings.commit_number	establishes	a number field must take what the person types and show what was stored
+inv:settings.usable	step:settings.other_surface	preserves	popover and card controls must stay usable the same way
+inv:settings.usable	step:settings.persist	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.views_redraw	establishes	what is shown must follow the language and the stored value
+inv:settings.usable	step:settings.shared_warning	establishes	the warning must be readable and found where the person looks
+inv:settings.usable	step:settings.poll	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.rearm	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.overlay_apply	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.translation_fetch	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_reload	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_configure	establishes	Edit Widget must read in the person's language
+inv:settings.usable	step:settings.widget_open	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_read	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_overlay	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_timeline	none	shows no control the person reads or uses
+inv:settings.usable	step:settings.widget_render	preserves	the widget must show what was chosen
