@@ -4,9 +4,9 @@ import AppKit
 /// `SettingsStore` persists synchronously on every write.
 ///
 /// `scheduleSave()` writes once the quiet period has passed, and a later call replaces a pending
-/// one, so a stream of moves writes once. `cancelPendingSave()` drops a pending save and
-/// `saveNow()` writes at once and drops it. A save writes only when the panel's frame differs from
-/// the stored one, so saving an unchanged frame never writes over stored settings.
+/// one, so a stream of moves writes once. `saveNow()` writes at once and drops a pending save. A
+/// save writes only when the panel's frame differs from the stored one, so saving an unchanged
+/// frame never writes over stored settings.
 @MainActor
 final class OverlayFrameSaver {
     /// Store the frame is written to as `overlayFrame`; each write persists synchronously.
@@ -40,7 +40,7 @@ final class OverlayFrameSaver {
     }
 
     /// Drops a scheduled save without writing.
-    func cancelPendingSave() {
+    private func cancelPendingSave() {
         pendingSave?.cancel()
         pendingSave = nil
     }

@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 /// Pins `OverlayFrameSaver`: a scheduled save writes only once its quiet period passes, a later one
-/// replaces it, cancelling drops it, `saveNow()` writes at once, and an unchanged frame never
+/// replaces it, `saveNow()` writes at once and drops it, and an unchanged frame never
 /// writes over stored settings.
 @MainActor
 struct OverlayFrameSaverTests {
@@ -61,17 +61,6 @@ struct OverlayFrameSaverTests {
 
         rig.runQueued()
         #expect(rig.store.settings.overlayFrame.origin.x == 400)
-    }
-
-    @Test func cancellingDropsThePendingSave() {
-        let rig = Rig()
-        defer { rig.suite.drop() }
-
-        rig.saver.scheduleSave()
-        rig.saver.cancelPendingSave()
-        rig.runQueued()
-
-        #expect(rig.store.settings.overlayFrame == AppSettings.default.overlayFrame)
     }
 
     @Test func saveNowWritesAtOnceAndDropsThePendingSave() {

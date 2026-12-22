@@ -24,9 +24,9 @@ final class OverlayFrameTracker: NSObject, NSWindowDelegate {
     private let storedFrame: () -> CGRect
     /// Center that posts `NSApplication.didChangeScreenParametersNotification`.
     private let screenChanges: NotificationCenter
-
-    /// True from applying a stored frame until the next main-queue turn; moves and resizes are not saved meanwhile.
-    private var isApplyingStoredFrame = false
+    /// Token of the display-change observer, removed on deinit.
+    /// Unsafe so the nonisolated deinit can read it; only set on the main actor in init.
+    private nonisolated(unsafe) var screenObserver: NSObjectProtocol?
 
     /// Tracks `panel`, saving through `frameSaver` and re-placing `storedFrame` when `screenChanges` reports new displays.
     init(
@@ -41,52 +41,68 @@ final class OverlayFrameTracker: NSObject, NSWindowDelegate {
         self.screen = screen
         self.storedFrame = storedFrame
         self.screenChanges = screenChanges
+        super.init()
+        screenObserver = screenChanges.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification,
+            object: nil,
+            queue: nil
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.applyStoredFrame(self.storedFrame())
+            }
+        }
+    }
+
+    deinit {
+        if let screenObserver {
+            screenChanges.removeObserver(screenObserver)
+        }
     }
 
     /// Moves the panel to `storedFrame` placed on a display, unless a drag or live resize is running.
     func applyStoredFrame(_ storedFrame: CGRect) {
         // The panel's own frame wins during a drag or live resize, or it would snap away from the cursor.
-        guard !panel.isUserInteracting, !panel.inLiveResize else { return }
-        let stored = screen.placed(storedFrame, near: panel.frame)
-        if panel.frame != stored {
-            // Saving these events, or a pending save, would overwrite the newer
-            // stored frame with an intermediate one during a stream of changes.
-            isApplyingStoredFrame = true
-            frameSaver.cancelPendingSave()
-            panel.setFrame(stored, display: true)
-            DispatchQueue.main.async { [weak self] in
-                self?.isApplyingStoredFrame = false
-            }
+        guard !isTrackingUser else { return }
+        let placed = screen.placed(storedFrame, near: panel.frame)
+        if panel.frame != placed {
+            panel.setFrame(placed, display: true)
         }
     }
 
-    /// Saves the current frame immediately, cancelling any debounced save.
-    func persistFrameNow() {
-        frameSaver.saveNow()
+    /// Saves the frame at once when the user drag or resize that started at `start` moved the card.
+    func userInteractionEnded(from start: CGRect) {
+        if panel.frame != start {
+            // At once, so the settings poll never applies the older stored frame over the drop.
+            frameSaver.saveNow()
+        }
+    }
+
+    /// Whether the person is dragging or live-resizing the panel now.
+    private var isTrackingUser: Bool {
+        panel.isUserInteracting || panel.inLiveResize
     }
 
     /// Schedules a save for user moves.
     func windowDidMove(_ notification: Notification) {
-        guard !isApplyingStoredFrame else { return }
-        frameSaver.scheduleSave()
+        if isTrackingUser { frameSaver.scheduleSave() }
     }
 
     /// Schedules a save for user resizes.
     func windowDidResize(_ notification: Notification) {
-        guard !isApplyingStoredFrame else { return }
-        frameSaver.scheduleSave()
+        if isTrackingUser { frameSaver.scheduleSave() }
     }
 
+    /// Saves the frame a live resize ended at.
     func windowDidEndLiveResize(_ notification: Notification) {
-        persistFrameNow()
+        frameSaver.saveNow()
     }
 
-    /// Clamps the frame onto the new screen and saves it if it moved.
+    /// Keeps the panel whole on the display it moved to, without saving.
     func windowDidChangeScreen(_ notification: Notification) {
-        let clamped = screen.placed(panel.frame, near: panel.frame)
-        if clamped != panel.frame {
-            panel.setFrame(clamped, display: true)
-            frameSaver.scheduleSave()
+        let placed = screen.placed(panel.frame, near: panel.frame)
+        if placed != panel.frame {
+            panel.setFrame(placed, display: true)
         }
     }
 }

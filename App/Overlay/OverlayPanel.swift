@@ -27,13 +27,13 @@ final class OverlayPanel: NSPanel {
         trackUserInteraction { super.mouseDown(with: event) }
     }
 
-    /// Runs `interaction` with `isUserInteracting` set, then persists the final frame at once.
+    /// Runs `interaction` with `isUserInteracting` set, then tells the tracker where it started.
     func trackUserInteraction(_ interaction: () -> Void) {
+        let start = frame
         isUserInteracting = true
         interaction()
         isUserInteracting = false
-        // Skip the debounce so a poll tick never sees a stale stored frame.
-        frameTracker?.persistFrameNow()
+        frameTracker?.userInteractionEnded(from: start)
     }
 }
 
