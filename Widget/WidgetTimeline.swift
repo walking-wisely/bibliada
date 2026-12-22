@@ -47,7 +47,8 @@ struct WidgetTimeline: Sendable {
     ) async -> WidgetTimeline {
         let timing = RefreshTiming(lastFetch: cached?.fetchedAt ?? .distantPast, now: now, interval: interval)
         let firstVerse: Verse
-        if let cached, !timing.needsNewVerse(cached: cached, translationID: translationID) {
+        let drawnTranslation = VerseProvider.bundled([translationID])[0]
+        if let cached, !timing.needsNewVerse(cached: cached, translationID: drawnTranslation) {
             firstVerse = cached.verse
         } else {
             firstVerse = await draw()
@@ -55,10 +56,10 @@ struct WidgetTimeline: Sendable {
 
         let others = curated(firstVerse.translation).filter { $0 != firstVerse }.shuffled(using: &generator)
         let count = entryCount(interval: interval)
-        let dates = timing.entryDates(count: count)
-        let entries = dates.enumerated().map { offset, date in
+        let dates = timing.entryDates(count: count + 1)
+        let entries = dates.prefix(count).enumerated().map { offset, date in
             Entry(date: date, verse: offset == 0 || others.isEmpty ? firstVerse : others[(offset - 1) % others.count])
         }
-        return WidgetTimeline(entries: entries, reloadDate: dates[dates.count - 1])
+        return WidgetTimeline(entries: entries, reloadDate: dates[count])
     }
 }
