@@ -20,3 +20,17 @@ inv:start.verse_shown	state:settings_group	holds the chosen translation and whet
 inv:start.verse_shown	state:verse_cache_app	the same, when the app runs on its own copy
 inv:start.verse_shown	state:verse_cache_group	the verse shown at launch comes from the cache when one is kept
 inv:start.welcome_once	state:first_launch_flag	decides first run against later runs
+inv:settings.card_live	state:settings_group	the card follows the value the app holds for this store
+inv:settings.card_live	state:settings_app	the same when the App Group is not granted
+inv:settings.card_live	party:screen_layout	a moved frame is applied on the screens attached now
+inv:settings.widget_follows	state:settings_group	the widget can follow only what is stored in the App Group
+inv:settings.widget_follows	state:widget_timeline	entries keep the settings of their build until the next reload
+inv:settings.widget_follows	party:widgetkit	only WidgetKit decides when the widget reads again
+inv:settings.survive	state:settings_group	where settings are kept across launches
+inv:settings.survive	state:settings_app	where they are kept when the App Group is not granted
+inv:settings.no_silent_reset	state:settings_group	the value that must not be replaced silently
+inv:settings.no_silent_reset	state:settings_kept	where the value that did not load is kept
+inv:settings.widget_own	state:widget_config	the widget's own options
+inv:settings.sharing_told	state:settings_widget_own	what the widget reads when its probe fails
+inv:settings.sharing_told	party:app_group	grants or refuses the shared store, per process
+inv:settings.on_device	party:network	nothing in this flow may reach it

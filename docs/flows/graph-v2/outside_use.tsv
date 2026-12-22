@@ -9,3 +9,5 @@ state:settings_group	provides	actor:person	the person sets them in Settings, a f
 state:settings_group	reads	actor:other_process	the widget shows the verse in the chosen translation from the shared settings
 state:unreadable_backup	reads	actor:person	draft-default: kept so the person, or a newer build, can recover the data; no reader is decided (gap:2a.17)
 state:verse_cache_group	reads	actor:other_process	the widget shows the shared verse
+state:widget_config	provides	party:widgetkit	WidgetKit shows Edit Widget and stores the choice; the app never reads it
+state:settings_kept	reads	actor:person	the person saves the kept copy through Settings or the launch alert

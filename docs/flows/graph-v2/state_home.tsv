@@ -10,3 +10,7 @@ state:shuffle_bag_group	step:start.fresh_verse	App Group preferences (the group'
 state:unreadable_backup	step:start.settings_backup	not decided (gap:2a.17)
 state:verse_cache_app	step:start.fresh_verse	the app's own preferences (standard defaults), used when the App Group is not granted
 state:verse_cache_group	step:start.fresh_verse	App Group preferences (the group's shared defaults suite)
+state:settings_kept	step:settings.persist	the same defaults domain as the settings, under its own key; released versions must keep reading it
+state:settings_widget_own	party:widgetkit	the widget extension's own standard defaults; never written with settings
+state:widget_config	party:widgetkit	WidgetKit's record of each placed widget's intent configuration
+state:widget_timeline	party:widgetkit	WidgetKit's copy of the last timeline the extension returned

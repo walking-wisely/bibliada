@@ -15,3 +15,10 @@ flow:reopen	settings_raised	step:reopen.open_settings	Settings was already open	
 flow:window_close	dock_gone	step:window.dock_hidden		(draft-default) The last own window is closed; no Dock icon; the app keeps running in the menu bar
 flow:window_close	dock_kept	step:window.last_check	another own window is still open	(draft-default) The window is closed; the Dock icon stays while another own window is open
 flow:window_close	nothing_to_close	step:window.close_request	no own window in front (Command-Q)	(draft-default) Nothing closes; the app keeps running in the menu bar (decided, not built)
+flow:settings_change	number_reverted	step:settings.commit_number	the typed text does not parse	Nothing changes; the field shows the stored value again
+flow:settings_change	copy_kept	step:settings.persist	the stored value did not all load or a rewrite would lose some of it	The new settings are stored; the old value is kept unchanged under the kept-copy key and Settings tells of it
+flow:settings_change	warning_shown	step:settings.shared_warning	the General tab is shown	The tab shows the sharing warning exactly when this app's store is not the App Group
+flow:settings_change	schedule_moved	step:settings.rearm		The next verse change is the last fetch plus the new interval, or now when that has passed
+flow:settings_change	card_updated	step:settings.overlay_apply		Card, popover and Settings show the new value
+flow:settings_change	widget_on_own_defaults	step:settings.widget_open	the widget's App Group probe fails	(draft-default) The widget reads its own preferences, which hold no settings, and shows defaults
+flow:settings_change	widget_updated	step:settings.widget_render		The widget shows the settings read when its timeline was last built
