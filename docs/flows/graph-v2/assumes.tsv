@@ -1,5 +1,13 @@
 node	assumption
 step:ci.pr_opened	as:ci.required_before_merge
+step:kept.choose_file	as:sandboxed
+step:kept.discard	as:prefs_rewritten
+step:kept.find	as:group_may_be_denied
+step:kept.find	as:no_network
+step:kept.find	as:prefs_foreign
+step:kept.find	as:prefs_rewritten
+step:kept.write_file	as:env_resources
+step:kept.write_file	as:sandboxed
 step:login.choose	as:login_consent
 step:login.choose	as:welcome_login_button
 step:login.open_login_items	as:login_approval_shown

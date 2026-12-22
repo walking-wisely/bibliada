@@ -76,6 +76,7 @@ enum Loc: String {
     case launchAtLogin
     case launchAtLoginApprovalHint
     case launchAtLoginFailedHint
+    case openLoginItems
     case translationsSectionHeader
     case translationsFooter
     case widgetsNotSharedWarning
@@ -195,6 +196,7 @@ enum Loc: String {
             .en: "Couldn't change the login item: %@",
             .uk: "Не вдалося змінити елемент входу: %@",
         ],
+        .openLoginItems: [.en: "Open Login Items…", .uk: "Відкрити «Елементи входу»…"],
         .showReferenceToggle: [.en: "Show verse reference on the desktop card", .uk: "Показувати посилання на вірш на картці робочого столу"],
         .perWidgetReferenceHint: [
             .en: "Each widget has its own setting for the reference, in the widget's own options.",

@@ -1,29 +1,33 @@
 state	dir	by	reason
+state:kept_backup	provides	actor:stale_state	a newer or older version, or another Mac, leaves the value a store then keeps
+state:kept_copy_file	reads	actor:person	the person keeps the file to restore from or to report the problem; the app never reads it
+state:login_item	provides	party:login_item_service	macOS keeps the record; the app only asks it to change
+state:login_item	provides	party:system_settings_login_items	the person approves or removes the item there, also while the app runs
+state:login_item	reads	party:launchd	starts the app at login when the item is enabled
+state:pools_app	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
+state:pools_group	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
+state:settings_app	provides	actor:person	the person sets them in Settings, a flow outside these five
+state:settings_group	provides	actor:person	the person sets them in Settings, a flow outside these five
+state:settings_group	reads	actor:other_process	the widget shows the verse in the chosen translation from the shared settings
+state:unreadable_backup	reads	actor:person	draft-default: kept so the person, or a newer build, can recover the data; no reader is decided (gap:2a.17)
+state:verse_cache_group	reads	actor:other_process	the widget shows the shared verse
+state:widget_config	provides	party:widgetkit	WidgetKit shows Edit Widget and stores the choice; the app never reads it
+state:settings_kept	reads	actor:person	the person saves the kept copy through Settings or the launch alert
+state:git_tag	provides	actor:owner	the owner pushes the tag that starts a release
+state:git_tag	provides	actor:repo_writer	anyone with push rights can push, move or delete a v* tag
+state:repo_secrets	provides	actor:owner	the owner sets the secrets in the repository settings
+state:login_keychain	provides	actor:owner	the owner keeps the identities and the notary profile on their Mac
+state:source_tree	provides	actor:owner	the owner's commits, and uncommitted edits by hand
+state:profiles	provides	party:apple_developer	Apple keeps and expires the profiles
+state:notary_submission	provides	party:notary_service	Apple keeps the submission and serves its ticket
+state:workflow_log	provides	party:github_actions	GitHub writes and keeps the log of every step
+state:workflow_log	reads	actor:public_reader	logs of a public repository are public
+state:workflow_artifact	reads	actor:public_reader	artifacts of a public repository can be downloaded by any signed-in GitHub user
+state:workflow_artifact	reads	actor:owner	the owner reads the notary log from it after a failure
+state:gh_release	reads	actor:person	people download Bibliada from the release
 state:asc_build	provides	party:app_store_connect	App Store Connect processes and keeps the build
 state:asc_build	reads	party:app_store_connect	App Review reads the uploaded build
 state:ci_runs	provides	party:github_actions	GitHub runs the jobs and records their results
 state:ci_runs	reads	actor:owner	the owner may look at the checks before merging; no step of the release reads them
 state:generated_indexes	provides	actor:owner	the owner commits the regenerated files, or edits them by hand
-state:gh_release	reads	actor:person	people download Bibliada from the release
-state:git_tag	provides	actor:owner	the owner pushes the tag that starts a release
-state:git_tag	provides	actor:repo_writer	anyone with push rights can push, move or delete a v* tag
-state:login_item	provides	party:login_item_service	macOS keeps the record; the app only asks it to change
-state:login_item	provides	party:system_settings_login_items	the person approves or removes the item there, also while the app runs
-state:login_item	reads	party:launchd	starts the app at login when the item is enabled
-state:login_keychain	provides	actor:owner	the owner keeps the identities and the notary profile on their Mac
-state:notary_submission	provides	party:notary_service	Apple keeps the submission and serves its ticket
-state:pools_app	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
-state:pools_group	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
-state:profiles	provides	party:apple_developer	Apple keeps and expires the profiles
 state:release_dir	reads	actor:owner	by hand the owner takes the dmg and SHA256SUMS from it
-state:repo_secrets	provides	actor:owner	the owner sets the secrets in the repository settings
-state:settings_app	provides	actor:person	the person sets them in Settings, a flow outside these five
-state:settings_group	provides	actor:person	the person sets them in Settings, a flow outside these five
-state:settings_group	reads	actor:other_process	the widget shows the verse in the chosen translation from the shared settings
-state:source_tree	provides	actor:owner	the owner's commits, and uncommitted edits by hand
-state:unreadable_backup	reads	actor:person	draft-default: kept so the person, or a newer build, can recover the data; no reader is decided (gap:2a.17)
-state:verse_cache_group	reads	actor:other_process	the widget shows the shared verse
-state:workflow_artifact	reads	actor:owner	the owner reads the notary log from it after a failure
-state:workflow_artifact	reads	actor:public_reader	artifacts of a public repository can be downloaded by any signed-in GitHub user
-state:workflow_log	provides	party:github_actions	GitHub writes and keeps the log of every step
-state:workflow_log	reads	actor:public_reader	logs of a public repository are public

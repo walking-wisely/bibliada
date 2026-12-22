@@ -99,6 +99,137 @@ step:start.settings_backup	reads	state:pools_app
 step:start.settings_backup	reads	state:pools_group	
 step:start.welcome	writes	state:first_launch_flag	
 step:window.dock_hidden	shows	party:menu_bar	
+step:kept.find	reads	state:kept_backup	
+step:kept.find	reads	state:settings_group	
+step:kept.find	reads	state:settings_app	
+step:kept.find	reads	state:pools_group	
+step:kept.find	reads	state:pools_app	
+step:kept.find	reads	state:verse_cache_group	
+step:kept.find	reads	state:verse_cache_app	
+step:kept.find	reads	state:shuffle_bag_group	
+step:kept.find	reads	state:shuffle_bag_app	
+step:kept.find	reads	state:kept_saved_marks	
+step:kept.find	writes	state:kept_saved_marks	
+step:kept.find	calls	party:app_group	
+step:kept.find	output	kept copy notices	
+step:kept.launch_alert	input	kept copy notices	
+step:kept.launch_alert	time	actor:time	
+step:kept.launch_alert	shows	launch alert	
+step:kept.launch_alert	takes_input	actor:person	
+step:kept.launch_alert	output	kept copy choice	
+step:kept.settings_line	input	kept copy notices	
+step:kept.settings_line	shows	Settings line	
+step:kept.settings_line	takes_input	actor:person	
+step:kept.settings_line	output	kept copy choice	
+step:kept.choose_file	input	kept copy choice	
+step:kept.choose_file	reads	state:kept_backup	
+step:kept.choose_file	reads	state:settings_group	
+step:kept.choose_file	reads	state:settings_app	
+step:kept.choose_file	reads	state:pools_group	
+step:kept.choose_file	reads	state:pools_app	
+step:kept.choose_file	reads	state:verse_cache_group	
+step:kept.choose_file	reads	state:verse_cache_app	
+step:kept.choose_file	reads	state:shuffle_bag_group	
+step:kept.choose_file	reads	state:shuffle_bag_app	
+step:kept.choose_file	calls	party:save_panel	
+step:kept.choose_file	takes_input	actor:person	
+step:kept.choose_file	output	chosen file	
+step:kept.choose_file	output	kept bytes	
+step:kept.write_file	input	chosen file	
+step:kept.write_file	input	kept bytes	
+step:kept.write_file	writes	state:kept_copy_file	
+step:kept.write_file	shows	save failure alert	
+step:kept.write_file	output	saved bytes	
+step:kept.mark_saved	input	saved bytes	
+step:kept.mark_saved	reads	state:kept_saved_marks	
+step:kept.mark_saved	writes	state:kept_saved_marks	
+step:kept.confirm_discard	input	kept copy choice	
+step:kept.confirm_discard	shows	discard confirmation	
+step:kept.confirm_discard	takes_input	actor:person	
+step:kept.confirm_discard	output	discard confirmed	
+step:kept.discard	input	discard confirmed	
+step:kept.discard	deletes	state:kept_backup	
+step:kept.discard	writes	state:settings_group	
+step:kept.discard	writes	state:settings_app	
+step:kept.discard	writes	state:pools_group	
+step:kept.discard	writes	state:pools_app	
+step:kept.discard	deletes	state:verse_cache_group	
+step:kept.discard	deletes	state:verse_cache_app	
+step:kept.discard	deletes	state:shuffle_bag_group	
+step:kept.discard	deletes	state:shuffle_bag_app	
+step:kept.discard	writes	state:shuffle_bag_group	
+step:kept.discard	writes	state:shuffle_bag_app	
+step:kept.discard	writes	state:kept_saved_marks	
+step:settings.open_window	takes_input	actor:person	
+step:settings.open_window	input	settings	
+step:settings.open_window	reads	state:settings_kept	
+step:settings.open_window	shows	Settings window	
+step:settings.open_window	shows	party:dock	
+step:settings.edit	takes_input	actor:person	
+step:settings.edit	input	settings	
+step:settings.edit	output	settings	
+step:settings.edit	shows	control value	
+step:settings.commit_number	takes_input	actor:person	
+step:settings.commit_number	input	settings	
+step:settings.commit_number	output	settings	
+step:settings.commit_number	shows	field text	
+step:settings.other_surface	takes_input	actor:person	
+step:settings.other_surface	input	settings	
+step:settings.other_surface	output	settings	
+step:settings.other_surface	observes	card moved or resized	actor:person
+step:settings.other_surface	time	actor:time	
+step:settings.persist	input	settings	
+step:settings.persist	reads	state:settings_group	
+step:settings.persist	reads	state:settings_app	
+step:settings.persist	writes	state:settings_group	
+step:settings.persist	writes	state:settings_app	
+step:settings.persist	writes	state:settings_kept	
+step:settings.views_redraw	input	settings	
+step:settings.views_redraw	shows	Settings tabs and preview	
+step:settings.views_redraw	shows	party:menu_bar	
+step:settings.shared_warning	input	chosen store	
+step:settings.shared_warning	shows	sharing warning	
+step:settings.poll	input	settings	
+step:settings.poll	time	actor:time	
+step:settings.poll	output	previous and current settings	
+step:settings.rearm	input	previous and current settings	
+step:settings.rearm	time	actor:time	
+step:settings.overlay_apply	input	previous and current settings	
+step:settings.overlay_apply	reads	party:screen_layout	
+step:settings.overlay_apply	shows	desktop card	
+step:settings.translation_fetch	input	previous and current settings	
+step:settings.translation_fetch	reads	state:pools_group	
+step:settings.translation_fetch	reads	state:shuffle_bag_group	
+step:settings.translation_fetch	reads	resource:translations	
+step:settings.translation_fetch	writes	state:shuffle_bag_group	
+step:settings.translation_fetch	writes	state:verse_cache_group	
+step:settings.translation_fetch	shows	desktop card	
+step:settings.translation_fetch	output	verse	
+step:settings.widget_reload	input	verse	
+step:settings.widget_reload	calls	party:widgetkit	
+step:settings.widget_configure	takes_input	actor:person	
+step:settings.widget_configure	calls	party:widgetkit	
+step:settings.widget_configure	writes	state:widget_config	
+step:settings.widget_open	calls	party:app_group	
+step:settings.widget_open	output	chosen store	
+step:settings.widget_read	input	chosen store	
+step:settings.widget_read	reads	state:settings_group	
+step:settings.widget_read	reads	state:settings_widget_own	
+step:settings.widget_read	reads	state:settings_kept	
+step:settings.widget_read	output	settings	
+step:settings.widget_overlay	input	settings	
+step:settings.widget_overlay	reads	state:widget_config	
+step:settings.widget_overlay	output	entry settings	
+step:settings.widget_timeline	input	entry settings	
+step:settings.widget_timeline	reads	state:verse_cache_group	
+step:settings.widget_timeline	reads	state:pools_group	
+step:settings.widget_timeline	reads	resource:curated_verses	
+step:settings.widget_timeline	writes	state:verse_cache_group	
+step:settings.widget_timeline	writes	state:shuffle_bag_group	
+step:settings.widget_timeline	writes	state:widget_timeline	
+step:settings.widget_timeline	time	actor:time	
+step:settings.widget_render	reads	state:widget_timeline	
+step:settings.widget_render	shows	party:widgetkit	
 step:rel.tag_push	takes_input	actor:owner	
 step:rel.tag_push	takes_input	actor:repo_writer	
 step:rel.tag_push	reads	state:git_tag	

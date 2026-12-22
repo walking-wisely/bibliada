@@ -1,31 +1,38 @@
 state	owner	stored_in
-state:asc_build	party:app_store_connect	the app's record in App Store Connect
-state:ci_runs	party:github_actions	GitHub Actions runs and the pull request's checks
-state:derived_data	step:rel.archive	.build-release/ in the workspace, gitignored
 state:first_launch_flag	step:start.write_flag	the app's own preferences (standard defaults), never the App Group
-state:generated_indexes	step:gen.regenerate	Shared/Resources/canon.json and Shared/Resources/curated-references.json, committed
-state:gh_release	step:rel.publish	GitHub Releases of the repository
-state:git_tag	actor:owner	refs/tags/v<version> on github.com/walking-wisely/bibliada
+state:kept_backup	step:kept.discard	each store's domain, the App Group suite or the app's own defaults: appSettingsUnreadable, versePoolsUnreadable, verseCacheUnreadable, versePoolShuffleBagUnreadable; set by the stores' first lossy rewrite, removed only by step:kept.discard
+state:kept_copy_file	actor:person	the file the person picked in the save panel
+state:kept_saved_marks	step:kept.mark_saved	the app's own preferences (standard defaults), key keptCopiesSaved
 state:login_item	party:login_item_service	macOS's login item records, reached through SMAppService.mainApp
-state:login_keychain	actor:owner	the owner's login keychain on their Mac
-state:notary_submission	party:notary_service	Apple's notary history; IDs in dist/<version>-<build>/submission-ids.txt
-state:p12_file	step:rel.import_cert	$RUNNER_TEMP/developer-id.p12
-state:p8_file	step:rel.write_api_key	$RUNNER_TEMP/asc-api-key.p8, mode 600
 state:pools_app	actor:person	the app's own preferences (standard defaults), used when the App Group is not granted
 state:pools_group	actor:person	App Group preferences (the group's shared defaults suite)
-state:profiles	party:apple_developer	the Apple developer account, created or renewed by -allowProvisioningUpdates
-state:release_dir	step:rel.prepare_dir	dist/<version>-<build>/ in the workspace, gitignored
-state:repo_secrets	actor:owner	GitHub repository Actions secrets
 state:settings_app	actor:person	the app's own preferences (standard defaults), used when the App Group is not granted
 state:settings_group	actor:person	App Group preferences (the group's shared defaults suite)
-state:shipped_app	step:rel.export	TMP_DIR/export-developer-id/Bibliada.app, removed when the script exits
 state:shuffle_bag_app	step:start.fresh_verse	the app's own preferences (standard defaults), used when the App Group is not granted
 state:shuffle_bag_group	step:start.fresh_verse	App Group preferences (the group's shared defaults suite)
-state:source_tree	actor:owner	the git workspace on the runner or the owner's Mac
-state:temp_keychain	step:rel.import_cert	$RUNNER_TEMP/bibliada-signing.keychain-db, first in the user search list and the default keychain
 state:unreadable_backup	step:start.settings_backup	not decided (gap:2a.17)
 state:verse_cache_app	step:start.fresh_verse	the app's own preferences (standard defaults), used when the App Group is not granted
 state:verse_cache_group	step:start.fresh_verse	App Group preferences (the group's shared defaults suite)
-state:workflow_artifact	step:rel.upload_artifact	GitHub Actions artifact storage, kept 30 days
+state:settings_kept	step:settings.persist	the same defaults domain as the settings, under its own key; released versions must keep reading it
+state:settings_widget_own	party:widgetkit	the widget extension's own standard defaults; never written with settings
+state:widget_config	party:widgetkit	WidgetKit's record of each placed widget's intent configuration
+state:widget_timeline	party:widgetkit	WidgetKit's copy of the last timeline the extension returned
+state:git_tag	actor:owner	refs/tags/v<version> on github.com/walking-wisely/bibliada
+state:repo_secrets	actor:owner	GitHub repository Actions secrets
 state:workflow_log	party:github_actions	GitHub Actions run logs
+state:temp_keychain	step:rel.import_cert	$RUNNER_TEMP/bibliada-signing.keychain-db, first in the user search list and the default keychain
+state:p12_file	step:rel.import_cert	$RUNNER_TEMP/developer-id.p12
+state:p8_file	step:rel.write_api_key	$RUNNER_TEMP/asc-api-key.p8, mode 600
+state:login_keychain	actor:owner	the owner's login keychain on their Mac
+state:profiles	party:apple_developer	the Apple developer account, created or renewed by -allowProvisioningUpdates
+state:source_tree	actor:owner	the git workspace on the runner or the owner's Mac
 state:xcodeproj	step:rel.generate_project	Bibliada.xcodeproj/ in the workspace, gitignored
+state:derived_data	step:rel.archive	.build-release/ in the workspace, gitignored
+state:generated_indexes	step:gen.regenerate	Shared/Resources/canon.json and Shared/Resources/curated-references.json, committed
+state:shipped_app	step:rel.export	TMP_DIR/export-developer-id/Bibliada.app, removed when the script exits
+state:notary_submission	party:notary_service	Apple's notary history; IDs in dist/<version>-<build>/submission-ids.txt
+state:release_dir	step:rel.prepare_dir	dist/<version>-<build>/ in the workspace, gitignored
+state:workflow_artifact	step:rel.upload_artifact	GitHub Actions artifact storage, kept 30 days
+state:gh_release	step:rel.publish	GitHub Releases of the repository
+state:asc_build	party:app_store_connect	the app's record in App Store Connect
+state:ci_runs	party:github_actions	GitHub Actions runs and the pull request's checks
