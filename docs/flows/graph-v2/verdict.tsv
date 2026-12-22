@@ -1160,12 +1160,12 @@ failure	fl:G.other_than.reads:step:start.fresh_verse	claimed	open	inferred	fresh
 failure	fl:G.other_than.reads:step:start.menubar	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.settings	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.reads:step:start.settings_backup	claimed	open	inferred	fresh	runner	
-failure	fl:G.other_than.registers:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.registers:step:start.menus	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:reopen.open_settings	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:start.card	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
-failure	fl:G.other_than.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
+failure	fl:G.other_than.shows:step:start.menubar	claimed	handled	inferred	fresh	runner	
 failure	fl:G.other_than.shows:step:window.dock_hidden	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.takes_input:step:quit.choose	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.takes_input:step:start.menubar	claimed	open	inferred	fresh	runner	
@@ -1230,4 +1230,4 @@ failure	fl:T.tampering:step:start.refresh_due	claimed	handled	inferred	fresh	run
 failure	fl:T.tampering:step:start.settings	claimed	handled	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.settings_backup	claimed	handled	inferred	fresh	runner	
 failure	fl:T.tampering:step:start.widget_reload	claimed	open	inferred	fresh	runner	
-failure	fl:X.writer_reader:step:start.menus	claimed	open	inferred	fresh	runner	
+failure	fl:X.writer_reader:step:start.menus	claimed	handled	inferred	fresh	runner	
