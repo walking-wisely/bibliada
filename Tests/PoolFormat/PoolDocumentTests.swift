@@ -185,6 +185,9 @@ struct PoolDocumentTests {
         let malformedRules: [(String, PoolDocumentError)] = [
             (#"{"name":"X","rules":"PSA.23"}"#, .rulesNotAList),
             (#"{"name":"X","rules":{"range":"PSA.23"}}"#, .rulesNotAList),
+            (#"{"name":"X","rules":null}"#, .rulesNotAList),
+            (#"{"name":"X","rules":5}"#, .rulesNotAList),
+            (#"{"name":"X","rules":true}"#, .rulesNotAList),
             (#"{"name":"X","rules":[1]}"#, .ruleNotAnObject(rule: 1)),
             (#"{"name":"X","rules":[{"range":"GEN.1"},null]}"#, .ruleNotAnObject(rule: 2)),
             (#"{"name":"X","rules":[{}]}"#, .ruleMissingField(rule: 1, field: "range")),
