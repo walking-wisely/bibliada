@@ -145,6 +145,7 @@ struct ReferenceParserTests {
     @Test(arguments: [
         "Ps 23:3-1", "Gen 1:1-2:3", "Gen 1-2", "Ps 23:1:2", "Ps 23:1-", "Ps 23:-3", "Ps 23:1a", "Ps 2 3",
         "Ps 23 1", "Gen 1.1", "Ps 99999999999999999999", "Ps 23:1-99999999999999999999", "Gen 1:+1", "Ps 23:١", "Ps 23:1--3",
+        "PSA.23.1-", "GEN.1.-1", "GEN.+1.1",
     ])
     func aFragmentInNoAcceptedFormIsMalformed(input: String) {
         #expect(Self.failure(input) == .malformed)
