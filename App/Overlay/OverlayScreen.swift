@@ -59,8 +59,13 @@ struct OverlayScreen {
 
     /// Returns `frame` kept whole on the display it belongs to, falling back to the one holding most of `near`.
     func placed(_ frame: CGRect, near current: CGRect?) -> CGRect {
-        let target = current.flatMap(display(holdingMostOf:))
-            ?? displays.all.first { $0.frame.intersects(frame) }
+        // Measured at the shown size, so a stored frame of zero size still belongs to a display.
+        let shown = CGRect(
+            origin: frame.origin,
+            size: CGSize(width: max(frame.width, OverlayFrameGeometry.minimumSide), height: max(frame.height, OverlayFrameGeometry.minimumSide))
+        )
+        let target = display(holdingMostOf: shown)
+            ?? current.flatMap(display(holdingMostOf:))
             ?? displays.main
             ?? displays.all.first
         guard let visible = target?.visibleFrame else {
