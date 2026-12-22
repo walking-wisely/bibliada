@@ -168,6 +168,27 @@ struct PopoverActionsTests {
         #expect(harness.storedRules(of: pool.id) == ["+PSA.23", "+JHN.3.16"])
     }
 
+    @Test(arguments: BundledTranslations.all.map(\.id))
+    func everyBooksShownReferenceReadsBackToItsVerse(translationID: String) {
+        let harness = PopoverHarness()
+        defer { harness.drop() }
+        var misses: [String] = []
+        var checked = 0
+        for book in BibleCanon.books {
+            let reference = VerseReference(book: book.bookID, chapter: 1, verse: 1)
+            guard let verse = TranslationCatalog.verse(reference: reference, translationID: translationID) else { continue }
+            checked += 1
+            harness.verse = verse
+            let pool = harness.addPool(book.bookID, "PSA.23")
+            harness.actions.addCurrentVerse(toPoolWithID: pool.id)
+            if harness.poolStore.pool(id: pool.id)?.rules.last?.range.key != "\(book.bookID).1.1" {
+                misses.append(verse.reference)
+            }
+        }
+        #expect(checked >= 66)
+        #expect(misses.isEmpty)
+    }
+
     @Test func excludeIsOfferedOnlyWhileTheActivePoolIsThePersonsOwn() {
         let harness = PopoverHarness()
         defer { harness.drop() }
