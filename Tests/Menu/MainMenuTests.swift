@@ -36,6 +36,13 @@ struct MainMenuTests {
         #expect(ukrainian.allSatisfy { !$0.title.isEmpty })
     }
 
+    @Test func everyStandardTitleHasEnglishAndUkrainianText() {
+        for key in MainMenuLoc.allCases {
+            #expect(MainMenuLoc.table[key]?[.en]?.isEmpty == false, "\(key)")
+            #expect(MainMenuLoc.table[key]?[.uk]?.isEmpty == false, "\(key)")
+        }
+    }
+
     @Test func settingsRunsTheOpenSettingsItWasBuiltWithOnCommandComma() {
         var opened = 0
         let menu = MainMenu.build(language: .en, openSettings: { opened += 1 })
