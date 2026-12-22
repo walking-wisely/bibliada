@@ -16,8 +16,11 @@ import Observation
 ///
 /// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it. A
 /// catch-up, and a timer refresh unless the clock is behind the last fetch, fetches only if a
-/// refresh is still due when its turn comes. "New verse now" asked again while an earlier one
-/// waits or fetches joins it: one verse is drawn, shown and reloaded. Every fetch that begins is
+/// refresh is still due when its turn comes. "New verse now" asked while any refresh waits or
+/// fetches, whether manual, scheduled, on wake, for a new translation or for a new frequency, joins
+/// it and draws no verse of its own: the fetch in flight answers it, or else the next refresh to
+/// take its turn, which then fetches even when no refresh is due. One verse is drawn, shown and
+/// reloaded for both. Every fetch that begins is
 /// applied: it shows the verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to
 /// the overlay and asks the widget to reload exactly once. When polled settings change, a new
 /// translation fetches a verse and a new frequency re-arms the schedule; no other change fetches.
