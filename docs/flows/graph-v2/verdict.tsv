@@ -2367,10 +2367,10 @@ failure	fl:G.less.shows:step:settings.edit	claimed	open	inferred	fresh	runner
 failure	fl:G.other_than.shows:step:settings.edit	claimed	open	inferred	fresh	runner	
 failure	fl:G.reverse.takes_input:step:settings.edit	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:settings.commit_number	claimed	open	inferred	fresh	runner	
-failure	fl:A.takes_input:step:settings.commit_number	claimed	open	observed	fresh	runner	
+failure	fl:A.takes_input:step:settings.commit_number	claimed	open	inferred	fresh	runner	
 failure	fl:C.not_provided:step:settings.commit_number	claimed	open	inferred	fresh	runner	
 failure	fl:G.after.takes_input:step:settings.commit_number	claimed	open	inferred	fresh	runner	
-failure	fl:G.other_than.takes_input:step:settings.commit_number	claimed	open	observed	fresh	runner	
+failure	fl:G.other_than.takes_input:step:settings.commit_number	claimed	open	inferred	fresh	runner	
 failure	fl:G.reverse.shows:step:settings.commit_number	claimed	open	inferred	fresh	runner	
 failure	fl:G.other_than.observes:step:settings.other_surface	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:settings.shared_warning	claimed	open	inferred	fresh	runner	

@@ -366,3 +366,5 @@ as:rel.artifacts_private	target	flow	flow:release	Workflow artifacts of a run ar
 as:rel.version_one_source	target	flow	flow:release	The tag, project.yml and the dispatch input name the same version, and one version is built once	unbounded			0	draft-default
 as:rel.clean_means_built	target	flow	flow:release	A clean git status means every file the build reads is committed	unbounded			0	draft-default
 as:rel.texts_distributable	target	flow	flow:release	Every bundled text may be distributed in every territory a GitHub Release reaches	unbounded			0	draft-default
+as:accepted.clock_forward	fact	system		Owner ruling: a refresh is due when the time since the last fetch is at least one interval, so a clock moved forward draws a new verse; it looks the same as time passing			any	0	owner
+as:accepted.settings_not_object	fact	system		Settings are read field by field, so only a value that is not a JSON object loads nothing; that value is kept unchanged, and the person is told at launch and in General that it was not in the expected form, with Save a Copy and Discard.			any	0	owner
