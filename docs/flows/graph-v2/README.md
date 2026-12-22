@@ -246,3 +246,34 @@ purpose does not have. By invariant, with the gap that asks the owner:
 | `start.menus` has no input for the launch-time language | Not known where it comes from (gap:2a.19) |
 
 The page was rendered with `flowgraph page` to a scratch file; it is not committed.
+
+## Settings flow (`flow:settings_change`)
+
+Written from the code at `fe6af77` (App/Settings, Shared/Settings, Shared/Platform, App/Refresh, App/Overlay,
+Widget), not from `../settings/`, whose trace predates the store split. Every row is claimed; the owner has
+answered nothing yet.
+
+| Table | Rows | What |
+|---|---|---|
+| `node.tsv` | 22 | 18 steps `step:settings.*`; states `settings_kept`, `settings_widget_own`, `widget_config`, `widget_timeline` |
+| `flow.tsv`, `flow_step.tsv`, `edge.tsv`, `flow_end.tsv` | 1, 18, 22, 7 | the walk, app side then widget side |
+| `invariant.tsv` | 8 | `inv:settings.*`, all drafts; each is asked in `gap:settings.01` to `.08` |
+| `invariant_node.tsv`, `invariant_ref.tsv` | 144, 14 | every invariant against every step |
+| `intends.tsv`, `state_home.tsv`, `state_value.tsv`, `outside_use.tsv` | 70, 4, 10, 2 | contracts and the new states |
+| `question.tsv`, `pruned.tsv` | 586 + 18, 1884 | catalog questions, and 18 owner questions `q:owner:settings.*` |
+| `answer.tsv` | 586 | one per catalog question |
+| `failure.tsv` | 66 | 51 open, 15 handled and pinned by tests in `handled_by` |
+| `assumption.tsv` | 25 | per-step targets `as:settings.<step>.aN` |
+| `verdict.tsv` | 677 | answers, failures and assumptions, all `claimed` |
+| `gap.tsv`, `clarification.tsv`, `clarification_option.tsv` | 18, 18, 51 | the owner questions, status `unanswered`, cards `card:setNN` in round 4, the recommended option marked |
+
+The catalog predicates were applied by hand: `control` is a step that takes input, shows or calls;
+`boundary or foreign_state` one that reads, writes, shows or calls a state or party, or takes input; `races`
+the four steps where app and widget touch the same state (`persist`, `widget_read`, `translation_fetch`,
+`widget_timeline`). Answers come from three walkers and a breaker, and a verifier checked the serious failures,
+the eight breaker routes, and a sample of handled and n/a answers. One breaker route was refuted and left out: a
+dragged card's frame is saved as soon as the drag ends. Mechanisms that start with `(untested)` are theories.
+Two failures were observed with a script copying `NumericInput`, and carry `observed`.
+
+`inv:settings.usable` is an eighth draft, over the skill's seven, because twelve accessibility and language
+findings break no other invariant; `gap:settings.08` recommends making it app-wide instead.
