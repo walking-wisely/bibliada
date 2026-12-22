@@ -38,7 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func launch(settingsStore: SettingsStore, poolStore: VersePoolStore, cache: VerseCache) {
         self.settingsStore = settingsStore
         self.poolStore = poolStore
-        NSApp.mainMenu = MainMenu.build(
+        MainMenu.install(
             language: settingsStore.settings.language,
             openSettings: { [weak self] in self?.menuBarController?.openSettings() }
         )
