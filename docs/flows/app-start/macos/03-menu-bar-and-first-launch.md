@@ -45,7 +45,7 @@ covers:
 ## About opens on first launch
 
 - Comes after: First launch is recorded, 0.3 s later.
-- Does: closes the popover, switches the activation policy to `.regular` (Dock icon appears), activates the app twice by two APIs, and orders the Settings window front, on the About tab. Closing the window switches back to `.accessory`. On later launches nothing opens; the menu bar item is the only sign the app started.
+- Does: closes the popover, has `AppWindows` switch the activation policy to `.regular` (Dock icon appears), activates the app twice by two APIs, and orders the Settings window front, on the About tab. Closing the last own window (Settings or a pool editor) switches back to `.accessory`. On later launches nothing opens; the menu bar item is the only sign the app started.
 - Runs as: main thread.
 - Reads / writes: settings language (read).
 - State move: activation policy: accessory → regular while the window is open.

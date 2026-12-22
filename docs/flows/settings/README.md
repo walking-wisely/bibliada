@@ -39,4 +39,4 @@ Out of scope: an attacker with root or the user's password; a tampered app bundl
 - The "Show verse reference" toggle no longer reaches widgets; intended? (The hint says so.)
 - Widget entries after the first come from the curated list, not the chosen pool; intended?
 - Going from an unsigned to a signed build silently drops settings held in the app's own defaults; intended?
-- The app menu and window title keep the old language until rebuilt or reopened; intended?
+- The window title keeps the old language until reopened; intended? (The app menu now follows at once.)

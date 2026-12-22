@@ -879,3 +879,26 @@ struct AppStateTests {
         #expect(await eventually { h.overlay.events.last == .settings(moved, applyFrame: true) })
     }
 }
+
+@MainActor
+struct AppStateQuitTests {
+    @Test func quittingHasTheOverlayWriteItsPendingFrameSave() async {
+        let h = RefreshHarness { $0.settingsStore.settings.overlayEnabled = true }
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+
+        h.state.prepareForQuit()
+
+        #expect(h.overlay.events.last == .savePendingFrame)
+    }
+
+    @Test func quittingWithTheOverlayNeverOnBuildsNoOverlay() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+
+        h.state.prepareForQuit()
+
+        #expect(h.overlayBuilds == 0)
+    }
+}

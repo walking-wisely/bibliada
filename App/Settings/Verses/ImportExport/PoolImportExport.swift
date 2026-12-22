@@ -16,10 +16,8 @@ enum PoolImportExport {
     /// Imports files opened from Finder or the Dock, reporting each in an `NSAlert` since no view may be open.
     static func handleOpen(urls: [URL], store: VersePoolStore, settings: SettingsStore) {
         let interchange = PoolInterchange.live(store: store, settings: settings)
-        for url in urls {
-            interchange.importFile(at: url) { outcome in
-                PoolIOPanels.present(outcome.alert, okTitle: interchange.language.t(PoolIOLoc.ok))
-            }
+        interchange.importFiles(at: urls) { _, outcome in
+            PoolIOPanels.present(outcome.alert, okTitle: interchange.language.t(PoolIOLoc.ok))
         }
     }
 }

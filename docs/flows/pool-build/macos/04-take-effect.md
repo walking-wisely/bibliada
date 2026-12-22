@@ -23,7 +23,7 @@ covers:
 ## Widget reads the pools
 
 - Comes after: WidgetKit asks for a timeline.
-- Does: reloads `SettingsStore` but not `VersePoolStore`, so the widget process uses the pools as they were when it first touched the store. The first entry is drawn from that active pool; the other 23 come from the curated list. Detail belongs to "A widget shows and rotates verses".
+- Does: reloads `SettingsStore` for each timeline and `VersePoolStore` before each draw, so the widget draws from the pools as the app last saved them. The first entry is drawn from that active pool; the other 23 come from the curated list. Detail belongs to "A widget shows and rotates verses".
 - Runs as: widget extension process.
-- Reads / writes: reads `versePools.v1` once per process, the settings blob each timeline; writes the shuffle bag and `VerseCache`.
+- Reads / writes: reads `versePools.v1` before each draw, the settings blob each timeline; writes the shuffle bag and `VerseCache`.
 - State move: none of its own.

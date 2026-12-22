@@ -3,6 +3,13 @@ import Foundation
 /// Turns files and text into pools and pools into files, reporting every
 /// outcome as a `PoolIOAlert`. It reads, writes and stores only through the
 /// closures it is given; `PoolInterchange.live` wires the production ones.
+///
+/// A file whose extension is `bibliadapool`, in any case, is read as a pool document and any other
+/// as a plain-text list named after the file. Each file is read and its outcome handled inside its
+/// own file access, one file at a time, and a file that cannot be read or is refused never stops
+/// the files after it. An import adds at most one pool and only when its rules select a verse; a
+/// refused import adds nothing. An export writes the pool under `PoolNaming.exportedName`, so a
+/// document it writes imports again under the same name and selects the same verses.
 @MainActor
 struct PoolInterchange {
     /// The translation id that references are validated against and displayed in.
@@ -22,6 +29,13 @@ struct PoolInterchange {
     /// Imports the file at `url`; `handle` runs inside the file access, so a modal report keeps it open.
     func importFile(at url: URL, then handle: (PoolImportOutcome) -> Void) {
         accessFile(url) { handle(importAccessibleFile(at: url)) }
+    }
+
+    /// Imports each of `urls` in order, handing every file's outcome to `handle` before the next is read.
+    func importFiles(at urls: [URL], then handle: (URL, PoolImportOutcome) -> Void) {
+        for url in urls {
+            importFile(at: url) { handle(url, $0) }
+        }
     }
 
     /// Reads the file and imports it as a pool document or as plain text by extension.
@@ -144,9 +158,11 @@ struct PoolInterchange {
 
     /// Writes `pool` to `url` in `format`; the alert reports a failure or applied exclusions, nil a plain success.
     func export(_ pool: VersePool, as format: PoolExportFormat, to url: URL) -> PoolIOAlert? {
+        var named = pool
+        named.name = PoolNaming.exportedName(of: pool, in: language)
         let result: PoolExport.Result
         do throws(PoolExportError) {
-            result = try PoolExport.export(pool, as: format, translationID: translationID) { try writeFile($0, url) }
+            result = try PoolExport.export(named, as: format, translationID: translationID) { try writeFile($0, url) }
         } catch {
             switch error {
             case .encodingFailed: return PoolIOAlert(title: language.t(PoolIOLoc.exportFailedTitle))

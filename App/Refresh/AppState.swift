@@ -27,7 +27,8 @@ import Observation
 ///
 /// The overlay is built on its first enable and shown or hidden as `overlayEnabled` says, at
 /// `start()` and whenever that setting changes. Each polled settings change is handed to it,
-/// with the saved frame applied only when the frame changed.
+/// with the saved frame applied only when the frame changed. At quit, `prepareForQuit()` has the
+/// overlay write a frame save still waiting out its debounce.
 @MainActor
 @Observable
 final class AppState {
@@ -120,6 +121,11 @@ final class AppState {
         refreshScheduler.schedule()
         overlayHost.applyEnabledState()
         settingsObserver.start()
+    }
+
+    /// Call when the app is about to quit: has the overlay write a frame save that is still pending.
+    func prepareForQuit() {
+        overlayHost.savePendingFrame()
     }
 
     /// Fetches a new verse, or joins the refresh that waits or fetches so that one verse answers both.

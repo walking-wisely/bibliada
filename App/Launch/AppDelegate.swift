@@ -4,7 +4,8 @@ import AppKit
 /// is loading, then resolves the shared defaults once, off the main actor, then builds the stores,
 /// main menu, app state and menu-bar controller, enables the item and shows the kept-copy alerts, in
 /// `LaunchSequence` order. It owns them for the app's lifetime, and opens `.bibliadapool` files,
-/// holding any opened before the stores exist.
+/// holding any opened before the stores exist. Opening the app while it runs opens Settings, held
+/// until launch has built it; quitting first writes a card frame save still pending.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The settings store; nil until the defaults are resolved, then kept for the app's lifetime.
@@ -19,8 +20,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
     /// The status item's popover and the Settings window; nil until launch finishes.
     private var menuBarController: MenuBarController?
-    /// Token of the local key-down monitor that swallows ⌘Q; nil until launch finishes.
+    /// Rebuilds the main menu when the interface language changes; nil until launch finishes.
+    private var menuLanguageFollower: MenuLanguageFollower?
+    /// Token of the local key-down monitor that turns ⌘Q into closing the key own window; nil until launch finishes.
     private var quitShortcutMonitor: Any?
+    /// The app's own windows, which decide the Dock icon.
+    private let windows = AppWindows.live()
+    /// Opens Settings when the app is opened again, holding a request that comes before launch finishes.
+    private let settingsOpener = SettingsOpener()
     /// The kept copies of data the stores could not read; nil until launch finishes.
     private var keptCopies: KeptCopies?
 
@@ -49,9 +56,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showLoadingItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
-            let image = NSImage(systemSymbolName: "book.closed", accessibilityDescription: "Bibliada")
-            image?.isTemplate = true
-            button.image = image
+            StatusItemAppearance.apply(StatusItemAppearance.symbol(), to: button)
         }
         Self.apply(.loading, to: item, language: .systemDefault)
         statusItem = item
@@ -63,14 +68,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.toolTip = phase.toolTip(in: language)
     }
 
-    /// Wires up and starts the main menu, app state, menu-bar controller and ⌘Q monitor, then imports held pool files.
+    /// Wires up and starts the main menu and its language, app state, menu-bar controller, Settings opener and ⌘Q monitor, then imports held pool files.
     private func launch(settingsStore: SettingsStore, poolStore: VersePoolStore, cache: VerseCache) {
         self.settingsStore = settingsStore
         self.poolStore = poolStore
-        NSApp.mainMenu = MainMenu.build(
-            language: settingsStore.settings.language,
-            openSettings: { [weak self] in self?.menuBarController?.openSettings() }
-        )
+        let openSettings: () -> Void = { [weak self] in self?.menuBarController?.openSettings() }
+        MainMenu.install(language: settingsStore.settings.language, openSettings: openSettings)
+        menuLanguageFollower = MenuLanguageFollower(settingsStore: settingsStore) {
+            MainMenu.install(language: $0, openSettings: openSettings)
+        }
         let provider = VerseProvider(
             activePool: { @MainActor in poolStore.activePool(settings: settingsStore.settings) },
             verseCache: VerseCache(),
@@ -106,11 +112,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             appState: appState,
             settingsStore: settingsStore,
             poolStore: poolStore,
-            makeSettingsWindow: { initialTab in
+            makeSettingsWindow: { [windows] initialTab in
                 SettingsWindowController(
                     settingsStore: settingsStore,
                     poolStore: poolStore,
                     keptCopies: keptCopies,
+                    windows: windows,
                     search: { await VerseSearch.shared.search($0, translationID: $1) },
                     initialTab: initialTab
                 )
@@ -122,10 +129,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             KeptCopyPanels.presentLaunchAlerts(of: keptCopies, language: settingsStore.settings.language)
         }
-        quitShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            let isCommandQ = event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command
-                && event.charactersIgnoringModifiers?.lowercased() == "q"
-            return isCommandQ ? nil : event
+        settingsOpener.attach { [weak self] in self?.menuBarController?.openSettings() }
+        quitShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [windows] event in
+            windows.handleKeyDown(event)
         }
         let held = pendingPoolFiles
         pendingPoolFiles = []
@@ -148,6 +154,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             chooseDestination: { KeptCopyPanels.chooseDestination(suggestedName: $0) },
             write: { try KeptCopyPanels.write($0, to: $1) }
         )
+    }
+
+    /// Opens Settings when the app is opened while it runs.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        settingsOpener.request()
+        return false
+    }
+
+    /// Writes a card frame save still pending before the app quits.
+    func applicationWillTerminate(_ notification: Notification) {
+        appState?.prepareForQuit()
     }
 
     /// Imports pool files opened with the app, or holds them until the stores exist.

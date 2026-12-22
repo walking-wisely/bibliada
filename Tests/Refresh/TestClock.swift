@@ -117,6 +117,8 @@ final class OverlayRecorder: OverlayPresenting {
         case verse(Verse)
         /// Settings were handed over, with whether the frame is applied.
         case settings(AppSettings, applyFrame: Bool)
+        /// A pending frame save was asked to be written.
+        case savePendingFrame
     }
 
     /// Requests so far, in order.
@@ -132,6 +134,8 @@ final class OverlayRecorder: OverlayPresenting {
     }
     /// Records `.verse`.
     func applyVerseChange(_ verse: Verse) { events.append(.verse(verse)) }
+    /// Records `.savePendingFrame`.
+    func savePendingFrame() { events.append(.savePendingFrame) }
 }
 
 /// Waits, yielding, until `condition` holds or about two seconds pass; returns whether it held.
