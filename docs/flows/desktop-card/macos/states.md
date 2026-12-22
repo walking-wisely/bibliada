@@ -9,7 +9,7 @@ One JSON value under one key in the App Group defaults domain, or in the app's o
 | Field | States | Moved by | Noticed by |
 | --- | --- | --- | --- |
 | `overlayEnabled` | true (default), false | toggles in the popover and Settings | the poll, within 500 ms |
-| `overlayFrame` | on a visible screen; partly or wholly off every screen (display unplugged, typed X/Y); smaller than 150 per side; larger than its screen | drag/resize save, grid picker, typed fields, `windowDidChangeScreen` clamp | the poll; the panel clamps on apply and at build, but the clamped value is not written back |
+| `overlayFrame` | on a visible screen; partly or wholly off every screen (display unplugged, typed X/Y); smaller than 150 per side; larger than its screen | drag/resize save, grid picker, typed fields | the poll and display changes; the panel clamps on apply, at build, on a screen change and on a display change, and never writes the clamped value back |
 | `positionLocked` | true (default), false; absent in older blobs, then taken from `clickThrough` | toggles on the card, in the popover and Settings | the poll and `show()` |
 | `clickThrough` | written, never read after decode | nothing since the rename | decode only |
 | whole blob | readable; missing; undecodable (any required key absent or mistyped) | `SettingsStore.persist` on every change; any process that can write the domain | missing or undecodable falls back to `AppSettings.default` silently |

@@ -35,7 +35,6 @@ Out of scope: a local administrator; a hostile website, server or network (this 
 
 - Should the card be locked from the first launch? Today it starts locked, so a new person's first drag does nothing and the card's right-click menu cannot be opened.
 - Is it intended that any click on a Dock item fades the card for as long as the Dock stays active?
-- When a display is unplugged while the app runs, the panel is not re-clamped by any display-change handler, only when AppKit reports a screen change. Is a card left off-screen until relaunch acceptable?
 - A clamped frame at launch is not written back, so Settings can show X/Y the card is not at. Intended?
 - An unreadable settings blob silently resets everything to defaults, card on and locked. Should the person be told?
 - Is the default frame (1540, 60) meant for a particular screen size?
