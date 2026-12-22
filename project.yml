@@ -98,6 +98,7 @@ targets:
       - path: App/Refresh
       - path: App/Overlay
       - path: App/Shared/KeptCopies
+      - path: App/Popover/PopoverActions.swift
       - path: Tests
     settings:
       base:
