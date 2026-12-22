@@ -43,11 +43,9 @@ enum KeptCopyPanels {
         alert.alertStyle = .warning
         alert.messageText = language.t(KeptCopyLoc.discardConfirmTitle)
         alert.informativeText = language.t(KeptCopyLoc.discardConfirmMessage)
-        let discard = alert.addButton(withTitle: language.t(KeptCopyLoc.discardConfirmButton))
-        discard.hasDestructiveAction = true
-        discard.keyEquivalent = ""
-        let cancel = alert.addButton(withTitle: language.t(KeptCopyLoc.cancel))
-        cancel.keyEquivalent = "\r"
+        let buttons = KeptCopyAlertButtons.discardConfirm(language)
+        add(buttons.discard, to: alert)
+        add(buttons.cancel, to: alert)
         return alert.runModal() == .alertFirstButtonReturn
     }
 
@@ -61,20 +59,22 @@ enum KeptCopyPanels {
         alert.runModal()
     }
 
-    /// Shows the alert for `notice` and returns the person's choice; Return saves, Escape is Later.
+    /// Shows the alert for `notice` and returns the choice of the button the person pressed.
     private static func ask(_ notice: KeptCopyNotice, language: AppLanguage) -> KeptCopyAlertChoice {
         let alert = NSAlert()
         alert.alertStyle = .warning
         alert.messageText = notice.title(language)
         alert.informativeText = notice.message(language)
-        alert.addButton(withTitle: language.t(KeptCopyLoc.saveCopy))
-        alert.addButton(withTitle: language.t(KeptCopyLoc.discard))
-        let later = alert.addButton(withTitle: language.t(KeptCopyLoc.later))
-        later.keyEquivalent = "\u{1b}"
-        switch alert.runModal() {
-        case .alertFirstButtonReturn: return .saveCopy
-        case .alertSecondButtonReturn: return .discard
-        default: return .later
-        }
+        let buttons = KeptCopyAlertButtons.launchAlert(language)
+        for (_, button) in buttons { add(button, to: alert) }
+        let index = alert.runModal().rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
+        return buttons.indices.contains(index) ? buttons[index].choice : .later
+    }
+
+    /// Adds `button` to `alert` with its title, key and destructive look.
+    private static func add(_ button: KeptCopyAlertButton, to alert: NSAlert) {
+        let added = alert.addButton(withTitle: button.title)
+        added.keyEquivalent = button.keyEquivalent
+        added.hasDestructiveAction = button.isDestructive
     }
 }
