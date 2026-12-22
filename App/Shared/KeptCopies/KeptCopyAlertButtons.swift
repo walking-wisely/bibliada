@@ -15,7 +15,7 @@ struct KeptCopyAlertButton: Equatable, Sendable {
 /// without showing an alert. Every key is set explicitly, since `NSAlert` gives Escape only to a
 /// button titled exactly "Cancel" in English. In the launch alert Return saves a copy and Escape is
 /// Later. In the Discard confirmation, in every language, Escape cancels and the destructive button
-/// has no key.
+/// has no key, so no key discards; Return presses nothing there.
 enum KeptCopyAlertButtons {
     /// The key equivalent of Return.
     static let returnKey = "\r"
@@ -35,7 +35,7 @@ enum KeptCopyAlertButtons {
     static func discardConfirm(_ language: AppLanguage) -> (discard: KeptCopyAlertButton, cancel: KeptCopyAlertButton) {
         (
             discard: KeptCopyAlertButton(title: language.t(KeptCopyLoc.discardConfirmButton), keyEquivalent: "", isDestructive: true),
-            cancel: KeptCopyAlertButton(title: language.t(KeptCopyLoc.cancel), keyEquivalent: returnKey, isDestructive: false)
+            cancel: KeptCopyAlertButton(title: language.t(KeptCopyLoc.cancel), keyEquivalent: escapeKey, isDestructive: false)
         )
     }
 }
