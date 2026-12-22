@@ -672,6 +672,27 @@ struct AppStateTests {
         #expect(h.state.verse == drawn)
     }
 
+    @Test func newVerseNowAfterTheFetchItJoinedFinishedDrawsAnotherVerse() async {
+        let h = RefreshHarness()
+        defer { h.drop() }
+        #expect(await h.startAndWaitForFirstRefresh())
+        #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
+        h.holdsNextFetch = true
+        h.clock.now = h.clock.now.addingTimeInterval(h.interval)
+        h.clock.fire(h.timer)
+        #expect(await eventually { h.isFetchHeld })
+        h.state.refreshNow()
+        await settle()
+        h.releaseFetch()
+        #expect(await eventually { h.reloads.kinds.count == 2 })
+        await settle()
+
+        h.state.refreshNow()
+
+        #expect(await eventually { h.reloads.kinds.count == 3 })
+        #expect(h.draws == 3)
+    }
+
     @Test func newVerseNowDuringAWakeCatchUpJoinsItAndShowsItsVerse() async {
         let h = RefreshHarness()
         defer { h.drop() }
