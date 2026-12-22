@@ -16,7 +16,7 @@ add / edit instance ────────────────┴─> Widg
 2. [Timeline](02-timeline.md): Reload requested, Settings resolved, First verse drawn, Rotation filled, Timeline returned.
 3. [Render](03-render.md): Entry advanced, Card drawn.
 
-See [states.md](states.md) and [hops.md](hops.md).
+See [states.md](states.md), [hops.md](hops.md) and [failures.md](failures.md), which also lists what only a real Mac can check.
 
 ## Out of scope
 
