@@ -35,9 +35,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         super.init()
 
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "book.closed", accessibilityDescription: "Bibliada")
-            image?.isTemplate = true
-            button.image = image
+            StatusItemAppearance.apply(StatusItemAppearance.symbol(), to: button)
             button.target = self
             button.action = #selector(togglePopover(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
