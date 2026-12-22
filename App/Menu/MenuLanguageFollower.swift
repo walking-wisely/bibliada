@@ -21,5 +21,26 @@ final class MenuLanguageFollower {
         self.settingsStore = settingsStore
         self.apply = apply
         language = settingsStore.settings.language
+        track()
+    }
+
+    /// Asks to be told of the next change to the store's settings.
+    private func track() {
+        withObservationTracking {
+            _ = settingsStore.settings.language
+        } onChange: { [weak self] in
+            // Runs before the new value is stored, so it is read once the change is done.
+            Task { @MainActor in self?.settingsChanged() }
+        }
+    }
+
+    /// Hands on the language if it changed, then waits for the next change.
+    private func settingsChanged() {
+        let current = settingsStore.settings.language
+        if current != language {
+            language = current
+            apply(current)
+        }
+        track()
     }
 }
