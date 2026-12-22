@@ -100,4 +100,9 @@ final class OverlayWindowController {
     func persistFrameNow() {
         frameTracker.persistFrameNow()
     }
+
+    /// Writes a frame save still waiting out its debounce.
+    func savePendingFrame() {
+        frameTracker.savePendingFrame()
+    }
 }

@@ -12,6 +12,8 @@ protocol OverlayPresenting: AnyObject {
     func applySettingsChange(_ settings: AppSettings, applyFrame: Bool)
     /// Draws a new verse.
     func applyVerseChange(_ verse: Verse)
+    /// Writes a frame save still waiting out its debounce, as at quit.
+    func savePendingFrame()
 }
 
 extension OverlayWindowController: OverlayPresenting {}

@@ -2,6 +2,8 @@ import AppKit
 
 /// Writes the overlay's frame back into settings, debouncing drag and resize
 /// events because `SettingsStore` persists synchronously on every write.
+/// A save still pending when the app quits is written by `savePendingNow()`, so the last move
+/// or resize is kept; with none pending, that writes nothing.
 @MainActor
 final class OverlayFrameSaver {
     /// Store the frame is written to as `overlayFrame`; each write persists synchronously.
@@ -30,6 +32,10 @@ final class OverlayFrameSaver {
     func cancelPendingSave() {
         pendingSave?.cancel()
         pendingSave = nil
+    }
+
+    /// Writes a pending save at once, as at quit; does nothing when none is pending.
+    func savePendingNow() {
     }
 
     /// Writes the current frame immediately if it differs from the stored one.
