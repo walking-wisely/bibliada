@@ -4,7 +4,7 @@ inv:app.findable	party:menu_bar	the person must always find the app and quit it 
 inv:kept.discard_only_kept	state:kept_backup	the one thing Discard may remove
 inv:kept.discard_only_kept	state:pools_group	the pools the app runs on, which Discard must not lose untold
 inv:kept.discard_only_kept	state:settings_group	the settings the app runs on, which Discard must not lose untold
-inv:kept.saved_exactly	party:save_panel	the panel that must hand back a writable file
+inv:kept.reachable	actor:person	the person who must reach every choice by keyboard, VoiceOver and in their language
 inv:kept.saved_exactly	state:kept_copy_file	the file that must hold the kept value
 inv:kept.stays_local	party:network	no step may reach it
 inv:kept.told	state:kept_backup	what is told of

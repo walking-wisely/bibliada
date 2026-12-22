@@ -44,7 +44,7 @@ inv:data.malformed_json	step:kept.mark_saved	preserves
 inv:data.malformed_json	step:kept.settings_line	establishes	
 inv:data.malformed_json	step:kept.write_file	establishes	
 inv:kept.discard_only_kept	step:kept.choose_file	none	concerns saving; removes nothing
-inv:kept.discard_only_kept	step:kept.confirm_discard	establishes	
+inv:kept.discard_only_kept	step:kept.confirm_discard	preserves	
 inv:kept.discard_only_kept	step:kept.discard	establishes	
 inv:kept.discard_only_kept	step:kept.find	none	reads only; removes nothing
 inv:kept.discard_only_kept	step:kept.launch_alert	preserves	
@@ -59,12 +59,12 @@ inv:kept.reachable	step:kept.launch_alert	establishes
 inv:kept.reachable	step:kept.mark_saved	none	shows nothing
 inv:kept.reachable	step:kept.settings_line	establishes	
 inv:kept.reachable	step:kept.write_file	preserves	
-inv:kept.saved_exactly	step:kept.choose_file	establishes	
+inv:kept.saved_exactly	step:kept.choose_file	preserves	
 inv:kept.saved_exactly	step:kept.confirm_discard	none	concerns discarding, not saving
 inv:kept.saved_exactly	step:kept.discard	none	concerns discarding, not saving
 inv:kept.saved_exactly	step:kept.find	none	reads only; saves nothing
 inv:kept.saved_exactly	step:kept.launch_alert	preserves	
-inv:kept.saved_exactly	step:kept.mark_saved	establishes	
+inv:kept.saved_exactly	step:kept.mark_saved	preserves	
 inv:kept.saved_exactly	step:kept.settings_line	preserves	
 inv:kept.saved_exactly	step:kept.write_file	establishes	
 inv:kept.stays_local	step:kept.choose_file	preserves	
@@ -80,11 +80,11 @@ inv:kept.told	step:kept.confirm_discard	preserves
 inv:kept.told	step:kept.discard	preserves	
 inv:kept.told	step:kept.find	establishes	
 inv:kept.told	step:kept.launch_alert	establishes	
-inv:kept.told	step:kept.mark_saved	establishes	
+inv:kept.told	step:kept.mark_saved	preserves	
 inv:kept.told	step:kept.settings_line	establishes	
 inv:kept.told	step:kept.write_file	preserves	
 inv:kept.unchanged_until_discard	step:kept.choose_file	preserves	
-inv:kept.unchanged_until_discard	step:kept.confirm_discard	establishes	
+inv:kept.unchanged_until_discard	step:kept.confirm_discard	preserves	
 inv:kept.unchanged_until_discard	step:kept.discard	establishes	
 inv:kept.unchanged_until_discard	step:kept.find	preserves	
 inv:kept.unchanged_until_discard	step:kept.launch_alert	preserves	
