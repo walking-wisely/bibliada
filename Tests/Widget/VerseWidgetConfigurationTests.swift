@@ -57,6 +57,13 @@ struct VerseWidgetConfigurationTests {
         #expect(try await query.entities(for: [name, "gone"]).map(\.id) == [name])
     }
 
+    @Test func aWidgetWithNoStoredChoiceFollowsTheAppAndShowsTheReference() {
+        let intent = VerseWidgetConfigurationIntent()
+        #expect(intent.theme.id == ThemeEntity.useAppSettingsID)
+        #expect(intent.frequency == .useAppSettings)
+        #expect(intent.showReference)
+    }
+
     @Test func aWidgetCadenceWrittenAsWholeMinutesReadsBackAsThatCadence() {
         for frequency in UpdateFrequency.allCases {
             var settings = AppSettings.default
