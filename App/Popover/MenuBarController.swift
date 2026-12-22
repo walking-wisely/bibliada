@@ -18,7 +18,9 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     /// Popover content width in points; matches the frame width `MenuBarContentView` sets.
     private static let contentWidth: CGFloat = 288
 
+    /// Takes over `statusItem`, already in the menu bar, and makes a click on it toggle the popover.
     init(
+        statusItem: NSStatusItem,
         appState: AppState,
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
@@ -26,7 +28,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         firstLaunchFlag: FirstLaunchFlag
     ) {
         let isFirstLaunch = firstLaunchFlag.isFirstLaunch
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        self.statusItem = statusItem
         popover = NSPopover()
         hostingController = NSHostingController(rootView: MenuBarContentView(
             appState: appState,

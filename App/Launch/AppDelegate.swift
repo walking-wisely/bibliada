@@ -15,25 +15,52 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var pendingPoolFiles: [URL] = []
     /// The verse state; nil until launch finishes, then kept for the app's lifetime.
     private var appState: AppState?
-    /// The status item and its popover; nil until launch finishes.
+    /// The menu-bar item, shown loading at launch and handed to `menuBarController` once the stores exist.
+    private var statusItem: NSStatusItem?
+    /// The status item's popover and the Settings window; nil until launch finishes.
     private var menuBarController: MenuBarController?
     /// Token of the local key-down monitor that swallows ⌘Q; nil until launch finishes.
     private var quitShortcutMonitor: Any?
     /// The kept copies of data the stores could not read; nil until launch finishes.
     private var keptCopies: KeptCopies?
 
-    /// Resolves the shared defaults off the main actor, then launches.
+    /// Shows the menu-bar item loading, resolves the shared defaults off the main actor, then launches.
     func applicationDidFinishLaunching(_ notification: Notification) {
-        Task {
-            let settings = await SharedDefaults.settings.resolveDetached()
-            let pools = await SharedDefaults.versePools.resolveDetached()
-            let cache = await SharedDefaults.verseCache.resolveDetached()
-            launch(
-                settingsStore: SettingsStore(defaults: settings.defaults, isShared: settings.isShared),
-                poolStore: VersePoolStore(defaults: pools.defaults),
-                cache: VerseCache(defaults: cache.defaults)
-            )
+        let sequence = LaunchSequence(
+            showItem: { [weak self] in self?.showLoadingItem() },
+            resolve: {
+                let settings = await SharedDefaults.settings.resolveDetached()
+                let pools = await SharedDefaults.versePools.resolveDetached()
+                let cache = await SharedDefaults.verseCache.resolveDetached()
+                return (settings: settings, pools: pools.defaults, cache: cache.defaults)
+            },
+            finish: { [weak self] resolved in
+                self?.launch(
+                    settingsStore: SettingsStore(defaults: resolved.settings.defaults, isShared: resolved.settings.isShared),
+                    poolStore: VersePoolStore(defaults: resolved.pools),
+                    cache: VerseCache(defaults: resolved.cache)
+                )
+            }
+        )
+        Task { await sequence.run() }
+    }
+
+    /// Puts the menu-bar item in the menu bar in its loading phase, worded in the system's language.
+    private func showLoadingItem() {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        if let button = item.button {
+            let image = NSImage(systemSymbolName: "book.closed", accessibilityDescription: "Bibliada")
+            image?.isTemplate = true
+            button.image = image
         }
+        Self.apply(.loading, to: item, language: .systemDefault)
+        statusItem = item
+    }
+
+    /// Makes `item` look and answer clicks as `phase` says.
+    private static func apply(_ phase: MenuBarItemPhase, to item: NSStatusItem, language: AppLanguage) {
+        item.button?.isEnabled = phase.isEnabled
+        item.button?.toolTip = phase.toolTip(in: language)
     }
 
     /// Wires up and starts the main menu, app state, menu-bar controller and ⌘Q monitor, then imports held pool files.
@@ -72,7 +99,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let keptCopies = Self.makeKeptCopies(settingsStore: settingsStore, poolStore: poolStore, verseCache: cache)
         self.keptCopies = keptCopies
         appState.start()
+        let statusItem = statusItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        self.statusItem = statusItem
         menuBarController = MenuBarController(
+            statusItem: statusItem,
             appState: appState,
             settingsStore: settingsStore,
             poolStore: poolStore,
@@ -87,6 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             },
             firstLaunchFlag: FirstLaunchFlag()
         )
+        Self.apply(.ready, to: statusItem, language: settingsStore.settings.language)
         // Activation silently no-ops this early in launch, so the alerts wait as the first-launch window does.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             KeptCopyPanels.presentLaunchAlerts(of: keptCopies, language: settingsStore.settings.language)
