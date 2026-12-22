@@ -1,7 +1,11 @@
 import CoreGraphics
 
-/// Pure geometry for keeping the overlay frame at a minimum size and inside a
-/// screen's visible area.
+/// Pure geometry for keeping the overlay frame at a minimum size and inside a screen's visible area.
+///
+/// `clamped(_:within:)` returns a frame at least 150 pt per side, or as wide or tall as the visible
+/// area when that is smaller, never larger than the area, and lying wholly inside it; a frame
+/// already inside at a size of at least 150 per side comes back unchanged. Stored frames are always
+/// finite, since stored JSON cannot hold infinity or NaN.
 enum OverlayFrameGeometry {
     /// Returns the frame resized to at least 150 pt per side and moved fully inside `visible`.
     static func clamped(_ frame: CGRect, within visible: CGRect) -> CGRect {

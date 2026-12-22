@@ -3,7 +3,9 @@ import AppKit
 /// Reports when Mission Control, App Exposé or Launchpad covers the desktop so
 /// the overlay can fade out. macOS has no API for this, so it treats the Dock
 /// becoming frontmost as the signal; a plain Dock click also fades the card
-/// briefly. Owns its workspace observers and removes them on deinit.
+/// briefly. The Dock becoming active reports `true`; any other app becoming active, or a finished
+/// Space switch, reports `false`. Owns its workspace observers and removes them on deinit, after
+/// which nothing is reported.
 @MainActor
 final class MissionControlObserver {
     /// Workspace notification center the observers are added to and removed from.

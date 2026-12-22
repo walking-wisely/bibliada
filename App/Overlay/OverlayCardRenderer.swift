@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Owns the hosting view that draws the overlay card and rebuilds its SwiftUI
-/// root whenever the verse or settings change.
+/// Owns the hosting view that draws the overlay card and rebuilds its SwiftUI root whenever the
+/// verse or settings change: after `render(verse:settings:)` the card shows that verse drawn with
+/// those settings, and its menu acts on the same stores and refresh.
 @MainActor
 struct OverlayCardRenderer {
     /// View that draws the card; the panel's content view.

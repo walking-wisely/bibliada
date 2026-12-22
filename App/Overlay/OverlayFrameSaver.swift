@@ -1,7 +1,12 @@
 import AppKit
 
-/// Writes the overlay's frame back into settings, debouncing drag and resize
-/// events because `SettingsStore` persists synchronously on every write.
+/// Writes the overlay's frame back into settings, debouncing drag and resize events because
+/// `SettingsStore` persists synchronously on every write.
+///
+/// `scheduleSave()` writes once the quiet period has passed, and a later call replaces a pending
+/// one, so a stream of moves writes once. `cancelPendingSave()` drops a pending save and
+/// `saveNow()` writes at once and drops it. A save writes only when the panel's frame differs from
+/// the stored one, so saving an unchanged frame never writes over stored settings.
 @MainActor
 final class OverlayFrameSaver {
     /// Store the frame is written to as `overlayFrame`; each write persists synchronously.

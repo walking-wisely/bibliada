@@ -28,7 +28,8 @@ final class OverlayWindowController {
         workspaceNotificationCenter: NotificationCenter,
         currentVerse: @escaping () -> Verse,
         refreshNow: @escaping () -> Void,
-        displays: any OverlayDisplays = ScreenDisplays()
+        displays: any OverlayDisplays = ScreenDisplays(),
+        screenChanges: NotificationCenter = .default
     ) {
         self.settingsStore = settingsStore
         let screen = OverlayScreen(displays: displays)
@@ -36,7 +37,7 @@ final class OverlayWindowController {
         let settings = settingsStore.settings
         let verse = currentVerse()
 
-        let initialFrame = screen.clampedFrame(settings.overlayFrame, on: nil)
+        let initialFrame = screen.placed(settings.overlayFrame, near: nil)
 
         card = OverlayCardRenderer(
             verse: verse,
@@ -57,7 +58,9 @@ final class OverlayWindowController {
         frameTracker = OverlayFrameTracker(
             panel: newPanel,
             frameSaver: OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame }),
-            screen: screen
+            screen: screen,
+            storedFrame: { settingsStore.settings.overlayFrame },
+            screenChanges: screenChanges
         )
         let visibility = OverlayVisibility(panel: newPanel)
         self.visibility = visibility
@@ -65,8 +68,7 @@ final class OverlayWindowController {
             panel: newPanel,
             card: card,
             frameTracker: frameTracker,
-            currentVerse: currentVerse,
-            screen: screen
+            currentVerse: currentVerse
         )
 
         newPanel.configureAsDesktopOverlay()

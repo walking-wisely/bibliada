@@ -31,8 +31,13 @@ struct ScreenDisplays: OverlayDisplays {
     }
 }
 
-/// Fits overlay frames onto an attached display, so a frame stored for a display that is gone or
-/// rearranged still lands somewhere visible.
+/// Places overlay frames on an attached display, so a frame stored for a display that is gone,
+/// resized or rearranged still lands whole on a visible one.
+///
+/// `placed(_:near:)` keeps a frame on the display holding most of it at the size it will be shown,
+/// clamped as `OverlayFrameGeometry` clamps. A frame that touches no display goes to the display
+/// holding most of `near`, where the card is now, else the main display, else the first. With no
+/// display attached the frame comes back unchanged.
 @MainActor
 struct OverlayScreen {
     /// Where the attached displays are read from at each call.
@@ -52,9 +57,9 @@ struct OverlayScreen {
         return best?.display
     }
 
-    /// Clamps `frame` into `display`'s visible area, else the first display it meets, the main or the first.
-    func clampedFrame(_ frame: CGRect, on display: OverlayDisplay?) -> CGRect {
-        let target = display
+    /// Returns `frame` kept whole on the display it belongs to, falling back to the one holding most of `near`.
+    func placed(_ frame: CGRect, near current: CGRect?) -> CGRect {
+        let target = current.flatMap(display(holdingMostOf:))
             ?? displays.all.first { $0.frame.intersects(frame) }
             ?? displays.main
             ?? displays.all.first

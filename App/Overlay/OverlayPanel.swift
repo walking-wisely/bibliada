@@ -1,8 +1,13 @@
 import AppKit
 
-/// Borderless, non-activating panel that hosts the desktop card. It can still
-/// become key so drag and resize work, and it reports when a user drag or
-/// resize is in progress so programmatic frame updates stay out of the way.
+/// Borderless, non-activating panel that hosts the desktop card. It can still become key so drag
+/// and resize work, and it reports when a user drag or resize is in progress so programmatic frame
+/// updates stay out of the way.
+///
+/// Configured as a desktop overlay it sits one level above the desktop icons and below normal
+/// windows, joins every Space and full-screen Spaces, and stays out of the window cycle and the
+/// Windows menu; it never becomes main. Locked, it ignores the mouse, so clicks land on what is
+/// beneath it; unlocked, it takes them.
 final class OverlayPanel: NSPanel {
     /// Tracker told when a user drag or resize ends; weak, since the controller owns both.
     weak var frameTracker: OverlayFrameTracker?

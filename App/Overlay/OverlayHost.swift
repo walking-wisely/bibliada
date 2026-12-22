@@ -1,7 +1,11 @@
 import Foundation
 
-/// Owns the desktop overlay window, creating it lazily the first time it is
-/// enabled and forwarding verse and settings changes to it once it exists.
+/// Owns the desktop overlay window, creating it lazily the first time it is enabled and
+/// forwarding verse and settings changes to it once it exists.
+///
+/// The window is built at most once, on the first `applyEnabledState()` that finds the overlay on,
+/// and never while it is off. Each call then shows it when on and hides it when off; hiding keeps
+/// it for the next show. Verse and settings changes before the first build are dropped.
 @MainActor
 final class OverlayHost {
     /// Reads the `overlayEnabled` setting.
