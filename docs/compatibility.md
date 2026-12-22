@@ -105,8 +105,11 @@ part of it did not load.
   value that cannot be read replaces an earlier copy; nothing else touches it.
 - The saved marks sit in app preferences under `keptCopiesSaved`, a dictionary from the kind
   (`settings`, `pools`, `verse`, `shuffleOrder`) to the length and 64-bit FNV-1a hash of the saved
-  bytes. A mark goes when its copy does. Marks that cannot be read count as none, so the person is
-  told again, and are never written over.
+  bytes, written as one string: the byte count in decimal, `-`, then the hash in lowercase hex
+  without leading zeros, such as `1-af63dc4c8601ec8c` for the single byte `a`. A mark goes when its
+  copy does. A mark under a kind this version does not know is kept as it is. Marks that cannot be
+  read, a value that is not a dictionary of strings, count as none, so the person is told again,
+  and are never written over.
 
 ## Shuffle bag keys
 
