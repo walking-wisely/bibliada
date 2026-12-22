@@ -114,7 +114,9 @@ final class VersePoolStore {
     /// Appends `pool` as an editable pool, with a new id when its id is taken, and returns it as stored.
     @discardableResult
     func add(_ pool: VersePool) -> VersePool {
-        let stored = StoredPoolList.givingEachItsOwnID(pools + [pool]).last ?? pool
+        var editable = pool
+        editable.isBuiltIn = false
+        let stored = StoredPoolList.givingEachItsOwnID(pools + [editable]).last ?? editable
         pools.append(stored)
         return stored
     }
