@@ -1,8 +1,10 @@
 import AppKit
 
-/// The application delegate: at launch resolves the shared defaults once, off the main actor,
-/// then builds the stores, main menu, app state and menu-bar controller and owns them for the
-/// app's lifetime, and opens `.bibliadapool` files, holding any opened before the stores exist.
+/// The application delegate. At launch it shows the menu-bar item at once, disabled and saying it
+/// is loading, then resolves the shared defaults once, off the main actor, then builds the stores,
+/// main menu, app state and menu-bar controller, enables the item and shows the kept-copy alerts, in
+/// `LaunchSequence` order. It owns them for the app's lifetime, and opens `.bibliadapool` files,
+/// holding any opened before the stores exist.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The settings store; nil until the defaults are resolved, then kept for the app's lifetime.
