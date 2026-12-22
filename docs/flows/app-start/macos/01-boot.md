@@ -38,10 +38,10 @@ covers:
 - Reads / writes: settings language (read).
 - State move: none persisted.
 
-## Command-Q is swallowed
+## Command-Q closes the front window
 
-- Comes after: Menu bar item appears (end of `applicationDidFinishLaunching`).
-- Does: installs a local key-down monitor that drops any event whose modifiers are exactly Command and whose key is `q`. Quitting is only possible from the popover, the main menu's Quit item, the Settings General tab, or the OS (Activity Monitor, logout).
+- Comes after: Menu bar item appears (end of launch).
+- Does: installs a local key-down monitor that consumes Command-Q (Command alone with `q`, Caps Lock aside) and closes the key Settings or pool editor window, if one is key (`AppWindows`). It never quits. Quitting is only possible from the popover, the main menu's Quit item, the Settings General tab, or the OS (Activity Monitor, logout).
 - Runs as: main thread, for the life of the process.
 - Reads / writes: nothing.
 - State move: none persisted.

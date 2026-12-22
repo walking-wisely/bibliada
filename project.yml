@@ -100,6 +100,8 @@ targets:
       - path: App/Refresh
       - path: App/Overlay
       - path: App/Shared/KeptCopies
+      - path: App/Shared/Windows
+      - path: App/Launch/SettingsOpener.swift
       - path: App/Settings/General/LaunchAtLogin.swift
       - path: App/Shared/Controls/NumericInput.swift
       - path: App/Menu

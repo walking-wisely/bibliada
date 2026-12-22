@@ -13,6 +13,8 @@ struct VersesSettingsTab: View {
     private let settingsStore: SettingsStore
     /// The kept copies; this tab tells of the pools, current verse and shuffle order ones.
     private let keptCopies: KeptCopies
+    /// The app's own windows, handed to opened editors.
+    private let windows: AppWindows
     /// The full-text search function handed to opened editors.
     private let search: PoolSearchModel.Search
 
@@ -21,12 +23,14 @@ struct VersesSettingsTab: View {
         store: VersePoolStore,
         settingsStore: SettingsStore,
         keptCopies: KeptCopies,
+        windows: AppWindows,
         search: @escaping PoolSearchModel.Search
     ) {
         _settings = settings
         self.store = store
         self.settingsStore = settingsStore
         self.keptCopies = keptCopies
+        self.windows = windows
         self.search = search
     }
 
@@ -153,7 +157,7 @@ struct VersesSettingsTab: View {
     private func editSelected() {
         guard let id = selectedPoolID else { return }
         let controller = PoolEditorWindowController(
-            poolID: id, store: store, translationID: settings.translationID, language: language, search: search
+            poolID: id, store: store, translationID: settings.translationID, language: language, windows: windows, search: search
         )
         openEditors.append(controller)
         controller.show()
