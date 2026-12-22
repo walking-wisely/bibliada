@@ -195,10 +195,7 @@ enum ReferenceParser {
     private static func splitBookName(_ fragment: String) -> (String, String) {
         let characters = Array(fragment)
         var index = 0
-        if let first = characters.first, first.isNumber {
-            index = 1
-            while index < characters.count, characters[index] == " " { index += 1 }
-        }
+        if let first = characters.first, first.isNumber { index = 1 }
         while index < characters.count, !characters[index].isNumber { index += 1 }
         let name = String(characters[0..<index]).trimmingCharacters(in: .whitespaces)
         let rest = String(characters[index...])

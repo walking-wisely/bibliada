@@ -136,6 +136,15 @@ struct ReferenceParserTests {
         #expect(Self.failure(input) == .outOfRange)
     }
 
+    @Test func aSpanWhoseEndsAreEqualIsThatOneVerse() {
+        #expect(Self.keys("Ps 23:2-2") == ["PSA.23.2"])
+    }
+
+    @Test func inputWithAReferenceOrAFailureIsNotEmpty() {
+        #expect(!ReferenceParser.parse("Ps 23").isEmpty)
+        #expect(!ReferenceParser.parse("Blurble 1").isEmpty)
+    }
+
     @Test func aSpanRunningPastTheChapterEndIsClippedToIt() {
         #expect(Self.keys("Rom 8:28-99") == ["ROM.8.28-39"])
         #expect(Self.keys("Ps 23:6-99") == ["PSA.23.6"])
@@ -145,7 +154,7 @@ struct ReferenceParserTests {
     @Test(arguments: [
         "Ps 23:3-1", "Gen 1:1-2:3", "Gen 1-2", "Ps 23:1:2", "Ps 23:1-", "Ps 23:-3", "Ps 23:1a", "Ps 2 3",
         "Ps 23 1", "Gen 1.1", "Ps 99999999999999999999", "Ps 23:1-99999999999999999999", "Gen 1:+1", "Ps 23:١", "Ps 23:1--3",
-        "PSA.23.1-", "GEN.1.-1", "GEN.+1.1",
+        "PSA.23.1-", "GEN.1.-1", "GEN.+1.1", "Ps 23:",
     ])
     func aFragmentInNoAcceptedFormIsMalformed(input: String) {
         #expect(Self.failure(input) == .malformed)
