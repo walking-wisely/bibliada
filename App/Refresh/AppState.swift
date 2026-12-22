@@ -35,8 +35,12 @@ final class AppState {
     private(set) var verse: Verse
     /// When `verse` was fetched; `.distantPast` for a bundled verse.
     private(set) var lastFetchDate: Date
-    /// Whether a "New verse now" refresh is waiting or fetching; a further one joins it while true.
-    @ObservationIgnored private var isManualRefreshPending = false
+    /// Whether "New verse now" waits for a refresh to take its turn; the next one to do so fetches and clears it.
+    @ObservationIgnored private var isManualRefreshWanted = false
+    /// Whether a fetch is in flight; "New verse now" asked meanwhile is answered by it.
+    @ObservationIgnored private var isFetching = false
+    /// Refreshes queued and not yet finished, waiting or fetching; never below zero.
+    @ObservationIgnored private var pendingRefreshes = 0
     /// The refresh asked for last; each refresh waits for the one before it, so one fetch runs at a time.
     @ObservationIgnored private var lastQueuedRefresh: Task<Void, Never>?
     /// Reads the current settings.
@@ -118,27 +122,30 @@ final class AppState {
         settingsObserver.start()
     }
 
-    /// Fetches a new verse once any fetch in flight is done, or joins the "New verse now" refresh already pending.
+    /// Fetches a new verse, or joins the refresh that waits or fetches so that one verse answers both.
     func refreshNow() {
-        guard !isManualRefreshPending else { return }
-        isManualRefreshPending = true
-        _ = queueRefresh(endsManualRefresh: true)
+        guard !isFetching, !isManualRefreshWanted else { return }
+        isManualRefreshWanted = true
+        if pendingRefreshes == 0 {
+            _ = queueRefresh()
+        }
     }
 
-    /// Queues a refresh behind the last one asked for; it fetches only if `isWanted` holds when its turn comes.
+    /// Queues a refresh behind the last one asked for; it fetches if `isWanted` holds or "New verse now" waits when its turn comes.
     private func queueRefresh(
-        if isWanted: @escaping (RefreshScheduler) -> Bool = { _ in true },
-        endsManualRefresh: Bool = false
+        if isWanted: @escaping (RefreshScheduler) -> Bool = { _ in true }
     ) -> Task<Void, Never> {
         let previous = lastQueuedRefresh
+        pendingRefreshes += 1
         let refresh = Task {
             await previous?.value
-            if isWanted(self.refreshScheduler) {
+            if self.isManualRefreshWanted || isWanted(self.refreshScheduler) {
+                self.isManualRefreshWanted = false
+                self.isFetching = true
                 await self.performRefresh()
+                self.isFetching = false
             }
-            if endsManualRefresh {
-                self.isManualRefreshPending = false
-            }
+            self.pendingRefreshes -= 1
         }
         lastQueuedRefresh = refresh
         return refresh
