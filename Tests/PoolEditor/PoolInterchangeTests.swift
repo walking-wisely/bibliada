@@ -146,6 +146,7 @@ struct PoolInterchangeTests {
 
         #expect(outcomes.count == urls.count)
         #expect(outcomes.allSatisfy { $0.importedPoolID == nil && !$0.alert.title.isEmpty })
+        #expect(outcomes[0].alert.title == AppLanguage.en.t(PoolIOLoc.importFailedTitle))
         #expect(recorder.added.isEmpty)
         #expect(suite.defaults.object(forKey: "versePools.v1") == nil)
     }

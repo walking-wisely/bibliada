@@ -53,6 +53,13 @@ struct PoolNamingTests {
         }
     }
 
+    @Test func aNameOfExactlyTheByteLimitIsKeptWholeAndOneByteMoreIsCut() {
+        let exact = String(repeating: "a", count: PoolNaming.maxFileNameBytes)
+
+        #expect(PoolNaming.suggestedFileName(for: VersePool(name: exact, rules: []), as: .plainText, in: .en) == exact + ".txt")
+        #expect(PoolNaming.suggestedFileName(for: VersePool(name: exact + "b", rules: []), as: .plainText, in: .en) == exact + ".txt")
+    }
+
     @Test func aLongNameIsCutToTheByteLimitOnACharacterBoundary() {
         let name = String(repeating: "Псалом ", count: 60)
         let file = PoolNaming.suggestedFileName(for: VersePool(name: name, rules: []), as: .plainText, in: .en)

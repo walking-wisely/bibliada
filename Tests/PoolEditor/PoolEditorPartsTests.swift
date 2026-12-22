@@ -49,12 +49,43 @@ struct PoolEditorPartsTests {
         for _ in 0..<200 where model.isSearching {
             try? await Task.sleep(for: .milliseconds(20))
         }
+        #expect(!model.isSearching)
         for key in keys.reversed() where key != "GEN.1.1" {
             model.setChecked(VerseReference(key: key)!, true)
         }
+        model.setChecked(VerseReference(key: "JHN.3.16")!, false)
+        model.setChecked(VerseReference(key: "JHN.3.16")!, true)
 
         #expect(model.checkedRanges.map(\.key) == ["PSA.23.1", "ROM.8.28", "JHN.3.16", "PRO.3.5", "ISA.40.31"])
         #expect(model.allHitRanges.map(\.key) == keys)
+    }
+
+    @Test func aNewModelIsNotSearchingAndAnUncheckedHitIsNotAdded() {
+        let model = PoolSearchModel { _, _ in [] }
+        let reference = VerseReference(key: "PSA.23.1")!
+
+        #expect(!model.isSearching)
+        model.setChecked(reference, true)
+        model.setChecked(reference, false)
+        #expect(!model.isChecked(reference))
+    }
+
+    @Test func theResultsOfAnEarlierQueryNeverLandAfterALaterOnes() async {
+        let slow = VerseSearch.Hit(reference: VerseReference(key: "GEN.1.1")!, text: "")
+        let fast = VerseSearch.Hit(reference: VerseReference(key: "PSA.23.1")!, text: "")
+        let model = PoolSearchModel { query, _ in
+            guard query == "slow" else { return [fast] }
+            try? await Task.sleep(for: .milliseconds(600))
+            return [slow]
+        }
+
+        model.scheduleSearch("slow", translationID: "WEB")
+        model.scheduleSearch("fast", translationID: "WEB")
+        for _ in 0..<60 {
+            try? await Task.sleep(for: .milliseconds(25))
+        }
+
+        #expect(model.hits == [fast])
     }
 
     @Test func aNewQueryClearsTheChecksAndABlankOneClearsTheHits() async {
