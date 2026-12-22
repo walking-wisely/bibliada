@@ -99,3 +99,174 @@ step:start.settings_backup	reads	state:pools_app
 step:start.settings_backup	reads	state:pools_group	
 step:start.welcome	writes	state:first_launch_flag	
 step:window.dock_hidden	shows	party:menu_bar	
+step:rel.tag_push	takes_input	actor:owner	
+step:rel.tag_push	takes_input	actor:repo_writer	
+step:rel.tag_push	reads	state:git_tag	
+step:rel.tag_push	calls	party:github_actions	
+step:rel.tag_push	output	release ref	
+step:rel.dispatch	takes_input	actor:owner	
+step:rel.dispatch	takes_input	actor:repo_writer	
+step:rel.dispatch	calls	party:github_actions	
+step:rel.dispatch	output	release ref	
+step:rel.dispatch	output	version input	
+step:rel.dispatch	output	skip notarize	
+step:rel.by_hand	takes_input	actor:owner	
+step:rel.by_hand	output	version input	
+step:rel.by_hand	output	skip notarize	
+step:rel.by_hand	output	run by hand	
+step:rel.checkout	input	release ref	
+step:rel.checkout	calls	party:actions_upstream	
+step:rel.checkout	reads	state:git_tag	
+step:rel.checkout	writes	state:source_tree	
+step:rel.checkout	calls	party:xcode_tools	
+step:rel.install_xcodegen	calls	party:homebrew	
+step:rel.install_xcodegen	output	xcodegen	
+step:rel.import_cert	reads	state:repo_secrets	
+step:rel.import_cert	writes	state:p12_file	
+step:rel.import_cert	reads	state:p12_file	
+step:rel.import_cert	deletes	state:p12_file	
+step:rel.import_cert	writes	state:temp_keychain	
+step:rel.import_cert	calls	party:xcode_tools	
+step:rel.import_cert	writes	state:workflow_log	
+step:rel.write_api_key	reads	state:repo_secrets	
+step:rel.write_api_key	writes	state:p8_file	
+step:rel.derive_version	input	release ref	
+step:rel.derive_version	input	version input	
+step:rel.derive_version	input	skip notarize	
+step:rel.derive_version	reads	state:repo_secrets	
+step:rel.derive_version	output	version	
+step:rel.derive_version	output	build number	
+step:rel.preflight	input	version	
+step:rel.preflight	input	build number	
+step:rel.preflight	input	run by hand	
+step:rel.preflight	reads	state:temp_keychain	
+step:rel.preflight	reads	state:login_keychain	
+step:rel.preflight	reads	state:source_tree	
+step:rel.preflight	reads	state:git_tag	
+step:rel.preflight	reads	state:release_dir	
+step:rel.preflight	reads	state:p8_file	
+step:rel.preflight	output	signing identity	
+step:rel.preflight	writes	state:workflow_log	
+step:rel.prepare_dir	input	version	
+step:rel.prepare_dir	input	build number	
+step:rel.prepare_dir	deletes	state:release_dir	
+step:rel.prepare_dir	writes	state:release_dir	
+step:rel.generate_project	input	xcodegen	
+step:rel.generate_project	reads	state:source_tree	
+step:rel.generate_project	writes	state:xcodeproj	
+step:rel.archive	input	version	
+step:rel.archive	input	build number	
+step:rel.archive	reads	state:xcodeproj	
+step:rel.archive	reads	state:source_tree	
+step:rel.archive	reads	state:generated_indexes	
+step:rel.archive	reads	resource:translations_src	
+step:rel.archive	reads	resource:entitlements	
+step:rel.archive	reads	state:derived_data	
+step:rel.archive	writes	state:derived_data	
+step:rel.archive	reads	state:temp_keychain	
+step:rel.archive	reads	state:login_keychain	
+step:rel.archive	reads	state:p8_file	
+step:rel.archive	calls	party:apple_developer	
+step:rel.archive	reads	state:profiles	
+step:rel.archive	calls	party:xcode_tools	
+step:rel.archive	output	archive	
+step:rel.export	input	archive	
+step:rel.export	reads	resource:export_options	
+step:rel.export	reads	state:p8_file	
+step:rel.export	reads	state:profiles	
+step:rel.export	calls	party:apple_developer	
+step:rel.export	calls	party:xcode_tools	
+step:rel.export	writes	state:shipped_app	
+step:rel.verify_signature	reads	state:shipped_app	
+step:rel.verify_signature	calls	party:xcode_tools	
+step:rel.verify_signature	writes	state:workflow_log	
+step:rel.notarize_app	reads	state:shipped_app	
+step:rel.notarize_app	reads	state:p8_file	
+step:rel.notarize_app	calls	party:notary_service	
+step:rel.notarize_app	writes	state:notary_submission	
+step:rel.notarize_app	writes	state:release_dir	
+step:rel.notarize_app	writes	state:workflow_log	
+step:rel.notarize_app	time	actor:time	
+step:rel.staple_app	reads	state:notary_submission	
+step:rel.staple_app	calls	party:notary_service	
+step:rel.staple_app	writes	state:shipped_app	
+step:rel.staple_app	calls	party:gatekeeper	
+step:rel.zip	input	version	
+step:rel.zip	reads	state:shipped_app	
+step:rel.zip	writes	state:release_dir	
+step:rel.make_dmg	input	version	
+step:rel.make_dmg	input	signing identity	
+step:rel.make_dmg	reads	state:shipped_app	
+step:rel.make_dmg	reads	state:temp_keychain	
+step:rel.make_dmg	reads	state:login_keychain	
+step:rel.make_dmg	calls	party:xcode_tools	
+step:rel.make_dmg	writes	state:release_dir	
+step:rel.notarize_dmg	reads	state:release_dir	
+step:rel.notarize_dmg	reads	state:p8_file	
+step:rel.notarize_dmg	calls	party:notary_service	
+step:rel.notarize_dmg	writes	state:notary_submission	
+step:rel.notarize_dmg	writes	state:release_dir	
+step:rel.notarize_dmg	time	actor:time	
+step:rel.manifest	input	version	
+step:rel.manifest	input	build number	
+step:rel.manifest	input	skip notarize	
+step:rel.manifest	reads	state:release_dir	
+step:rel.manifest	reads	state:source_tree	
+step:rel.manifest	writes	state:release_dir	
+step:rel.locate	reads	state:release_dir	
+step:rel.locate	output	artifact dir	
+step:rel.upload_artifact	reads	state:release_dir	
+step:rel.upload_artifact	calls	party:actions_upstream	
+step:rel.upload_artifact	writes	state:workflow_artifact	
+step:rel.publish	input	artifact dir	
+step:rel.publish	input	release ref	
+step:rel.publish	reads	state:release_dir	
+step:rel.publish	reads	state:git_tag	
+step:rel.publish	calls	party:github_releases	
+step:rel.publish	writes	state:gh_release	
+step:rel.cleanup	deletes	state:temp_keychain	
+step:rel.cleanup	deletes	state:p8_file	
+step:rel.cleanup	deletes	state:p12_file	
+step:as.by_hand	takes_input	actor:owner	
+step:as.by_hand	output	version input	
+step:as.by_hand	output	upload choice	
+step:as.preflight	input	version input	
+step:as.preflight	reads	state:login_keychain	
+step:as.preflight	reads	state:source_tree	
+step:as.preflight	output	version	
+step:as.archive_export	input	version	
+step:as.archive_export	input	upload choice	
+step:as.archive_export	reads	state:source_tree	
+step:as.archive_export	writes	state:xcodeproj	
+step:as.archive_export	reads	resource:entitlements	
+step:as.archive_export	reads	resource:export_options	
+step:as.archive_export	reads	state:login_keychain	
+step:as.archive_export	calls	party:apple_developer	
+step:as.archive_export	reads	state:profiles	
+step:as.archive_export	calls	party:app_store_connect	
+step:as.archive_export	writes	state:asc_build	
+step:as.archive_export	output	package	
+step:as.keep_pkg	input	package	
+step:as.keep_pkg	input	version	
+step:as.keep_pkg	writes	state:release_dir	
+step:as.manifest	input	version	
+step:as.manifest	reads	state:release_dir	
+step:as.manifest	reads	state:source_tree	
+step:as.manifest	writes	state:release_dir	
+step:ci.pr_opened	takes_input	actor:owner	
+step:ci.pr_opened	takes_input	actor:repo_writer	
+step:ci.pr_opened	calls	party:github_actions	
+step:ci.checks	calls	party:actions_upstream	
+step:ci.checks	reads	state:source_tree	
+step:ci.checks	writes	state:ci_runs	
+step:ci.build	calls	party:actions_upstream	
+step:ci.build	calls	party:homebrew	
+step:ci.build	reads	state:source_tree	
+step:ci.build	writes	state:ci_runs	
+step:ci.test	calls	party:actions_upstream	
+step:ci.test	calls	party:homebrew	
+step:ci.test	reads	state:source_tree	
+step:ci.test	writes	state:ci_runs	
+step:gen.regenerate	takes_input	actor:owner	
+step:gen.regenerate	reads	resource:translations_src	
+step:gen.regenerate	writes	state:generated_indexes	

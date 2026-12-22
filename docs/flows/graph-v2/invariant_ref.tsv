@@ -1,9 +1,37 @@
 invariant	node	reason
 inv:app.findable	party:dock	a Dock icon may appear only while one of the app's own windows is open
 inv:app.findable	party:menu_bar	the person must always find the app and quit it from its status item there
+inv:as.entitlements_match	resource:entitlements	the declared entitlements both variants must carry
+inv:as.entitlements_match	state:asc_build	the entitlements of the build App Review receives
+inv:as.owner_uploads	state:asc_build	the uploaded build
+inv:ci.checks_run	state:ci_runs	the results the pull request shows
+inv:gen.indexes_match	resource:translations_src	the input they are generated from
+inv:gen.indexes_match	state:generated_indexes	the committed generated files
 inv:login.opt_in	party:login_item_service	the app registers, removes and reads the login item only through it
 inv:login.opt_in	party:system_settings_login_items	approval and removal by the person happen there and change what the toggle must show
 inv:login.opt_in	state:login_item	what macOS will do at the next login; must stay off until the person turns it on, and the toggle must match it
+inv:rel.checksums	state:gh_release	the files and SHA256SUMS as published
+inv:rel.checksums	state:release_dir	SHA256SUMS and the files it hashes
+inv:rel.entitlements	resource:entitlements	the declared entitlements
+inv:rel.entitlements	state:shipped_app	the entitlements actually signed into app and widget
+inv:rel.one_commit	state:gh_release	one release per version, with one set of files
+inv:rel.one_commit	state:git_tag	the tag names the commit and the version
+inv:rel.one_commit	state:release_dir	RELEASE.txt records version, build and commit
+inv:rel.one_commit	state:source_tree	the tree built must be the tagged commit, clean
+inv:rel.owner_chose	state:gh_release	the published release is what must follow only from the owner's choice
+inv:rel.owner_chose	state:git_tag	a pushed v* tag is what the workflow treats as the choice to publish
+inv:rel.right_to_distribute	resource:translations_src	the bundled verse texts
+inv:rel.right_to_distribute	state:gh_release	where the texts are offered
+inv:rel.secrets_contained	state:p12_file	the decoded certificate and private key
+inv:rel.secrets_contained	state:p8_file	the decoded App Store Connect key
+inv:rel.secrets_contained	state:repo_secrets	the secret values themselves
+inv:rel.secrets_contained	state:temp_keychain	the unlocked keychain that holds the private key
+inv:rel.secrets_contained	state:workflow_artifact	public artifact a secret must never reach
+inv:rel.secrets_contained	state:workflow_log	public log a secret must never reach
+inv:rel.signed_notarized	party:gatekeeper	the promise is that Gatekeeper opens the download without an override
+inv:rel.signed_notarized	state:gh_release	only notarized, stapled files may be published
+inv:rel.signed_notarized	state:notary_submission	notarization is Apple's Accepted record for the submitted bytes
+inv:rel.signed_notarized	state:shipped_app	the app must be Developer ID signed, notarized and stapled
 inv:start.keeps_settings	state:pools_app	pools the person made, app copy; starting must not change them
 inv:start.keeps_settings	state:pools_group	pools the person made; starting must not change them
 inv:start.keeps_settings	state:settings_app	the app's own copy of what the person set; starting must not change it

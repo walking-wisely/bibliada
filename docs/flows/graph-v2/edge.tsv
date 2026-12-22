@@ -1,6 +1,12 @@
 src	rel	dst	cond
 actor:os	starts	step:quit.terminate	log out, restart or shutdown
 actor:os	starts	step:start.process	the login item fires at login
+actor:owner	starts	step:as.by_hand	runs scripts/release.sh --variant app-store or both
+actor:owner	starts	step:ci.pr_opened	opens or updates a pull request into main or dev
+actor:owner	starts	step:gen.regenerate	runs a generator script by hand
+actor:owner	starts	step:rel.by_hand	runs scripts/release.sh on their Mac
+actor:owner	starts	step:rel.dispatch	runs the workflow from the Actions tab
+actor:owner	starts	step:rel.tag_push	pushes a v* tag
 actor:person	starts	step:login.choose	'Open Bibliada at login' button in the first-launch window (planned)
 actor:person	starts	step:login.choose	Settings toggle
 actor:person	starts	step:quit.choose	chooses Quit from the menu bar item
@@ -8,12 +14,56 @@ actor:person	starts	step:reopen.request	opens Bibliada while it is running
 actor:person	starts	step:start.process	opens a .bibliadapool file while the app is not running
 actor:person	starts	step:start.process	opens the app by hand while it is not running
 actor:person	starts	step:window.close_request	close button, Command-W, or Command-Q (planned)
+actor:repo_writer	starts	step:ci.pr_opened	opens a pull request from a branch of the repository
+actor:repo_writer	starts	step:rel.dispatch	runs the workflow on any ref with any inputs
+actor:repo_writer	starts	step:rel.tag_push	pushes a v* tag on any commit
+step:as.archive_export	then	step:as.keep_pkg	without --upload
+step:as.by_hand	then	step:as.preflight	
+step:as.keep_pkg	then	step:as.manifest	
+step:as.preflight	then	step:as.archive_export	an Apple Distribution identity exists
+step:ci.build	then	step:ci.test	the jobs run in parallel; drawn in order
+step:ci.checks	then	step:ci.build	the jobs run in parallel; drawn in order
+step:ci.pr_opened	then	step:ci.checks	
 step:login.choose	then	step:login.register	
 step:login.read_status	then	step:login.show_result	
 step:login.register	on_fail	step:login.show_result	register or remove fails
 step:login.register	then	step:login.read_status	macOS accepts the call
 step:login.show_result	then	step:login.open_login_items	approval needed and the person clicks 'Open Login Items...'
 step:quit.choose	then	step:quit.terminate	
+step:rel.archive	on_fail	step:rel.upload_artifact	xcodebuild fails in a CI run
+step:rel.archive	then	step:rel.export	archive produced
+step:rel.by_hand	then	step:rel.preflight	
+step:rel.checkout	then	step:rel.install_xcodegen	
+step:rel.derive_version	on_fail	step:rel.upload_artifact	the team ID secret is empty
+step:rel.derive_version	then	step:rel.preflight	the team ID secret is set
+step:rel.dispatch	then	step:rel.checkout	
+step:rel.export	then	step:rel.verify_signature	
+step:rel.generate_project	then	step:rel.archive	
+step:rel.import_cert	on_fail	step:rel.upload_artifact	a signing secret is empty or the import fails
+step:rel.import_cert	then	step:rel.write_api_key	the three signing secrets are set
+step:rel.install_xcodegen	then	step:rel.import_cert	
+step:rel.locate	then	step:rel.upload_artifact	
+step:rel.make_dmg	then	step:rel.manifest	--skip-notarize is set
+step:rel.make_dmg	then	step:rel.notarize_dmg	notarization is not skipped
+step:rel.manifest	then	step:rel.locate	CI run
+step:rel.notarize_app	on_fail	step:rel.upload_artifact	any other status, or the wait times out, in a CI run
+step:rel.notarize_app	then	step:rel.staple_app	status Accepted
+step:rel.notarize_dmg	on_fail	step:rel.upload_artifact	any other status in a CI run
+step:rel.notarize_dmg	then	step:rel.manifest	status Accepted and stapled
+step:rel.preflight	on_fail	step:rel.upload_artifact	a check fails in a CI run
+step:rel.preflight	then	step:rel.prepare_dir	every check passes
+step:rel.prepare_dir	then	step:rel.generate_project	
+step:rel.publish	then	step:rel.cleanup	
+step:rel.staple_app	then	step:rel.zip	stapled and spctl accepts
+step:rel.tag_push	then	step:rel.checkout	
+step:rel.upload_artifact	then	step:rel.cleanup	branch ref, or an earlier step failed
+step:rel.upload_artifact	then	step:rel.publish	tag ref and every earlier step succeeded
+step:rel.verify_signature	on_fail	step:rel.upload_artifact	a check fails in a CI run
+step:rel.verify_signature	then	step:rel.notarize_app	checks pass and notarization is not skipped
+step:rel.verify_signature	then	step:rel.zip	checks pass and --skip-notarize is set
+step:rel.write_api_key	on_fail	step:rel.upload_artifact	the key secret is empty
+step:rel.write_api_key	then	step:rel.derive_version	the key secret is set
+step:rel.zip	then	step:rel.make_dmg	
 step:reopen.request	then	step:reopen.open_settings	
 step:start.card	then	step:start.menubar	
 step:start.first_launch_check	then	step:start.welcome	first launch: no flag stored

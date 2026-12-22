@@ -4,14 +4,25 @@ flow:app_start	later_launch_ok	step:start.first_launch_check	not the first launc
 flow:app_start	ok_on_app_copy	step:start.settings	shared storage not granted	Running on the app's own copy; the widget will not see the settings
 flow:app_start	ok_on_defaults	step:start.settings_backup	stored settings cannot be read	Running on defaults; the stored data is kept and Settings says so (decided, not built)
 flow:app_start	welcome_may_repeat	step:start.write_flag	first launch and storing the flag fails	(draft-default) Running, verse shown, welcome window open; the flag is not stored, so a later launch may show the welcome window again
+flow:ci_checks	cancelled	step:ci.pr_opened	a newer push to the same pull request	The older run is cancelled; only the newest push is checked
+flow:ci_checks	reported	step:ci.test	every job finished	Each job's result shows on the pull request; nothing blocks a merge or a release
 flow:login_opt_in	disabled	step:login.show_result	person turned it off and macOS reports not registered	Will not start at next login
 flow:login_opt_in	enabled	step:login.show_result	macOS reports enabled	Will start at next login
 flow:login_opt_in	failed	step:login.show_result	register or remove fails	Toggle shows off and says it failed
 flow:login_opt_in	login_items_opened	step:login.open_login_items	the person clicks 'Open Login Items...'	(draft-default) System Settings shows Login Items; the toggle stays off until macOS reports enabled (decided, not built)
 flow:login_opt_in	needs_approval	step:login.show_result	macOS reports that approval is needed	Toggle shows off and points to Login Items (decided, not built)
 flow:quit	quit	step:quit.terminate		(draft-default) The app is not running; status item, card and windows are gone; it starts again only by hand or at login if turned on
+flow:release	by_hand_built	step:rel.manifest	run by hand	Release directory complete on the owner's Mac; the script suggests tagging and pushing, which builds the version again
+flow:release	by_hand_failed	step:rel.notarize_app	run by hand and notarization is not Accepted	Stopped; the notary log is in the release directory
+flow:release	by_hand_refused	step:rel.preflight	run by hand and a check fails	Stopped before anything was built
+flow:release	not_published	step:rel.cleanup	branch ref, or an earlier step failed	Nothing published; the workflow artifact holds whatever dist/ had; credentials removed
+flow:release	published	step:rel.publish	tag ref and every earlier step succeeded	GitHub Release with the dmg, zip and SHA256SUMS; workflow artifact kept 30 days
+flow:release_app_store	pkg_kept	step:as.manifest	without --upload	Signed pkg, SHA256SUMS and RELEASE.txt in the release directory
+flow:release_app_store	refused	step:as.preflight	no Apple Distribution identity for the team	Stopped before anything was built
+flow:release_app_store	uploaded	step:as.archive_export	--upload	Build sent to App Store Connect; nothing kept locally
 flow:reopen	settings_opened	step:reopen.open_settings	Settings was closed	(draft-default) Settings opens with a Dock icon; no new process, verse unchanged (decided, not built)
 flow:reopen	settings_raised	step:reopen.open_settings	Settings was already open	(draft-default) Settings comes to the front; nothing else changes (decided, not built)
+flow:resources_regen	regenerated	step:gen.regenerate	the script's inputs exist	canon.json or curated-references.json rewritten in the tree, to be committed by hand
 flow:window_close	dock_gone	step:window.dock_hidden		(draft-default) The last own window is closed; no Dock icon; the app keeps running in the menu bar
 flow:window_close	dock_kept	step:window.last_check	another own window is still open	(draft-default) The window is closed; the Dock icon stays while another own window is open
 flow:window_close	nothing_to_close	step:window.close_request	no own window in front (Command-Q)	(draft-default) Nothing closes; the app keeps running in the menu bar (decided, not built)

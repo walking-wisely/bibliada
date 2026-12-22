@@ -1,32 +1,78 @@
 id	kind	name	purpose	planned	reason
 actor:local_attacker	actor	Another process of the same user, not sandboxed	Rewrites the app's and the App Group's preferences between launches, or gets a crafted pool file opened (local attacker lens)	0	
+actor:network_attacker	actor	Someone on the network between the build machine and Apple or GitHub	Delays, drops or breaks connections to Apple's and GitHub's services (network lens)	0	
 actor:os	actor	macOS	Starts, reopens, terminates, suspends and wakes the app (OS lens)	0	
 actor:other_process	actor	Widget extension	Reads the shared settings and verse on its own timeline (other process lens)	0	
+actor:owner	actor	The owner, by mistake	Tags, dispatches or runs the release script by hand (mistake lens)	0	
 actor:person	actor	Person	The owner of the Mac and the app (user lens)	0	
+actor:public_reader	actor	Anyone on the internet	Reads what the public repository exposes: workflow logs, workflow artifacts, releases, tags and history (disclosure lens)	0	
+actor:repo_writer	actor	Someone with push or write access to the GitHub repository, or a stolen session or token of one	Pushes a v* tag on any commit or dispatches the release workflow with any inputs (attacker lens)	0	
 actor:stale_state	actor	Foreign or stale state	Preferences left by an older or newer build, an unsigned build, or another Mac via migration	0	
+actor:third_party_code	actor	Code the release job runs that the repository does not hold	GitHub actions fetched by tag, the Homebrew xcodegen formula and its dependencies (supply chain lens)	0	
 actor:time	actor	Time	Clock changes, sleep and wake, a refresh interval passing (time lens)	0	
+party:actions_upstream	party	Upstream GitHub actions	actions/checkout and actions/upload-artifact, fetched by the tag v4 at run time	0	
 party:app_group	party	macOS App Group access	Grants or refuses the shared App Group store when the app probes it at start	0	
+party:app_store_connect	party	App Store Connect	Receives an uploaded App Store build and processes it for review	0	
+party:apple_developer	party	Apple developer services	Issues certificates and creates or renews provisioning profiles for the team when xcodebuild asks	0	
 party:dock	party	macOS Dock	Shows the app's icon while one of its own windows is open	0	
+party:gatekeeper	party	Gatekeeper	Decides on a Mac whether a downloaded app or disk image may open: spctl on the build machine, Gatekeeper on a person's Mac	0	
+party:github_actions	party	GitHub Actions	Runs the workflows, holds the repository secrets, masks them in logs and keeps the run logs	0	
+party:github_releases	party	GitHub Releases	Holds the published release for a tag and its downloadable assets	0	
+party:homebrew	party	Homebrew	Installs the xcodegen formula and its dependencies at the latest version when the job runs	0	
 party:launchd	party	launchd and LaunchServices	Starts the app process when the person opens it or a .bibliadapool file, or at login from the login item; delivers the reopen event	0	
 party:login_item_service	party	macOS login item service	Registers or removes the app as a login item and reports its status (SMAppService.mainApp)	0	
 party:menu_bar	party	macOS menu bar	Holds the status item the person finds the app by and quits it from	0	
 party:network	party	Anything off the device	Every destination outside this Mac; starting must never reach it (no network entitlement)	0	draft-default: added as the subject of inv:start.offline; no step is meant to touch it
+party:notary_service	party	Apple notary service	Scans a submitted zip or disk image, answers Accepted or Invalid, and serves the ticket that stapler fetches	0	
 party:screen_layout	party	Window server screen layout	The screens attached now, on which the desktop card must be kept	0	
 party:system_settings_login_items	party	System Settings, Login Items	Where the person approves or removes the login item; the planned button opens it	0	draft-default: not planned: the person can change Login Items there today; only the app opening it is planned (step:login.open_login_items)
 party:widgetkit	party	macOS widget service	Takes the app's request to reload the widget's timeline	0	
+party:xcode_tools	party	The Xcode toolchain	xcodebuild, codesign, security, notarytool, stapler and spctl on the runner or the owner's Mac	0	
 resource:curated_verses	resource	Curated verse list	The verses a first verse is picked from at random when no verse is cached	0	shipped in the app bundle and read-only: chosen by the author, there must be a verse to show with no network and no stored data
+resource:entitlements	resource	Entitlements files	App/Bibliada.entitlements and Widget/BibliadaWidget.entitlements, the only entitlements project.yml names	0	checked in; the build reads them and the release never writes them
+resource:export_options	resource	Export options templates	scripts/ExportOptions-developer-id.plist and ExportOptions-app-store.plist, copied and filled with the team ID at export	0	checked in; the script edits a copy in its temporary folder, never the template
 resource:translations	resource	Bible translations	The text of each translation the app offers, so a verse can be shown in the chosen one	0	draft-default: shipped in the app bundle and read-only, since the app has no network to fetch text (gap:2a.21)
+resource:translations_src	resource	Bundled translation texts	Shared/Resources/Translations/web.json, kjv.json and kulish.json, copied into the app by the build	0	committed as they are; no script in the repository produces them and the release never changes them
+state:asc_build	state	App Store Connect build	A build uploaded for App Review	0	
+state:ci_runs	state	Pull request check results	Results of the CI jobs for a pull request's head	0	
+state:derived_data	state	Release build cache	Intermediate build products reused between local runs	0	
 state:first_launch_flag	state	First-launch flag	Whether the app has run before; kept in the app's own preferences, apart from settings	0	
+state:generated_indexes	state	Generated canon and curated references	canon.json and curated-references.json, derived from the translations	0	draft-default
+state:gh_release	state	GitHub Release	The public release for a tag with its dmg, zip and SHA256SUMS	0	
+state:git_tag	state	Release tag	A v<version> tag on origin that names the commit to publish	0	
 state:login_item	state	Login item as macOS keeps it	Whether macOS will start Bibliada at the next login: enabled, needs approval or not registered	0	
+state:login_keychain	state	Owner's login keychain	Signing identities, the notary profile and the Xcode account on the owner's Mac	0	
+state:notary_submission	state	Notary submission	Apple's record of a submission and its ticket	0	
+state:p12_file	state	Decoded certificate file	The Developer ID certificate and private key as a .p12 file	0	
+state:p8_file	state	Decoded API key file	The App Store Connect API private key as a .p8 file	0	
 state:pools_app	state	Verse pools in the app's own copy	The person's verse pools and which one is active, in the app's own preferences when the App Group is not granted	0	
 state:pools_group	state	Verse pools in the App Group	The person's verse pools and which one is active, in the shared store	0	
+state:profiles	state	Provisioning profiles	Profiles that grant the App Group to the app and the widget	0	
+state:release_dir	state	Release directory	The dmg, zip, pkg, SHA256SUMS, RELEASE.txt and notary records of one run	0	
+state:repo_secrets	state	Repository secrets	The signing certificate, its password, the keychain password, the API key and the team ID	0	
 state:settings_app	state	Settings in the app's own copy	The same settings kept in the app's own preferences when the App Group is not granted; the widget cannot see them	0	draft-default: a second node because the widget reads only the group copy (end ok_on_app_copy); whether the two copies sync is gap:2a.16
 state:settings_group	state	Settings in the App Group	The person's settings (translation, refresh interval, card on and its place, and the rest) in the shared store the widget also sees	0	
+state:shipped_app	state	Exported app	Bibliada.app with the embedded widget, signed for distribution	0	
 state:shuffle_bag_app	state	Shuffle bag in the app's own copy	The same shuffle bag in the app's own preferences when the App Group is not granted	0	
 state:shuffle_bag_group	state	Shuffle bag in the App Group	Which verses of the active pool were already drawn, so a draw does not repeat one until all were shown; shared store	0	
+state:source_tree	state	Checked-out tree	Sources, project.yml, entitlements and bundled resources the build reads	0	
+state:temp_keychain	state	Signing keychain on the runner	A temporary keychain holding the Developer ID identity, unlocked for six hours	0	
 state:unreadable_backup	state	Unreadable data set aside	Stored data the app could not read, kept untouched, and the fact that Settings must say so	1	draft-default: decided item 'left untouched in a backup ... and Settings says so'; backup and notice taken as one node (gap:2a.17)
 state:verse_cache_app	state	Verse cache in the app's own copy	The last verse drawn and when, in the app's own preferences when the App Group is not granted	0	draft-default: draw time folded in, as for the group copy (gap:2a.18)
 state:verse_cache_group	state	Verse cache in the App Group	The last verse drawn, in the shared store the widget shows from; the time it was drawn is taken to be part of it	0	draft-default: the draw time the decided keep-the-cached-verse rule needs is folded into this node (gap:2a.18)
+state:workflow_artifact	state	Workflow artifact	bibliada-developer-id: everything under dist/ from one run	0	
+state:workflow_log	state	Workflow run log	What each step prints, kept by GitHub and public for a public repository	0	
+state:xcodeproj	state	Generated Xcode project	Bibliada.xcodeproj made by xcodegen from project.yml	0	
+step:as.archive_export	step	Archive and export for the App Store	Archives as for Developer ID, exports with ExportOptions-app-store.plist, or uploads with --upload	0	
+step:as.by_hand	step	Owner asks for an App Store build	scripts/release.sh --variant app-store or both, with or without --upload	0	
+step:as.keep_pkg	step	Keep the App Store package	Copies the exported pkg into dist/<version>-<build>/	0	
+step:as.manifest	step	Write checksums and manifest for the package	SHA256SUMS and RELEASE.txt for the release directory, skipped with --upload alone	0	
+step:as.preflight	step	App Store preflight	Requires an Apple Distribution identity; warns about a missing installer certificate or entitlement override	0	
+step:ci.build	step	Unsigned Debug build	xcodegen and an unsigned Debug build	0	
+step:ci.checks	step	Layer checks and smoke	scripts/check-seams.sh and the smoke tests on the pull request's tree	0	
+step:ci.pr_opened	step	A pull request starts CI	A pull request into main or dev starts three jobs on macos-latest; a newer push cancels the run	0	
+step:ci.test	step	Unit and integration tests	xcodegen and xcodebuild test, unsigned	0	
+step:gen.regenerate	step	Owner regenerates the bundled indexes	generate_canon.py writes canon.json from the translations; generate_curated_references.py writes curated-references.json from verses.json	0	
 step:login.choose	step	Launch at login chosen	The person turns launch at login on or off with the Settings toggle, or turns it on with the first-launch window's button	0	draft-default: the first-launch button is planned (as:welcome_login_button); the toggle exists
 step:login.open_login_items	step	Login Items opened	On the person's click, open System Settings at Login Items	1	draft-default: decided item 'an Open Login Items... button sits beside the toggle', modelled as a planned step
 step:login.read_status	step	Login item status read	Ask macOS what it will do at the next login: enabled, needs approval, not registered	0	
@@ -34,6 +80,30 @@ step:login.register	step	Login item registered	Ask macOS to register or remove t
 step:login.show_result	step	Toggle shows the result	Set the toggle to what macOS will do; when approval is needed show it off with an 'Open Login Items...' button; on failure show it off and say so	0	draft-default: the approval display is the decided item (planned); today the toggle shows on when approval is needed
 step:quit.choose	step	Quit chosen	The person chooses Quit from the menu bar item	0	draft-default: flow added from the previous pass 2 questions; where the control sits is a gap
 step:quit.terminate	step	App terminates	The app ends: the status item, the card and any window go away	0	
+step:rel.archive	step	Archive	xcodebuild archive of app and widget, Release, automatic signing, version and build on the command line	0	
+step:rel.by_hand	step	Owner runs the release script by hand	scripts/release.sh on the owner's Mac with the login keychain and a notary profile or API key	0	
+step:rel.checkout	step	Check out and select Xcode	Full-history checkout of the ref and xcode-select of Xcode_26	0	
+step:rel.cleanup	step	Clean up keychain and API key	Deletes the temporary keychain and the key files, always	0	
+step:rel.derive_version	step	Derive version and build number	Version from the input or the tag, build from GITHUB_RUN_NUMBER, then runs release.sh	0	
+step:rel.dispatch	step	Manual dispatch starts the release workflow	A run from the Actions tab on any ref, with an optional version and skip_notarize	0	
+step:rel.export	step	Export with Developer ID	Fills the export options with the team ID and exports a Developer ID signed app	0	
+step:rel.generate_project	step	Generate the Xcode project	xcodegen generate from project.yml with the team ID	0	
+step:rel.import_cert	step	Import the Developer ID certificate	Decodes the p12 into a temporary keychain, unlocks it, makes it the default and deletes the p12	0	
+step:rel.install_xcodegen	step	Install XcodeGen	brew install xcodegen, whatever version Homebrew has that day	0	
+step:rel.locate	step	Locate artifacts	Takes the first folder under dist/ as the release directory	0	
+step:rel.make_dmg	step	Build and sign the disk image	A UDZO dmg with the app and an Applications link, signed with the preflight identity	0	
+step:rel.manifest	step	Write checksums and manifest	SHA256SUMS of every dmg, zip and pkg, and RELEASE.txt with version, build, commit and notarization	0	
+step:rel.notarize_app	step	Notarize the app	Submits a zip of the app to the notary service and waits up to 45 minutes for Accepted	0	
+step:rel.notarize_dmg	step	Notarize and staple the disk image	Submits the dmg, waits for Accepted, staples and validates it	0	
+step:rel.preflight	step	Release preflight	Checks tools, team ID, signing identity, notary credentials, a clean tree and an unused version	0	
+step:rel.prepare_dir	step	Prepare the release directory	Makes a temporary folder and empties dist/<version>-<build>/	0	
+step:rel.publish	step	Publish the GitHub Release	On a tag ref when every step succeeded: gh release create with the dmg, zip and SHA256SUMS	0	
+step:rel.staple_app	step	Staple and assess the app	Staples the ticket to the app, validates it and asks spctl whether Gatekeeper accepts it	0	
+step:rel.tag_push	step	Tag push starts the release workflow	A pushed v* tag starts the Developer ID job on macos-15 with contents: write	0	
+step:rel.upload_artifact	step	Upload workflow artifacts	Uploads dist/** as bibliada-developer-id for 30 days, also after a failure	0	
+step:rel.verify_signature	step	Verify the signature	codesign checks of app and widget: Developer ID authority, hardened runtime, timestamp; prints the App Group	0	
+step:rel.write_api_key	step	Write the App Store Connect API key	Decodes the p8 to $RUNNER_TEMP for notarytool and xcodebuild	0	
+step:rel.zip	step	Zip the app	Bibliada-<version>.zip of the app as it is at this point	0	
 step:reopen.open_settings	step	Settings opened on reopen	Open Settings, or bring it to the front if it is open, with a Dock icon while it is open	1	draft-default: decided item 'opening the app while it runs opens Settings', modelled as a planned step
 step:reopen.request	step	Reopen received	macOS tells the running app that the person opened it again	0	draft-default: added for the decided item 'opening the app while it runs opens Settings'
 step:start.card	step	Desktop card shown	If the card is on, show it at its stored place, kept on a screen	0	
