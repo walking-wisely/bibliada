@@ -3,7 +3,8 @@ import SwiftUI
 /// The pool editor's reference field: typing `Ps 23; Rom 8:28-39` and pressing
 /// Return parses every fragment with `ReferenceParser` and hands the result to
 /// `onCommit`. Offers book-name completions and keeps the last commit's parse
-/// failures on screen until the next commit.
+/// failures on screen until the next commit. A commit `onCommit` refuses leaves
+/// the field as typed.
 struct ReferenceOmnibar: View {
     /// The field text; after a commit it holds only the fragments that failed to parse.
     @Binding var text: String
@@ -13,8 +14,8 @@ struct ReferenceOmnibar: View {
     let language: AppLanguage
     /// Bumping this from outside focuses the field; `@FocusState` can't cross view boundaries.
     var focusToken: Int = 0
-    /// Receives the parse result of each non-blank commit.
-    var onCommit: (ReferenceParseResult) -> Void
+    /// Receives the parse result of each non-blank commit; returns false when it added nothing it was given.
+    var onCommit: (ReferenceParseResult) -> Bool
 
     /// Whether the field has keyboard focus.
     @FocusState private var isFocused: Bool
@@ -72,15 +73,15 @@ struct ReferenceOmnibar: View {
         }
     }
 
-    /// Parses the field, hands the result on and leaves only the failed fragments in the field.
+    /// Parses the field, hands the result on and, when it was taken, leaves only the failed fragments in the field.
     private func commit() {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
         let result = ReferenceParser.parse(trimmed)
-        onCommit(result)
+        let accepted = onCommit(result)
         lastFailures = result.failures
         completions = []
-        text = OmnibarText.remainder(after: result)
+        text = OmnibarText.text(afterCommitting: result, typed: text, accepted: accepted)
     }
 
     private func updateCompletions(for newValue: String) {

@@ -17,10 +17,12 @@ enum PoolLoc: String, LocalizedKeySet {
     case deletePoolConfirmDelete
     case deletePoolConfirmCancel
     case newPoolDefaultName
+    case untitledPoolName
 
     case poolEditorWindowTitle
     case poolNameFieldLabel
     case poolEditorReadOnlyHint
+    case poolEditorDeletedHint
 
     case omnibarPlaceholder
     case omnibarAddButton
@@ -66,12 +68,17 @@ enum PoolLoc: String, LocalizedKeySet {
         .deletePoolConfirmDelete: [.en: "Delete", .uk: "Видалити"],
         .deletePoolConfirmCancel: [.en: "Cancel", .uk: "Скасувати"],
         .newPoolDefaultName: [.en: "New Pool", .uk: "Новий набір"],
+        .untitledPoolName: [.en: "Untitled Pool", .uk: "Набір без назви"],
 
         .poolEditorWindowTitle: [.en: "Edit Pool", .uk: "Редагування набору"],
         .poolNameFieldLabel: [.en: "Name", .uk: "Назва"],
         .poolEditorReadOnlyHint: [
             .en: "The built-in Curated pool can't be edited. Duplicate it from the Verses tab to make changes.",
             .uk: "Вбудований набір «Дібрані» не можна редагувати. Дублюйте його на вкладці «Вірші», щоб вносити зміни.",
+        ],
+        .poolEditorDeletedHint: [
+            .en: "This pool was deleted, so it can't be edited. Close this window.",
+            .uk: "Цей набір видалено, тож його не можна редагувати. Закрийте це вікно.",
         ],
 
         .omnibarPlaceholder: [.en: "Ps 23; Rom 8:28-39; Jn 3:16", .uk: "Пс 23; Рим 8:28-39; Ів 3:16"],

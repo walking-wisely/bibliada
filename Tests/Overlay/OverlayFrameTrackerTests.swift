@@ -40,6 +40,20 @@ struct OverlayFrameTrackerTests {
         #expect(storedMidDrag == [moved, resized])
     }
 
+    @Test func aMoveStillWaitingToBeSavedIsWrittenAtQuit() {
+        let h = OverlayHarness()
+        defer { h.drop() }
+        let moved = CGRect(x: 640, y: 320, width: 360, height: 360)
+
+        h.panel.trackUserInteraction {
+            h.panel.setFrame(moved, display: false)
+            h.tracker.windowDidMove(Notification(name: NSWindow.didMoveNotification, object: h.panel))
+            h.tracker.savePendingFrame()
+        }
+
+        #expect(h.storedSettings.overlayFrame == moved)
+    }
+
     @Test func aClickThatDoesNotMoveTheCardWritesNothing() throws {
         let stored = try OverlayHarness.settings(withFrame: CGRect(x: -3000, y: 200, width: 400, height: 300))
         let h = OverlayHarness(stored: stored, frame: CGRect(x: 0, y: 200, width: 400, height: 300))

@@ -31,9 +31,11 @@ covers:
 - Comes after: Finder double-click, Open With, or a drop on the app icon of a file Launch
   Services maps to `com.bibliada.pool` (`CFBundleDocumentTypes`, role Editor, rank Owner).
   Cold start runs `applicationDidFinishLaunching` first.
-- Does: `AppDelegate.application(_:open:)` calls `PoolImportExport.handleOpen` with
-  `VersePoolStore.shared` and the current language and translation. For each URL in turn:
-  same read and branch as Pick a file to import, then a modal `NSAlert` per file.
+- Does: `AppDelegate.application(_:open:)` holds the URLs until the stores exist, then calls
+  `PoolImportExport.handleOpen` with the app's pool store and the current language and
+  translation. `PoolInterchange.importFiles` takes each URL in turn: same read and branch as Pick a
+  file to import (the `bibliadapool` extension in any case), then a modal `NSAlert` per file inside
+  that file's access. A file that fails does not stop the next.
 - Runs as: app process, main thread, logged-in user, sandboxed.
 - Reads / writes: reads each URL.
 - State move: as Pick a file to import, once per URL. The new pool is not selected anywhere.

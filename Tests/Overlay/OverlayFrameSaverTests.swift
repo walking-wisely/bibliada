@@ -3,8 +3,8 @@ import Foundation
 import Testing
 
 /// Pins `OverlayFrameSaver`: a scheduled save writes only once its quiet period passes, a later one
-/// replaces it, `saveNow()` writes at once and drops it, and an unchanged frame never
-/// writes over stored settings.
+/// replaces it, `saveNow()` writes at once and drops it, a save still pending at quit is written
+/// by `savePendingNow()` and nothing else is, and an unchanged frame never writes over stored settings.
 @MainActor
 struct OverlayFrameSaverTests {
     /// A saver over a store on a fresh suite, reading `frame()` and queueing its saves.
@@ -88,5 +88,46 @@ struct OverlayFrameSaverTests {
         rig.runQueued()
 
         #expect(rig.suite.defaults.persistentDomain(forName: rig.suite.name) as NSDictionary? == before)
+    }
+
+    @Test func aSaveStillPendingAtQuitIsWrittenAtOnce() {
+        let rig = Rig()
+        defer { rig.suite.drop() }
+
+        rig.saver.scheduleSave()
+        rig.saver.savePendingNow()
+
+        #expect(rig.store.settings.overlayFrame == rig.frame)
+        #expect(SettingsStore(defaults: rig.suite.defaults, isShared: true).settings.overlayFrame == rig.frame)
+    }
+
+    @Test func nothingIsWrittenAtQuitWhenNoSaveIsPending() {
+        let rig = Rig()
+        defer { rig.suite.drop() }
+        let stored = rig.store.settings.overlayFrame
+
+        rig.saver.savePendingNow()
+
+        #expect(rig.store.settings.overlayFrame == stored)
+        #expect(SettingsStore(defaults: rig.suite.defaults, isShared: true).settings.overlayFrame == stored)
+    }
+
+    @Test func aSaveAlreadyWrittenIsNotWrittenAgainAtQuit() {
+        let rig = Rig()
+        defer { rig.suite.drop() }
+        let saved = rig.frame
+
+        rig.saver.scheduleSave()
+        rig.saver.saveNow()
+        rig.frame.origin.x += 50
+        rig.saver.savePendingNow()
+        #expect(rig.store.settings.overlayFrame == saved)
+
+        rig.saver.scheduleSave()
+        rig.runQueued()
+        let ran = rig.frame
+        rig.frame.origin.x += 50
+        rig.saver.savePendingNow()
+        #expect(rig.store.settings.overlayFrame == ran)
     }
 }

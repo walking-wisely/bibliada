@@ -102,4 +102,9 @@ final class OverlayWindowController {
     func applyVerseChange(_ verse: Verse) {
         card.render(verse: verse, settings: settingsStore.settings)
     }
+
+    /// Writes a frame save still waiting out its debounce.
+    func savePendingFrame() {
+        frameTracker.savePendingFrame()
+    }
 }

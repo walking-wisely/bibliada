@@ -3,8 +3,9 @@
 covers:
 
 - Widget/BibliadaWidgetBundle.swift
-- Shared/VerseCardView.swift
-- Shared/GradientTheme.swift
+- Shared/Verses/VerseCardView.swift
+- Shared/Settings/GradientTheme.swift
+- Shared/Settings/GradientTheme+SwiftUI.swift
 
 ---
 

@@ -69,9 +69,9 @@ final class PoolSearchModel {
         hits.map { VerseRange($0.reference) }
     }
 
-    /// The checked hits as single-verse ranges.
+    /// The checked hits as single-verse ranges, in hit order.
     var checkedRanges: [VerseRange] {
-        checked.map(VerseRange.init)
+        hits.map(\.reference).filter(checked.contains).map(VerseRange.init)
     }
 
     func clearChecked() {

@@ -16,15 +16,19 @@ import Observation
 ///
 /// At most one fetch runs at a time: a refresh asked for while one is in flight waits for it. A
 /// catch-up, and a timer refresh unless the clock is behind the last fetch, fetches only if a
-/// refresh is still due when its turn comes. "New verse now" asked again while an earlier one
-/// waits or fetches joins it: one verse is drawn, shown and reloaded. Every fetch that begins is
-/// applied: it shows the verse it fetched, stamps `lastFetchDate` from `now`, hands the verse to
-/// the overlay and asks the widget to reload exactly once. When polled settings change, a new
+/// refresh is still due when its turn comes. "New verse now" asked while any refresh waits or
+/// fetches, whether manual, scheduled, on wake, for a new translation or for a new frequency, joins
+/// it and draws no verse of its own: the fetch in flight answers it, or else the next refresh to
+/// take its turn, which then fetches even when no refresh is due. One verse is drawn, shown and
+/// reloaded for both. Every fetch that begins is applied: it shows the verse it fetched, stamps
+/// `lastFetchDate` from `now`, hands the verse to the overlay and asks the widget to reload
+/// exactly once. When polled settings change, a new
 /// translation fetches a verse and a new frequency re-arms the schedule; no other change fetches.
 ///
 /// The overlay is built on its first enable and shown or hidden as `overlayEnabled` says, at
 /// `start()` and whenever that setting changes. Each polled settings change is handed to it,
-/// with the saved frame applied only when the frame changed.
+/// with the saved frame applied only when the frame changed. At quit, `prepareForQuit()` has the
+/// overlay write a frame save still waiting out its debounce.
 @MainActor
 @Observable
 final class AppState {
@@ -32,8 +36,12 @@ final class AppState {
     private(set) var verse: Verse
     /// When `verse` was fetched; `.distantPast` for a bundled verse.
     private(set) var lastFetchDate: Date
-    /// Whether a "New verse now" refresh is waiting or fetching; a further one joins it while true.
-    @ObservationIgnored private var isManualRefreshPending = false
+    /// Whether "New verse now" waits for a refresh to take its turn; the next one to do so fetches and clears it.
+    @ObservationIgnored private var isManualRefreshWanted = false
+    /// Whether a fetch is in flight; "New verse now" asked meanwhile is answered by it.
+    @ObservationIgnored private var isFetching = false
+    /// Refreshes queued and not yet finished, waiting or fetching; never below zero.
+    @ObservationIgnored private var pendingRefreshes = 0
     /// The refresh asked for last; each refresh waits for the one before it, so one fetch runs at a time.
     @ObservationIgnored private var lastQueuedRefresh: Task<Void, Never>?
     /// Reads the current settings.
@@ -115,27 +123,35 @@ final class AppState {
         settingsObserver.start()
     }
 
-    /// Fetches a new verse once any fetch in flight is done, or joins the "New verse now" refresh already pending.
-    func refreshNow() {
-        guard !isManualRefreshPending else { return }
-        isManualRefreshPending = true
-        _ = queueRefresh(endsManualRefresh: true)
+    /// Call when the app is about to quit: has the overlay write a frame save that is still pending.
+    func prepareForQuit() {
+        overlayHost.savePendingFrame()
     }
 
-    /// Queues a refresh behind the last one asked for; it fetches only if `isWanted` holds when its turn comes.
+    /// Fetches a new verse, or joins the refresh that waits or fetches so that one verse answers both.
+    func refreshNow() {
+        guard !isFetching, !isManualRefreshWanted else { return }
+        isManualRefreshWanted = true
+        if pendingRefreshes == 0 {
+            _ = queueRefresh()
+        }
+    }
+
+    /// Queues a refresh behind the last one asked for; it fetches if `isWanted` holds or "New verse now" waits when its turn comes.
     private func queueRefresh(
-        if isWanted: @escaping (RefreshScheduler) -> Bool = { _ in true },
-        endsManualRefresh: Bool = false
+        if isWanted: @escaping (RefreshScheduler) -> Bool = { _ in true }
     ) -> Task<Void, Never> {
         let previous = lastQueuedRefresh
+        pendingRefreshes += 1
         let refresh = Task {
             await previous?.value
-            if isWanted(self.refreshScheduler) {
+            if self.isManualRefreshWanted || isWanted(self.refreshScheduler) {
+                self.isManualRefreshWanted = false
+                self.isFetching = true
                 await self.performRefresh()
+                self.isFetching = false
             }
-            if endsManualRefresh {
-                self.isManualRefreshPending = false
-            }
+            self.pendingRefreshes -= 1
         }
         lastQueuedRefresh = refresh
         return refresh

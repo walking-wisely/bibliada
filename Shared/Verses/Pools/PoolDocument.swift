@@ -43,8 +43,9 @@ enum PoolDocumentError: Error, Hashable, Sendable {
 /// keeps the rules in file order, duplicates included, and refuses what it cannot read faithfully,
 /// never dropping a rule or a field, with a `PoolDocumentError` that names where it stopped: a
 /// missing, null or empty name throws `missingName`, a name that is not a string throws `wrongType`
-/// naming `name`, and so do a `createdWith` that is not a string and a missing, empty or non-list
-/// `rules`; for a rule that is not an object, lacks `range`, holds a field of the wrong type or a
+/// naming `name`, a `createdWith` that is not a string throws `invalidCreatedWith`, and a `rules`
+/// that is missing, not a list (null included) or empty throws `missingRules`, `rulesNotAList` or
+/// `noRules`; for a rule that is not an object, lacks `range`, holds a field of the wrong type or a
 /// range that is not a range key, the refusal names the rule's number and field. A range key that
 /// is well formed but names nothing in the canon decodes, because judging it belongs to
 /// `PoolValidationReport`. Bytes past `PoolFileBytes.maxByteCount` throw `tooLarge` before any

@@ -95,9 +95,28 @@ targets:
     deploymentTarget: "15.0"
     sources:
       - path: Shared
+      - path: Widget/WidgetTimeline.swift
+      - path: Widget/VerseWidgetConfiguration.swift
       - path: App/Refresh
       - path: App/Overlay
       - path: App/Shared/KeptCopies
+      - path: App/Launch/LaunchSequence.swift
+      - path: App/Launch/MenuBarItemPhase.swift
+      - path: App/Shared/Windows
+      - path: App/Launch/SettingsOpener.swift
+      - path: App/Settings/General/LaunchAtLogin.swift
+      - path: App/Shared/Controls/NumericInput.swift
+      - path: App/Menu
+      - path: App/Popover/PopoverActions.swift
+      - path: App/Popover/StatusItemAppearance.swift
+      - path: App/Settings/Verses/PoolList.swift
+      - path: App/Settings/Verses/PoolEditor/PoolEditorModel.swift
+      - path: App/Settings/Verses/PoolEditor/OmnibarText.swift
+      - path: App/Settings/Verses/PoolEditor/PoolPreview.swift
+      - path: App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift
+      - path: App/Settings/Verses/PoolEditor/Discovery/VerseSelection.swift
+      - path: App/Settings/Verses/ImportExport/PoolInterchange.swift
+      - path: App/Settings/Verses/ImportExport/PoolIOOutcome.swift
       - path: Tests
     settings:
       base:

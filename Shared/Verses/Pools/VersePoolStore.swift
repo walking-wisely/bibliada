@@ -26,7 +26,8 @@ import Observation
 /// backup when the first change is saved, and from then on `keepsUnreadablePools` says so.
 /// `add(_:)` keeps this too: a pool whose id is already in `allPools` is stored under a new id,
 /// worked out the same way, so it depends only on the list and the pool, and `add(_:)` returns the
-/// pool as stored; callers take its id from there.
+/// pool as stored; callers take its id from there. It also stores every pool as one the person can
+/// edit and delete, with `isBuiltIn` cleared, so only the curated pool, which is never stored, is built in.
 ///
 /// It has no shared instance: a composition root resolves the defaults once, off the main actor
 /// with `SharedDefaults.resolveDetached()`, and builds the store over them.
@@ -110,10 +111,12 @@ final class VersePoolStore {
         return pool
     }
 
-    /// Appends `pool`, with a new id when its id is taken, and returns it as stored.
+    /// Appends `pool` as an editable pool, with a new id when its id is taken, and returns it as stored.
     @discardableResult
     func add(_ pool: VersePool) -> VersePool {
-        let stored = StoredPoolList.givingEachItsOwnID(pools + [pool]).last ?? pool
+        var editable = pool
+        editable.isBuiltIn = false
+        let stored = StoredPoolList.givingEachItsOwnID(pools + [editable]).last ?? editable
         pools.append(stored)
         return stored
     }

@@ -139,6 +139,34 @@ struct VersePoolStoreTests {
         #expect(store.pools.map(\.id) == [added.id])
     }
 
+    @Test func anAddedPoolMarkedBuiltInIsStoredAsAnEditablePool() {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let store = VersePoolStore(defaults: suite.defaults)
+        let marked = VersePool(name: "Mine", rules: [PoolRule(range: VerseRange(key: "PSA.23")!)], isBuiltIn: true)
+
+        let added = store.add(marked)
+
+        #expect(!added.isBuiltIn)
+        #expect(store.pools.map(\.isBuiltIn) == [false])
+        #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.isBuiltIn) == [false])
+        store.delete(id: added.id)
+        #expect(store.pools.isEmpty)
+    }
+
+    @Test func addingTheCuratedPoolStoresAnEditableCopyAndLeavesTheCuratedOneBuiltIn() {
+        let suite = DefaultsSuite()
+        defer { suite.drop() }
+        let store = VersePoolStore(defaults: suite.defaults)
+
+        let added = store.add(VersePool.curated)
+
+        #expect(!added.isBuiltIn)
+        #expect(added.id != VersePool.curatedID)
+        #expect(store.pool(id: VersePool.curatedID)?.isBuiltIn == true)
+        #expect(VersePoolStore(defaults: suite.defaults).allPools.filter(\.isBuiltIn).map(\.id) == [VersePool.curatedID])
+    }
+
     @Test func aPoolWhoseIDIsFreeIsAddedUnderItsOwnID() {
         let suite = DefaultsSuite()
         defer { suite.drop() }

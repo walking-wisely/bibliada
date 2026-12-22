@@ -4,7 +4,8 @@ import AppKit
 /// on an attached display, and applies stored frames without echoing them back into settings.
 ///
 /// Only the person's drags and resizes are saved: while one runs, after each quiet period, and a
-/// drag that moved the card as soon as it ends, a live resize when it ends. A click that does not move the card writes nothing.
+/// drag that moved the card as soon as it ends, a live resize when it ends; a save still pending
+/// when the app quits is written by `savePendingFrame()`. A click that does not move the card writes nothing.
 /// Moves the app or the system makes, applying a stored frame, keeping the card on a display or
 /// the system moving it off a removed display, are never saved, so a stored frame that is off
 /// every display, or that settings could not read, stays as stored until the person moves the card.
@@ -81,6 +82,11 @@ final class OverlayFrameTracker: NSObject, NSWindowDelegate {
     /// Whether the person is dragging or live-resizing the panel now.
     private var isTrackingUser: Bool {
         panel.isUserInteracting || panel.inLiveResize
+    }
+
+    /// Writes a debounced save that has not run yet.
+    func savePendingFrame() {
+        frameSaver.savePendingNow()
     }
 
     /// Schedules a save for user moves.

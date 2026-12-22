@@ -67,8 +67,8 @@ sync when presets are added or renamed. A reserved sentinel id (`__useAppSetting
 
 ### Intent-vs-app-settings precedence
 
-`effectiveSettings(for:reloadFirst:)` in `VerseTimelineProvider` starts from
-`SettingsStore.shared.settings` and overlays the per-instance choices:
+`effectiveSettings(for:request:)` in `VerseTimelineProvider` starts from the settings
+`WidgetStoreReader` gives for the request and overlays the per-instance choices:
 
 - **Theme** — `ThemeEntity.resolvedTheme()`. Falls back to the app's theme for the sentinel
   *or* for a preset name that no longer exists (e.g. presets changed across an update).
@@ -87,13 +87,16 @@ widget corner radius and size come from the system.
 |---|---|
 | `placeholder` | `VerseProvider.bundledRandom()` — offline and instant |
 | `snapshot` | `VerseCache.load()?.verse`, else `bundledRandom()`. **Never** hits the network |
-| `timeline` | Calls `SettingsStore.shared.reload()` first, then `await VerseProvider.shared.nextVerse()` |
+| `timeline` | `WidgetStoreReader` re-reads the settings and pool stores first, then `WidgetStores.verseProvider.nextVerse` draws from the pool the app stored last when a new verse is due |
 
 `timeline` builds **multiple** entries — one per interval, capped at 24, covering roughly the
-next 24 hours — with distinct verses drawn from `VerseProvider.catalog` for the future
-entries. This means the widget still rotates verses even if the system doesn't reload it on
-schedule. The reload policy is `.after(<last entry date>)`. A failed fetch falls back to
-cached or bundled verses rather than producing an empty timeline.
+next 24 hours — with the other curated verses in the first verse's translation, shuffled,
+for the future entries. This means the widget still rotates verses even if the system doesn't
+reload it on schedule. `WidgetTimeline` (`Widget/WidgetTimeline.swift`, no WidgetKit, so the
+tests compile it) works out the verses and dates. The reload policy is `.after(<the refresh
+after the last entry>)`, so the last entry stays up one interval like the others and the daily
+cadence's one-entry timeline does not ask again at once. A draw always returns a verse, so a
+timeline is never empty.
 
 ## App Group sharing (signing requirement)
 
@@ -130,6 +133,7 @@ trusted as a diagnostic. A reliable check would have to be made from the widget 
 |---|---|
 | `Widget/BibliadaWidgetBundle.swift` | `@main` `WidgetBundle`, the `Widget` declaration, entry view, container background |
 | `Widget/VerseTimelineProvider.swift` | Placeholder / snapshot / timeline, settings-vs-intent merging |
+| `Widget/WidgetTimeline.swift` | The timeline's verses, dates and reload date as plain values |
 | `Widget/VerseWidgetConfiguration.swift` | `ThemeEntity`, `ThemeEntityQuery`, `FrequencyOption`, the configuration intent |
 | `Widget/BibliadaWidget.entitlements` | Sandbox + App Group + network client |
 | `Shared/Settings/AppSettings.swift` | `widgetFrequency` mapping |

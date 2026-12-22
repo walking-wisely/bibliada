@@ -4,10 +4,10 @@ import AppKit
 /// Owns the Settings window: creates it once, reuses it on every open and
 /// saves its frame across launches. Hand-rolled AppKit rather than a SwiftUI
 /// `Settings` scene, whose `showSettingsWindow:` action is a no-op when the
-/// app manages its own delegate and menu-bar popover. Switches the app to
-/// `.regular` activation while the window is open so it can come to the front.
+/// app manages its own delegate and menu-bar popover. Tells `AppWindows` when
+/// it shows and closes, which gives the app a Dock icon while it is open.
 @MainActor
-final class SettingsWindowController: NSWindowController, NSWindowDelegate {
+final class SettingsWindowController: NSWindowController, NSWindowDelegate, AppWindow {
     /// The name the window frame is saved under across launches.
     private static let frameAutosaveName = "SettingsWindow"
 
@@ -19,12 +19,15 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private let settingsStore: SettingsStore
     /// The kept copies the tabs tell of, read again each time the window is shown.
     private let keptCopies: KeptCopies
+    /// The app's own windows, told when this one shows and closes.
+    private let windows: AppWindows
 
     /// Builds the window around `SettingsView` and restores its saved frame.
     init(
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
         keptCopies: KeptCopies,
+        windows: AppWindows,
         search: @escaping PoolSearchModel.Search,
         initialTab: SettingsTab = .appearance
     ) {
@@ -32,6 +35,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
             settingsStore: settingsStore,
             poolStore: poolStore,
             keptCopies: keptCopies,
+            windows: windows,
             search: search,
             initialTab: initialTab
         ))
@@ -54,6 +58,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         window.setFrameAutosaveName(Self.frameAutosaveName)
         self.settingsStore = settingsStore
         self.keptCopies = keptCopies
+        self.windows = windows
         super.init(window: window)
         window.delegate = self
     }
@@ -71,22 +76,37 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         )
     }
 
-    /// Brings the window to the front, activating the app as a regular one.
+    /// Whether there is a window to show.
+    var hasWindow: Bool { window != nil }
+
+    /// Whether the Settings window is the key window.
+    var isKey: Bool { window?.isKeyWindow ?? false }
+
+    /// Shows the window, or brings it to the front when it is open.
     func show() {
         window?.title = settingsStore.settings.language.t(.settingsWindowTitle)
         keptCopies.refresh()
+        windows.show(self)
+    }
+
+    /// Activates the app and orders the window front.
+    func bringToFront() {
         // macOS routinely declines to activate an `.accessory` app, and
-        // `NSApp.activate()` alone leaves it inactive; the `.regular` policy plus
-        // `NSRunningApplication.activate` is what actually brings it frontmost.
-        NSApp.setActivationPolicy(.regular)
+        // `NSApp.activate()` alone leaves it inactive; the `.regular` policy, which
+        // `AppWindows` sets first, plus `NSRunningApplication.activate` is what brings it frontmost.
         NSApp.activate()
         NSRunningApplication.current.activate(options: [.activateIgnoringOtherApps])
         window?.makeKeyAndOrderFront(nil)
         window?.orderFrontRegardless()
     }
 
-    /// Returns the app to menu-bar-only activation.
+    /// Closes the window as its close button does.
+    func closeWindow() {
+        window?.performClose(nil)
+    }
+
+    /// Tells `AppWindows` the window closed.
     func windowWillClose(_ notification: Notification) {
-        NSApp.setActivationPolicy(.accessory)
+        windows.didClose(self)
     }
 }

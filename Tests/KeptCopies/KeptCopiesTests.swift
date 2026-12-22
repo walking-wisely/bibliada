@@ -265,6 +265,41 @@ struct KeptCopiesTests {
         #expect(marks.defaults.string(forKey: KeptCopies.marksKey) == "a newer version's marks")
     }
 
+    @Test func aMarkWrittenInTheStoredFormCountsAsSaved() throws {
+        let marks = DefaultsSuite()
+        defer { marks.drop() }
+        marks.defaults.set(["settings": "1-af63dc4c8601ec8c"], forKey: KeptCopies.marksKey)
+
+        let harness = try Self.harness([KeptValue(.settings, stored: Data("a".utf8))], marks: marks)
+
+        #expect(harness.model.notices.isEmpty)
+    }
+
+    @Test func aMarkUnderAKindThisVersionDoesNotKnowIsKept() throws {
+        let marks = DefaultsSuite()
+        defer { marks.drop() }
+        marks.defaults.set(["laterKind": "3-abc"], forKey: KeptCopies.marksKey)
+        let harness = try Self.harness([KeptValue(.settings, stored: Self.corrupt)], marks: marks)
+
+        _ = harness.model.save(.settings, language: .en)
+
+        let stored = try #require(marks.defaults.dictionary(forKey: KeptCopies.marksKey) as? [String: String])
+        #expect(stored["laterKind"] == "3-abc")
+        #expect(stored["settings"] != nil)
+    }
+
+    @Test func marksHoldingAValueThatIsNotAStringCountAsNoneAndAreNotWrittenOver() throws {
+        let marks = DefaultsSuite()
+        defer { marks.drop() }
+        let newer: [String: Any] = ["settings": ["length": 1, "hash": "af63dc4c8601ec8c"]]
+        marks.defaults.set(newer, forKey: KeptCopies.marksKey)
+        let harness = try Self.harness([KeptValue(.settings, stored: Data("a".utf8))], marks: marks)
+
+        #expect(harness.model.notices.map(\.kind) == [.settings])
+        #expect(harness.model.save(.settings, language: .en) == .saved)
+        #expect((marks.defaults.dictionary(forKey: KeptCopies.marksKey) as NSDictionary?) == (newer as NSDictionary))
+    }
+
     @Test func inTheLaunchAlertACancelledSaveOrAnUnconfirmedDiscardBringsItBack() throws {
         let settings = KeptValue(.settings, stored: Self.corrupt)
         let cancelling = try Self.harness([settings], cancel: true)

@@ -15,6 +15,7 @@ person set or made is lost.
 | First-launch flag | app preferences |
 | Marks of kept copies the person saved | app preferences |
 | `.bibliadapool` files | wherever the person keeps them |
+| Each placed widget's choices | WidgetKit, per placed widget |
 
 Migrations already in the code for pre-release data stay.
 
@@ -105,8 +106,11 @@ part of it did not load.
   value that cannot be read replaces an earlier copy; nothing else touches it.
 - The saved marks sit in app preferences under `keptCopiesSaved`, a dictionary from the kind
   (`settings`, `pools`, `verse`, `shuffleOrder`) to the length and 64-bit FNV-1a hash of the saved
-  bytes. A mark goes when its copy does. Marks that cannot be read count as none, so the person is
-  told again, and are never written over.
+  bytes, written as one string: the byte count in decimal, `-`, then the hash in lowercase hex
+  without leading zeros, such as `1-af63dc4c8601ec8c` for the single byte `a`. A mark goes when its
+  copy does. A mark under a kind this version does not know is kept as it is. Marks that cannot be
+  read, a value that is not a dictionary of strings, count as none, so the person is told again,
+  and are never written over.
 
 ## Shuffle bag keys
 
@@ -129,6 +133,18 @@ in base64, and how many of them have been dealt, about 83 KB for the whole Bible
   still running after the app updates), the two deal from separate bags: each deals every verse
   once per round of its own bag, but a verse can come once from each. Nothing is lost and nothing
   is reported. Writing `v1` as well would bring back the cost `v2` removes, so it is not done.
+
+## Widget choices
+
+WidgetKit keeps each placed widget's choices and hands them back on every timeline, so their
+stored values are a format the widget reads.
+
+- Theme: the preset's name, or `__useAppSettings__` for "Match the app". A name no preset has any
+  more gives the app's theme, so a preset is renamed or removed only knowing that the widgets
+  that chose it follow the app from then on.
+- Change verse every: `useAppSettings`, `hourly`, `every3Hours`, `every6Hours`, `every12Hours`,
+  `daily`.
+- Show verse reference: a Boolean, shown when absent.
 
 ## Samples
 

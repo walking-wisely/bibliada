@@ -18,7 +18,9 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     /// Popover content width in points; matches the frame width `MenuBarContentView` sets.
     private static let contentWidth: CGFloat = 288
 
+    /// Takes over `statusItem`, already in the menu bar, and makes a click on it toggle the popover.
     init(
+        statusItem: NSStatusItem,
         appState: AppState,
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
@@ -26,33 +28,26 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         firstLaunchFlag: FirstLaunchFlag
     ) {
         let isFirstLaunch = firstLaunchFlag.isFirstLaunch
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        self.statusItem = statusItem
         popover = NSPopover()
-        hostingController = NSHostingController(rootView: MenuBarContentView(
-            appState: appState,
-            settingsStore: settingsStore,
-            poolStore: poolStore,
-            openSettings: {}
-        ))
+        hostingController = NSHostingController(rootView: MenuBarContentView(actions: Self.actions(
+            appState: appState, settingsStore: settingsStore, poolStore: poolStore, openSettings: {}
+        )))
         settingsWindowController = makeSettingsWindow(isFirstLaunch ? .about : .appearance)
         super.init()
 
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "book.closed", accessibilityDescription: "Bibliada")
-            image?.isTemplate = true
-            button.image = image
+            StatusItemAppearance.apply(StatusItemAppearance.symbol(), to: button)
             button.target = self
             button.action = #selector(togglePopover(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
 
         // `openSettings` needs `self`, so the real root view is set after `super.init()`.
-        hostingController.rootView = MenuBarContentView(
-            appState: appState,
-            settingsStore: settingsStore,
-            poolStore: poolStore,
+        hostingController.rootView = MenuBarContentView(actions: Self.actions(
+            appState: appState, settingsStore: settingsStore, poolStore: poolStore,
             openSettings: { [weak self] in self?.openSettings() }
-        )
+        ))
 
         popover.behavior = .transient
         popover.delegate = self
@@ -83,6 +78,23 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         )
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeKey()
+    }
+
+    /// The popover's actions over the live app state and stores, quitting through `NSApplication`.
+    private static func actions(
+        appState: AppState,
+        settingsStore: SettingsStore,
+        poolStore: VersePoolStore,
+        openSettings: @escaping () -> Void
+    ) -> PopoverActions {
+        PopoverActions(
+            currentVerse: { appState.verse },
+            settingsStore: settingsStore,
+            poolStore: poolStore,
+            refreshNow: { appState.refreshNow() },
+            openSettings: openSettings,
+            quit: { NSApplication.shared.terminate(nil) }
+        )
     }
 
     /// Closes the popover and shows the Settings window.

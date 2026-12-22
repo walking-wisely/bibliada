@@ -30,16 +30,14 @@ enum PoolIOPanels {
     }
 
     /// The destination the user picks for exporting `pool`, or nil if cancelled.
-    static func chooseExportDestination(for pool: VersePool, as format: PoolExportFormat) -> URL? {
+    static func chooseExportDestination(for pool: VersePool, as format: PoolExportFormat, language: AppLanguage) -> URL? {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = pool.name
+        panel.nameFieldStringValue = PoolNaming.suggestedFileName(for: pool, as: format, in: language)
         switch format {
         case .bibliadaPoolDocument:
             panel.allowedContentTypes = [.bibliadaPool]
-            panel.nameFieldStringValue += ".bibliadapool"
         case .plainText:
             panel.allowedContentTypes = [.plainText]
-            panel.nameFieldStringValue += ".txt"
         }
         guard panel.runModal() == .OK else { return nil }
         return panel.url

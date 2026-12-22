@@ -10,7 +10,7 @@ struct BibliadaWidgetBundle: WidgetBundle {
     }
 }
 
-/// The verse widget: wires the timeline provider to the settings store and verse provider in
+/// The verse widget: wires the timeline provider to the store reader and verse provider in
 /// `WidgetStores` and the shared verse cache, and paints the configured theme as the widget background.
 /// The `kind` string identifies placed widgets, so changing it orphans existing ones.
 struct VerseWidget: Widget {
@@ -23,7 +23,7 @@ struct VerseWidget: Widget {
             kind: kind,
             intent: VerseWidgetConfigurationIntent.self,
             provider: VerseTimelineProvider(
-                settingsStore: { await WidgetStores.shared.settingsStore() },
+                stores: { await WidgetStores.shared.reader() },
                 cachedVerse: { VerseCache.load() },
                 nextVerse: { await WidgetStores.verseProvider.nextVerse(enabledTranslations: $0) }
             )

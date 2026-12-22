@@ -15,7 +15,7 @@ covers:
 ## Drag or resize the card
 
 - Comes after: Show the card, with the lock off.
-- Does: a mouse-down on the panel enters AppKit's tracking loop (`isMovableByWindowBackground`, or an edge resize from the `.resizable` mask). `OverlayPanel.mouseDown` sets `isUserInteracting` for its duration. Each `windowDidMove` / `windowDidResize` during a drag or live resize schedules a save 0.4 s later, cancelling the previous one; moves outside one are never saved. On mouse-up the frame is saved at once if the drag moved the card, and a click that did not move it writes nothing; `windowDidEndLiveResize` saves at once.
+- Does: a mouse-down on the panel enters AppKit's tracking loop (`isMovableByWindowBackground`, or an edge resize from the `.resizable` mask). `OverlayPanel.mouseDown` sets `isUserInteracting` for its duration. Each `windowDidMove` / `windowDidResize` during a drag or live resize schedules a save 0.4 s later, cancelling the previous one; moves outside one are never saved. On mouse-up the frame is saved at once if the drag moved the card, and a click that did not move it writes nothing; `windowDidEndLiveResize` saves at once. A save still waiting out its debounce when the app quits is written then (`AppState.prepareForQuit` through `OverlayHost.savePendingFrame`).
 - Runs as: app process, main thread, inside AppKit's event loop.
 - Reads / writes: writes `overlayFrame` to the settings blob, only if it differs.
 - State move: stored frame follows the panel.

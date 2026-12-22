@@ -14,4 +14,4 @@ Everything here outlives the process. "Shared" means the App Group preferences d
 | Settings window frame (app, `NSWindow Frame SettingsWindow`) | absent; valid; below minimum (reset at launch); off-screen (no check in our code) | AppKit on move or resize | Settings window is prepared, for the minimum only |
 | Overlay frame (inside the settings blob) | on a screen; off every screen (clamped in memory, not rewritten until moved) | overlay drag and resize, Settings | Desktop card appears, by clamping |
 | Login item (OS, `SMAppService.mainApp`) | not registered; enabled; requires approval; not found | the General tab toggle; the person in System Settings | General tab, only when it is open |
-| Activation policy (in-process, but visible as a Dock icon) | accessory; regular while Settings is open | Settings show and close | the person sees the Dock icon |
+| Activation policy (in-process, but visible as a Dock icon) | accessory; regular while Settings or a pool editor is open, minimized included | `AppWindows`, on each own window's show and close | the person sees the Dock icon |
