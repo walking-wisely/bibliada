@@ -43,6 +43,7 @@ struct MenuBarContentView: View {
                     }
                 }
             }
+            .disabled(!actions.canAddCurrentVerse)
             Button(language.t(PoolBrowserLoc.menuExcludeThisVerse)) {
                 actions.excludeCurrentVerse()
             }

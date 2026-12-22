@@ -12,8 +12,10 @@ import Foundation
 /// and appends an include rule for the shown verse to the pool picked. "Exclude this verse" is
 /// offered only while the active pool, as `VersePoolStore.activePool(settings:)` names it, is the
 /// person's own, and appends an exclude rule for the shown verse to that pool. Both read the
-/// shown verse back from its display reference; when it does not name exactly one range they
-/// change nothing. Main actor only; it holds no state of its own.
+/// shown verse back from its display reference, and both are offered only when that reference
+/// names exactly one verse: a reference that does not parse, or that names a span, a chapter or a
+/// whole book, as a corrupt or foreign cached verse can, disables them and they change no pool.
+/// Main actor only; it holds no state of its own.
 @MainActor
 struct PopoverActions {
     /// The verse on screen now; read each time it is needed, never kept.
@@ -66,6 +68,9 @@ struct PopoverActions {
         let pool = poolStore.activePool(settings: settingsStore.settings)
         return pool.isBuiltIn ? nil : pool
     }
+
+    /// Whether "Add current verse to" can be used.
+    var canAddCurrentVerse: Bool { true }
 
     /// Whether "Exclude this verse" can be used.
     var canExcludeCurrentVerse: Bool { excludeTarget != nil }

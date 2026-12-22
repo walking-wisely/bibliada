@@ -213,6 +213,37 @@ struct PopoverActionsTests {
         #expect(harness.storedRules(of: pool.id) == ["+PSA.23"])
     }
 
+    @Test func addAndExcludeAreOfferedForAReferenceNamingOneVerse() {
+        let harness = PopoverHarness()
+        defer { harness.drop() }
+        harness.activate(harness.addPool("Mine", "PSA.23").id)
+        harness.verse = Verse(reference: "Psalms 23:4", text: "Though I walk.", translation: "WEB")
+        #expect(harness.actions.canAddCurrentVerse)
+        #expect(harness.actions.canExcludeCurrentVerse)
+    }
+
+    @Test(arguments: ["Not a book 99:99", "", "Psalms 23", "Psalms", "Psalms 23:1–6", "Psalms 23:1; Romans 8:28"])
+    func addAndExcludeAreNotOfferedUnlessTheReferenceNamesOneVerse(reference: String) {
+        let harness = PopoverHarness()
+        defer { harness.drop() }
+        harness.activate(harness.addPool("Mine", "PSA.23").id)
+        harness.verse = Verse(reference: reference, text: "", translation: "WEB")
+        #expect(!harness.actions.canAddCurrentVerse)
+        #expect(!harness.actions.canExcludeCurrentVerse)
+    }
+
+    @Test(arguments: ["Psalms 23", "Psalms", "Psalms 23:1–6"])
+    func aReferenceNamingMoreThanOneVerseChangesNoPool(reference: String) {
+        let harness = PopoverHarness()
+        defer { harness.drop() }
+        let pool = harness.addPool("Mine", "ROM.8")
+        harness.activate(pool.id)
+        harness.verse = Verse(reference: reference, text: "", translation: "WEB")
+        harness.actions.addCurrentVerse(toPoolWithID: pool.id)
+        harness.actions.excludeCurrentVerse()
+        #expect(harness.storedRules(of: pool.id) == ["+ROM.8"])
+    }
+
     @Test func aReferenceThatDoesNotParseChangesNoPool() {
         let harness = PopoverHarness()
         defer { harness.drop() }
