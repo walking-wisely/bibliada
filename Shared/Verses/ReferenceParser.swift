@@ -38,8 +38,19 @@ struct ReferenceParseResult: Hashable, Sendable {
 /// and plain-text import alike.
 ///
 /// Accepts forms such as `Ps 23`, `Psalm 23:1-6`, `1Cor13:4-7`, `PSA.23.1` and each bundled
-/// translation's book names (`Пс 23`). Fragments are split on `;`, newlines and commas; after a
-/// comma a bare number continues the previous book and chapter (`Rom 8:28, 31`).
+/// translation's book names (`Пс 23`). Fragments are split on `;`, commas and line breaks of any
+/// kind (LF, CR, CRLF); after a comma a bare number continues the previous book and chapter
+/// (`Rom 8:28, 31`).
+///
+/// A book matches by canon id, a bundled translation's name or an alias, exactly or by a prefix
+/// only one book has, ignoring case, diacritics, spaces and punctuation; anything else fails as
+/// `unknownBook`. Chapter and verse are ASCII digits, and a span's two ends are joined by any dash
+/// (`-`, `–`, `—`, the other Unicode dashes, `−`), with spaces allowed around `:` and the dash. A
+/// chapter the book lacks, or a verse 0 or past the chapter's end, fails as `outOfRange`; a span
+/// starting inside the chapter and running past its end is clipped to it. A reversed span, a span
+/// across chapters, a dangling dash and anything else that is not one of these forms fail as
+/// `malformed`. Every range it returns is in the canon and reads back from its `VerseRange.key`, and
+/// `displayString` of any canon range parses back to that range in every bundled translation.
 enum ReferenceParser {
     /// Parses every fragment of `input`, carrying book and chapter across commas.
     static func parse(_ input: String) -> ReferenceParseResult {
@@ -96,9 +107,10 @@ enum ReferenceParser {
         return "\(bookName) \(chapter):\(verses.lowerBound)–\(verses.upperBound)"
     }
 
-    /// Splits input on `;`, newlines and commas.
+    /// Splits input on `;`, commas and line breaks of any kind.
     private static func fragments(of input: String) -> [String] {
-        input.split(whereSeparator: { $0 == ";" || $0 == "\n" || $0 == "\r" || $0 == "," }).map(String.init)
+        // "\r\n" is one Character, so comparing with "\n" or "\r" alone misses it.
+        input.split(whereSeparator: { $0 == ";" || $0 == "," || $0.isNewline }).map(String.init)
     }
 
     /// Outcome of parsing one comma-separated fragment.
@@ -114,7 +126,7 @@ enum ReferenceParser {
         chapter carryingChapter: Int?
     ) -> FragmentResult {
         // Canonical key form ("PSA.23.1"), as used in export files.
-        if fragment.contains("."), let range = VerseRange(key: fragment.uppercased()),
+        if fragment.contains("."), let range = VerseRange(key: fragment.uppercased()), range.key == fragment.uppercased(),
            BibleCanon.book(id: range.book) != nil {
             return validate(range)
         }
@@ -143,39 +155,47 @@ enum ReferenceParser {
 
         let sides = numbers.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
         if sides.count == 1 {
-            guard let value = Int(sides[0].trimmingCharacters(in: .whitespaces)) else { return .failure(.malformed) }
+            guard let value = number(sides[0]) else { return .failure(.malformed) }
             if namePart.isEmpty, let chapter = carryingChapter {
                 return validate(VerseRange(book: bookID, chapter: chapter, verses: value...value))
             }
             return validate(VerseRange(book: bookID, chapter: value))
         }
 
-        guard let chapter = Int(sides[0].trimmingCharacters(in: .whitespaces)) else { return .failure(.malformed) }
+        guard let chapter = number(sides[0]) else { return .failure(.malformed) }
         guard let verses = parseVerseSpan(String(sides[1])) else { return .failure(.malformed) }
         return validate(VerseRange(book: bookID, chapter: chapter, verses: verses))
     }
 
-    /// Parses `28` or `28-39` (any dash), rejecting a reversed span.
+    /// Parses `28` or `28-39` (any dash), rejecting a reversed span and a dangling dash.
     private static func parseVerseSpan(_ text: String) -> ClosedRange<Int>? {
-        let normalized = text
-            .replacingOccurrences(of: "–", with: "-")
-            .replacingOccurrences(of: "—", with: "-")
-            .trimmingCharacters(in: .whitespaces)
-        let parts = normalized.split(separator: "-", maxSplits: 1)
-        guard let lower = Int(parts.first?.trimmingCharacters(in: .whitespaces) ?? "") else { return nil }
+        let normalized = String(text.map { isDash($0) ? "-" : $0 })
+        let parts = normalized.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
+        guard let lower = number(parts[0]) else { return nil }
         guard parts.count > 1 else { return lower...lower }
-        guard let upper = Int(parts[1].trimmingCharacters(in: .whitespaces)), upper >= lower else { return nil }
+        guard let upper = number(parts[1]), upper >= lower else { return nil }
         return lower...upper
+    }
+
+    /// Whether `character` is a dash: Unicode dash punctuation or the minus sign.
+    private static func isDash(_ character: Character) -> Bool {
+        character.unicodeScalars.count == 1 && character.unicodeScalars.allSatisfy {
+            $0.properties.generalCategory == .dashPunctuation || $0 == "\u{2212}"
+        }
+    }
+
+    /// The number written in ASCII digits between optional spaces, or `nil`.
+    private static func number(_ text: Substring) -> Int? {
+        let digits = text.trimmingCharacters(in: .whitespaces)
+        guard !digits.isEmpty, digits.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
+        return Int(digits)
     }
 
     /// Splits `"1 Cor 13:4"` into `("1 Cor", "13:4")`, keeping a leading ordinal in the name.
     private static func splitBookName(_ fragment: String) -> (String, String) {
         let characters = Array(fragment)
         var index = 0
-        if let first = characters.first, first.isNumber {
-            index = 1
-            while index < characters.count, characters[index] == " " { index += 1 }
-        }
+        if let first = characters.first, first.isNumber { index = 1 }
         while index < characters.count, !characters[index].isNumber { index += 1 }
         let name = String(characters[0..<index]).trimmingCharacters(in: .whitespaces)
         let rest = String(characters[index...])
@@ -189,7 +209,7 @@ enum ReferenceParser {
         let available = book.verseCount(chapter: chapter)
         guard available > 0 else { return .failure(.outOfRange) }
         guard let verses = range.verses else { return .success(range) }
-        guard verses.lowerBound <= available else { return .failure(.outOfRange) }
+        guard verses.lowerBound >= 1, verses.lowerBound <= available else { return .failure(.outOfRange) }
         return .success(VerseRange(book: range.book, chapter: chapter, verses: verses.lowerBound...min(verses.upperBound, available)))
     }
 

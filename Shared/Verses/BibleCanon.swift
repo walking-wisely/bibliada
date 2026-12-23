@@ -46,8 +46,12 @@ struct CanonDocument: Codable, Sendable {
 /// The book, chapter and verse skeleton shared by every bundled translation, loaded lazily
 /// from the small `canon.json` so enumerating scripture needs no full corpus.
 ///
-/// Verse counts are the union across translations, so a verse in the canon may still be
-/// missing from one translation; `TranslationCatalog.verse` can return `nil` for it.
+/// Verse counts are the union across translations: every verse of every bundled translation is in
+/// the canon and every canon verse is in at least one, so a verse in the canon may still be missing
+/// from one translation and `TranslationCatalog.verse` can return `nil` for it. The bundled canon
+/// has each book once, ordered 1 to 66, each chapter with at least one verse, and each book named
+/// in every bundled translation. Every lookup answers 0, `nil` or `false` for a book, chapter or
+/// verse it lacks.
 enum BibleCanon {
     /// Every book in canonical order; empty if `canon.json` is missing or unreadable.
     static var books: [CanonBook] { storage.books }

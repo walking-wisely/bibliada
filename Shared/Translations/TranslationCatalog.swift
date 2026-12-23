@@ -4,6 +4,15 @@ import Foundation
 /// indexed once on first use and cached behind a lock. A translation's reference keys are exactly
 /// the keys of the references `verse(reference:translationID:)` finds in it, and empty for a
 /// translation that is not bundled.
+///
+/// A verse it returns carries the translation's id, its text as stored, and a reference made of the
+/// translation's own book name, chapter and verse ("Псалми 23:1"). Every lookup in a translation
+/// that is not bundled finds nothing. The bundled curated list holds each key once, in the stored
+/// `VerseReference` form, every one in the canon and in every bundled translation, so each
+/// translation's curated verses are the whole list. `randomVerse` always returns a verse: a curated
+/// one in one of the enabled translations, or in WEB when none is enabled, other than `avoiding`
+/// unless ten more picks all land on it; a fixed WEB verse when the curated list is missing or the
+/// pick lands on a translation that is not bundled.
 enum TranslationCatalog {
     /// The decoded translation, or `nil` if its file is missing or unreadable.
     static func document(id: String) -> TranslationDocument? {

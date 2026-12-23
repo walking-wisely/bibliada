@@ -1332,7 +1332,7 @@ failure	fl:A.shows:step:kept.write_file	claimed	open	inferred	fresh	runner
 failure	fl:A.shows:step:login.show_result	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:quit.choose	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:start.card	claimed	open	inferred	fresh	runner	
-failure	fl:A.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:A.shows:step:start.first_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:A.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:start.process	claimed	open	inferred	fresh	runner	
 failure	fl:A.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
@@ -1543,7 +1543,7 @@ failure	fl:G.less.observes:step:reopen.request	claimed	handled	inferred	fresh	ru
 failure	fl:G.less.observes:step:start.schedule	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.reads:step:login.read_status	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.first_launch_check	claimed	open	inferred	fresh	runner	
-failure	fl:G.less.reads:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.reads:step:start.first_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.fresh_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.menubar	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.reads:step:start.settings	claimed	accepted	inferred	fresh	runner	
@@ -1555,7 +1555,7 @@ failure	fl:G.less.shows:step:kept.settings_line	claimed	open	inferred	fresh	runn
 failure	fl:G.less.shows:step:kept.write_file	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.shows:step:login.show_result	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.shows:step:start.card	claimed	open	inferred	fresh	runner	
-failure	fl:G.less.shows:step:start.first_verse	claimed	open	inferred	fresh	runner	
+failure	fl:G.less.shows:step:start.first_verse	claimed	handled	inferred	fresh	runner	
 failure	fl:G.less.shows:step:start.menubar	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.shows:step:start.welcome	claimed	open	inferred	fresh	runner	
 failure	fl:G.less.takes_input:step:kept.confirm_discard	claimed	open	inferred	fresh	runner	
