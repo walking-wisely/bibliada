@@ -73,6 +73,15 @@ struct VerseSearchTests {
         #expect(await Self.keys("Jesus wept", in: [("JHN.11.35", "Jesus  wept.")]) == ["JHN.11.35"])
     }
 
+    @Test func whitespaceBeyondASCIIIsWhitespaceToo() async {
+        #expect(await Self.keys("Jesus\u{00A0}wept", in: Self.english) == ["JHN.11.35"])
+        #expect(await Self.keys("Jesus wept", in: [("JHN.11.35", "Jesus\u{3000}wept.")]) == ["JHN.11.35"])
+    }
+
+    @Test func whitespaceIsASpaceNotNothing() async {
+        #expect(await Self.keys("Jesuswept", in: Self.english).isEmpty)
+    }
+
     @Test(arguments: ["", " ", "  ", "\n", " \t\n "])
     func aQueryThatFoldsToNothingGivesNoHits(query: String) async {
         #expect(await Self.keys(query, in: Self.english).isEmpty)
