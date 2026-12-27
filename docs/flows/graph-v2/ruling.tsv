@@ -130,3 +130,4 @@ card:eeda03	4	('unwritten_state', 'state:settings_widget_own')	waive	keep	A	A	82
 card:21509d	4	('gap', 'state:ci_runs', 'gap:2a.rel21')	rule	keep	A	A	6221ee7441d1cb7e	owner
 card:a6de4b	4	('gap', 'resource:translations_src', 'gap:2a.rel18')	rule	keep	A	A	96f1548559dcd7ed	owner
 card:25a365	4	('gap', 'party:actions_upstream', 'gap:2a.rel19')	rule	keep	A	A	2621d2286ed6820d	owner
+card:4f0340	4	('gap', 'state:kept_backup', 'gap:2b.kc03')	defer	defer	C	C Why would the app read settings from a newer version? Can we not keep unknown fields, so the newer format stays compatible with older ones? How do we keep it that way?	b9b0452987f23977	owner
