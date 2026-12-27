@@ -10,7 +10,7 @@ struct KeptCopiesStoresTests {
     private static let settingsKey = "appSettings"
 
     /// A model over real stores on `suite`, saving into `folder`.
-    private static func model(over suite: DefaultsSuite, marks: InMemoryAppPrivateKeyValueStore, saveInto folder: URL) async -> (KeptCopies, SettingsStore, VersePoolStore, KeptVerseBridge) {
+    private static func model(over suite: DefaultsSuite, marks: InMemoryAppPrivateKeyValueStore, saveInto folder: URL) async -> (KeptCopies, SettingsStore, VersePoolStore, KeptVerseBridge, ShuffleBagStore) {
         let settings = SettingsStore(defaults: suite.defaults, isShared: true)
         let pools = VersePoolStore(defaults: suite.defaults)
         let verse = await KeptVerseBridge(cache: VerseCache(defaults: suite.defaults))
@@ -26,7 +26,7 @@ struct KeptCopiesStoresTests {
             chooseDestination: { folder.appendingPathComponent($0) },
             write: { try $0.write(to: $1) }
         )
-        return (model, settings, pools, verse)
+        return (model, settings, pools, verse, bag)
     }
 
     /// A fresh empty folder.
@@ -43,7 +43,7 @@ struct KeptCopiesStoresTests {
         let stored = Data(#"["a newer shape"]"#.utf8)
         suite.defaults.set(stored, forKey: Self.settingsKey)
         let folder = try Self.folder()
-        let (model, _, _, _) = await Self.model(over: suite, marks: marks, saveInto: folder)
+        let (model, _, _, _, _) = await Self.model(over: suite, marks: marks, saveInto: folder)
         let before = suite.defaults.persistentDomain(forName: suite.name) as NSDictionary?
 
         #expect(model.notices == [KeptCopyNotice(kind: .settings, extent: .nothing)])
@@ -63,12 +63,14 @@ struct KeptCopiesStoresTests {
         suite.defaults.set(Data(#"{"not":"a list"}"#.utf8), forKey: VersePoolStoreTests.releasedKey)
         suite.defaults.set(Data("x".utf8), forKey: VerseCacheTests.key)
         suite.defaults.set(Data("x".utf8), forKey: ShuffleBagFixtures.key)
-        let (model, settings, pools, verse) = await Self.model(over: suite, marks: marks, saveInto: try Self.folder())
+        let (model, settings, pools, verse, bag) = await Self.model(over: suite, marks: marks, saveInto: try Self.folder())
         #expect(model.notices.map(\.kind) == KeptCopyKind.allCases)
 
         for kind in KeptCopyKind.allCases { model.discard(kind) }
         await settings.flush()
         await verse.flush()
+        await pools.flush()
+        await bag.flush()
 
         #expect(model.notices.isEmpty)
         #expect(!settings.keepsUnreadableSettings)
