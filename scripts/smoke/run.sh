@@ -20,6 +20,7 @@ SOURCES=(
   Shared/Verses/Pools/VersePool.swift
   Shared/Verses/Pools/VersePoolResolver.swift
   Shared/Verses/ReferenceParser.swift
+  Shared/Verses/ReferenceParser+Ukrainian.swift
   Shared/Translations/TranslationCatalog.swift
   Shared/Verses/Verse.swift
   Shared/Translations/Translation.swift

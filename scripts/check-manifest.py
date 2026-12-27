@@ -18,10 +18,6 @@ LAYERS = {"primitive", "store"}
 KINDS = {"read", "write", "delete", "call"}
 DOMAINS = {"shared", "app_private", "file", "system", "time", "const"}
 
-# While the graph renames its state nodes, a target spelled with the new suffix also matches a node
-# spelled with the old one. Delete this mapping once the rename has merged.
-GRAPH_NODE_RENAMES = [("_shared", "_group"), ("_app_private", "_app")]
-
 TYPE_LINE = re.compile(r"\b(?:struct|class|enum|actor|protocol)\s+(\w+)\s*(?:<[^>]*>)?\s*:\s*([^{]*)")
 FUNC_LINE = re.compile(r"\bfunc\s+(\w+)")
 VAR_LINE = re.compile(r"\bvar\s+(\w+)\s*:[^={}]*\{\s*$")
@@ -72,7 +68,7 @@ def node_ids():
 def target_known(target, nodes):
     if target in nodes or target.startswith("const:"):
         return True
-    return any(target.endswith(new) and target[: -len(new)] + old in nodes for new, old in GRAPH_NODE_RENAMES)
+    return False
 
 
 def main():
