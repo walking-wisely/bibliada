@@ -668,3 +668,12 @@ card:eed5da	4	step:settings.widget_timeline
 card:eeefe6	4	step:rel.derive_version
 card:f8efeb	4	step:kept.launch_alert
 card:faab65	4	step:settings.widget_timeline
+card:4f0340	5	state:kept_backup
+card:830d49	5	inv:settings.usable
+card:830d49	5	state:settings_app
+card:830d49	5	state:settings_group
+card:830d49	5	step:settings.open_window
+card:bc5d04	5	inv:settings.usable
+card:bc5d04	5	state:settings_app
+card:bc5d04	5	state:settings_group
+card:bc5d04	5	step:settings.shared_warning
