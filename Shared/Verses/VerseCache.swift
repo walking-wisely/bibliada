@@ -26,7 +26,7 @@ struct CachedVerse: Codable, Sendable {
 /// the backup, and removes a stored value that cannot be read, so the next save starts afresh.
 /// The storage key and the `CachedVerse` shape are read by released versions and must not change;
 /// stored data rules are in `docs/compatibility.md`.
-struct VerseCache: Sendable {
+struct VerseCache: EffectWrapper, Sendable {
     /// Defaults key of the cached verse JSON; released versions read it, so it must not change.
     private static let key = "cachedVerse"
     /// Defaults key holding, unchanged, the last value under `key` that could not be read or would

@@ -27,3 +27,13 @@ SystemServices.setPasteboardText	primitive	write	system	-	General pasteboard
 SystemServices.reloadWidgetTimelines	primitive	call	system	-	WidgetKit reload request
 FirstLaunchFlag.isFirstLaunch	store	read	app_private	state:first_launch_flag	True until markLaunched has run
 FirstLaunchFlag.markLaunched	store	write	app_private	state:first_launch_flag	Sets the launched flag
+SettingsStore.settings	store	write	shared	state:settings_shared	Each change is queued as a write of the settings JSON; falls back to the app-private copy when the App Group is not granted
+SettingsStore.reload	store	read	shared	state:settings_shared	Re-reads the settings and backup keys; writes nothing
+SettingsStore.flush	store	call	shared	state:settings_shared	Returns once every queued settings write has landed
+SettingsStore.keptUnreadableSettings	store	read	shared	state:settings_kept	From the values last read or written; no I/O
+SettingsStore.discardUnreadableSettings	store	delete	shared	state:settings_kept	Removes the backup key and rewrites a stored value that did not all load
+VerseCache.load	store	read	shared	state:verse_cache_shared	Reads the cached verse; app-private copy when the App Group is not granted
+VerseCache.save	store	write	shared	state:verse_cache_shared	Writes the cached verse, first copying a value a rewrite would lose to the backup key
+VerseCache.keepsUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing
+VerseCache.keptUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing
+VerseCache.discardUnreadableVerse	store	delete	shared	state:kept_backup	Removes the backup key, and a stored value that cannot be read

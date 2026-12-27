@@ -27,7 +27,7 @@ import Observation
 /// what was last read, with each change and discard applied to it, never from a blocking read.
 @MainActor
 @Observable
-final class SettingsStore {
+final class SettingsStore: EffectWrapper {
     /// Defaults key of the stored `StoredSettings` JSON; released versions read it.
     private static let key = "appSettings"
     /// The App Group store, or the app-private store when the App Group is unusable.

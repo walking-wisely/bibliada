@@ -42,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 let verseCache = VerseCache(store: cache.store)
                 return LaunchStores(
                     settingsStore: await SettingsStore(store: settings.store, isShared: settings.isShared),
-                    pools: pools.defaults,
+                    poolStore: VersePoolStore(defaults: pools.defaults),
                     cachedVerse: await verseCache.load(),
                     keptVerse: await KeptVerseBridge(cache: verseCache)
                 )
@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             finish: { [weak self] stores in
                 self?.launch(
                     settingsStore: stores.settingsStore,
-                    poolStore: VersePoolStore(defaults: stores.pools),
+                    poolStore: stores.poolStore,
                     cachedVerse: stores.cachedVerse,
                     keptVerse: stores.keptVerse
                 )
@@ -190,8 +190,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 private struct LaunchStores {
     /// The settings store, already read.
     let settingsStore: SettingsStore
-    /// The pools' defaults, until the pool store moves onto the key-value protocols.
-    let pools: UserDefaults
+    /// The pool store.
+    let poolStore: VersePoolStore
     /// The verse cached by the last run, read once for the first display; `nil` when none.
     let cachedVerse: CachedVerse?
     /// The kept verse copy as read at launch.
