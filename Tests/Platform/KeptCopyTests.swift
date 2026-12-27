@@ -36,13 +36,14 @@ struct KeptCopyTests {
         #expect(SettingsStore(defaults: suite.defaults, isShared: true).keptUnreadableSettings?.extent == .part)
     }
 
-    @Test func settingsWrittenByANewerVersionAreKeptAsReadWholeOnceAChangeKeepsThem() throws {
+    @Test func settingsWrittenByANewerVersionAreKeptAsReadWholeOnceAChangeKeepsThem() async throws {
         let suite = Self.suite(try StoredSettingsTests.sample("settings-written-by-a-newer-version"), at: Self.settingsKey)
         defer { suite.drop() }
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         #expect(store.keptUnreadableSettings == nil)
 
         store.settings.fontScale += 0.1
+        await store.flush()
 
         #expect(store.keptUnreadableSettings?.extent == .all)
     }
@@ -73,14 +74,14 @@ struct KeptCopyTests {
         #expect(SettingsStore(defaults: suite.defaults, isShared: true).keptUnreadableSettings?.bytes == backup)
     }
 
-    @Test func discardingRemovesTheBackupAndTheStoreStopsReportingIt() {
+    @Test func discardingRemovesTheBackupAndTheStoreStopsReportingIt() async {
         let suite = Self.suite(Data("[]".utf8), at: VersePoolStoreTests.releasedKey)
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
         store.add(VersePool(name: "New", rules: []))
         #expect(suite.defaults.object(forKey: Self.poolsBackupKey) == nil)
         suite.defaults.set(Data("x".utf8), forKey: Self.poolsBackupKey)
-        store.reload()
+        await store.reload()
         #expect(store.keepsUnreadablePools)
 
         store.discardUnreadablePools()

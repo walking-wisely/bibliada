@@ -28,7 +28,7 @@ struct SharedDefaultsTests {
         let defaults = suite.defaults
         let name = suite.name
         let resolved = Self.domain(name, open: Self.opening(defaults, as: name)).resolve()
-        #expect(resolved.defaults === defaults)
+        #expect(resolved.store.sharedDefaults === defaults)
         #expect(resolved.isShared)
     }
 
@@ -37,7 +37,7 @@ struct SharedDefaultsTests {
         defer { suite.drop() }
         let dropping = DroppingDefaults(suiteName: suite.name)!
         let resolved = Self.domain(suite.name, open: Self.opening(dropping, as: suite.name)).resolve()
-        #expect(resolved.defaults === UserDefaults.standard)
+        #expect(resolved.store.isAppPrivate)
         #expect(!resolved.isShared)
     }
 
@@ -46,13 +46,13 @@ struct SharedDefaultsTests {
         defer { suite.drop() }
         let stale = StaleDefaults(suiteName: suite.name)!
         let resolved = Self.domain(suite.name, open: Self.opening(stale, as: suite.name)).resolve()
-        #expect(resolved.defaults === UserDefaults.standard)
+        #expect(resolved.store.isAppPrivate)
         #expect(!resolved.isShared)
     }
 
     @Test func aSuiteThatCannotBeOpenedFallsBackToStandardDefaultsAndIsNotShared() {
         let resolved = Self.domain("bibliada.tests.unopenable") { _ in nil }.resolve()
-        #expect(resolved.defaults === UserDefaults.standard)
+        #expect(resolved.store.isAppPrivate)
         #expect(!resolved.isShared)
     }
 
@@ -142,7 +142,7 @@ struct SharedDefaultsTests {
         let spy = ProbeSpyDefaults(suiteName: suite.name)!
         let domain = Self.domain(suite.name, open: Self.opening(spy, as: suite.name))
         let results = (0..<5).map { _ in domain.resolve() }
-        #expect(results.allSatisfy { $0.isShared && $0.defaults === spy })
+        #expect(results.allSatisfy { $0.isShared && $0.store.sharedDefaults === spy })
         #expect(spy.writeCount(forKey: domain.processProbeKey) == 1)
     }
 
@@ -164,7 +164,7 @@ struct SharedDefaultsTests {
         spy.dropsWrites = true
         let domain = Self.domain(suite.name, open: Self.opening(spy, as: suite.name))
         let results = (0..<3).map { _ in domain.resolve() }
-        #expect(results.allSatisfy { !$0.isShared && $0.defaults === UserDefaults.standard })
+        #expect(results.allSatisfy { !$0.isShared && $0.store.isAppPrivate })
         #expect(spy.writeCount(forKey: domain.processProbeKey) == 3)
     }
 
@@ -180,7 +180,7 @@ struct SharedDefaultsTests {
         let healed = domain.resolve()
 
         #expect(healed.isShared)
-        #expect(healed.defaults === spy)
+        #expect(healed.store.sharedDefaults === spy)
     }
 
     @Test func manyConcurrentResolveCallsAllResolveSharedFromOneProbe() async {
@@ -236,7 +236,7 @@ struct SharedDefaultsTests {
         defer { suite.drop() }
         let defaults = suite.defaults
         let resolved = await Self.domain(suite.name, open: Self.opening(defaults, as: suite.name)).resolveDetached()
-        #expect(resolved.defaults === defaults)
+        #expect(resolved.store.sharedDefaults === defaults)
         #expect(resolved.isShared)
     }
 
@@ -246,7 +246,7 @@ struct SharedDefaultsTests {
         defer { suite.drop() }
         let dropping = DroppingDefaults(suiteName: suite.name)!
         let resolved = await Self.domain(suite.name, open: Self.opening(dropping, as: suite.name)).resolveDetached()
-        #expect(resolved.defaults === UserDefaults.standard)
+        #expect(resolved.store.isAppPrivate)
         #expect(!resolved.isShared)
     }
 

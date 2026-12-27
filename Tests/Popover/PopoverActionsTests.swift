@@ -11,6 +11,13 @@ final class PopoverHarness {
     let settingsStore: SettingsStore
     /// Pools the add and exclude items write.
     let poolStore: VersePoolStore
+    /// The stored settings as a fresh store reads them, once every write so far has landed.
+    var storedSettings: AppSettings {
+        get async {
+            await settingsStore.flush()
+            return SettingsStore(defaults: suite.defaults, isShared: true).settings
+        }
+    }
     /// The verse the popover shows; tests set it.
     var verse = Verse(reference: "John 3:16", text: "For God so loved the world.", translation: "WEB")
     /// "New verse now" requests handed on.
@@ -70,7 +77,7 @@ struct PopoverActionsTests {
         #expect(actions.verse == harness.verse)
     }
 
-    @Test func newVerseNowSettingsAndQuitEachHandOnOnceAndChangeNothingStored() {
+    @Test func newVerseNowSettingsAndQuitEachHandOnOnceAndChangeNothingStored() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let pool = harness.addPool("Comfort", "PSA.23")
@@ -82,11 +89,11 @@ struct PopoverActionsTests {
         #expect(harness.refreshes == 1)
         #expect(harness.settingsOpened == 1)
         #expect(harness.quits == 1)
-        #expect(SettingsStore(defaults: harness.suite.defaults, isShared: true).settings == settingsBefore)
+        #expect(await harness.storedSettings == settingsBefore)
         #expect(harness.storedRules(of: pool.id) == ["+PSA.23"])
     }
 
-    @Test func theOverlaySwitchShowsAndSavesTheStoredValue() {
+    @Test func theOverlaySwitchShowsAndSavesTheStoredValue() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let actions = harness.actions
@@ -94,12 +101,12 @@ struct PopoverActionsTests {
         #expect(!actions.isOverlayEnabled)
         actions.isOverlayEnabled = true
         #expect(actions.isOverlayEnabled)
-        #expect(SettingsStore(defaults: harness.suite.defaults, isShared: true).settings.overlayEnabled)
+        #expect(await harness.storedSettings.overlayEnabled)
         actions.isOverlayEnabled = false
-        #expect(!SettingsStore(defaults: harness.suite.defaults, isShared: true).settings.overlayEnabled)
+        #expect(await harness.storedSettings.overlayEnabled == false)
     }
 
-    @Test func theLockSwitchShowsAndSavesTheStoredValueAndNoOtherField() {
+    @Test func theLockSwitchShowsAndSavesTheStoredValueAndNoOtherField() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         harness.settingsStore.settings.overlayEnabled = true
@@ -110,9 +117,9 @@ struct PopoverActionsTests {
         var expected = before
         expected.positionLocked = true
         #expect(actions.isPositionLocked)
-        #expect(SettingsStore(defaults: harness.suite.defaults, isShared: true).settings == expected)
+        #expect(await harness.storedSettings == expected)
         actions.isPositionLocked = false
-        #expect(SettingsStore(defaults: harness.suite.defaults, isShared: true).settings == before)
+        #expect(await harness.storedSettings == before)
     }
 
     @Test func theLockIsOfferedOnlyWhileTheCardIsOn() {

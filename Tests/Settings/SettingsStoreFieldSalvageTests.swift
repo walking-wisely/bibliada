@@ -62,39 +62,41 @@ struct SettingsStoreFieldSalvageTests {
     }
 
     @Test(arguments: samples)
-    func reloadLoadsEveryFieldButTheOneThatCannotBeRead(name: String) throws {
+    func reloadLoadsEveryFieldButTheOneThatCannotBeRead(name: String) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         suite.defaults.set(try StoredSettingsTests.sample(name), forKey: Self.releasedKey)
 
-        store.reload()
+        await store.reload()
 
         #expect(store.settings == (try Self.expected(name)))
         #expect(store.keepsUnreadableSettings)
     }
 
     @Test(arguments: samples)
-    func readingSettingsWithAFieldThatCannotBeReadWritesNothing(name: String) throws {
+    func readingSettingsWithAFieldThatCannotBeReadWritesNothing(name: String) async throws {
         let suite = Self.suite(holding: try StoredSettingsTests.sample(name))
         defer { suite.drop() }
         let before = Self.domain(suite)
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
-        store.reload()
+        await store.reload()
 
         #expect(Self.domain(suite) == before)
     }
 
     @Test(arguments: samples)
-    func theNextChangeKeepsTheStoredSettingsUnchangedAndStoresTheLoadedOnes(name: String) throws {
+    func theNextChangeKeepsTheStoredSettingsUnchangedAndStoresTheLoadedOnes(name: String) async throws {
         let original = try StoredSettingsTests.sample(name)
         let suite = Self.suite(holding: original)
         defer { suite.drop() }
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         store.settings.showReference.toggle()
+        await store.flush()
         store.settings.cornerRadius = 30
+        await store.flush()
 
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
         let reader = SettingsStore(defaults: suite.defaults, isShared: true)
@@ -103,7 +105,7 @@ struct SettingsStoreFieldSalvageTests {
     }
 
     @Test(arguments: ["theme", "clickThrough"])
-    func settingsMissingARequiredKeyAreKeptBeforeTheNextChange(key: String) throws {
+    func settingsMissingARequiredKeyAreKeptBeforeTheNextChange(key: String) async throws {
         let original = try Self.withoutKey(key)
         let suite = Self.suite(holding: original)
         defer { suite.drop() }
@@ -111,12 +113,13 @@ struct SettingsStoreFieldSalvageTests {
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         let keptAtRead = store.keepsUnreadableSettings
         store.settings.showReference.toggle()
+        await store.flush()
 
         #expect(keptAtRead)
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
     }
 
-    @Test func settingsWithALegacyFrequencyThatCannotBeReadAreKeptBeforeTheNextChange() throws {
+    @Test func settingsWithALegacyFrequencyThatCannotBeReadAreKeptBeforeTheNextChange() async throws {
         var object = try StoredSettingsTests.currentObject()
         object["refreshMinutes"] = nil
         object["frequency"] = "weekly"
@@ -127,6 +130,7 @@ struct SettingsStoreFieldSalvageTests {
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         let keptAtRead = store.keepsUnreadableSettings
         store.settings.showReference.toggle()
+        await store.flush()
 
         #expect(keptAtRead)
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })

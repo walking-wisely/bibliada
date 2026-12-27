@@ -15,9 +15,17 @@ final class KeptVerseBridge {
         copy = await cache.keptUnreadableVerse
     }
 
+    /// The removal started by the last `discard()`.
+    private var removal: Task<Void, Never>?
+
     /// Forgets the copy and has the cache remove it.
     func discard() {
         copy = nil
-        Task { await cache.discardUnreadableVerse() }
+        removal = Task { [cache] in await cache.discardUnreadableVerse() }
+    }
+
+    /// Returns once the removal started by `discard()` has landed.
+    func flush() async {
+        await removal?.value
     }
 }

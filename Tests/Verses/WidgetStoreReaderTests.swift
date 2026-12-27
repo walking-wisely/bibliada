@@ -18,10 +18,11 @@ struct WidgetStoreReaderTests {
         let widget: WidgetStoreReader
 
         /// Runs `seed` on the app's stores, then builds the widget's reader over the same suite.
-        init(seed: (SettingsStore, VersePoolStore) -> Void = { _, _ in }) {
+        init(seed: (SettingsStore, VersePoolStore) -> Void = { _, _ in }) async {
             appSettings = SettingsStore(defaults: suite.defaults, isShared: true)
             appPools = VersePoolStore(defaults: suite.defaults)
             seed(appSettings, appPools)
+            await appSettings.flush()
             widget = WidgetStoreReader(
                 settingsStore: SettingsStore(defaults: suite.defaults, isShared: true),
                 poolStore: VersePoolStore(defaults: suite.defaults)
@@ -34,20 +35,21 @@ struct WidgetStoreReaderTests {
         VersePool(name: name, rules: [PoolRule(range: VerseRange(key: key)!)])
     }
 
-    @Test func aTimelineDrawsFromAPoolTheAppAddedAndChoseAfterTheWidgetStarted() {
-        let p = Processes()
+    @Test func aTimelineDrawsFromAPoolTheAppAddedAndChoseAfterTheWidgetStarted() async {
+        let p = await Processes()
         defer { p.suite.drop() }
 
         let added = p.appPools.add(Self.pool("Comfort", "PSA.23"))
         p.appSettings.settings.activePoolID = added.id
-        _ = p.widget.settings(for: .timeline)
+        await p.appSettings.flush()
+        _ = await p.widget.settings(for: .timeline)
 
         #expect(p.widget.activePool().id == added.id)
     }
 
-    @Test func aTimelineDrawsFromTheActivePoolAsTheAppLastEditedIt() throws {
+    @Test func aTimelineDrawsFromTheActivePoolAsTheAppLastEditedIt() async throws {
         var active: VersePool?
-        let p = Processes { settings, pools in
+        let p = await Processes { settings, pools in
             active = pools.add(Self.pool("Comfort", "PSA.23"))
             settings.settings.activePoolID = active?.id
         }
@@ -56,14 +58,14 @@ struct WidgetStoreReaderTests {
         edited.rules = [PoolRule(range: VerseRange(key: "ROM.8")!)]
 
         p.appPools.update(edited)
-        _ = p.widget.settings(for: .timeline)
+        _ = await p.widget.settings(for: .timeline)
 
         #expect(p.widget.activePool().rules.map(\.range.key) == ["ROM.8"])
     }
 
-    @Test func aTimelineFallsBackToTheCuratedPoolWhenTheAppRemovedTheActiveOne() throws {
+    @Test func aTimelineFallsBackToTheCuratedPoolWhenTheAppRemovedTheActiveOne() async throws {
         var active: VersePool?
-        let p = Processes { settings, pools in
+        let p = await Processes { settings, pools in
             active = pools.add(Self.pool("Comfort", "PSA.23"))
             settings.settings.activePoolID = active?.id
         }
@@ -71,41 +73,44 @@ struct WidgetStoreReaderTests {
         #expect(p.widget.activePool().id == active?.id)
 
         p.appPools.delete(id: try #require(active).id)
-        _ = p.widget.settings(for: .timeline)
+        _ = await p.widget.settings(for: .timeline)
 
         #expect(p.widget.activePool().id == VersePool.curatedID)
     }
 
-    @Test func aTimelineGivesTheSettingsTheAppStoredLast() {
-        let p = Processes()
+    @Test func aTimelineGivesTheSettingsTheAppStoredLast() async {
+        let p = await Processes()
         defer { p.suite.drop() }
 
         p.appSettings.settings.translationID = "KJV"
 
-        #expect(p.widget.settings(for: .timeline).translationID == "KJV")
+        await p.appSettings.flush()
+
+        #expect(await p.widget.settings(for: .timeline).translationID == "KJV")
     }
 
-    @Test func aSnapshotReadsTheStoresAsTheWidgetLastReadThem() {
-        let p = Processes()
+    @Test func aSnapshotReadsTheStoresAsTheWidgetLastReadThem() async {
+        let p = await Processes()
         defer { p.suite.drop() }
 
         let added = p.appPools.add(Self.pool("Comfort", "PSA.23"))
         p.appSettings.settings.activePoolID = added.id
+        await p.appSettings.flush()
         p.appSettings.settings.translationID = "KJV"
 
-        #expect(p.widget.settings(for: .snapshot).translationID != "KJV")
+        #expect(await p.widget.settings(for: .snapshot).translationID != "KJV")
         #expect(p.widget.activePool().id == VersePool.curatedID)
     }
 
-    @Test func reReadingForATimelineWritesNothingEvenOverStoredPoolsThatCannotBeRead() {
-        let p = Processes { _, pools in
+    @Test func reReadingForATimelineWritesNothingEvenOverStoredPoolsThatCannotBeRead() async {
+        let p = await Processes { _, pools in
             pools.add(Self.pool("Comfort", "PSA.23"))
         }
         defer { p.suite.drop() }
         p.suite.defaults.set(Data("not a pool list".utf8), forKey: "versePools.v1")
         let before = p.suite.defaults.persistentDomain(forName: p.suite.name) as NSDictionary?
 
-        _ = p.widget.settings(for: .timeline)
+        _ = await p.widget.settings(for: .timeline)
         _ = p.widget.activePool()
 
         #expect(p.suite.defaults.persistentDomain(forName: p.suite.name) as NSDictionary? == before)

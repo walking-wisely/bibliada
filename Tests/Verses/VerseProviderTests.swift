@@ -41,7 +41,7 @@ struct VerseProviderTests {
 
         let verse = await provider.nextVerse(enabledTranslations: ["KJV"])
 
-        #expect(VerseCache(defaults: suite.defaults).load()?.verse == verse)
+        #expect(await VerseCache(defaults: suite.defaults).load()?.verse == verse)
     }
 
     @Test(arguments: seeds)
@@ -120,7 +120,7 @@ struct VerseProviderTests {
             .nextVerse(enabledTranslations: ["WEB"])
         let suite = DefaultsSuite()
         defer { suite.drop() }
-        VerseCache(defaults: suite.defaults).save(unavoided)
+        await VerseCache(defaults: suite.defaults).save(unavoided)
 
         let verse = await VerseProviderFixtures.provider(suite, pool: empty, seed: seed)
             .nextVerse(enabledTranslations: ["WEB"])
@@ -133,7 +133,7 @@ struct VerseProviderTests {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let first = try #require(TranslationCatalog.curatedReferences.first)
-        VerseCache(defaults: suite.defaults).save(try #require(TranslationCatalog.verse(reference: first, translationID: "KULISH")))
+        await VerseCache(defaults: suite.defaults).save(try #require(TranslationCatalog.verse(reference: first, translationID: "KULISH")))
         let generator = FirstElementGenerator(leading: 2, rest: VerseProviderSeededGenerator(state: seed))
         let provider = VerseProviderFixtures.provider(suite, pool: VersePool(name: "Empty", rules: []), generator: generator)
 
@@ -199,7 +199,7 @@ struct VerseProviderTests {
         defer { suite.drop() }
         let keys = ["GEN.1.1", "PSA.23.1"]
         let cached = VerseProviderFixtures.verses(["GEN.1.1"], in: "WEB").first!
-        VerseCache(defaults: suite.defaults).save(cached)
+        await VerseCache(defaults: suite.defaults).save(cached)
         let provider = VerseProviderFixtures.provider(suite, pool: VerseProviderFixtures.pool(keys), seed: seed)
 
         let verse = await provider.nextVerse(enabledTranslations: ["KULISH"])

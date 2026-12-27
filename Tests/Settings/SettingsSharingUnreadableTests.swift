@@ -17,19 +17,19 @@ struct SettingsSharingUnreadableTests {
     }
 
     @Test(arguments: SettingsSharingSeeds.unreadable)
-    func reloadingUnreadableSettingsKeepsTheirBytes(seed: SettingsSharingSeed) {
+    func reloadingUnreadableSettingsKeepsTheirBytes(seed: SettingsSharingSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         suite.defaults.set(seed.bytes, forKey: SettingsSharingSeeds.key)
-        widget.reload()
+        await widget.reload()
 
         #expect(Self.suite(suite, holds: seed.bytes))
     }
 
     @Test(arguments: SettingsSharingSeeds.unreadable)
-    func aChangeInOneStoreKeepsTheUnreadableBytesTheOtherStoreFound(seed: SettingsSharingSeed) {
+    func aChangeInOneStoreKeepsTheUnreadableBytesTheOtherStoreFound(seed: SettingsSharingSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(seed.bytes, forKey: SettingsSharingSeeds.key)
@@ -37,21 +37,23 @@ struct SettingsSharingUnreadableTests {
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         app.settings.fontScale = 1.5
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         #expect(Self.suite(suite, holds: seed.bytes))
     }
 
     @Test(arguments: SettingsSharingSeeds.unreadable)
-    func unreadableBytesWrittenUnderAnOpenStoreSurviveItsNextChange(seed: SettingsSharingSeed) {
+    func unreadableBytesWrittenUnderAnOpenStoreSurviveItsNextChange(seed: SettingsSharingSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         suite.defaults.set(seed.bytes, forKey: SettingsSharingSeeds.key)
-        widget.reload()
+        await widget.reload()
         app.settings.opacity = 0.6
+        await app.flush()
 
         #expect(Self.suite(suite, holds: seed.bytes))
     }

@@ -23,8 +23,8 @@ import Observation
 ///
 /// The shared store is asynchronous, so the initializer and `reload()` are `async`, and a change to
 /// `settings` is written by a task that runs after it, in order; `flush()` returns when every write
-/// made so far has landed. Until then `keepsUnreadableSettings` and `keptUnreadableSettings` answer
-/// from what was last read or written, never from a blocking read.
+/// made so far has landed. `keepsUnreadableSettings` and `keptUnreadableSettings` answer at once from
+/// what was last read, with each change and discard applied to it, never from a blocking read.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -96,17 +96,17 @@ final class SettingsStore {
 
     /// Removes the kept settings, writing the current settings over a stored value that did not all load.
     func discardUnreadableSettings() {
+        backupValue = nil
+        if let storedValue, StoredSettings.read(storedValue.raw).leftOut, let data = StoredSettings.encode(settings) {
+            self.storedValue = StoredValue(data)
+        }
+        keepsUnreadableSettings = keptUnreadableSettings != nil
         enqueue { [self] in
             await store.removeObject(forKey: Self.unreadableKey)
-            backupValue = nil
-            let stored = await store.object(forKey: Self.key)
-            if let stored, StoredSettings.read(stored.raw).leftOut, let data = StoredSettings.encode(settings) {
+            if let stored = await store.object(forKey: Self.key), StoredSettings.read(stored.raw).leftOut,
+                let data = StoredSettings.encode(settings) {
                 await store.set(StoredValue(data), forKey: Self.key)
-                storedValue = StoredValue(data)
-            } else {
-                storedValue = stored
             }
-            keepsUnreadableSettings = keptUnreadableSettings != nil
         }
     }
 
@@ -133,15 +133,18 @@ final class SettingsStore {
     /// Queues the write of the current settings, which first copies a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = StoredSettings.encode(settings) else { return }
+        if let storedValue, StoredSettings.read(storedValue.raw).rewriteLoses {
+            backupValue = storedValue
+            keepsUnreadableSettings = true
+        }
+        storedValue = StoredValue(data)
         enqueue { [self] in
-            let stored = await store.object(forKey: Self.key)
-            if let stored, StoredSettings.read(stored.raw).rewriteLoses {
+            if let stored = await store.object(forKey: Self.key), StoredSettings.read(stored.raw).rewriteLoses {
                 await store.set(stored, forKey: Self.unreadableKey)
                 backupValue = stored
                 keepsUnreadableSettings = true
             }
             await store.set(StoredValue(data), forKey: Self.key)
-            storedValue = StoredValue(data)
         }
     }
 

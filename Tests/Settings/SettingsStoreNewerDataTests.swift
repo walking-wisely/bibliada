@@ -38,19 +38,19 @@ struct SettingsStoreNewerDataTests {
         #expect(store.settings == StoredSettings.decode(try StoredSettingsTests.sample("with-active-pool")))
     }
 
-    @Test func readingSettingsANewerVersionStoredWritesNothing() throws {
+    @Test func readingSettingsANewerVersionStoredWritesNothing() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try StoredSettingsTests.sample(Self.newerSample), forKey: Self.releasedKey)
         let before = Self.domain(suite)
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
-        store.reload()
+        await store.reload()
 
         #expect(Self.domain(suite) == before)
     }
 
-    @Test func settingsANewerVersionStoredSurviveTheNextChangesUnchanged() throws {
+    @Test func settingsANewerVersionStoredSurviveTheNextChangesUnchanged() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let original = try StoredSettingsTests.sample(Self.newerSample)
@@ -58,32 +58,36 @@ struct SettingsStoreNewerDataTests {
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         store.settings.showReference.toggle()
+        await store.flush()
         store.settings.refreshMinutes = 42
+        await store.flush()
 
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
         #expect(SettingsStore(defaults: suite.defaults, isShared: true).settings == store.settings)
     }
 
-    @Test func settingsANewerVersionStoredAreReportedKeptOnceTheNextChangeKeepsThem() throws {
+    @Test func settingsANewerVersionStoredAreReportedKeptOnceTheNextChangeKeepsThem() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try StoredSettingsTests.sample(Self.newerSample), forKey: Self.releasedKey)
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         store.settings.showReference.toggle()
+        await store.flush()
 
         #expect(store.keepsUnreadableSettings)
         #expect(SettingsStore(defaults: suite.defaults, isShared: true).keepsUnreadableSettings)
     }
 
     @Test(arguments: releasedSamples)
-    func aChangeOverReleasedSettingsKeepsNoCopy(name: String) throws {
+    func aChangeOverReleasedSettingsKeepsNoCopy(name: String) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try StoredSettingsTests.sample(name), forKey: Self.releasedKey)
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         store.settings.showReference.toggle()
+        await store.flush()
 
         #expect(!store.keepsUnreadableSettings)
         #expect(!SettingsStore(defaults: suite.defaults, isShared: true).keepsUnreadableSettings)

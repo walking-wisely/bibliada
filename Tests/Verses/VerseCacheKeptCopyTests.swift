@@ -13,52 +13,52 @@ struct VerseCacheKeptCopyTests {
     }
 
     @Test(arguments: VerseCacheTests.releasedSamples.map(\.name))
-    func aCacheOverNothingOrAReleasedVerseKeepsNoCopyBeforeOrAfterASave(name: String) throws {
+    func aCacheOverNothingOrAReleasedVerseKeepsNoCopyBeforeOrAfterASave(name: String) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let cache = VerseCache(defaults: suite.defaults)
-        #expect(!cache.keepsUnreadableVerse)
+        #expect(await cache.keepsUnreadableVerse == false)
         suite.defaults.set(try VerseCacheTests.sample(name), forKey: VerseCacheTests.key)
-        #expect(!cache.keepsUnreadableVerse)
+        #expect(await cache.keepsUnreadableVerse == false)
 
-        cache.save(VerseCacheTests.verse())
-        cache.save(VerseCacheTests.verse(reference: "Romans 8:28"))
+        await cache.save(VerseCacheTests.verse())
+        await cache.save(VerseCacheTests.verse(reference: "Romans 8:28"))
 
-        #expect(!cache.keepsUnreadableVerse)
+        #expect(await cache.keepsUnreadableVerse == false)
     }
 
     @Test(arguments: VerseCacheTests.unreadable)
-    func anUnreadableStoredVerseIsReportedWithoutWriting(seed: StoredCacheSeed) {
+    func anUnreadableStoredVerseIsReportedWithoutWriting(seed: StoredCacheSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(seed.value, forKey: VerseCacheTests.key)
         let before = Self.domain(suite)
 
-        #expect(VerseCache(defaults: suite.defaults).keepsUnreadableVerse)
+        #expect(await VerseCache(defaults: suite.defaults).keepsUnreadableVerse)
         #expect(Self.domain(suite) == before)
     }
 
     @Test(arguments: VerseCacheTests.unreadable)
-    func anUnreadableVerseStaysReportedAfterSavesReplaceIt(seed: StoredCacheSeed) {
+    func anUnreadableVerseStaysReportedAfterSavesReplaceIt(seed: StoredCacheSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(seed.value, forKey: VerseCacheTests.key)
         let app = VerseCache(defaults: suite.defaults)
 
-        app.save(VerseCacheTests.verse())
-        app.save(VerseCacheTests.verse(reference: "Romans 8:28"))
+        await app.save(VerseCacheTests.verse())
+        await app.save(VerseCacheTests.verse(reference: "Romans 8:28"))
 
-        #expect(app.keepsUnreadableVerse)
-        #expect(VerseCache(defaults: suite.defaults).keepsUnreadableVerse)
+        #expect(await app.keepsUnreadableVerse)
+        #expect(await VerseCache(defaults: suite.defaults).keepsUnreadableVerse)
     }
 
-    @Test func aVerseANewerVersionStoredStillLoadsWithoutWriting() throws {
+    @Test func aVerseANewerVersionStoredStillLoadsWithoutWriting() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try VerseCacheTests.sample(Self.newerSample), forKey: VerseCacheTests.key)
         let before = Self.domain(suite)
 
-        let cached = try #require(VerseCache(defaults: suite.defaults).load())
+        let cached = try #require(await VerseCache(defaults: suite.defaults).load())
 
         #expect(cached.verse.reference == "John 3:16")
         #expect(cached.verse.translation == "WEB")
@@ -66,28 +66,28 @@ struct VerseCacheKeptCopyTests {
         #expect(Self.domain(suite) == before)
     }
 
-    @Test func aVerseANewerVersionStoredSurvivesTheNextSavesUnchanged() throws {
+    @Test func aVerseANewerVersionStoredSurvivesTheNextSavesUnchanged() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let original = try VerseCacheTests.sample(Self.newerSample)
         suite.defaults.set(original, forKey: VerseCacheTests.key)
         let cache = VerseCache(defaults: suite.defaults)
 
-        cache.save(VerseCacheTests.verse())
-        cache.save(VerseCacheTests.verse(reference: "Romans 8:28"))
+        await cache.save(VerseCacheTests.verse())
+        await cache.save(VerseCacheTests.verse(reference: "Romans 8:28"))
 
         #expect(VerseCacheTests.suite(suite, holds: original))
-        #expect(try #require(cache.load()).verse.reference == "Romans 8:28")
+        #expect(try #require(await cache.load()).verse.reference == "Romans 8:28")
     }
 
-    @Test func aVerseANewerVersionStoredIsReportedKeptOnceASaveKeepsIt() throws {
+    @Test func aVerseANewerVersionStoredIsReportedKeptOnceASaveKeepsIt() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try VerseCacheTests.sample(Self.newerSample), forKey: VerseCacheTests.key)
         let cache = VerseCache(defaults: suite.defaults)
 
-        cache.save(VerseCacheTests.verse())
+        await cache.save(VerseCacheTests.verse())
 
-        #expect(cache.keepsUnreadableVerse)
+        #expect(await cache.keepsUnreadableVerse)
     }
 }

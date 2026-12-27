@@ -50,6 +50,17 @@ final class RefreshHarness {
         seed(self)
     }
 
+    /// Stores `verse` as the cache holds it, stamped with the harness clock, before the state is built.
+    func seedCache(_ verse: Verse) {
+        let cached = CachedVerse(verse: verse, fetchedAt: clock.now)
+        suite.defaults.set(try? JSONEncoder().encode(cached), forKey: VerseCacheTests.key)
+    }
+
+    /// The cached verse the state starts from, read straight from the suite so the state builds synchronously.
+    private func cachedAtStart() -> CachedVerse? {
+        suite.defaults.data(forKey: VerseCacheTests.key).flatMap { try? JSONDecoder().decode(CachedVerse.self, from: $0) }
+    }
+
     /// A provider whose cache and shuffle bag live in the named suite; it opens its own handle so nothing it holds is shared.
     private nonisolated static func makeProvider(
         suiteName: String,
@@ -80,7 +91,7 @@ final class RefreshHarness {
         let clock = clock
         return AppState(
             settings: { [settingsStore] in settingsStore.settings },
-            cachedVerse: { [cache] in cache.load() },
+            cachedVerse: { [unowned self] in self.cachedAtStart() },
             bundledVerse: { VerseProvider.bundledRandom(enabledTranslations: $0) },
             nextVerse: { [unowned self] in await self.fetch($0) },
             now: { clock.now },
@@ -155,7 +166,7 @@ struct AppStateTests {
         let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
         let h = RefreshHarness { h in
             h.clock.now = fetchedAt
-            h.cache.save(verse)
+            h.seedCache(verse)
         }
         defer { h.drop() }
 
@@ -177,7 +188,7 @@ struct AppStateTests {
         defer { h.drop() }
 
         #expect(await h.startAndWaitForFirstRefresh())
-        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await h.cache.load()?.verse == h.state.verse)
         #expect(h.state.lastFetchDate == h.clock.now)
         #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
     }
@@ -192,7 +203,7 @@ struct AppStateTests {
         await settle()
 
         #expect(h.reloads.kinds == [WidgetReloader().kind])
-        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await h.cache.load()?.verse == h.state.verse)
         #expect(h.state.lastFetchDate == h.clock.now)
     }
 
@@ -214,7 +225,7 @@ struct AppStateTests {
         h.holdsNextFetch = true
         h.state.refreshNow()
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.state.refreshNow()
         await settle()
@@ -287,7 +298,7 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.state.refreshNow()
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.clock.fire(h.timer)
         await settle()
@@ -372,7 +383,7 @@ struct AppStateTests {
 
         #expect(await eventually { h.reloads.kinds.count == 2 })
         #expect(h.state.lastFetchDate == h.clock.now)
-        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await h.cache.load()?.verse == h.state.verse)
     }
 
     @Test func aWakeBeforeAFullIntervalKeepsTheVerseAndArmsForWhenItFallsDue() async {
@@ -467,7 +478,7 @@ struct AppStateTests {
         let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
         let h = RefreshHarness { h in
             h.clock.now = savedAt
-            h.cache.save(verse)
+            h.seedCache(verse)
         }
         defer { h.drop() }
         h.clock.now = savedAt.addingTimeInterval(600)
@@ -484,7 +495,7 @@ struct AppStateTests {
         h.clock.fire(remainder)
         #expect(await eventually { h.reloads.kinds.count == 1 })
         #expect(h.state.lastFetchDate == h.clock.now)
-        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await h.cache.load()?.verse == h.state.verse)
         #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
     }
 
@@ -493,14 +504,14 @@ struct AppStateTests {
         let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
         let h = RefreshHarness { h in
             h.clock.now = savedAt
-            h.cache.save(verse)
+            h.seedCache(verse)
         }
         defer { h.drop() }
         h.clock.now = savedAt.addingTimeInterval(h.interval)
 
         #expect(await h.startAndWaitForFirstRefresh())
         #expect(h.state.lastFetchDate == h.clock.now)
-        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await h.cache.load()?.verse == h.state.verse)
         #expect(await eventually { h.clock.pendingIDs(of: h.timer).count == 1 })
         #expect(h.clock.pending.allSatisfy { $0 <= h.timer })
     }
@@ -510,7 +521,7 @@ struct AppStateTests {
         let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
         let h = RefreshHarness { h in
             h.clock.now = savedAt
-            h.cache.save(verse)
+            h.seedCache(verse)
         }
         defer { h.drop() }
         h.clock.now = savedAt.addingTimeInterval(-h.interval * 3)
@@ -553,7 +564,7 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.clock.fire(h.timer)
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.settingsStore.settings.refreshMinutes += 5
         h.poll()
@@ -577,7 +588,7 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.clock.fire(h.timer)
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.postWake()
         await settle()
@@ -622,7 +633,7 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.clock.fire(h.timer)
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.state.refreshNow()
         await settle()
@@ -659,7 +670,7 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.state.refreshNow()
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.postWake()
         await settle()
@@ -701,7 +712,7 @@ struct AppStateTests {
         h.clock.now = h.clock.now.addingTimeInterval(h.interval)
         h.postWake()
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.state.refreshNow()
         await settle()
@@ -723,7 +734,7 @@ struct AppStateTests {
         h.settingsStore.settings.translationID = "KJV"
         h.poll()
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.state.refreshNow()
         await settle()
@@ -746,7 +757,7 @@ struct AppStateTests {
         h.settingsStore.settings.refreshMinutes = 10
         h.poll()
         #expect(await eventually { h.isFetchHeld })
-        let drawn = h.cache.load()?.verse
+        let drawn = await h.cache.load()?.verse
 
         h.state.refreshNow()
         await settle()
@@ -770,7 +781,7 @@ struct AppStateTests {
         await settle()
         #expect(h.reloads.kinds.count == 1)
         #expect(h.draws == 1)
-        #expect(h.state.verse == h.cache.load()?.verse)
+        #expect(await h.cache.load()?.verse == h.state.verse)
     }
 
     @Test func newVerseNowJoiningARefreshThatIsNoLongerDueStillDrawsAVerse() async {
@@ -778,7 +789,7 @@ struct AppStateTests {
         let verse = Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: "WEB")
         let h = RefreshHarness { h in
             h.clock.now = savedAt
-            h.cache.save(verse)
+            h.seedCache(verse)
         }
         defer { h.drop() }
         h.clock.now = savedAt.addingTimeInterval(h.interval)

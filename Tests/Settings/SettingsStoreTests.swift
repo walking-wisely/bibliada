@@ -14,28 +14,30 @@ struct SettingsStoreTests {
         #expect(!store.keepsUnreadableSettings)
     }
 
-    @Test func aChangeIsReadByAnotherStoreOverTheSameSuite() {
+    @Test func aChangeIsReadByAnotherStoreOverTheSameSuite() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let writer = SettingsStore(defaults: suite.defaults, isShared: true)
         writer.settings.showReference.toggle()
+        await writer.flush()
         let reader = SettingsStore(defaults: suite.defaults, isShared: true)
         #expect(reader.settings == writer.settings)
         #expect(reader.settings != AppSettings.default)
     }
 
-    @Test func reloadPicksUpAChangeAnotherStoreMade() {
+    @Test func reloadPicksUpAChangeAnotherStoreMade() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let reader = SettingsStore(defaults: suite.defaults, isShared: true)
         let writer = SettingsStore(defaults: suite.defaults, isShared: true)
         writer.settings.refreshMinutes = 42
-        reader.reload()
+        await writer.flush()
+        await reader.reload()
         #expect(reader.settings.refreshMinutes == 42)
     }
 
     @Test(arguments: [Blob.corrupt, Blob.newerShape])
-    func unreadableStoredSettingsSurviveTheNextChange(_ blob: Blob) throws {
+    func unreadableStoredSettingsSurviveTheNextChange(_ blob: Blob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let original = try blob.data()
@@ -43,6 +45,7 @@ struct SettingsStoreTests {
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         store.settings.showReference.toggle()
+        await store.flush()
 
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
         let reader = SettingsStore(defaults: suite.defaults, isShared: true)
@@ -50,28 +53,29 @@ struct SettingsStoreTests {
     }
 
     @Test(arguments: [Blob.corrupt, Blob.newerShape])
-    func unreadableStoredSettingsSurviveAReload(_ blob: Blob) throws {
+    func unreadableStoredSettingsSurviveAReload(_ blob: Blob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let original = try blob.data()
         suite.defaults.set(original, forKey: Self.releasedKey)
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
-        store.reload()
+        await store.reload()
         store.settings.showReference.toggle()
+        await store.flush()
 
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
     }
 
     @Test(arguments: [Blob.readableInAnotherLayout, Blob.corrupt, Blob.newerShape])
-    func readingNeverWritesToStorage(_ blob: Blob) throws {
+    func readingNeverWritesToStorage(_ blob: Blob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try blob.data(), forKey: Self.releasedKey)
         let before = Self.domain(suite)
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
-        store.reload()
+        await store.reload()
 
         #expect(Self.domain(suite) == before)
     }
@@ -99,28 +103,30 @@ struct SettingsStoreTests {
     }
 
     @Test(arguments: [Blob.corrupt, Blob.newerShape])
-    func unreadableSettingsStayReportedWhileTheirCopyIsKept(_ blob: Blob) throws {
+    func unreadableSettingsStayReportedWhileTheirCopyIsKept(_ blob: Blob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try blob.data(), forKey: Self.releasedKey)
 
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         store.settings.showReference.toggle()
+        await store.flush()
         let other = SettingsStore(defaults: suite.defaults, isShared: true)
-        store.reload()
+        await store.reload()
 
         #expect(store.keepsUnreadableSettings)
         #expect(other.keepsUnreadableSettings)
     }
 
     @Test(arguments: [Blob.corrupt, Blob.newerShape])
-    func unreadableSettingsStoredSinceTheLastReadAreReportedOnceTheNextChangeKeepsThem(_ blob: Blob) throws {
+    func unreadableSettingsStoredSinceTheLastReadAreReportedOnceTheNextChangeKeepsThem(_ blob: Blob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         suite.defaults.set(try blob.data(), forKey: Self.releasedKey)
 
         store.settings.showReference.toggle()
+        await store.flush()
 
         #expect(store.keepsUnreadableSettings)
     }

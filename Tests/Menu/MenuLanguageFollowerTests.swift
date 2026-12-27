@@ -53,7 +53,8 @@ struct MenuLanguageFollowerTests {
         let follower = MenuLanguageFollower(settingsStore: store) { applied.append($0) }
         let other = SettingsStore(defaults: suite.defaults, isShared: true)
         other.settings.language = .uk
-        store.reload()
+        await other.flush()
+        await store.reload()
         await Self.settle()
         #expect(applied == [.uk])
         withExtendedLifetime(follower) {}

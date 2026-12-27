@@ -90,12 +90,13 @@ struct OverlayFrameSaverTests {
         #expect(rig.suite.defaults.persistentDomain(forName: rig.suite.name) as NSDictionary? == before)
     }
 
-    @Test func aSaveStillPendingAtQuitIsWrittenAtOnce() {
+    @Test func aSaveStillPendingAtQuitIsWrittenAtOnce() async {
         let rig = Rig()
         defer { rig.suite.drop() }
 
         rig.saver.scheduleSave()
         rig.saver.savePendingNow()
+        await rig.store.flush()
 
         #expect(rig.store.settings.overlayFrame == rig.frame)
         #expect(SettingsStore(defaults: rig.suite.defaults, isShared: true).settings.overlayFrame == rig.frame)
