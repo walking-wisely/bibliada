@@ -89,11 +89,53 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         SKIP_INSTALL: YES
 
+  BibliadaTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Shared
+      - path: Widget/WidgetTimeline.swift
+      - path: App/Refresh
+      - path: App/Overlay
+      - path: App/Shared/KeptCopies
+      - path: App/Launch/FirstLaunchFlag.swift
+      - path: App/Launch/LaunchSequence.swift
+      - path: App/Launch/MenuBarItemPhase.swift
+      - path: App/Shared/Windows
+      - path: App/Launch/SettingsOpener.swift
+      - path: App/Settings/General/LaunchAtLogin.swift
+      - path: App/Shared/Controls/NumericInput.swift
+      - path: App/Menu
+      - path: App/Popover/PopoverActions.swift
+      - path: App/Popover/StatusItemAppearance.swift
+      - path: App/Settings/Verses/PoolList.swift
+      - path: App/Settings/Verses/PoolEditor/PoolEditorModel.swift
+      - path: App/Settings/Verses/PoolEditor/OmnibarText.swift
+      - path: App/Settings/Verses/PoolEditor/PoolPreview.swift
+      - path: App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift
+      - path: App/Settings/Verses/PoolEditor/Discovery/VerseSelection.swift
+      - path: App/Settings/Verses/ImportExport/PoolInterchange.swift
+      - path: App/Settings/Verses/ImportExport/PoolIOOutcome.swift
+      - path: App/Settings/Verses/ImportExport/PoolIOPanels.swift
+      - path: App/Settings/Verses/ImportExport/PoolFileAccess.swift
+      - path: App/Settings/General/SystemLoginItem.swift
+      - path: Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bibliada.BibliadaTests
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_HARDENED_RUNTIME: NO
+
 schemes:
   Bibliada:
     build:
       targets:
         Bibliada: all
+    test:
+      config: Debug
+      targets:
+        - BibliadaTests
     run:
       config: Debug
     archive:

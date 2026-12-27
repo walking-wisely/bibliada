@@ -2,11 +2,11 @@ import SwiftUI
 
 /// The pool editor: name field and reference omnibar, the browse and search
 /// section, the rule table, and a live verse count with a random preview.
-/// Every control is read-only for the built-in pool, which the store refuses
-/// to update.
+/// Every control is read-only for the built-in pool and for a pool deleted
+/// while the window is open; `PoolEditorModel` holds what the controls do.
 struct PoolEditorView: View {
-    /// The pool being edited; writes to the built-in pool are refused by the store.
-    @Binding var pool: VersePool
+    /// Reads the pool from the store and writes every edit back.
+    let model: PoolEditorModel
     /// The translation id used for names, text, search and preview.
     let translationID: String
     /// The language of the editor's labels.
@@ -23,11 +23,11 @@ struct PoolEditorView: View {
     /// The verse on the preview card; nil until drawn or when the draw found none.
     @State private var previewVerse: Verse?
 
-    /// Whether the pool is the built-in one, which disables every control.
-    private var isReadOnly: Bool { pool.isBuiltIn }
+    /// Whether the pool is the built-in one or was deleted, which disables every control.
+    private var isReadOnly: Bool { model.isReadOnly }
 
     /// The number of verses the pool's rules select.
-    private var resolvedCount: Int { VersePoolResolver.count(rules: pool.rules) }
+    private var resolvedCount: Int { model.verseCount }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -36,7 +36,9 @@ struct PoolEditorView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     omnibarSection
-                    Self.discoverySection(pool: $pool, translationID: translationID, language: language, search: search)
+                    if !isReadOnly {
+                        PoolDiscoverySection(onAdd: addRules, translationID: translationID, language: language, search: search)
+                    }
                     ruleSection
                 }
                 .padding(16)
@@ -54,22 +56,23 @@ struct PoolEditorView: View {
                 .keyboardShortcut("f", modifiers: .command)
                 .frame(width: 0, height: 0)
                 .opacity(0)
+                .accessibilityHidden(true)
         )
     }
 
-    /// The pool name field and, for the built-in pool, the read-only hint.
+    /// The pool name field and, for the built-in or a deleted pool, why it cannot be edited.
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
             TextField(
                 language.t(PoolLoc.poolNameFieldLabel),
-                text: Binding(get: { pool.name }, set: { pool.name = $0 })
+                text: Binding(get: { model.name }, set: { model.rename(to: $0) })
             )
             .textFieldStyle(.plain)
             .font(.title2.weight(.semibold))
             .disabled(isReadOnly)
 
             if isReadOnly {
-                Text(language.t(PoolLoc.poolEditorReadOnlyHint))
+                Text(language.t(model.isDeleted ? PoolLoc.poolEditorDeletedHint : PoolLoc.poolEditorReadOnlyHint))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -99,7 +102,7 @@ struct PoolEditorView: View {
 
     /// The rule table.
     private var ruleSection: some View {
-        PoolRuleTable(pool: $pool, translationID: translationID, language: language, isReadOnly: isReadOnly)
+        PoolRuleTable(model: model, translationID: translationID, language: language)
             .frame(minHeight: 220)
     }
 
@@ -115,14 +118,17 @@ struct PoolEditorView: View {
                     .disabled(resolvedCount == 0)
             }
 
-            if resolvedCount == 0 {
+            switch model.countHint {
+            case .empty:
                 Label(language.t(PoolLoc.verseCounterEmptyWarning), systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
                     .foregroundStyle(.orange)
-            } else if resolvedCount < 10 {
+            case .few:
                 Label(language.t(PoolLoc.verseCounterTinyWarning), systemImage: "info.circle")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            case .enough:
+                EmptyView()
             }
 
             previewCard
@@ -154,39 +160,23 @@ struct PoolEditorView: View {
         }
     }
 
-    /// Singular or plural verse count label.
+    /// The verse count worded for its number.
     private var counterText: String {
-        resolvedCount == 1
-            ? language.t(PoolLoc.verseCounterSingular, resolvedCount)
-            : language.t(PoolLoc.verseCounterPlural, resolvedCount)
+        language.t(PoolLoc.verseCount, count: resolvedCount)
     }
 
-    /// Adds the parsed ranges as rules, as exclusions when the omnibar toggle is on.
-    private func handleOmnibarCommit(_ result: ReferenceParseResult) {
-        guard !isReadOnly else { return }
-        addRules(result.references.map(\.range), isExclusion: omnibarExcludes)
+    /// Adds the parsed ranges as rules, as exclusions when the omnibar toggle is on; false when refused.
+    private func handleOmnibarCommit(_ result: ReferenceParseResult) -> Bool {
+        result.references.isEmpty || model.add(result.references.map(\.range), isExclusion: omnibarExcludes)
     }
 
     /// Draws a new random preview verse from the current rules.
     private func rollPreview() {
-        previewVerse = PoolPreview.randomVerse(rules: pool.rules, translationID: translationID)
-    }
-
-    /// The browse and search section bound to the given pool.
-    @ViewBuilder
-    static func discoverySection(
-        pool: Binding<VersePool>,
-        translationID: String,
-        language: AppLanguage,
-        search: @escaping PoolSearchModel.Search
-    ) -> some View {
-        PoolDiscoverySection(pool: pool, translationID: translationID, language: language, search: search)
+        previewVerse = PoolPreview.randomVerse(rules: model.rules, translationID: translationID)
     }
 
     /// Appends one rule per range to the pool.
-    func addRules(_ ranges: [VerseRange], isExclusion: Bool) {
-        for range in ranges {
-            pool.rules.append(PoolRule(range: range, isExclusion: isExclusion))
-        }
+    private func addRules(_ ranges: [VerseRange], isExclusion: Bool) {
+        model.add(ranges, isExclusion: isExclusion)
     }
 }

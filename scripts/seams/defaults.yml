@@ -1,0 +1,8 @@
+rules:
+  - id: effects-user-defaults
+    languages: [swift]
+    severity: ERROR
+    message: UserDefaults is named outside the key-value wrappers; use SharedKeyValueStore or AppPrivateKeyValueStore through a domain store
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bUserDefaults\b'

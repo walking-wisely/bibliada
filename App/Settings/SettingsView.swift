@@ -8,6 +8,10 @@ struct SettingsView: View {
     private let settingsStore: SettingsStore
     /// The verse pool store, passed to the Verses tab.
     private let poolStore: VersePoolStore
+    /// The kept copies the General and Verses tabs tell of.
+    private let keptCopies: KeptCopies
+    /// The app's own windows, passed to the Verses tab for the pool editors it opens.
+    private let windows: AppWindows
     /// Verse search by query and translation id, passed to the Verses tab.
     private let search: PoolSearchModel.Search
 
@@ -18,11 +22,15 @@ struct SettingsView: View {
     init(
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
+        keptCopies: KeptCopies,
+        windows: AppWindows,
         search: @escaping PoolSearchModel.Search,
         initialTab: SettingsTab = .appearance
     ) {
         self.settingsStore = settingsStore
         self.poolStore = poolStore
+        self.keptCopies = keptCopies
+        self.windows = windows
         self.search = search
         _selectedTab = State(initialValue: initialTab)
     }
@@ -49,9 +57,11 @@ struct SettingsView: View {
         switch selectedTab {
         case .appearance: AppearanceSettingsTab(settings: settingsBinding)
         case .sizePosition: SizePositionSettingsTab(settings: settingsBinding)
-        case .verses: VersesSettingsTab(settings: settingsBinding, store: poolStore, settingsStore: settingsStore, search: search)
+        case .verses: VersesSettingsTab(
+            settings: settingsBinding, store: poolStore, settingsStore: settingsStore, keptCopies: keptCopies, windows: windows, search: search
+        )
         case .verseChanges: VerseChangesSettingsTab(settings: settingsBinding)
-        case .general: GeneralSettingsTab(settings: settingsBinding, settingsStore: settingsStore)
+        case .general: GeneralSettingsTab(settings: settingsBinding, settingsStore: settingsStore, keptCopies: keptCopies)
         case .about: AboutSettingsTab(language: language)
         }
     }

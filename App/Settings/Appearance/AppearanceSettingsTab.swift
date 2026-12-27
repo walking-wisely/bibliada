@@ -34,7 +34,8 @@ struct AppearanceSettingsTab: View {
                             ForEach(GradientTheme.presets) { preset in
                                 ThemeSwatchButton(
                                     preset: preset,
-                                    isSelected: settings.theme == preset.theme
+                                    isSelected: settings.theme == preset.theme,
+                                    language: language
                                 ) {
                                     settings.theme = preset.theme
                                 }

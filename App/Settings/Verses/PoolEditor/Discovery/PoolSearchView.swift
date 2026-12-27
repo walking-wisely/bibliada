@@ -47,7 +47,7 @@ struct PoolSearchView: View {
                 .frame(minHeight: 240)
 
             HStack {
-                Button(language.t(PoolBrowserLoc.searchAddAllResults, model.hits.count), action: addAll)
+                Button(language.t(PoolBrowserLoc.addAllResults, count: model.hits.count), action: addAll)
                     .disabled(model.hits.isEmpty)
                 Button(language.t(PoolBrowserLoc.searchAddChecked, model.checked.count), action: addChecked)
                     .disabled(model.checked.isEmpty)
@@ -69,6 +69,7 @@ struct PoolSearchView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Toggle("", isOn: checkedBinding(for: hit.reference))
                         .labelsHidden()
+                        .accessibilityLabel(ReferenceParser.displayString(for: VerseRange(hit.reference), translationID: translationID))
                     Text(ReferenceParser.displayString(for: VerseRange(hit.reference), translationID: translationID))
                         .fontWeight(.medium)
                         .fixedSize()

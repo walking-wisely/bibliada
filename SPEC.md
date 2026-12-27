@@ -53,7 +53,6 @@ App/                              # main app target (Agent 3)
 Widget/                           # widget extension target (Agent 4)
   BibliadaWidgetBundle.swift
   VerseTimelineProvider.swift
-  VerseWidgetConfiguration.swift
   Info.plist
   BibliadaWidget.entitlements
 ```

@@ -7,7 +7,6 @@
 | Probe key in the shared domain | absent; left behind if a process dies between write and remove | each process at store open | nobody; harmless to decoding |
 | Which domain a process uses | shared; fallback | fixed at process start from the signature and probe | app: `isShared`; widget: nobody |
 | Settings blob in standard after the shared domain becomes usable (e.g. moving from an unsigned to a signed build) | stale, ignored | nobody | nobody: settings look reset |
-| Widget instance options (theme, frequency, reference) | default "Match the app" / on; a preset; a preset name that no longer exists | the person in Edit Widget; WidgetKit stores it | unknown preset: falls back to the app theme silently |
 | WidgetKit timeline | carries settings from the last reload; stale until the next one | app reload request on a verse change; WidgetKit's own schedule | nobody |
 | Settings window frame autosave, first-launch flag (`UserDefaults.standard`) | absent; saved; degenerate frame (reset to default on open) | Settings window, menu bar | window controller on open |
 | Activation policy | `.accessory`; `.regular` while Settings is open | Settings window controller | not persisted |

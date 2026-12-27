@@ -1,0 +1,64 @@
+symbol	layer	effect_kind	domain	target	note
+SharedKeyValueStore.object	primitive	read	shared	-	Shared preferences value by key
+SharedKeyValueStore.set	primitive	write	shared	-	Shared preferences value by key
+SharedKeyValueStore.removeObject	primitive	delete	shared	-	Shared preferences value by key
+AppPrivateKeyValueStore.object	primitive	read	app_private	-	App-private preferences value by key
+AppPrivateKeyValueStore.set	primitive	write	app_private	-	App-private preferences value by key
+AppPrivateKeyValueStore.removeObject	primitive	delete	app_private	-	App-private preferences value by key
+SharedKeyValueStore.blockingRoundTrip	primitive	write	shared	-	Writes then removes a probe key; only SharedDefaults calls it
+FileAccess.read	primitive	read	file	-	Any file URL the caller names, whole or up to a byte count
+FileAccess.write	primitive	write	file	-	Any file URL the caller names
+FileAccess.remove	primitive	delete	file	-	Any file URL the caller names
+FileAccess.exists	primitive	read	file	-	Any file URL the caller names
+FileAccess.contents	primitive	read	file	-	Any folder URL the caller names
+FileAccess.createDirectory	primitive	write	file	-	Any folder URL the caller names
+Scheduler.sleep	primitive	call	time	-	Suspends the calling task
+Scheduler.schedule	primitive	call	time	-	Queues main-actor work after a delay
+SystemServices.workspaceNotificationCenter	primitive	read	system	-	NSWorkspace notification center
+SystemServices.open	primitive	call	system	-	Opens a URL in the default app
+SystemServices.loginItemState	primitive	read	system	-	SMAppService status
+SystemServices.registerLoginItem	primitive	write	system	-	SMAppService register
+SystemServices.unregisterLoginItem	primitive	write	system	-	SMAppService unregister
+SystemServices.openLoginItemsSettings	primitive	call	system	-	Opens System Settings
+SystemServices.chooseFileToOpen	primitive	call	system	-	Open panel
+SystemServices.chooseFileToSave	primitive	call	system	-	Save panel
+SystemServices.pasteboardText	primitive	read	system	-	General pasteboard
+SystemServices.setPasteboardText	primitive	write	system	-	General pasteboard
+SystemServices.reloadWidgetTimelines	primitive	call	system	-	WidgetKit reload request
+FirstLaunchFlag.isFirstLaunch	store	read	app_private	state:first_launch_flag	True until markLaunched has run
+FirstLaunchFlag.markLaunched	store	write	app_private	state:first_launch_flag	Sets the launched flag
+KeptCopyMarks.saved	store	read	app_private	state:kept_saved_marks	The marks as stored; none when absent or not string pairs
+KeptCopyMarks.save	store	write	app_private	state:kept_saved_marks	Writes changed marks and removes the key when empty; a value that is not marks is left alone
+SettingsStore.settings	store	write	shared	state:settings_shared	Each change is queued as a write of the settings JSON; falls back to the app-private copy when the App Group is not granted
+SettingsStore.reload	store	read	shared	state:settings_shared	Re-reads the settings and backup keys; writes nothing
+SettingsStore.flush	store	call	shared	state:settings_shared	Returns once every queued settings write has landed
+SettingsStore.keptUnreadableSettings	store	read	shared	state:settings_kept	From the values last read or written; no I/O
+SettingsStore.discardUnreadableSettings	store	delete	shared	state:settings_kept	Removes the backup key and rewrites a stored value that did not all load
+VerseCache.load	store	read	shared	state:verse_cache_shared	Reads the cached verse; app-private copy when the App Group is not granted
+VerseCache.loadUsable	store	read	shared	state:verse_cache_shared	Reads the cached verse and keeps it only in the translation a draw would use; writes nothing
+VerseCache.save	store	write	shared	state:verse_cache_shared	Writes the cached verse, first copying a value a rewrite would lose to the backup key
+VerseCache.keepsUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing
+VerseCache.keptUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing
+VerseCache.discardUnreadableVerse	store	delete	shared	state:kept_backup	Removes the backup key, and a stored value that cannot be read
+ShuffleBagStore.draw	store	write	shared	state:shuffle_bag_shared	Reads the bag keys, then writes the round, first copying a value a rewrite would lose to the backup key; app-private copy when the App Group is not granted
+ShuffleBagStore.save	store	write	shared	state:shuffle_bag_shared	Writes the round, first copying a value a rewrite would lose to the backup key
+ShuffleBagStore.load	store	read	shared	state:shuffle_bag_shared	Reads the round key; writes nothing
+ShuffleBagStore.loadReleased	store	read	shared	state:shuffle_bag_shared	Reads the bag key released versions write; writes nothing
+ShuffleBagStore.current	store	read	shared	state:shuffle_bag_shared	Reads the bag keys; writes nothing
+ShuffleBagStore.refresh	store	read	shared	state:shuffle_bag_shared	Re-reads the round, released bag and backup keys into memory; writes nothing
+ShuffleBagStore.flush	store	call	shared	state:shuffle_bag_shared	Returns once every queued discard has landed
+ShuffleBagStore.keepsUnreadableBag	store	read	shared	state:kept_backup	From the values last read or written; no I/O
+ShuffleBagStore.keptUnreadableBag	store	read	shared	state:kept_backup	From the values last read or written; no I/O
+ShuffleBagStore.discardUnreadableBag	store	delete	shared	state:kept_backup	Removes the backup key, and a round that cannot be read; stores an empty round when the kept copy is the released bag
+VersePoolStore.pools	store	write	shared	state:pools_shared	Each change is queued as a write of the pools JSON, first copying a stored value a rewrite would lose to the backup key; app-private copy when the App Group is not granted
+VersePoolStore.reload	store	read	shared	state:pools_shared	Re-reads the pools and backup keys; writes nothing
+VersePoolStore.flush	store	call	shared	state:pools_shared	Returns once every queued pool write has landed
+VersePoolStore.pool	store	read	shared	state:pools_shared	From the pools last read or written; no I/O
+VersePoolStore.activePool	store	read	shared	state:pools_shared	From the pools last read or written; no I/O
+VersePoolStore.add	store	write	shared	state:pools_shared	Appends the pool and queues the write of the pools JSON
+VersePoolStore.update	store	write	shared	state:pools_shared	Replaces the pool and queues the write of the pools JSON
+VersePoolStore.delete	store	write	shared	state:pools_shared	Removes the pool and queues the write of the pools JSON
+VersePoolStore.duplicate	store	write	shared	state:pools_shared	Adds a copy and queues the write of the pools JSON
+VersePoolStore.append	store	write	shared	state:pools_shared	Appends the rule and queues the write of the pools JSON
+VersePoolStore.keptUnreadablePools	store	read	shared	state:kept_backup	From the values last read or written; no I/O
+VersePoolStore.discardUnreadablePools	store	delete	shared	state:kept_backup	Removes the backup key and rewrites a stored list that did not all load

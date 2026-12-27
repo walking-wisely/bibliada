@@ -4,7 +4,7 @@
 
 | Contract | Who relies on it | Who guarantees it | Test |
 | -------- | ---------------- | ----------------- | ---- |
-| Kind string `com.bibliada.verse-widget` is the same in `AppState` and `VerseWidget` | Reload requested | two literals, no shared constant | none |
+| Kind string `com.bibliada.verse-widget` is the same in `AppState` and `VerseWidget` | Reload requested | `WidgetKind.verse`, checked by `scripts/check-seams.sh` | none |
 | App calls reload after every verse change of its own | widget staying close to the app | `AppState.performRefresh` | none |
 
 ## App and widget share the App Group defaults
@@ -21,8 +21,10 @@
 
 | Contract | Who relies on it | Who guarantees it | Test |
 | -------- | ---------------- | ----------------- | ---- |
-| Timeline has at least one entry, dates ascending | Entry advanced | `Rotation filled` loop | none |
+| Timeline has at least one entry, dates ascending | Entry advanced | `WidgetTimeline.build` | `Tests/Widget/WidgetTimelineTests.swift` |
+| The next timeline is asked for after the last entry, never at once | Reload requested | `WidgetTimeline.reloadDate` | `Tests/Widget/WidgetTimelineTests.swift` |
 | Each entry is self-contained (verse plus settings) so rendering reads no store | Card drawn | `VerseEntry` | none |
+| The widget's kind string stays `com.bibliada.verse-widget`, so placed widgets are not orphaned | Instance placed | `VerseWidget.kind`, `docs/compatibility.md` | none |
 
 ## Extension reads its own bundle
 

@@ -1,27 +1,31 @@
 import AppKit
 import SwiftUI
 
-/// The General settings tab: interface language, launch at login, overlay
-/// toggles, translation choice and Quit. Offers to switch the translation
+/// The General settings tab: kept copies of settings that could not be read, interface language,
+/// launch at login, overlay toggles, translation choice and Quit. Offers to switch the translation
 /// when the interface language changes to one a bundled translation is in.
 struct GeneralSettingsTab: View {
     /// The settings being edited; writes go straight through to the store.
     @Binding var settings: AppSettings
     /// The settings store, read only for whether the App Group defaults are shared.
     let settingsStore: SettingsStore
+    /// The kept copies; this tab tells of the settings one.
+    let keptCopies: KeptCopies
 
     /// A bundled translation in the newly chosen interface language to offer switching to;
     /// nil when no offer is shown.
     @State private var suggestedTranslation: TranslationMeta?
 
-    /// The login item's state, re-read each time the tab appears.
-    @State private var launchAtLogin = LaunchAtLogin()
+    /// The login item's state, re-read each time the tab appears and each time the app becomes active.
+    @State private var launchAtLogin = LaunchAtLogin(service: SystemLoginItem(), activations: .default)
 
     /// The interface language the tab's text is shown in.
     private var language: AppLanguage { settings.language }
 
     var body: some View {
         Form {
+            KeptCopySection(model: keptCopies, kinds: [.settings], language: language)
+
             Section {
                 Picker(language.t(.languageLabel), selection: $settings.language) {
                     ForEach(AppLanguage.allCases) { lang in
@@ -37,13 +41,16 @@ struct GeneralSettingsTab: View {
 
             Section {
                 Toggle(language.t(.launchAtLogin), isOn: Binding(
-                    get: { launchAtLogin.isEnabled },
+                    get: { launchAtLogin.isOn },
                     set: { launchAtLogin.setEnabled($0) }
                 ))
                 if launchAtLogin.needsApproval {
                     Text(language.t(.launchAtLoginApprovalHint))
                         .font(.caption)
                         .foregroundStyle(.orange)
+                    Button(language.t(.openLoginItems)) {
+                        launchAtLogin.openLoginItems()
+                    }
                 }
                 if let error = launchAtLogin.lastError {
                     Text(language.t(.launchAtLoginFailedHint, error))
@@ -68,9 +75,6 @@ struct GeneralSettingsTab: View {
                 }
 
                 Toggle(language.t(.showReferenceToggle), isOn: $settings.showReference)
-                Text(language.t(.perWidgetReferenceHint))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
 
             Section {

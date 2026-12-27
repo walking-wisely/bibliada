@@ -7,6 +7,8 @@ struct ThemeSwatchButton: View {
     let preset: ThemePreset
     /// Whether the preset's theme is the current one; outlines the swatch.
     let isSelected: Bool
+    /// The language the preset's name is shown in.
+    let language: AppLanguage
     /// Applies the preset.
     let action: () -> Void
 
@@ -20,7 +22,7 @@ struct ThemeSwatchButton: View {
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
                             .strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 2)
                     )
-                Text(preset.name)
+                Text(preset.displayName(in: language))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

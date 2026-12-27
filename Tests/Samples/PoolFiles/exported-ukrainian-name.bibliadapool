@@ -1,0 +1,9 @@
+{
+  "name" : "Вірші на ранок",
+  "createdWith" : "Bibliada 1.0",
+  "rules" : [
+    {
+      "range" : "PRO.3"
+    }
+  ]
+}

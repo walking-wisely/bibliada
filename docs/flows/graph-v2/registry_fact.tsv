@@ -1,0 +1,11 @@
+name	kind	value	assumption
+hasLaunchedBefore	node	state:first_launch_flag	
+keptCopiesSaved	node	state:kept_saved_marks	
+appSettingsUnreadable	node	state:kept_backup	
+versePoolsUnreadable	node	state:kept_backup	
+verseCacheUnreadable	node	state:kept_backup	
+versePoolShuffleBagUnreadable	node	state:kept_backup	
+SMAppService.mainApp	node	party:login_item_service	
+SMAppService.openSystemSettingsLoginItems	node	party:system_settings_login_items	
+NSSavePanel	node	party:save_panel	
+external:WidgetKit.WidgetCenter.reloadTimelines	node	party:widgetkit	

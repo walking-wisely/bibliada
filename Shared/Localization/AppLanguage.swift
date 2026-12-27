@@ -26,9 +26,17 @@ enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// The system's preferred language if supported, else English.
+    /// The system's first preferred language that the app has, else English.
     static var systemDefault: AppLanguage {
-        let preferred = Locale.preferredLanguages.first ?? "en"
-        return preferred.hasPrefix("uk") ? .uk : .en
+        matching(preferredLanguages: Locale.preferredLanguages)
+    }
+
+    /// The first of `preferredLanguages`, language tags such as "uk-UA", that the app has, else English.
+    static func matching(preferredLanguages: [String]) -> AppLanguage {
+        for tag in preferredLanguages {
+            let code = tag.split(separator: "-").first.map { $0.lowercased() }
+            if let language = allCases.first(where: { $0.translationLanguageCode == code }) { return language }
+        }
+        return .en
     }
 }

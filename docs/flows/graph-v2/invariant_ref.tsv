@@ -1,13 +1,22 @@
 invariant	node	reason
 inv:app.findable	party:dock	a Dock icon may appear only while one of the app's own windows is open
 inv:app.findable	party:menu_bar	the person must always find the app and quit it from its status item there
+inv:kept.discard_only_kept	state:kept_backup	the one thing Discard may remove
+inv:kept.discard_only_kept	state:pools_shared	the pools the app runs on, which Discard must not lose untold
+inv:kept.discard_only_kept	state:settings_shared	the settings the app runs on, which Discard must not lose untold
+inv:kept.reachable	actor:person	the person who must reach every choice by keyboard, VoiceOver and in their language
+inv:kept.saved_exactly	state:kept_copy_file	the file that must hold the kept value
+inv:kept.stays_local	party:network	no step may reach it
+inv:kept.told	state:kept_backup	what is told of
+inv:kept.told	state:kept_saved_marks	a mark is what stops the telling
+inv:kept.unchanged_until_discard	state:kept_backup	the copy that must not change
 inv:login.opt_in	party:login_item_service	the app registers, removes and reads the login item only through it
 inv:login.opt_in	party:system_settings_login_items	approval and removal by the person happen there and change what the toggle must show
 inv:login.opt_in	state:login_item	what macOS will do at the next login; must stay off until the person turns it on, and the toggle must match it
-inv:start.keeps_settings	state:pools_app	pools the person made, app copy; starting must not change them
-inv:start.keeps_settings	state:pools_group	pools the person made; starting must not change them
-inv:start.keeps_settings	state:settings_app	the app's own copy of what the person set; starting must not change it
-inv:start.keeps_settings	state:settings_group	what the person set, including the card's place; starting must not change it
+inv:start.keeps_settings	state:pools_app_private	pools the person made, app copy; starting must not change them
+inv:start.keeps_settings	state:pools_shared	pools the person made; starting must not change them
+inv:start.keeps_settings	state:settings_app_private	the app's own copy of what the person set; starting must not change it
+inv:start.keeps_settings	state:settings_shared	what the person set, including the card's place; starting must not change it
 inv:start.keeps_settings	state:unreadable_backup	stored data the app cannot read must be kept there, not overwritten
 inv:start.offline	party:network	starting must never send anything to it
 inv:start.verse_shown	party:app_group	probing the group is where macOS might ask the person a question at start (gap:2a.07)
@@ -15,8 +24,60 @@ inv:start.verse_shown	party:menu_bar	the popover with the verse hangs from the s
 inv:start.verse_shown	party:screen_layout	the card must be on a screen that is attached now
 inv:start.verse_shown	resource:curated_verses	the first verse when no verse is cached
 inv:start.verse_shown	resource:translations	the verse must be in the chosen translation, with no network
-inv:start.verse_shown	state:settings_app	the same, when the app runs on its own copy
-inv:start.verse_shown	state:settings_group	holds the chosen translation and whether the card is on
-inv:start.verse_shown	state:verse_cache_app	the same, when the app runs on its own copy
-inv:start.verse_shown	state:verse_cache_group	the verse shown at launch comes from the cache when one is kept
+inv:start.verse_shown	state:settings_app_private	the same, when the app runs on its own copy
+inv:start.verse_shown	state:settings_shared	holds the chosen translation and whether the card is on
+inv:start.verse_shown	state:verse_cache_app_private	the same, when the app runs on its own copy
+inv:start.verse_shown	state:verse_cache_shared	the verse shown at launch comes from the cache when one is kept
 inv:start.welcome_once	state:first_launch_flag	decides first run against later runs
+inv:settings.card_live	state:settings_shared	the card follows the value the app holds for this store
+inv:settings.card_live	state:settings_app_private	the same when the App Group is not granted
+inv:settings.card_live	party:screen_layout	a moved frame is applied on the screens attached now
+inv:settings.widget_follows	state:settings_shared	the widget can follow only what is stored in the App Group
+inv:settings.widget_follows	state:widget_timeline	entries keep the settings of their build until the next reload
+inv:settings.widget_follows	party:widgetkit	only WidgetKit decides when the widget reads again
+inv:settings.survive	state:settings_shared	where settings are kept across launches
+inv:settings.survive	state:settings_app_private	where they are kept when the App Group is not granted
+inv:settings.no_silent_reset	state:settings_shared	the value that must not be replaced silently
+inv:settings.no_silent_reset	state:settings_kept	where the value that did not load is kept
+inv:settings.sharing_told	state:settings_widget_own	what the widget reads when its probe fails
+inv:settings.sharing_told	party:app_group	grants or refuses the shared store, per process
+inv:settings.on_device	party:network	nothing in this flow may reach it
+inv:rel.signed_notarized	state:shipped_app	the app must be Developer ID signed, notarized and stapled
+inv:rel.signed_notarized	state:notary_submission	notarization is Apple's Accepted record for the submitted bytes
+inv:rel.signed_notarized	state:gh_release	only notarized, stapled files may be published
+inv:rel.signed_notarized	party:gatekeeper	the promise is that Gatekeeper opens the download without an override
+inv:rel.owner_chose	state:git_tag	a pushed v* tag is what the workflow treats as the choice to publish
+inv:rel.owner_chose	state:gh_release	the published release is what must follow only from the owner's choice
+inv:rel.one_commit	state:git_tag	the tag names the commit and the version
+inv:rel.one_commit	state:source_tree	the tree built must be the tagged commit, clean
+inv:rel.one_commit	state:release_dir	RELEASE.txt records version, build and commit
+inv:rel.one_commit	state:gh_release	one release per version, with one set of files
+inv:rel.secrets_contained	state:repo_secrets	the secret values themselves
+inv:rel.secrets_contained	state:p12_file	the decoded certificate and private key
+inv:rel.secrets_contained	state:p8_file	the decoded App Store Connect key
+inv:rel.secrets_contained	state:temp_keychain	the unlocked keychain that holds the private key
+inv:rel.secrets_contained	state:workflow_log	public log a secret must never reach
+inv:rel.secrets_contained	state:workflow_artifact	public artifact a secret must never reach
+inv:rel.entitlements	resource:entitlements	the declared entitlements
+inv:rel.entitlements	state:shipped_app	the entitlements actually signed into app and widget
+inv:rel.checksums	state:release_dir	SHA256SUMS and the files it hashes
+inv:rel.checksums	state:gh_release	the files and SHA256SUMS as published
+inv:rel.right_to_distribute	resource:translations_src	the bundled verse texts
+inv:rel.right_to_distribute	state:gh_release	where the texts are offered
+inv:as.entitlements_match	resource:entitlements	the declared entitlements both variants must carry
+inv:as.entitlements_match	state:asc_build	the entitlements of the build App Review receives
+inv:as.owner_uploads	state:asc_build	the uploaded build
+inv:ci.checks_run	state:ci_runs	the results the pull request shows
+inv:gen.indexes_match	state:generated_indexes	the committed generated files
+inv:gen.indexes_match	resource:translations_src	the input they are generated from
+inv:start.clock_moves_nothing	state:verse_cache_shared	the time of the last fetch is kept with the cached verse the widget shows from
+inv:start.clock_moves_nothing	state:verse_cache_app_private	the same cached verse and fetch time in the app's own copy
+inv:settings.widget_only_from_app	state:settings_shared	the one place a setting is stored, which every widget follows
+inv:settings.widget_only_from_app	state:settings_widget_own	the widget's own preferences, where nothing may write a setting
+inv:settings.usable	state:settings_shared	the stored value the controls must show
+inv:settings.usable	state:settings_app_private	the stored value the controls show when the App Group is not granted
+inv:data.malformed_json	state:kept_backup	the copy kept so that nothing a rewrite would lose is dropped
+inv:data.malformed_json	state:settings_shared	settings are read as JSON and salvaged by field
+inv:data.malformed_json	state:pools_shared	verse pools are read as JSON and salvaged by item
+inv:data.malformed_json	state:verse_cache_shared	the cached verse is derived state and replaced whole
+inv:data.malformed_json	state:shuffle_bag_shared	the shuffle bag is derived state and replaced whole

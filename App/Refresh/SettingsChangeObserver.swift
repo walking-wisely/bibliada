@@ -1,8 +1,9 @@
 import Foundation
 
-/// Polls settings every half second and reports each change with the previous
-/// and current values. Polls because `@Observable` offers no subscription a
-/// plain class can hold outside SwiftUI.
+/// Polls settings every half second and reports each change once, on the main
+/// actor, with the previous and current values. A poll that finds the settings
+/// unchanged reports nothing. Starting again replaces the running poll. Polls
+/// because `@Observable` offers no subscription a plain class can hold outside SwiftUI.
 @MainActor
 final class SettingsChangeObserver {
     /// Reads the current settings; polled every 500 ms.
@@ -14,6 +15,7 @@ final class SettingsChangeObserver {
     /// The polling loop; nil before `start()`.
     private var task: Task<Void, Never>?
 
+    /// Polls nothing until `start()`.
     init(
         settings: @escaping () -> AppSettings,
         sleep: @escaping (Duration) async throws -> Void,
