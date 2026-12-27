@@ -53,7 +53,7 @@ final class RefreshScheduler: NSObject {
         notificationCenter.addObserver(
             self,
             selector: #selector(handleWake),
-            name: NSWorkspace.didWakeNotification,
+            name: WorkspaceNames.didWake,
             object: nil
         )
     }

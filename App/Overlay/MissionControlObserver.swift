@@ -19,11 +19,11 @@ final class MissionControlObserver {
         self.center = center
 
         observers.append(center.addObserver(
-            forName: NSWorkspace.didActivateApplicationNotification,
+            forName: WorkspaceNames.didActivateApplication,
             object: nil,
             queue: .main
         ) { note in
-            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey]
+            let app = note.userInfo?[WorkspaceNames.applicationKey]
                 as? NSRunningApplication
             let isDock = app?.bundleIdentifier == "com.apple.dock"
             MainActor.assumeIsolated {
@@ -34,7 +34,7 @@ final class MissionControlObserver {
         // A finished Space switch clears suppression; it fires after the animation,
         // so fading out and back in here would only flicker.
         observers.append(center.addObserver(
-            forName: NSWorkspace.activeSpaceDidChangeNotification,
+            forName: WorkspaceNames.activeSpaceDidChange,
             object: nil,
             queue: .main
         ) { _ in

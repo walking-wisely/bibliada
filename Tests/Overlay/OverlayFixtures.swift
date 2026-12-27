@@ -61,11 +61,11 @@ final class OverlayHarness {
         )
         panel.setFrame(frame, display: false)
         self.panel = panel
-        var queue: [DispatchWorkItem] = []
+        let scheduler = ManualScheduler()
         let saver = OverlayFrameSaver(
             settingsStore: store,
             currentFrame: { panel.frame },
-            schedule: { queue.append($0) }
+            scheduler: scheduler
         )
         tracker = OverlayFrameTracker(
             panel: panel,
@@ -76,17 +76,15 @@ final class OverlayHarness {
         )
         panel.delegate = tracker
         panel.frameTracker = tracker
-        scheduledQueue = { queue }
+        self.scheduler = scheduler
     }
 
-    /// Reads the debounced saves handed to the scheduler so far, oldest first.
-    private var scheduledQueue: () -> [DispatchWorkItem] = { [] }
+    /// Holds the debounced saves until `runScheduledSaves()`.
+    private let scheduler: ManualScheduler
 
-    /// Runs every queued save that was not cancelled, as the main queue would.
+    /// Runs every queued save that was not cancelled.
     func runScheduledSaves() {
-        for item in scheduledQueue() where !item.isCancelled {
-            item.perform()
-        }
+        scheduler.runDue()
     }
 
     /// The bytes stored under the settings key.

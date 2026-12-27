@@ -21,7 +21,11 @@ final class PoolSearchModel {
     /// The function that finds hits for a query in a translation.
     @ObservationIgnored private let search: Search
 
-    init(search: @escaping Search) {
+    /// Waits out the debounce.
+    @ObservationIgnored private let scheduler: any Scheduler
+
+    init(scheduler: any Scheduler = LiveScheduler(), search: @escaping Search) {
+        self.scheduler = scheduler
         self.search = search
     }
 
@@ -51,7 +55,7 @@ final class PoolSearchModel {
         }
         isSearching = true
         searchTask = Task {
-            try? await Task.sleep(for: .milliseconds(200))
+            try? await scheduler.sleep(for: .milliseconds(200))
             guard !Task.isCancelled else { return }
             let results = await search(trimmed, translationID)
             guard !Task.isCancelled else { return }

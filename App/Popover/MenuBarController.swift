@@ -25,7 +25,8 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         settingsStore: SettingsStore,
         poolStore: VersePoolStore,
         makeSettingsWindow: (_ initialTab: SettingsTab) -> SettingsWindowController,
-        firstLaunchFlag: FirstLaunchFlag
+        firstLaunchFlag: FirstLaunchFlag,
+        scheduler: any Scheduler = LiveScheduler()
     ) {
         let isFirstLaunch = firstLaunchFlag.isFirstLaunch
         self.statusItem = statusItem
@@ -57,7 +58,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         // leaving the window behind other apps, so opening is delayed.
         if isFirstLaunch {
             firstLaunchFlag.markLaunched()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.openSettings() }
+            _ = scheduler.schedule(after: 0.3) { [weak self] in self?.openSettings() }
         }
     }
 
