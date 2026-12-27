@@ -93,3 +93,40 @@ card:141367	3	('failure', 'step:start.process', 'inv:start.verse_shown')	change	
 card:f71c8b	3	('failure', 'step:start.menubar', 'inv:start.verse_shown')	change	change	A	A	8a12e308198b4f8b	owner
 card:b3aafb	3	('failure', 'step:start.process', 'inv:start.welcome_once')	change	change	A	A	faaaa78fb2d4a6f6	owner
 card:6bc56c	3	('failure', 'step:start.write_flag', 'inv:start.keeps_settings')	change	change	A	A	e84efd855354ec56	owner
+card:f51cf7	4	('gap', 'flow:release', 'gap:2a.rel12')	rule	keep	A	A	90378000efd6bbf8	owner
+card:f71d2e	4	('gap', 'flow:kept_copies', 'gap:2b.kc14')	rule	keep	A	A	3556da37f1b8c65c	owner
+card:48420d	4	('gap', 'inv:settings.widget_follows', 'gap:settings.02')	rule	keep	A	A	e46d3066808641c6	owner
+card:86e8f9	4	('gap', 'inv:settings.card_live', 'gap:settings.01')	rule	keep	A	A	725960fa0cc27c07	owner
+card:53d2ef	4	('gap', 'inv:rel.one_commit', 'gap:2a.rel23')	rule	keep	B	B	139e607b3894303e	owner
+card:cf24ce	4	('gap', 'inv:rel.one_commit', 'gap:2a.rel03')	rule	keep	B	B	6c4a2069cb12bfcc	owner
+card:ed8c1c	4	('gap', 'inv:rel.signed_notarized', 'gap:2a.rel01')	rule	keep	B	B	b7749d3220dd0079	owner
+card:76ceef	4	('gap', 'inv:rel.secrets_contained', 'gap:2a.rel04')	rule	keep	B	B	99ef470d75e1489d	owner
+card:83db0d	4	('gap', 'inv:settings.sharing_told', 'gap:settings.06')	rule	keep	A	A	615b32d2c5f19f60	owner
+card:d5af19	4	('gap', 'inv:rel.owner_chose', 'gap:2a.rel02')	rule	keep	B	B	fd922bee42f6a45a	owner
+card:db87db	4	('gap', 'inv:rel.right_to_distribute', 'gap:2a.rel07')	rule	keep	A	A	8530a3fbf8063c91	owner
+card:2cccf3	4	('gap', 'flow:ci_checks', 'gap:2a.rel22')	rule	keep	A	A	b1df2426c8b56b21	owner
+card:39ac58	4	('gap', 'flow:release_app_store', 'gap:2a.rel17')	rule	keep	B	B	420329f25aeb1083	owner
+card:92f545	4	('gap', 'inv:ci.checks_run', 'gap:2a.rel10')	rule	keep	B	B	978fe79514a42051	owner
+card:a1321a	4	('gap', 'inv:as.owner_uploads', 'gap:2a.rel09')	rule	keep	A	A	02c7dca515b0abfb	owner
+card:bc21a5	4	('gap', 'inv:rel.entitlements', 'gap:2a.rel05')	rule	keep	B	B	d888ee98755af63e	owner
+card:c7d89f	4	('gap', 'inv:rel.checksums', 'gap:2a.rel06')	rule	keep	A	A	ab6a6291bc74f617	owner
+card:08b650	4	('gap', 'inv:kept.told', 'gap:2a.kc02')	rule	keep	A	A	8d67332cfff1e045	owner
+card:26cfb2	4	('gap', 'inv:as.entitlements_match', 'gap:2a.rel08')	rule	keep	A	A	0943ca0f8e00c03e	owner
+card:4db2f8	4	('gap', 'inv:kept.stays_local', 'gap:2a.kc06')	rule	keep	A	A	106a04c1d7870b5b	owner
+card:4f9590	4	('unreferenced_invariant', 'inv:start.clock_moves_nothing')	change	change	B	B	425fe7f1cbde7bc7	owner
+card:64473a	4	('gap', 'inv:kept.reachable', 'gap:2a.kc05')	rule	keep	A	A	156ca0432142699e	owner
+card:72fe91	4	('gap', 'inv:settings.survive', 'gap:settings.03')	rule	keep	A	A	0a856f7a4cc7b396	owner
+card:81837e	4	('gap', 'inv:kept.unchanged_until_discard', 'gap:2a.kc01')	rule	keep	A	A	7283646143c13cde	owner
+card:9b62dc	4	('gap', 'inv:settings.no_silent_reset', 'gap:settings.04')	rule	keep	C	C	3f376d88604e7346	owner
+card:a9561b	4	('unreferenced_invariant', 'inv:data.malformed_json')	change	change	B	B	c4838a8ce48ce106	owner
+card:bd00d9	4	('unreferenced_invariant', 'inv:settings.usable')	change	change	B	B	17c70356e724f5d6	owner
+card:bf22b8	4	('gap', 'inv:gen.indexes_match', 'gap:2a.rel11')	defer	defer	C	C A + we can also say that that generated blob is the sole source of translations bundled in the app.	84f4b95a7216a5a1	owner
+card:e6ee8d	4	('gap', 'inv:kept.saved_exactly', 'gap:2a.kc03')	rule	keep	A	A	dba39ef4ae33c0aa	owner
+card:ea6104	4	('gap', 'inv:settings.usable', 'gap:settings.08')	rule	keep	A	A	9bdaf68049d2b338	owner
+card:f64fe3	4	('gap', 'inv:kept.discard_only_kept', 'gap:2a.kc04')	rule	keep	A	A	e026a4e5087d4fa4	owner
+card:f7c683	4	('gap', 'inv:settings.on_device', 'gap:settings.07')	rule	keep	A	A	2e0d8ade155bb150	owner
+card:cc04ec	4	('gap', 'state:git_tag', 'gap:2a.rel16')	rule	keep	A	A PR would get reviewed by me, only after review by me, we can merge. Also, i think useful invariant is that CI jobs have tags pinned by SHA.	2194483a0b699575	owner
+card:eeda03	4	('unwritten_state', 'state:settings_widget_own')	waive	keep	A	A	82600655ca334700	owner
+card:21509d	4	('gap', 'state:ci_runs', 'gap:2a.rel21')	rule	keep	A	A	6221ee7441d1cb7e	owner
+card:a6de4b	4	('gap', 'resource:translations_src', 'gap:2a.rel18')	rule	keep	A	A	96f1548559dcd7ed	owner
+card:25a365	4	('gap', 'party:actions_upstream', 'gap:2a.rel19')	rule	keep	A	A	2621d2286ed6820d	owner
