@@ -1,0 +1,102 @@
+symbol	kind	target	source	rule_id	line	direct
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	context			swift.notification.observe.queue	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	context	main		swift.notification.observe.queue	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	registers	App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)		swift.selector.action	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	Self.key		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	Self.marksKey		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	Self.poolsKey		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	context			swift.notification.observe.queue	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	context	main		swift.notification.observe.queue	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	registers	App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)		swift.selector.action	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	Self.key		swift.userdefaults.set	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	Self.marksKey		swift.userdefaults.set	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	Self.marksKey		swift.userdefaults.set	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	Self.marksKey		swift.userdefaults.set	130	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	Self.marksKey		swift.userdefaults.set	132	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	Self.marksKey		swift.userdefaults.set	75	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	Self.poolsKey		swift.userdefaults.set	105	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes	Self.marksKey		swift.userdefaults.set	146	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes	Self.poolsKey		swift.userdefaults.set	149	0
+App/Launch/FirstLaunchFlag.swift#FirstLaunchFlag.markLaunched()	writes	Self.key		swift.userdefaults.set	23	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	context	main		swift.notification.observe.queue	21	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	context	main		swift.notification.observe.queue	36	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	36	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	21	1
+App/Overlay/OverlayFrameTracker.swift#OverlayFrameTracker.init(panel:frameSaver:screen:storedFrame:screenChanges:)	context			swift.notification.observe.queue	46	1
+App/Overlay/OverlayFrameTracker.swift#OverlayFrameTracker.init(panel:frameSaver:screen:storedFrame:screenChanges:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	46	1
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	context			swift.notification.observe.queue	58	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	context	main		swift.notification.observe.queue	79	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	58	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	79	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	79	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	registers	App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)		swift.selector.action	42	1
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	writes	Self.key		swift.userdefaults.set	59	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	writes	Self.marksKey		swift.userdefaults.set	49	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	writes	Self.marksKey		swift.userdefaults.set	60	0
+App/Popover/MenuBarController.swift#MenuBarController.openSettings()	writes	Self.marksKey		swift.userdefaults.set	103	0
+App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)	entry	target-action		swift.selector.action	42	1
+App/Settings/General/GeneralSettingsTab.swift#GeneralSettingsTab.launchAtLogin	context			swift.notification.observe.queue	20	0
+App/Settings/General/GeneralSettingsTab.swift#GeneralSettingsTab.launchAtLogin	observes	NSApplication.didBecomeActiveNotification		swift.notification.observe	20	0
+App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.init(service:activations:)	context			swift.notification.observe.queue	61	1
+App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.init(service:activations:)	observes	NSApplication.didBecomeActiveNotification		swift.notification.observe	61	1
+App/Settings/SettingsWindowController.swift#SettingsWindowController.show()	writes	Self.marksKey		swift.userdefaults.set	88	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.discard(_:)	writes	Self.marksKey		swift.userdefaults.set	206	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.init(sources:marks:chooseDestination:write:)	writes	Self.marksKey		swift.userdefaults.set	131	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.refresh()	writes	Self.marksKey		swift.userdefaults.set	146	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	writes	Self.marksKey		swift.userdefaults.set	189	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	writes	Self.marksKey		swift.userdefaults.set	196	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	writes	Self.marksKey		swift.userdefaults.set	165	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	writes	Self.marksKey		swift.userdefaults.set	177	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	writes	Self.marksKey		swift.userdefaults.set	178	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.storeMarks(_:)	writes	Self.marksKey		swift.userdefaults.set	233	1
+App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.presentLaunchAlerts(of:language:)	writes	Self.marksKey		swift.userdefaults.set	33	0
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	writes	Self.marksKey		swift.userdefaults.set	54	0
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	writes	Self.marksKey		swift.userdefaults.set	61	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:)	writes			swift.userdefaults.set	73	1
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolve()	writes			swift.userdefaults.set	55	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolveDetached()	writes			swift.userdefaults.set	64	0
+Shared/Settings/SettingsStore.swift#SettingsStore.discardUnreadableSettings()	writes	Self.key		swift.userdefaults.set	70	1
+Shared/Settings/SettingsStore.swift#SettingsStore.persist()	writes	Self.key		swift.userdefaults.set	91	1
+Shared/Settings/SettingsStore.swift#SettingsStore.persist()	writes	Self.unreadableKey		swift.userdefaults.set	88	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.discardUnreadablePools()	writes	Self.poolsKey		swift.userdefaults.set	85	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.persist()	writes	Self.poolsKey		swift.userdefaults.set	153	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.persist()	writes	Self.unreadableKey		swift.userdefaults.set	150	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.discardUnreadableBag()	writes	Self.key		swift.userdefaults.set	102	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	writes	Self.key		swift.userdefaults.set	71	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	writes	Self.unreadableKey		swift.userdefaults.set	71	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:)	writes	Self.key		swift.userdefaults.set	50	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:)	writes	Self.unreadableKey		swift.userdefaults.set	50	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:using:)	writes	Self.key		swift.userdefaults.set	59	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:using:)	writes	Self.unreadableKey		swift.userdefaults.set	59	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.init(sharedDefaults:)	writes			swift.userdefaults.set	44	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	writes	Self.key		swift.userdefaults.set	135	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	writes	Self.unreadableKey		swift.userdefaults.set	131	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	writes	Self.unreadableKey		swift.userdefaults.set	133	1
+Shared/Verses/VerseCache.swift#VerseCache.init(sharedDefaults:now:)	writes			swift.userdefaults.set	49	0
+Shared/Verses/VerseCache.swift#VerseCache.load()	writes			swift.userdefaults.set	55	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	writes			swift.userdefaults.set	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	writes	Self.key		swift.userdefaults.set	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	writes	Self.unreadableKey		swift.userdefaults.set	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)~3	writes	Self.key		swift.userdefaults.set	96	1
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)~3	writes	Self.unreadableKey		swift.userdefaults.set	94	1
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	Self.key		swift.userdefaults.set	51	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	Self.key		swift.userdefaults.set	52	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	Self.unreadableKey		swift.userdefaults.set	51	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	Self.unreadableKey		swift.userdefaults.set	52	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	writes	Self.key		swift.userdefaults.set	96	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	writes	Self.unreadableKey		swift.userdefaults.set	96	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes			swift.userdefaults.set	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes			swift.userdefaults.set	26	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes	Self.key		swift.userdefaults.set	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes	Self.unreadableKey		swift.userdefaults.set	27	0
+Widget/WidgetStores.swift#WidgetStores.reader()	writes			swift.userdefaults.set	26	0
+Widget/WidgetStores.swift#WidgetStores.reader()	writes			swift.userdefaults.set	27	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	writes			swift.userdefaults.set	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	writes			swift.userdefaults.set	15	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	writes			swift.userdefaults.set	16	0
