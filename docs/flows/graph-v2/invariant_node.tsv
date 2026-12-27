@@ -550,3 +550,63 @@ inv:data.malformed_json	step:ci.checks	none	a build, release or CI step, not the
 inv:data.malformed_json	step:ci.build	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
 inv:data.malformed_json	step:ci.test	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
 inv:data.malformed_json	step:gen.regenerate	none	a build, release or CI step, not the app or the widget; it reads no JSON the app or widget stores
+inv:data.malformed_json	step:login.choose	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:login.open_login_items	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:login.read_status	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:login.register	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:login.show_result	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:quit.choose	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:quit.terminate	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:reopen.open_settings	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:reopen.request	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:settings.commit_number	none	hands a new value on; Settings saved is the step that writes it
+inv:data.malformed_json	step:settings.edit	none	hands a new value on; Settings saved is the step that writes it
+inv:data.malformed_json	step:settings.open_window	preserves	
+inv:data.malformed_json	step:settings.other_surface	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.overlay_apply	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.persist	preserves	
+inv:data.malformed_json	step:settings.poll	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.rearm	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.shared_warning	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.translation_fetch	preserves	
+inv:data.malformed_json	step:settings.views_redraw	none	redraws from the observed store; it reads no JSON itself
+inv:data.malformed_json	step:settings.widget_open	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.widget_read	preserves	
+inv:data.malformed_json	step:settings.widget_reload	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.widget_render	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:settings.widget_timeline	preserves	
+inv:data.malformed_json	step:start.card	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.first_launch_check	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.first_verse	preserves	
+inv:data.malformed_json	step:start.fresh_verse	preserves	
+inv:data.malformed_json	step:start.menubar	preserves	
+inv:data.malformed_json	step:start.menus	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.pool_handoff	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.process	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.refresh_due	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.schedule	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.settings	preserves	
+inv:data.malformed_json	step:start.settings_backup	preserves	
+inv:data.malformed_json	step:start.welcome	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.widget_reload	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:start.write_flag	none	touches no JSON the app or widget stores
+inv:data.malformed_json	step:window.close	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:window.close_request	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:window.dock_hidden	none	reads and writes no JSON the app stores
+inv:data.malformed_json	step:window.last_check	none	reads and writes no JSON the app stores
+inv:app.findable	step:settings.commit_number	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.edit	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.open_window	preserves	
+inv:app.findable	step:settings.other_surface	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.overlay_apply	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.persist	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.poll	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.rearm	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.shared_warning	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.translation_fetch	none	changes or carries a setting; the menu bar item and the Dock icon do not change
+inv:app.findable	step:settings.views_redraw	preserves	
+inv:app.findable	step:settings.widget_open	none	runs in the widget; it changes no menu bar item or Dock icon of the app
+inv:app.findable	step:settings.widget_read	none	runs in the widget; it changes no menu bar item or Dock icon of the app
+inv:app.findable	step:settings.widget_reload	none	runs in the widget; it changes no menu bar item or Dock icon of the app
+inv:app.findable	step:settings.widget_render	none	runs in the widget; it changes no menu bar item or Dock icon of the app
+inv:app.findable	step:settings.widget_timeline	none	runs in the widget; it changes no menu bar item or Dock icon of the app

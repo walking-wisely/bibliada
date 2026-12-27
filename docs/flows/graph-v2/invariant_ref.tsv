@@ -70,3 +70,14 @@ inv:as.owner_uploads	state:asc_build	the uploaded build
 inv:ci.checks_run	state:ci_runs	the results the pull request shows
 inv:gen.indexes_match	state:generated_indexes	the committed generated files
 inv:gen.indexes_match	resource:translations_src	the input they are generated from
+inv:start.clock_moves_nothing	state:verse_cache_group	the time of the last fetch is kept with the cached verse the widget shows from
+inv:start.clock_moves_nothing	state:verse_cache_app	the same cached verse and fetch time in the app's own copy
+inv:settings.widget_only_from_app	state:settings_group	the one place a setting is stored, which every widget follows
+inv:settings.widget_only_from_app	state:settings_widget_own	the widget's own preferences, where nothing may write a setting
+inv:settings.usable	state:settings_group	the stored value the controls must show
+inv:settings.usable	state:settings_app	the stored value the controls show when the App Group is not granted
+inv:data.malformed_json	state:kept_backup	the copy kept so that nothing a rewrite would lose is dropped
+inv:data.malformed_json	state:settings_group	settings are read as JSON and salvaged by field
+inv:data.malformed_json	state:pools_group	verse pools are read as JSON and salvaged by item
+inv:data.malformed_json	state:verse_cache_group	the cached verse is derived state and replaced whole
+inv:data.malformed_json	state:shuffle_bag_group	the shuffle bag is derived state and replaced whole
