@@ -66,6 +66,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 let cache = await SharedDefaults.verseCache.resolveDetached()
                 let verseCache = VerseCache(store: cache.store)
                 let settingsStore = await SettingsStore(store: settings.store, isShared: settings.isShared)
+                await ShuffleBagStore().refresh()
                 return LaunchStores(
                     settingsStore: settingsStore,
                     poolStore: await VersePoolStore(store: pools.store),

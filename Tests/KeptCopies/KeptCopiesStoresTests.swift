@@ -15,6 +15,7 @@ struct KeptCopiesStoresTests {
         let pools = VersePoolStore(defaults: suite.defaults)
         let verse = await KeptVerseBridge(cache: VerseCache(defaults: suite.defaults))
         let bag = ShuffleBagStore(defaults: suite.defaults)
+        await bag.refresh()
         let model = KeptCopies(
             sources: [
                 KeptCopySource(kind: .settings, copy: { settings.keptUnreadableSettings }, discard: { settings.discardUnreadableSettings() }),
