@@ -37,12 +37,13 @@ struct ReferenceParseResult: Hashable, Sendable {
 /// Parses typed scripture references into canonical `VerseRange`s for the omnibar, pasted text
 /// and plain-text import alike.
 ///
-/// Accepts forms such as `Ps 23`, `Psalm 23:1-6`, `1Cor13:4-7`, `PSA.23.1` and each bundled
-/// translation's book names (`Пс 23`). Fragments are split on `;`, commas and line breaks of any
-/// kind (LF, CR, CRLF); after a comma a bare number continues the previous book and chapter
-/// (`Rom 8:28, 31`).
+/// Accepts forms such as `Ps 23`, `Psalm 23:1-6`, `1Cor13:4-7`, `PSA.23.1`, each bundled
+/// translation's book names and the Ukrainian abbreviations of `ukrainianAliases` (`Пс 23`,
+/// `Рим. 8:28`, `1Кор 13`), so Ukrainian works anywhere English does. Fragments are split on `;`,
+/// commas and line breaks of any kind (LF, CR, CRLF); after a comma a bare verse or verse span
+/// continues the previous book and chapter (`Rom 8:28, 31`, `Рим 8:28, 31-39`).
 ///
-/// A book matches by canon id, a bundled translation's name or an alias, exactly or by a prefix
+/// A book matches by canon id, a bundled translation's name or an alias (English or Ukrainian), exactly or by a prefix
 /// only one book has, ignoring case, diacritics, spaces and punctuation; anything else fails as
 /// `unknownBook`. Chapter and verse are ASCII digits, and a span's two ends are joined by any dash
 /// (`-`, `–`, `—`, the other Unicode dashes, `−`), with spaces allowed around `:` and the dash. A
@@ -132,8 +133,8 @@ enum ReferenceParser {
         }
 
         var (namePart, numberPart) = splitBookName(fragment)
-        // A digits-only fragment is a continuation; otherwise "3" would prefix-match 3 John.
-        if !namePart.isEmpty, namePart.allSatisfy(\.isNumber), carryingBook != nil {
+        // A fragment with no letters is a continuation; otherwise "3" would prefix-match 3 John.
+        if !namePart.isEmpty, !fragment.contains(where: \.isLetter), carryingBook != nil {
             numberPart = fragment
             namePart = ""
         }
@@ -155,6 +156,9 @@ enum ReferenceParser {
 
         let sides = numbers.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
         if sides.count == 1 {
+            if namePart.isEmpty, let chapter = carryingChapter, let verses = parseVerseSpan(sides[0]) {
+                return validate(VerseRange(book: bookID, chapter: chapter, verses: verses))
+            }
             guard let value = number(sides[0]) else { return .failure(.malformed) }
             if namePart.isEmpty, let chapter = carryingChapter {
                 return validate(VerseRange(book: bookID, chapter: chapter, verses: value...value))
@@ -168,7 +172,7 @@ enum ReferenceParser {
     }
 
     /// Parses `28` or `28-39` (any dash), rejecting a reversed span and a dangling dash.
-    private static func parseVerseSpan(_ text: String) -> ClosedRange<Int>? {
+    private static func parseVerseSpan<S: StringProtocol>(_ text: S) -> ClosedRange<Int>? {
         let normalized = String(text.map { isDash($0) ? "-" : $0 })
         let parts = normalized.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
         guard let lower = number(parts[0]) else { return nil }
@@ -235,7 +239,7 @@ enum ReferenceParser {
                 result.exact[normalize(name)] = book.bookID
             }
         }
-        for (alias, bookID) in aliases {
+        for (alias, bookID) in aliases.merging(ukrainianAliases, uniquingKeysWith: { first, _ in first }) {
             result.exact[normalize(alias)] = bookID
         }
         return result

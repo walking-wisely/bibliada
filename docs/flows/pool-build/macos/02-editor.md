@@ -41,7 +41,7 @@ covers:
 ## Add by reference
 
 - Comes after: Open the editor.
-- Does: Return or Add parses the omnibar text with `ReferenceParser` (`;`, newline, comma split; comma continues the previous book; book names from every bundled translation, unique prefixes, aliases; spans past a chapter's end are clamped). Each parsed range is appended as one rule, include or exclude per the checkbox. Failures stay in the field and are listed in orange until the next commit. A refused add leaves the field as typed. Book completions show while typing.
+- Does: Return or Add parses the omnibar text with `ReferenceParser` (`;`, newline, comma split; comma continues the previous book and chapter with a bare verse or verse span (`Rom 8:28, 31-39`); book names from every bundled translation, unique prefixes, English and Ukrainian aliases (`Рим 8:28`, `Мт 5:3`); spans past a chapter's end are clamped). Each parsed range is appended as one rule, include or exclude per the checkbox. Failures stay in the field and are listed in orange until the next commit. A refused add leaves the field as typed. Book completions show while typing.
 - Runs as: app process, main actor.
 - Reads / writes: reads `canon.json`; writes `versePools.v1`.
 - State move: rules: n → n+k.
