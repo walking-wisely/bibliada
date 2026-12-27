@@ -11,13 +11,13 @@ struct ShuffleBagStateTests {
         return Data(#"{"fingerprint":"\#(fingerprint)","remaining":["PSA.119.1","PSA 119 2"]}"#.utf8)
     }
 
-    @Test func aBagWithAKeyThatDoesNotParseDoesNotDecode() {
+    @Test func aBagWithAKeyThatDoesNotParseDoesNotDecode() async {
         let data = Self.bagWithUnparsableKey(pool: ShuffleBagFixtures.pool(), resolved: ShuffleBagFixtures.psalm(3))
 
         #expect(throws: (any Error).self) { try JSONDecoder().decode(ShuffleBagState.self, from: data) }
     }
 
-    @Test func aStoredBagWithAKeyThatDoesNotParseIsKeptAndDrawsDealFromANewBag() {
+    @Test func aStoredBagWithAKeyThatDoesNotParseIsKeptAndDrawsDealFromANewBag() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let pool = ShuffleBagFixtures.pool()
@@ -27,7 +27,7 @@ struct ShuffleBagStateTests {
         let store = ShuffleBagStore(defaults: suite.defaults)
         var generator = SeededGenerator(seed: 3)
 
-        let dealt = (0..<3).compactMap { _ in store.draw(pool: pool, resolved: resolved, using: &generator)?.key }
+        let dealt = await store.deal(3, pool: pool, resolved: resolved, using: &generator)
 
         #expect(Set(dealt) == Set(resolved.map(\.key)))
         #expect(dealt.count == 3)
@@ -40,13 +40,13 @@ struct ShuffleBagStateTests {
         return Data(#"{"fingerprint":"\#(fingerprint)","remaining":["PSA.119.1","PSA.119.2","PSA.119.2"]}"#.utf8)
     }
 
-    @Test func aBagHoldingAKeyTwiceDoesNotDecode() {
+    @Test func aBagHoldingAKeyTwiceDoesNotDecode() async {
         let data = Self.bagWithAKeyTwice(pool: ShuffleBagFixtures.pool(), resolved: ShuffleBagFixtures.psalm(3))
 
         #expect(throws: (any Error).self) { try JSONDecoder().decode(ShuffleBagState.self, from: data) }
     }
 
-    @Test func aStoredBagHoldingAKeyTwiceIsKeptAndDrawsDealEachReferenceOnce() {
+    @Test func aStoredBagHoldingAKeyTwiceIsKeptAndDrawsDealEachReferenceOnce() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let pool = ShuffleBagFixtures.pool()
@@ -56,7 +56,7 @@ struct ShuffleBagStateTests {
         let store = ShuffleBagStore(defaults: suite.defaults)
         var generator = SeededGenerator(seed: 3)
 
-        let dealt = (0..<3).compactMap { _ in store.draw(pool: pool, resolved: resolved, using: &generator)?.key }
+        let dealt = await store.deal(3, pool: pool, resolved: resolved, using: &generator)
 
         #expect(dealt.sorted() == resolved.map(\.key).sorted())
         #expect(ShuffleBagStoreTests.suite(suite, holds: stored))

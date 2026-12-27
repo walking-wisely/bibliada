@@ -48,7 +48,9 @@ actor VerseProvider {
         let cached = await verseCache.load()?.verse
         let pool = await activePool()
         let source = source(pool: pool, translations: Self.bundled(enabledTranslations))
-        let result = Self.pick(from: source, avoiding: cached, shuffleBag: shuffleBag, using: &generator)
+        var drawGenerator = generator
+        let result = await Self.pick(from: source, avoiding: cached, shuffleBag: shuffleBag, using: &drawGenerator)
+        generator = drawGenerator
         await verseCache.save(result)
         return result
     }
@@ -83,8 +85,9 @@ actor VerseProvider {
         from source: DrawSource,
         avoiding cached: Verse?,
         shuffleBag: ShuffleBagStore,
-        using generator: inout some RandomNumberGenerator
-    ) -> Verse {
+        using generator: inout some RandomNumberGenerator,
+        isolation: isolated (any Actor)? = #isolation
+    ) async -> Verse {
         let translations = source.identity.translations
         let isCached = { (reference: VerseReference) -> Bool in
             guard let cached,
@@ -93,7 +96,7 @@ actor VerseProvider {
             }
             return TranslationCatalog.verse(reference: reference, translationID: cached.translation)?.reference == cached.reference
         }
-        if let reference = shuffleBag.draw(deck: source.deck, avoiding: isCached, using: &generator) {
+        if let reference = await shuffleBag.draw(deck: source.deck, avoiding: isCached, using: &generator, isolation: isolation) {
             let key = reference.key
             if let translationID = zip(translations, source.keySets)
                 .filter({ $0.1.contains(key) })

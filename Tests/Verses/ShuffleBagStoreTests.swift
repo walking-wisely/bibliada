@@ -19,17 +19,17 @@ struct ShuffleBagStoreTests {
         (suite.defaults.persistentDomain(forName: suite.name) ?? [:]) as NSDictionary
     }
 
-    @Test func aBagStoredByTheFirstReleaseDecodes() throws {
+    @Test func aBagStoredByTheFirstReleaseDecodes() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try Self.storeSample(in: suite)
 
-        let state = ShuffleBagStore(defaults: suite.defaults).loadReleased()
+        let state = await ShuffleBagStore(defaults: suite.defaults).loadReleased()
 
         #expect(state == ShuffleBagState(fingerprint: "41d84ccea8410920", remaining: ["PSA.23.3", "PSA.23.1", "PSA.23.4"]))
     }
 
-    @Test func aBagStoredByTheFirstReleaseContinuesWhereItLeftOff() throws {
+    @Test func aBagStoredByTheFirstReleaseContinuesWhereItLeftOff() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try Self.storeSample(in: suite)
@@ -37,14 +37,12 @@ struct ShuffleBagStoreTests {
         let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
         var generator = SeededGenerator(seed: 1)
 
-        let dealt = (0..<3).compactMap { _ in
-            store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)?.key
-        }
+        let dealt = await store.deal(3, pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)
 
         #expect(dealt == ["PSA.23.4", "PSA.23.1", "PSA.23.3"])
     }
 
-    @Test func drawsLeaveTheReleasedBagUnderItsKeyByteForByte() throws {
+    @Test func drawsLeaveTheReleasedBagUnderItsKeyByteForByte() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try Self.storeSample(in: suite)
@@ -52,12 +50,12 @@ struct ShuffleBagStoreTests {
         let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
         var generator = SeededGenerator(seed: 1)
 
-        for _ in 0..<5 { _ = store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator) }
+        for _ in 0..<5 { _ = await store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator) }
 
         #expect(suite.defaults.data(forKey: ShuffleBagFixtures.key) == (try ShuffleBagFixtures.sample("shuffle-bag-v1")))
     }
 
-    @Test func aRoundOfTheSecondShapeContinuesWhereItLeftOff() throws {
+    @Test func aRoundOfTheSecondShapeContinuesWhereItLeftOff() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try ShuffleBagFixtures.sample("shuffle-bag-v2"), forKey: ShuffleBagFixtures.roundKey)
@@ -65,15 +63,13 @@ struct ShuffleBagStoreTests {
         let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
         var generator = SeededGenerator(seed: 1)
 
-        let dealt = (0..<6).compactMap { _ in
-            store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)?.key
-        }
+        let dealt = await store.deal(6, pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)
 
         #expect(Array(dealt.prefix(2)) == ["PSA.23.1", "PSA.23.3"])
         #expect(Set(dealt.suffix(4)) == Set(ShuffleBagFixtures.sampleResolved.map(\.key)))
     }
 
-    @Test func aStoredRoundWinsOverTheReleasedBag() throws {
+    @Test func aStoredRoundWinsOverTheReleasedBag() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try Self.storeSample(in: suite)
@@ -82,15 +78,13 @@ struct ShuffleBagStoreTests {
         let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
         var generator = SeededGenerator(seed: 1)
 
-        let dealt = (0..<2).compactMap { _ in
-            store.draw(pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)?.key
-        }
+        let dealt = await store.deal(2, pool: pool, resolved: ShuffleBagFixtures.sampleResolved, using: &generator)
 
         #expect(dealt == ["PSA.23.1", "PSA.23.3"])
     }
 
     @Test(arguments: ShuffleBagFixtures.unreadableRounds)
-    func anUnreadableRoundStartsANewRoundInsteadOfTheReleasedBag(bag: UnreadableBag) throws {
+    func anUnreadableRoundStartsANewRoundInsteadOfTheReleasedBag(bag: UnreadableBag) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try Self.storeSample(in: suite)
@@ -99,21 +93,21 @@ struct ShuffleBagStoreTests {
         let pool = ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID)
         let deck = ShuffleBagFixtures.deck(pool, ShuffleBagFixtures.sampleResolved)
 
-        #expect(store.current(in: deck) == nil)
+        #expect(await store.current(in: deck) == nil)
     }
 
-    @Test func aReleasedBagIsContinuedOnlyWhileNoRoundIsStored() throws {
+    @Test func aReleasedBagIsContinuedOnlyWhileNoRoundIsStored() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try Self.storeSample(in: suite)
         let store = ShuffleBagStore(defaults: suite.defaults)
         let deck = ShuffleBagFixtures.deck(ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID), ShuffleBagFixtures.sampleResolved)
 
-        #expect(store.current(in: deck)?.remainingCount == 3)
-        #expect(store.load() == nil)
+        #expect(await store.current(in: deck)?.remainingCount == 3)
+        #expect(await store.load() == nil)
     }
 
-    @Test func drawsFromTwoStoresOverOneSuiteNeverRepeatUntilEveryReferenceIsDealt() {
+    @Test func drawsFromTwoStoresOverOneSuiteNeverRepeatUntilEveryReferenceIsDealt() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = ShuffleBagStore(defaults: suite.defaults)
@@ -122,15 +116,17 @@ struct ShuffleBagStoreTests {
         let resolved = ShuffleBagFixtures.psalm(11)
         var generator = SeededGenerator(seed: 4)
 
-        let dealt = (0..<11).compactMap { index in
-            (index % 3 == 0 ? widget : app).draw(pool: pool, resolved: resolved, using: &generator)?.key
+        var dealt: [String] = []
+        for index in 0..<11 {
+            let store = index % 3 == 0 ? widget : app
+            if let reference = await store.draw(pool: pool, resolved: resolved, using: &generator) { dealt.append(reference.key) }
         }
 
         #expect(dealt.count == 11)
         #expect(Set(dealt) == Set(resolved.map(\.key)))
     }
 
-    @Test func aStoreOnUsableSharedDefaultsDealsFromTheSuiteTheOtherStoreReads() throws {
+    @Test func aStoreOnUsableSharedDefaultsDealsFromTheSuiteTheOtherStoreReads() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let shared = SharedDefaults(suiteName: suite.name, probeKey: "shuffleBagTestProbe")
@@ -140,53 +136,53 @@ struct ShuffleBagStoreTests {
         let resolved = ShuffleBagFixtures.psalm(4)
         var generator = SeededGenerator(seed: 9)
 
-        let first = try #require(app.draw(pool: pool, resolved: resolved, using: &generator))
-        let rest = (0..<3).compactMap { _ in widget.draw(pool: pool, resolved: resolved, using: &generator)?.key }
+        let first = try #require(await app.draw(pool: pool, resolved: resolved, using: &generator))
+        let rest = await widget.deal(3, pool: pool, resolved: resolved, using: &generator)
 
         #expect(Set(rest + [first.key]) == Set(resolved.map(\.key)))
     }
 
-    @Test func loadingTheReleasedBagWritesNothing() throws {
+    @Test func loadingTheReleasedBagWritesNothing() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try Self.storeSample(in: suite)
         let before = Self.snapshot(suite)
 
-        _ = ShuffleBagStore(defaults: suite.defaults).loadReleased()
+        _ = await ShuffleBagStore(defaults: suite.defaults).loadReleased()
 
         #expect(Self.snapshot(suite) == before)
     }
 
     @Test(arguments: ShuffleBagFixtures.unreadable)
-    func loadingAnUnreadableBagWritesNothing(bag: UnreadableBag) {
+    func loadingAnUnreadableBagWritesNothing(bag: UnreadableBag) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(bag.value, forKey: ShuffleBagFixtures.key)
         let before = Self.snapshot(suite)
 
-        let state = ShuffleBagStore(defaults: suite.defaults).loadReleased()
+        let state = await ShuffleBagStore(defaults: suite.defaults).loadReleased()
 
         #expect(state == nil)
         #expect(Self.snapshot(suite) == before)
     }
 
     @Test(arguments: ShuffleBagFixtures.unreadable)
-    func anUnreadableBagIsKeptUnchangedWhenADrawReplacesIt(bag: UnreadableBag) throws {
+    func anUnreadableBagIsKeptUnchangedWhenADrawReplacesIt(bag: UnreadableBag) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(bag.value, forKey: ShuffleBagFixtures.key)
         let store = ShuffleBagStore(defaults: suite.defaults)
         var generator = SeededGenerator(seed: 2)
 
-        let reference = store.draw(pool: ShuffleBagFixtures.pool(), resolved: ShuffleBagFixtures.psalm(3), using: &generator)
+        let reference = await store.draw(pool: ShuffleBagFixtures.pool(), resolved: ShuffleBagFixtures.psalm(3), using: &generator)
 
         #expect(reference != nil)
-        #expect(store.load() != nil)
+        #expect(await store.load() != nil)
         #expect(Self.suite(suite, holds: bag.value))
     }
 
     @Test(arguments: ShuffleBagFixtures.unreadable)
-    func theKeptUnreadableBagSurvivesLaterDraws(bag: UnreadableBag) {
+    func theKeptUnreadableBagSurvivesLaterDraws(bag: UnreadableBag) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(bag.value, forKey: ShuffleBagFixtures.key)
@@ -196,7 +192,7 @@ struct ShuffleBagStoreTests {
         var generator = SeededGenerator(seed: 6)
 
         for index in 0..<7 {
-            _ = (index.isMultiple(of: 2) ? app : widget).draw(pool: pool, resolved: ShuffleBagFixtures.psalm(3), using: &generator)
+            _ = await (index.isMultiple(of: 2) ? app : widget).draw(pool: pool, resolved: ShuffleBagFixtures.psalm(3), using: &generator)
         }
 
         #expect(Self.suite(suite, holds: bag.value))

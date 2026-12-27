@@ -39,3 +39,13 @@ VerseCache.save	store	write	shared	state:verse_cache_shared	Writes the cached ve
 VerseCache.keepsUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing
 VerseCache.keptUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing
 VerseCache.discardUnreadableVerse	store	delete	shared	state:kept_backup	Removes the backup key, and a stored value that cannot be read
+ShuffleBagStore.draw	store	write	shared	state:shuffle_bag_shared	Reads the bag keys, then writes the round, first copying a value a rewrite would lose to the backup key; app-private copy when the App Group is not granted
+ShuffleBagStore.save	store	write	shared	state:shuffle_bag_shared	Writes the round, first copying a value a rewrite would lose to the backup key
+ShuffleBagStore.load	store	read	shared	state:shuffle_bag_shared	Reads the round key; writes nothing
+ShuffleBagStore.loadReleased	store	read	shared	state:shuffle_bag_shared	Reads the bag key released versions write; writes nothing
+ShuffleBagStore.current	store	read	shared	state:shuffle_bag_shared	Reads the bag keys; writes nothing
+ShuffleBagStore.refresh	store	read	shared	state:shuffle_bag_shared	Re-reads the round, released bag and backup keys into memory; writes nothing
+ShuffleBagStore.flush	store	call	shared	state:shuffle_bag_shared	Returns once every queued discard has landed
+ShuffleBagStore.keepsUnreadableBag	store	read	shared	state:kept_backup	From the values last read or written; no I/O
+ShuffleBagStore.keptUnreadableBag	store	read	shared	state:kept_backup	From the values last read or written; no I/O
+ShuffleBagStore.discardUnreadableBag	store	delete	shared	state:kept_backup	Removes the backup key, and a round that cannot be read; stores an empty round when the kept copy is the released bag
