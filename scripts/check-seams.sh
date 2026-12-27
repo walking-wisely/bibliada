@@ -56,6 +56,9 @@ hits=$(find App Widget Shared -name '*.swift' -print0 | xargs -0 awk '
 hits=$(grep -rnE '\.resolve\(\)' App Widget --include='*.swift' | grep -vE ':[0-9]+:\s*//' || true)
 [ -n "$hits" ] && fail "App or Widget calls SharedDefaults.resolve(), which blocks; use resolveDetached()" "$hits"
 
+hits=$(grep -rn 'com\.bibliada\.verse-widget' App Widget Shared --include='*.swift' | grep -v '^Shared/Verses/WidgetKind\.swift:' | grep -vE ':[0-9]+:\s*//' || true)
+[ -n "$hits" ] && fail "the widget kind string is typed outside WidgetKind; read WidgetKind.verse" "$hits"
+
 scripts/check-layers.py || status=1
 scripts/check-failures.py || status=1
 scripts/check-manifest.sh || status=1

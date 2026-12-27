@@ -35,6 +35,7 @@ SettingsStore.flush	store	call	shared	state:settings_shared	Returns once every q
 SettingsStore.keptUnreadableSettings	store	read	shared	state:settings_kept	From the values last read or written; no I/O
 SettingsStore.discardUnreadableSettings	store	delete	shared	state:settings_kept	Removes the backup key and rewrites a stored value that did not all load
 VerseCache.load	store	read	shared	state:verse_cache_shared	Reads the cached verse; app-private copy when the App Group is not granted
+VerseCache.loadUsable	store	read	shared	state:verse_cache_shared	Reads the cached verse and keeps it only in the translation a draw would use; writes nothing
 VerseCache.save	store	write	shared	state:verse_cache_shared	Writes the cached verse, first copying a value a rewrite would lose to the backup key
 VerseCache.keepsUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing
 VerseCache.keptUnreadableVerse	store	read	shared	state:kept_backup	Reads the cache and backup keys; writes nothing

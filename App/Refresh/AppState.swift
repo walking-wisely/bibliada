@@ -87,7 +87,7 @@ final class AppState {
     /// Starts from the cached verse, or a bundled one when there is no cache.
     init(
         settings: @escaping () -> AppSettings,
-        cachedVerse: () -> CachedVerse?,
+        cachedVerse: () -> UsableVerse?,
         bundledVerse: (_ enabledTranslations: [String]) -> Verse,
         nextVerse: @escaping (_ enabledTranslations: [String]) async -> Verse,
         now: @escaping () -> Date,

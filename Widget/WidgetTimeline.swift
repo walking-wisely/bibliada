@@ -4,8 +4,8 @@ import Foundation
 /// provider only wraps them in entries.
 ///
 /// There are `entryCount(interval:)` entries, about a day's worth and at least one. The first is
-/// dated now and shows the cached verse when that verse is in the translation a draw would use
-/// (the settings translation, or the default one when that is not bundled) and no refresh is due
+/// dated now and shows the cached verse when it is a `UsableVerse` (in the translation a draw would
+/// use) and no refresh is due
 /// by `RefreshTiming`; otherwise it shows a verse from `draw`, which is called only then and only
 /// once. Each later entry comes at the next refresh after the one before, one interval apart and
 /// counted from the last fetch. Later entries show the other curated verses in the first verse's
@@ -40,11 +40,18 @@ struct WidgetTimeline: Sendable {
         max(1, min(maxEntries, Int(24 * 60 * 60 / interval)))
     }
 
+    /// The verse a snapshot shows: the cached one when usable and not due, else a bundled one in the settings translation.
+    static func snapshotVerse(settings: AppSettings, cached: UsableVerse?, now: Date) -> Verse {
+        let timing = RefreshTiming(lastFetch: cached?.fetchedAt ?? .distantPast, now: now, interval: interval(for: settings))
+        if let cached, !timing.needsNewVerse(cached: cached) { return cached.verse }
+        return VerseProvider.bundledRandom(enabledTranslations: [settings.translationID])
+    }
+
     /// Builds the timeline for `translationID` at `interval` seconds (at least 60) from the cached verse and the time now.
     static func build(
         translationID: String,
         interval: TimeInterval,
-        cached: CachedVerse?,
+        cached: UsableVerse?,
         now: Date,
         draw: () async -> Verse,
         curated: (_ translationID: String) -> [Verse] = VerseProvider.curatedVerses(translationID:),
@@ -52,8 +59,7 @@ struct WidgetTimeline: Sendable {
     ) async -> WidgetTimeline {
         let timing = RefreshTiming(lastFetch: cached?.fetchedAt ?? .distantPast, now: now, interval: interval)
         let firstVerse: Verse
-        let drawnTranslation = VerseProvider.bundled([translationID])[0]
-        if let cached, !timing.needsNewVerse(cached: cached, translationID: drawnTranslation) {
+        if let cached, !timing.needsNewVerse(cached: cached) {
             firstVerse = cached.verse
         } else {
             firstVerse = await draw()

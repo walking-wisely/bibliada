@@ -15,7 +15,7 @@ struct BibliadaWidgetBundle: WidgetBundle {
 /// The `kind` string identifies placed widgets, so changing it orphans existing ones.
 struct VerseWidget: Widget {
     /// Identifies placed widgets; changing it orphans existing ones.
-    let kind: String = "com.bibliada.verse-widget"
+    let kind: String = WidgetKind.verse
 
     /// Configures the widget's timeline provider, families and themed background.
     var body: some WidgetConfiguration {
@@ -23,7 +23,7 @@ struct VerseWidget: Widget {
             kind: kind,
             provider: VerseTimelineProvider(
                 stores: { await WidgetStores.shared.reader() },
-                cachedVerse: { await VerseCache.load() },
+                cachedVerse: { await VerseCache().loadUsable(translationID: $0) },
                 nextVerse: { await WidgetStores.verseProvider.nextVerse(enabledTranslations: $0) }
             )
         ) { entry in

@@ -71,7 +71,7 @@ widget corner radius and size come from the system.
 | Method | Behavior |
 |---|---|
 | `placeholder` | `VerseProvider.bundledRandom()` — offline and instant |
-| `snapshot` | `VerseCache.load()?.verse`, else `bundledRandom()`. **Never** hits the network |
+| `snapshot` | the cached verse when it is in the settings translation and not due, else `bundledRandom()`. **Never** hits the network |
 | `timeline` | `WidgetStoreReader` re-reads the settings and pool stores first, then `WidgetStores.verseProvider.nextVerse` draws from the pool the app stored last when a new verse is due |
 
 `timeline` builds **multiple** entries — one per interval, capped at 24, covering roughly the

@@ -51,7 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         /// The pool store.
         let poolStore: VersePoolStore
         /// The verse cached by the last run, read once for the first display.
-        let cachedVerse: CachedVerse?
+        let cachedVerse: UsableVerse?
         /// The kept verse copy as read at launch.
         let keptVerse: KeptVerseBridge
     }
@@ -65,10 +65,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 let pools = await SharedDefaults.versePools.resolveDetached()
                 let cache = await SharedDefaults.verseCache.resolveDetached()
                 let verseCache = VerseCache(store: cache.store)
+                let settingsStore = await SettingsStore(store: settings.store, isShared: settings.isShared)
                 return LaunchStores(
-                    settingsStore: await SettingsStore(store: settings.store, isShared: settings.isShared),
+                    settingsStore: settingsStore,
                     poolStore: await VersePoolStore(store: pools.store),
-                    cachedVerse: await verseCache.load(),
+                    cachedVerse: await verseCache.loadUsable(translationID: settingsStore.settings.translationID),
                     keptVerse: await KeptVerseBridge(cache: verseCache)
                 )
             },
@@ -102,7 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Keeps the stores, then runs the launch steps after the defaults in `LaunchStep` order.
     private func launch(
-        settingsStore: SettingsStore, poolStore: VersePoolStore, cachedVerse: CachedVerse?, keptVerse: KeptVerseBridge
+        settingsStore: SettingsStore, poolStore: VersePoolStore, cachedVerse: UsableVerse?, keptVerse: KeptVerseBridge
     ) {
         launchInputs = LaunchInputs(
             settingsStore: settingsStore, poolStore: poolStore, cachedVerse: cachedVerse, keptVerse: keptVerse
@@ -185,7 +186,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Builds the verse state over the stores, with its overlay factory.
-    private func makeAppState(settingsStore: SettingsStore, poolStore: VersePoolStore, cachedVerse: CachedVerse?) -> AppState {
+    private func makeAppState(settingsStore: SettingsStore, poolStore: VersePoolStore, cachedVerse: UsableVerse?) -> AppState {
         let provider = VerseProvider(
             activePool: { @MainActor in poolStore.activePool(settings: settingsStore.settings) },
             verseCache: VerseCache(),
@@ -258,7 +259,7 @@ private struct LaunchStores {
     /// The pool store.
     let poolStore: VersePoolStore
     /// The verse cached by the last run, read once for the first display; `nil` when none.
-    let cachedVerse: CachedVerse?
+    let cachedVerse: UsableVerse?
     /// The kept verse copy as read at launch.
     let keptVerse: KeptVerseBridge
 }

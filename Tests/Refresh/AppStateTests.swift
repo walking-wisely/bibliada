@@ -57,8 +57,9 @@ final class RefreshHarness {
     }
 
     /// The cached verse the state starts from, read straight from the suite so the state builds synchronously.
-    private func cachedAtStart() -> CachedVerse? {
-        suite.defaults.data(forKey: VerseCacheTests.key).flatMap { try? JSONDecoder().decode(CachedVerse.self, from: $0) }
+    private func cachedAtStart() -> UsableVerse? {
+        let stored = suite.defaults.data(forKey: VerseCacheTests.key).flatMap { try? JSONDecoder().decode(CachedVerse.self, from: $0) }
+        return UsableVerse.from(stored, translationID: settingsStore.settings.translationID)
     }
 
     /// A provider whose cache and shuffle bag live in the named suite; it opens its own handle so nothing it holds is shared.

@@ -11,10 +11,13 @@ struct RefreshTimingTests {
     }
 
     /// A cached verse fetched at `fetchedAt` in `translation`.
-    static func cached(_ translation: String = "WEB") -> CachedVerse {
-        CachedVerse(
-            verse: Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: translation),
-            fetchedAt: fetchedAt
+    static func cached(_ translation: String = "WEB", chosen: String = "WEB") -> UsableVerse? {
+        UsableVerse.from(
+            CachedVerse(
+                verse: Verse(reference: "Psalm 23:1", text: "The Lord is my shepherd.", translation: translation),
+                fetchedAt: fetchedAt
+            ),
+            translationID: chosen
         )
     }
 
@@ -42,15 +45,16 @@ struct RefreshTimingTests {
     }
 
     @Test func aReaderKeepsACachedVerseThatIsNotDueInTheChosenTranslation() {
-        #expect(!Self.timing(after: 599).needsNewVerse(cached: Self.cached(), translationID: "WEB"))
-        #expect(!Self.timing(after: -6000).needsNewVerse(cached: Self.cached(), translationID: "WEB"))
+        #expect(!Self.timing(after: 599).needsNewVerse(cached: Self.cached()))
+        #expect(!Self.timing(after: -6000).needsNewVerse(cached: Self.cached()))
     }
 
     @Test func aReaderDrawsWhenNothingIsCachedItIsInAnotherTranslationOrItIsDue() {
         let notDue = Self.timing(after: 10)
-        #expect(notDue.needsNewVerse(cached: nil, translationID: "WEB"))
-        #expect(notDue.needsNewVerse(cached: Self.cached("KJV"), translationID: "WEB"))
-        #expect(Self.timing(after: 600).needsNewVerse(cached: Self.cached(), translationID: "WEB"))
+        #expect(notDue.needsNewVerse(cached: nil))
+        #expect(Self.cached("KJV") == nil)
+        #expect(notDue.needsNewVerse(cached: Self.cached("KJV")))
+        #expect(Self.timing(after: 600).needsNewVerse(cached: Self.cached()))
     }
 
     @Test func entriesStartNowAndFollowAtEachRefreshCountedFromTheLastFetch() {

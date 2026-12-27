@@ -4,7 +4,7 @@
 
 | Contract | Who relies on it | Who guarantees it | Test |
 | -------- | ---------------- | ----------------- | ---- |
-| Kind string `com.bibliada.verse-widget` is the same in `AppState` and `VerseWidget` | Reload requested | two literals, no shared constant | none |
+| Kind string `com.bibliada.verse-widget` is the same in `AppState` and `VerseWidget` | Reload requested | `WidgetKind.verse`, checked by `scripts/check-seams.sh` | none |
 | App calls reload after every verse change of its own | widget staying close to the app | `AppState.performRefresh` | none |
 
 ## App and widget share the App Group defaults

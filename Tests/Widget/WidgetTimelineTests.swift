@@ -40,7 +40,7 @@ struct WidgetTimelineTests {
     static func build(
         translationID: String = "WEB",
         interval: TimeInterval = hour,
-        cached: CachedVerse?,
+        cached: UsableVerse?,
         elapsed: TimeInterval = 600,
         draws: Draws = Draws(),
         curated: @escaping (String) -> [Verse] = curated(40)
@@ -58,8 +58,11 @@ struct WidgetTimelineTests {
     }
 
     /// The cached verse, fetched at `fetchedAt`.
-    static func cached(_ verse: Verse = verse(500)) -> CachedVerse {
-        CachedVerse(verse: verse, fetchedAt: fetchedAt)
+    static func cached(_ verse: Verse = verse(500)) -> UsableVerse {
+        guard let usable = UsableVerse.from(CachedVerse(verse: verse, fetchedAt: fetchedAt), translationID: verse.translation) else {
+            fatalError("a bundled translation's verse is usable for it")
+        }
+        return usable
     }
 
     @Test func theFirstEntryIsDatedNowAndKeepsACachedVerseThatIsNotDueWithoutDrawing() async {
@@ -74,13 +77,17 @@ struct WidgetTimelineTests {
         for (cached, elapsed) in [
             (nil, 600),
             (Self.cached(), Self.hour),
-            (Self.cached(Self.verse(500, "KJV")), 600),
-        ] as [(CachedVerse?, TimeInterval)] {
+        ] as [(UsableVerse?, TimeInterval)] {
             let draws = Draws()
             let timeline = await Self.build(cached: cached, elapsed: elapsed, draws: draws)
             #expect(timeline.entries[0].verse == draws.drawn)
             #expect(draws.count == 1)
         }
+    }
+
+    @Test func aCachedVerseInAnotherTranslationIsNotUsableAndIsNeverShown() async {
+        let other = CachedVerse(verse: Self.verse(500, "KJV"), fetchedAt: Self.fetchedAt)
+        #expect(UsableVerse.from(other, translationID: "WEB") == nil)
     }
 
     @Test func aCachedVerseInTheDefaultTranslationIsKeptWhenTheSettingsTranslationIsNotBundled() async {

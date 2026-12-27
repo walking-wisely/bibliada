@@ -26,8 +26,8 @@ struct VerseTimelineProvider: TimelineProvider {
 
     /// Returns the reader over the widget's stores, which lives on the main actor.
     let stores: @Sendable () async -> WidgetStoreReader
-    /// Returns the last cached verse, or `nil` if none.
-    let cachedVerse: @Sendable () async -> CachedVerse?
+    /// Returns the last cached verse when it is in the translation a draw for the given id would use, or `nil`.
+    let cachedVerse: @Sendable (_ translationID: String) async -> UsableVerse?
     /// Advances the shuffle and returns the next verse in one of the given translations.
     let nextVerse: @Sendable (_ enabledTranslations: [String]) async -> Verse
     /// Source of the current time.
@@ -35,7 +35,7 @@ struct VerseTimelineProvider: TimelineProvider {
 
     init(
         stores: @escaping @Sendable () async -> WidgetStoreReader,
-        cachedVerse: @escaping @Sendable () async -> CachedVerse?,
+        cachedVerse: @escaping @Sendable (_ translationID: String) async -> UsableVerse?,
         nextVerse: @escaping @Sendable (_ enabledTranslations: [String]) async -> Verse,
         now: @escaping @Sendable () -> Date = Date.init
     ) {
@@ -60,11 +60,12 @@ struct VerseTimelineProvider: TimelineProvider {
         Task { completion(await timelineEntries()) }
     }
 
-    /// Returns the last cached verse, or a bundled one, without advancing the shuffle.
+    /// Returns the cached verse when usable and not due, or a bundled one, without advancing the shuffle.
     func snapshotEntry() async -> VerseEntry {
         let settings = await appSettings(request: .snapshot)
-        let verse = await cachedVerse()?.verse
-            ?? VerseProvider.bundledRandom(enabledTranslations: [settings.translationID])
+        let verse = WidgetTimeline.snapshotVerse(
+            settings: settings, cached: await cachedVerse(settings.translationID), now: now()
+        )
         return VerseEntry(date: now(), verse: verse, settings: settings)
     }
 
@@ -76,7 +77,7 @@ struct VerseTimelineProvider: TimelineProvider {
         let built = await WidgetTimeline.build(
             translationID: settings.translationID,
             interval: WidgetTimeline.interval(for: settings),
-            cached: await cachedVerse(),
+            cached: await cachedVerse(settings.translationID),
             now: now(),
             draw: { await nextVerse([settings.translationID]) },
             using: &generator

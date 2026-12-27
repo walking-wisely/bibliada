@@ -36,10 +36,9 @@ struct RefreshTiming: Sendable {
         return max(interval - elapsed, 0)
     }
 
-    /// Whether a reader showing `cached` must draw a new verse: none is cached, it is in another translation, or one is due.
-    func needsNewVerse(cached: CachedVerse?, translationID: String) -> Bool {
-        guard let cached else { return true }
-        return cached.verse.translation != translationID || isDue
+    /// Whether a reader showing `cached` must draw a new verse: none is usable or one is due.
+    func needsNewVerse(cached: UsableVerse?) -> Bool {
+        cached == nil || isDue
     }
 
     /// Dates of `count` timeline entries, at least one: now, then each refresh after it, one interval apart.

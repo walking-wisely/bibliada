@@ -15,8 +15,8 @@ struct CachedVerse: Codable, Sendable {
 /// write is `async`, and the widget and the app each ask the store afresh, so one sees the other's save.
 ///
 /// `load()` returns the verse last saved with the time its save stamped, in whatever translation it
-/// was saved; it never judges whether that verse is stale or in the chosen translation, which is
-/// the caller's call. It returns `nil` when nothing is stored or the stored value cannot be read.
+/// was saved; it never judges whether that verse is stale. Verses to show come from `loadUsable`,
+/// which judges the translation. It returns `nil` when nothing is stored or the stored value cannot be read.
 /// Loading never changes what is stored. A stored value it cannot read, corrupt or written by a
 /// newer version, is never lost: the next save keeps it unchanged in a backup before replacing it,
 /// and `keepsUnreadableVerse` says so from then on, as it does for one still under the cache key.
@@ -49,11 +49,6 @@ struct VerseCache: EffectWrapper, Sendable {
     init(sharedDefaults: SharedDefaults = .verseCache, now: @escaping @Sendable () -> Date = Date.init) {
         resolveStore = { await sharedDefaults.resolveDetached().store }
         self.now = now
-    }
-
-    /// Loads the cached verse from the shared store.
-    static func load() async -> CachedVerse? {
-        await VerseCache().load()
     }
 
     /// Caches `verse` in the shared store.
@@ -94,6 +89,11 @@ struct VerseCache: EffectWrapper, Sendable {
     /// Decodes the cached verse, or `nil` if none is stored or it is unreadable.
     func load() async -> CachedVerse? {
         await Self.read(resolveStore().object(forKey: Self.key)?.raw).value
+    }
+
+    /// The cached verse when it is in the translation a draw for `translationID` would use.
+    func loadUsable(translationID: String) async -> UsableVerse? {
+        UsableVerse.from(await load(), translationID: translationID)
     }
 
     /// Stores `verse` with the current time, first copying a stored value a rewrite would lose to `unreadableKey`.
