@@ -88,12 +88,12 @@ New files: `state_home.tsv` (11), `state_value.tsv` (45), `invariant_ref.tsv` (2
 
 | Kind | Nodes |
 |---|---|
-| state (11, 1 planned) | `settings_group`, `settings_app`, `pools_group`, `pools_app`, `verse_cache_group`, `verse_cache_app`, `shuffle_bag_group`, `shuffle_bag_app`, `first_launch_flag`, `login_item`, `unreadable_backup` (planned) |
+| state (11, 1 planned) | `settings_shared`, `settings_app_private`, `pools_shared`, `pools_app_private`, `verse_cache_shared`, `verse_cache_app_private`, `shuffle_bag_shared`, `shuffle_bag_app_private`, `first_launch_flag`, `login_item`, `unreadable_backup` (planned) |
 | party (9) | `launchd`, `login_item_service`, `system_settings_login_items`, `app_group`, `widgetkit`, `menu_bar`, `dock`, `screen_layout`, `network` |
 | resource (2) | `curated_verses`, `translations` |
 
-Settings, pools, verse cache and shuffle bag are each two nodes, one in the App Group and one in the
-app's own copy, because the widget reads only the group copy (end `ok_on_app_copy`) and the two copies
+Settings, pools, verse cache and shuffle bag are each two nodes, one `_shared` (the App Group copy, used by app and widget)
+and one `_app_private` (the app's own fallback), because the widget reads only the shared copy (end `ok_on_app_copy`) and the two copies
 can differ (gap 16). The first-launch flag is one node: it is always in the app's own preferences. The
 widget stays `actor:other_process` as the reader in `outside_use`; `party:widgetkit` is the macOS
 service the reload request goes to, so there is no second widget node.
@@ -102,7 +102,7 @@ Draft-default guesses (marked in `node.reason`, `state_value.descr` or `outside_
 
 | Guess | Where |
 |---|---|
-| Each item has a group node and an app-copy node | the 8 `_group` and `_app` states |
+| Each item has a shared node and an app-private node | the 8 `_shared` and `_app_private` states |
 | The draw time of the cached verse is part of the verse cache, not its own state | `verse_cache_*` (gap 18) |
 | The card's place is part of settings | `settings_*` (gap 22) |
 | The backup and the "Settings says so" notice are one planned node, stored where is not decided | `state:unreadable_backup` (gap 17) |
@@ -121,13 +121,13 @@ New gaps, all kind `other` (the gate's `close-gaps` set them to `needs_owner`):
 
 | Id | Subject | Question |
 |---|---|---|
-| 16 | `state:settings_app` | Which copy wins when the group is granted or refused again, and is either copied into the other? |
+| 16 | `state:settings_app_private` | Which copy wins when the group is granted or refused again, and is either copied into the other? |
 | 17 | `state:unreadable_backup` | Where and how many backups, does the notice read the backup or a marker, when is it cleared? |
-| 18 | `state:verse_cache_group` | Is the cached verse's draw time stored with it, apart, or only in memory? |
+| 18 | `state:verse_cache_shared` | Is the cached verse's draw time stored with it, apart, or only in memory? |
 | 19 | `step:start.menus` | Is the launch-time language a setting, macOS's per-app language, or the system language? |
 | 20 | `actor:other_process` | Which states does the widget write? |
 | 21 | `resource:curated_verses` | Is the curated list also a pool; is every offered translation shipped? |
-| 22 | `state:settings_group` | Is the card's place kept in settings or elsewhere? |
+| 22 | `state:settings_shared` | Is the card's place kept in settings or elsewhere? |
 
 Gate after pass 2a: `unreferenced_invariant` 6 to 0, `unhomed_state` 0, `wrong_kind` 0. `uncovered_ref`
 went from 0 to 168 because no step has effect edges until pass 2b writes `intends`; the offline

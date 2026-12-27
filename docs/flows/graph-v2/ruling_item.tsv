@@ -17,13 +17,13 @@ card:7e1c20	1	gap	gap:2a.07	Starting the app should never ask the person a quest
 card:0af040	1	gap	gap:2a.16	The app and the widget can each keep a separate copy of settings and verse data. If the shared copy becomes usable later, the person may see data change between starts. What should happen? Options: A. Use whichever copy works and copy nothing between them, as today, and write down that data can differ between starts. | B. Copy the app's data into the shared copy the first time it works and is empty (not built yet in the app). | C. Not decided yet Recommend: A Details: The App Group copy and the app's own copy of settings, pools, cache and bag are separate. If the group becomes usable after launches on the app's copy (or the reverse), the person may see the data change between launches. Today each store picks the group when its probe works, else the app's copy, once at start, and never copies between them. Options: A. The usable store wins and nothing is copied, as today; document that the data can differ between launches | B. Copy the app's copy into the group when the group is first usable and empty (a change; not grounded in code) | C. Not decided yet Recommend: A
 card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|party:app_group	
 card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|party:screen_layout	
-card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|state:settings_app	
-card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|state:settings_group	
+card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|state:settings_app_private	
+card:cd79f4	1	uncovered_ref	inv:start.verse_shown|step:start.menubar|state:settings_shared	
 card:41a44d	1	uncovered_ref	inv:start.verse_shown|step:start.first_verse|party:app_group	
 card:41a44d	1	uncovered_ref	inv:start.verse_shown|step:start.first_verse|party:menu_bar	
 card:41a44d	1	uncovered_ref	inv:start.verse_shown|step:start.first_verse|party:screen_layout	
-card:3153e2	1	uncovered_ref	inv:start.keeps_settings|step:start.settings_backup|state:pools_app	
-card:3153e2	1	uncovered_ref	inv:start.keeps_settings|step:start.settings_backup|state:pools_group	
+card:3153e2	1	uncovered_ref	inv:start.keeps_settings|step:start.settings_backup|state:pools_app_private	
+card:3153e2	1	uncovered_ref	inv:start.keeps_settings|step:start.settings_backup|state:pools_shared	
 card:ddfc98	1	uncovered_ref	inv:start.verse_shown|step:start.card|party:app_group	
 card:ddfc98	1	uncovered_ref	inv:start.verse_shown|step:start.card|party:menu_bar	
 card:5ee34f	1	uncovered_ref	inv:app.findable|step:start.menubar|party:dock	
@@ -449,40 +449,40 @@ card:8d23eb	4	unreferenced_invariant	inv:settings.widget_only_from_app
 card:58793d	4	gap	gap:2b.kc10	Another program of the same user can write a saved mark for a copy the person never saved, which hides the alert and the line. Accept that? Options: A. Accept: such a program can already rewrite or delete the stored data itself. | B. No: make the mark something only the app can make. | C. Not decided yet Recommend: A Details: The mark is the length and an unkeyed FNV-1a hash in standard defaults (KeptCopies.swift:210-213). This fails silently, but the same program can delete the backup directly, so B protects nothing it could not do anyway (fl:T.spoofing:step:kept.settings_line).
 card:ddf63a	4	gap	gap:2a.rel24	The release flows use five new kinds of attacker or actor (someone with push rights, third-party code in the job, a reader of public output, you by mistake, and a network attacker). Are these the ones to analyse against? Options: A. Yes, keep these five. | B. Add or remove some. | C. Not decided yet Recommend: A Details: They are the attackers listed in the release README; the start-up flows' actors are about the running app.
 card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|party:screen_layout	
-card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|state:settings_app	
-card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|state:settings_group	
+card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|state:settings_app_private	
+card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|state:settings_shared	
 card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|party:screen_layout	
-card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|state:settings_app	
-card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|state:settings_group	
+card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|state:settings_app_private	
+card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|state:settings_shared	
 card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|party:screen_layout	
-card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|state:settings_app	
-card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|state:settings_group	
+card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|state:settings_app_private	
+card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|state:settings_shared	
 card:8568ea	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_open|party:widgetkit	
-card:8568ea	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_open|state:settings_group	
+card:8568ea	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_open|state:settings_shared	
 card:8568ea	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_open|state:widget_timeline	
 card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|party:screen_layout	
-card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|state:settings_app	
-card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|state:settings_group	
+card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|state:settings_app_private	
+card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|state:settings_shared	
 card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|party:screen_layout	
-card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|state:settings_app	
-card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|state:settings_group	
+card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|state:settings_app_private	
+card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|state:settings_shared	
 card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|party:screen_layout	
-card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|state:settings_app	
-card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|state:settings_group	
+card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|state:settings_app_private	
+card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|state:settings_shared	
 card:32a1dc	4	uncovered_ref	inv:settings.widget_follows|step:settings.persist|party:widgetkit	
 card:32a1dc	4	uncovered_ref	inv:settings.widget_follows|step:settings.persist|state:widget_timeline	
-card:381851	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_reload|state:settings_group	
+card:381851	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_reload|state:settings_shared	
 card:381851	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_reload|state:widget_timeline	
 card:5062db	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_read|party:widgetkit	
 card:5062db	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_read|state:widget_timeline	
-card:680059	4	uncovered_ref	inv:settings.card_live|step:settings.overlay_apply|state:settings_app	
-card:680059	4	uncovered_ref	inv:settings.card_live|step:settings.overlay_apply|state:settings_group	
+card:680059	4	uncovered_ref	inv:settings.card_live|step:settings.overlay_apply|state:settings_app_private	
+card:680059	4	uncovered_ref	inv:settings.card_live|step:settings.overlay_apply|state:settings_shared	
 card:d72ff8	4	uncovered_ref	inv:settings.sharing_told|step:settings.shared_warning|party:app_group	
 card:d72ff8	4	uncovered_ref	inv:settings.sharing_told|step:settings.shared_warning|state:settings_widget_own	
 card:fb993a	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_timeline|party:widgetkit	
-card:fb993a	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_timeline|state:settings_group	
+card:fb993a	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_timeline|state:settings_shared	
 card:0d8ee7	4	uncovered_ref	inv:settings.sharing_told|step:settings.widget_open|state:settings_widget_own	
-card:3ca898	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_render|state:settings_group	
+card:3ca898	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_render|state:settings_shared	
 card:d4edca	4	uncovered_ref	inv:rel.secrets_contained|step:rel.write_api_key|state:p12_file	
 card:d4edca	4	uncovered_ref	inv:rel.secrets_contained|step:rel.write_api_key|state:temp_keychain	
 card:d4edca	4	uncovered_ref	inv:rel.secrets_contained|step:rel.write_api_key|state:workflow_artifact	
@@ -557,10 +557,10 @@ card:eeefe6	4	gap	gap:2a.rel14	Nothing checks that the tag's version equals proj
 card:f8efeb	4	gap	gap:2b.kc05	The launch alert can open behind other windows, most likely at login, and while it waits the menu bar item does nothing and the app cannot be quit from it. What should happen? Options: A. Bring the alert forward as the Settings window does, by switching to a regular app while it is open. | B. Show no alert at launch; tell only in Settings and the menu bar popover. | C. Not decided yet Recommend: A Details: presentLaunchAlerts only asks to activate after a fixed 0.5 s (KeptCopyPanels.swift:26-28); SettingsWindowController.show also sets the regular activation policy, which its comment says is what really brings the app forward. The app has no Dock icon, so a hidden modal alert cannot be found (fl:G.before.shows:step:kept.launch_alert).
 card:faab65	4	gap	gap:settings.10	Should the widget read the verse pools again before each timeline, as it does the settings? Today it reads them once per widget process. Options: A. Yes, reload the pools before each timeline; this would change the app. | B. No, keep it: the widget process is short-lived, so it catches up soon enough. | C. Not now; ask me again next round. Recommend: A Because: A pool made and chosen after the widget process started reads as the curated pool with no notice; the reload already exists and writes nothing.
 card:4f0340	5	gap	gap:2b.kc03	The backup holds only the last value a store could not read. An earlier copy that was never saved is replaced, without a word, when a later unreadable value is rewritten. Keep that rule? Options: A. Keep it, as docs/compatibility.md says; it needs another writer, such as a newer version, between two launches. | B. Never replace a copy that was not saved; keep the later one beside it. | C. Not decided yet Recommend: A Details: This fails silently: the earlier copy is gone with no alert. It is recommended only because it needs a second lossy value from another writer before the person acts, and B needs a second backup key per store and a format change (fl:X.two_writers:step:kept.find).
-card:830d49	5	uncovered_ref	inv:settings.usable|step:settings.open_window|state:settings_app	
-card:830d49	5	uncovered_ref	inv:settings.usable|step:settings.open_window|state:settings_group	
-card:bc5d04	5	uncovered_ref	inv:settings.usable|step:settings.shared_warning|state:settings_app	
-card:bc5d04	5	uncovered_ref	inv:settings.usable|step:settings.shared_warning|state:settings_group	
+card:830d49	5	uncovered_ref	inv:settings.usable|step:settings.open_window|state:settings_app_private	
+card:830d49	5	uncovered_ref	inv:settings.usable|step:settings.open_window|state:settings_shared	
+card:bc5d04	5	uncovered_ref	inv:settings.usable|step:settings.shared_warning|state:settings_app_private	
+card:bc5d04	5	uncovered_ref	inv:settings.usable|step:settings.shared_warning|state:settings_shared	
 card:bf22b8	7	gap	gap:2a.rel11	Draft promise: the committed canon and curated references are what the generator scripts produce from the committed translations, and the scripts can be run again. Is that the promise? Options: A. Yes, keep it as written. | B. No, the generated files are now edited by hand; drop the scripts from the promise. | C. Not decided yet Recommend: A Details: generate_curated_references.py reads Shared/Resources/verses.json, which no longer exists, so that script cannot be run again; nothing checks that the committed files match a fresh run.
 card:b80a04	7	gap	gap:2a.rel15	Running release.sh by hand and then tagging, as it suggests, builds the same version twice with different build numbers and different files. Which build is the release? Options: A. The CI build from the tag; a run by hand is only a rehearsal and its files are never published. | B. The build made by hand; CI should not build again. | C. Not decided yet Recommend: A Details: Only the CI build is tied to a tag, a clean checkout and recorded logs; a hand build can come from a dirty tree with BIBLIADA_ALLOW_DIRTY.
 card:d0b31f	7	failure	fl:C.belief:step:kept.choose_file	

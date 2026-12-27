@@ -4,13 +4,13 @@ state:kept_copy_file	reads	actor:person	the person keeps the file to restore fro
 state:login_item	provides	party:login_item_service	macOS keeps the record; the app only asks it to change
 state:login_item	provides	party:system_settings_login_items	the person approves or removes the item there, also while the app runs
 state:login_item	reads	party:launchd	starts the app at login when the item is enabled
-state:pools_app	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
-state:pools_group	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
-state:settings_app	provides	actor:person	the person sets them in Settings, a flow outside these five
-state:settings_group	provides	actor:person	the person sets them in Settings, a flow outside these five
-state:settings_group	reads	actor:other_process	the widget shows the verse in the chosen translation from the shared settings
+state:pools_app_private	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
+state:pools_shared	provides	actor:person	the person adds and chooses pools in Settings and the pool import flow, outside these five
+state:settings_app_private	provides	actor:person	the person sets them in Settings, a flow outside these five
+state:settings_shared	provides	actor:person	the person sets them in Settings, a flow outside these five
+state:settings_shared	reads	actor:other_process	the widget shows the verse in the chosen translation from the shared settings
 state:unreadable_backup	reads	actor:person	draft-default: kept so the person, or a newer build, can recover the data; no reader is decided (gap:2a.17)
-state:verse_cache_group	reads	actor:other_process	the widget shows the shared verse
+state:verse_cache_shared	reads	actor:other_process	the widget shows the shared verse
 state:settings_kept	reads	actor:person	the person saves the kept copy through Settings or the launch alert
 state:git_tag	provides	actor:owner	the owner pushes the tag that starts a release
 state:git_tag	provides	actor:repo_writer	anyone with push rights can push, move or delete a v* tag

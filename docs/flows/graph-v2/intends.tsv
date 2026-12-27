@@ -29,21 +29,21 @@ step:start.first_verse	output	cached verse
 step:start.first_verse	output	verse	
 step:start.first_verse	reads	resource:curated_verses	
 step:start.first_verse	reads	resource:translations	
-step:start.first_verse	reads	state:verse_cache_app	
-step:start.first_verse	reads	state:verse_cache_group	
+step:start.first_verse	reads	state:verse_cache_app_private	
+step:start.first_verse	reads	state:verse_cache_shared	
 step:start.fresh_verse	input	chosen store	
 step:start.fresh_verse	input	settings	
 step:start.fresh_verse	output	cached verse	
 step:start.fresh_verse	output	verse	
 step:start.fresh_verse	reads	resource:translations	
-step:start.fresh_verse	reads	state:pools_app	
-step:start.fresh_verse	reads	state:pools_group	
-step:start.fresh_verse	reads	state:shuffle_bag_app	
-step:start.fresh_verse	reads	state:shuffle_bag_group	
-step:start.fresh_verse	writes	state:shuffle_bag_app	
-step:start.fresh_verse	writes	state:shuffle_bag_group	
-step:start.fresh_verse	writes	state:verse_cache_app	
-step:start.fresh_verse	writes	state:verse_cache_group	
+step:start.fresh_verse	reads	state:pools_app_private	
+step:start.fresh_verse	reads	state:pools_shared	
+step:start.fresh_verse	reads	state:shuffle_bag_app_private	
+step:start.fresh_verse	reads	state:shuffle_bag_shared	
+step:start.fresh_verse	writes	state:shuffle_bag_app_private	
+step:start.fresh_verse	writes	state:shuffle_bag_shared	
+step:start.fresh_verse	writes	state:verse_cache_app_private	
+step:start.fresh_verse	writes	state:verse_cache_shared	
 step:start.menubar	input	verse	
 step:start.menubar	shows	party:menu_bar	
 step:start.menubar	takes_input	actor:person	
@@ -63,8 +63,8 @@ step:start.settings	calls	party:app_group
 step:start.settings	output	chosen store	
 step:start.settings	output	settings	
 step:start.settings	output	unreadable stored settings	
-step:start.settings	reads	state:settings_app	
-step:start.settings	reads	state:settings_group	
+step:start.settings	reads	state:settings_app_private	
+step:start.settings	reads	state:settings_shared	
 step:start.settings_backup	input	unreadable stored settings	
 step:start.settings_backup	output	settings	
 step:start.settings_backup	writes	state:unreadable_backup	
@@ -93,21 +93,21 @@ step:start.first_verse	shows	party:screen_layout
 step:start.menubar	calls	party:app_group	
 step:start.menubar	shows	party:dock	
 step:start.menubar	shows	party:screen_layout	
-step:start.menubar	reads	state:settings_app	
-step:start.menubar	reads	state:settings_group	
-step:start.settings_backup	reads	state:pools_app	
-step:start.settings_backup	reads	state:pools_group	
+step:start.menubar	reads	state:settings_app_private	
+step:start.menubar	reads	state:settings_shared	
+step:start.settings_backup	reads	state:pools_app_private	
+step:start.settings_backup	reads	state:pools_shared	
 step:start.welcome	writes	state:first_launch_flag	
 step:window.dock_hidden	shows	party:menu_bar	
 step:kept.find	reads	state:kept_backup	
-step:kept.find	reads	state:settings_group	
-step:kept.find	reads	state:settings_app	
-step:kept.find	reads	state:pools_group	
-step:kept.find	reads	state:pools_app	
-step:kept.find	reads	state:verse_cache_group	
-step:kept.find	reads	state:verse_cache_app	
-step:kept.find	reads	state:shuffle_bag_group	
-step:kept.find	reads	state:shuffle_bag_app	
+step:kept.find	reads	state:settings_shared	
+step:kept.find	reads	state:settings_app_private	
+step:kept.find	reads	state:pools_shared	
+step:kept.find	reads	state:pools_app_private	
+step:kept.find	reads	state:verse_cache_shared	
+step:kept.find	reads	state:verse_cache_app_private	
+step:kept.find	reads	state:shuffle_bag_shared	
+step:kept.find	reads	state:shuffle_bag_app_private	
 step:kept.find	reads	state:kept_saved_marks	
 step:kept.find	writes	state:kept_saved_marks	
 step:kept.find	calls	party:app_group	
@@ -123,14 +123,14 @@ step:kept.settings_line	takes_input	actor:person
 step:kept.settings_line	output	kept copy choice	
 step:kept.choose_file	input	kept copy choice	
 step:kept.choose_file	reads	state:kept_backup	
-step:kept.choose_file	reads	state:settings_group	
-step:kept.choose_file	reads	state:settings_app	
-step:kept.choose_file	reads	state:pools_group	
-step:kept.choose_file	reads	state:pools_app	
-step:kept.choose_file	reads	state:verse_cache_group	
-step:kept.choose_file	reads	state:verse_cache_app	
-step:kept.choose_file	reads	state:shuffle_bag_group	
-step:kept.choose_file	reads	state:shuffle_bag_app	
+step:kept.choose_file	reads	state:settings_shared	
+step:kept.choose_file	reads	state:settings_app_private	
+step:kept.choose_file	reads	state:pools_shared	
+step:kept.choose_file	reads	state:pools_app_private	
+step:kept.choose_file	reads	state:verse_cache_shared	
+step:kept.choose_file	reads	state:verse_cache_app_private	
+step:kept.choose_file	reads	state:shuffle_bag_shared	
+step:kept.choose_file	reads	state:shuffle_bag_app_private	
 step:kept.choose_file	calls	party:save_panel	
 step:kept.choose_file	takes_input	actor:person	
 step:kept.choose_file	output	chosen file	
@@ -149,16 +149,16 @@ step:kept.confirm_discard	takes_input	actor:person
 step:kept.confirm_discard	output	discard confirmed	
 step:kept.discard	input	discard confirmed	
 step:kept.discard	deletes	state:kept_backup	
-step:kept.discard	writes	state:settings_group	
-step:kept.discard	writes	state:settings_app	
-step:kept.discard	writes	state:pools_group	
-step:kept.discard	writes	state:pools_app	
-step:kept.discard	deletes	state:verse_cache_group	
-step:kept.discard	deletes	state:verse_cache_app	
-step:kept.discard	deletes	state:shuffle_bag_group	
-step:kept.discard	deletes	state:shuffle_bag_app	
-step:kept.discard	writes	state:shuffle_bag_group	
-step:kept.discard	writes	state:shuffle_bag_app	
+step:kept.discard	writes	state:settings_shared	
+step:kept.discard	writes	state:settings_app_private	
+step:kept.discard	writes	state:pools_shared	
+step:kept.discard	writes	state:pools_app_private	
+step:kept.discard	deletes	state:verse_cache_shared	
+step:kept.discard	deletes	state:verse_cache_app_private	
+step:kept.discard	deletes	state:shuffle_bag_shared	
+step:kept.discard	deletes	state:shuffle_bag_app_private	
+step:kept.discard	writes	state:shuffle_bag_shared	
+step:kept.discard	writes	state:shuffle_bag_app_private	
 step:kept.discard	writes	state:kept_saved_marks	
 step:settings.open_window	takes_input	actor:person	
 step:settings.open_window	input	settings	
@@ -179,10 +179,10 @@ step:settings.other_surface	output	settings
 step:settings.other_surface	observes	card moved or resized	actor:person
 step:settings.other_surface	time	actor:time	
 step:settings.persist	input	settings	
-step:settings.persist	reads	state:settings_group	
-step:settings.persist	reads	state:settings_app	
-step:settings.persist	writes	state:settings_group	
-step:settings.persist	writes	state:settings_app	
+step:settings.persist	reads	state:settings_shared	
+step:settings.persist	reads	state:settings_app_private	
+step:settings.persist	writes	state:settings_shared	
+step:settings.persist	writes	state:settings_app_private	
 step:settings.persist	writes	state:settings_kept	
 step:settings.views_redraw	input	settings	
 step:settings.views_redraw	shows	Settings tabs and preview	
@@ -198,11 +198,11 @@ step:settings.overlay_apply	input	previous and current settings
 step:settings.overlay_apply	reads	party:screen_layout	
 step:settings.overlay_apply	shows	desktop card	
 step:settings.translation_fetch	input	previous and current settings	
-step:settings.translation_fetch	reads	state:pools_group	
-step:settings.translation_fetch	reads	state:shuffle_bag_group	
+step:settings.translation_fetch	reads	state:pools_shared	
+step:settings.translation_fetch	reads	state:shuffle_bag_shared	
 step:settings.translation_fetch	reads	resource:translations	
-step:settings.translation_fetch	writes	state:shuffle_bag_group	
-step:settings.translation_fetch	writes	state:verse_cache_group	
+step:settings.translation_fetch	writes	state:shuffle_bag_shared	
+step:settings.translation_fetch	writes	state:verse_cache_shared	
 step:settings.translation_fetch	shows	desktop card	
 step:settings.translation_fetch	output	verse	
 step:settings.widget_reload	input	verse	
@@ -210,16 +210,16 @@ step:settings.widget_reload	calls	party:widgetkit
 step:settings.widget_open	calls	party:app_group	
 step:settings.widget_open	output	chosen store	
 step:settings.widget_read	input	chosen store	
-step:settings.widget_read	reads	state:settings_group	
+step:settings.widget_read	reads	state:settings_shared	
 step:settings.widget_read	reads	state:settings_widget_own	
 step:settings.widget_read	reads	state:settings_kept	
 step:settings.widget_read	output	settings	
 step:settings.widget_timeline	input	entry settings	
-step:settings.widget_timeline	reads	state:verse_cache_group	
-step:settings.widget_timeline	reads	state:pools_group	
+step:settings.widget_timeline	reads	state:verse_cache_shared	
+step:settings.widget_timeline	reads	state:pools_shared	
 step:settings.widget_timeline	reads	resource:curated_verses	
-step:settings.widget_timeline	writes	state:verse_cache_group	
-step:settings.widget_timeline	writes	state:shuffle_bag_group	
+step:settings.widget_timeline	writes	state:verse_cache_shared	
+step:settings.widget_timeline	writes	state:shuffle_bag_shared	
 step:settings.widget_timeline	writes	state:widget_timeline	
 step:settings.widget_timeline	time	actor:time	
 step:settings.widget_render	reads	state:widget_timeline	
@@ -439,39 +439,39 @@ step:rel.write_api_key	reads	state:temp_keychain
 step:rel.write_api_key	reads	state:workflow_artifact	
 step:rel.write_api_key	reads	state:workflow_log	
 step:settings.commit_number	reads	party:screen_layout	
-step:settings.commit_number	reads	state:settings_app	
-step:settings.commit_number	reads	state:settings_group	
+step:settings.commit_number	reads	state:settings_app_private	
+step:settings.commit_number	reads	state:settings_shared	
 step:settings.edit	reads	party:screen_layout	
-step:settings.edit	reads	state:settings_app	
-step:settings.edit	reads	state:settings_group	
+step:settings.edit	reads	state:settings_app_private	
+step:settings.edit	reads	state:settings_shared	
 step:settings.other_surface	reads	party:screen_layout	
-step:settings.other_surface	reads	state:settings_app	
-step:settings.other_surface	reads	state:settings_group	
-step:settings.overlay_apply	reads	state:settings_app	
-step:settings.overlay_apply	reads	state:settings_group	
+step:settings.other_surface	reads	state:settings_app_private	
+step:settings.other_surface	reads	state:settings_shared	
+step:settings.overlay_apply	reads	state:settings_app_private	
+step:settings.overlay_apply	reads	state:settings_shared	
 step:settings.persist	reads	party:widgetkit	
 step:settings.persist	reads	state:widget_timeline	
 step:settings.poll	reads	party:screen_layout	
-step:settings.poll	reads	state:settings_app	
-step:settings.poll	reads	state:settings_group	
+step:settings.poll	reads	state:settings_app_private	
+step:settings.poll	reads	state:settings_shared	
 step:settings.shared_warning	reads	party:app_group	
 step:settings.shared_warning	reads	state:settings_widget_own	
 step:settings.translation_fetch	reads	party:screen_layout	
-step:settings.translation_fetch	reads	state:settings_app	
-step:settings.translation_fetch	reads	state:settings_group	
+step:settings.translation_fetch	reads	state:settings_app_private	
+step:settings.translation_fetch	reads	state:settings_shared	
 step:settings.views_redraw	reads	party:screen_layout	
-step:settings.views_redraw	reads	state:settings_app	
-step:settings.views_redraw	reads	state:settings_group	
+step:settings.views_redraw	reads	state:settings_app_private	
+step:settings.views_redraw	reads	state:settings_shared	
 step:settings.widget_open	reads	party:widgetkit	
-step:settings.widget_open	reads	state:settings_group	
+step:settings.widget_open	reads	state:settings_shared	
 step:settings.widget_open	reads	state:settings_widget_own	
 step:settings.widget_open	reads	state:widget_timeline	
 step:settings.widget_read	reads	party:widgetkit	
 step:settings.widget_read	reads	state:widget_timeline	
-step:settings.widget_reload	reads	state:settings_group	
+step:settings.widget_reload	reads	state:settings_shared	
 step:settings.widget_reload	reads	state:widget_timeline	
-step:settings.widget_render	reads	state:settings_group	
+step:settings.widget_render	reads	state:settings_shared	
 step:settings.widget_timeline	reads	party:widgetkit	
-step:settings.widget_timeline	reads	state:settings_group	
+step:settings.widget_timeline	reads	state:settings_shared	
 step:settings.open_window	output	chosen store	
 step:settings.widget_read	output	entry settings	
