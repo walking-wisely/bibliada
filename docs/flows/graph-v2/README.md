@@ -102,7 +102,7 @@ Draft-default guesses (marked in `node.reason`, `state_value.descr` or `outside_
 
 | Guess | Where |
 |---|---|
-| Each item has a group node and an app-copy node | the 8 `_group` and `_app` states |
+| Each item has a shared node and an app-private node | the 8 `_shared` and `_app_private` states |
 | The draw time of the cached verse is part of the verse cache, not its own state | `verse_cache_*` (gap 18) |
 | The card's place is part of settings | `settings_*` (gap 22) |
 | The backup and the "Settings says so" notice are one planned node, stored where is not decided | `state:unreadable_backup` (gap 17) |
