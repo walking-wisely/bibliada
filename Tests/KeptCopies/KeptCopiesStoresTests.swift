@@ -10,7 +10,7 @@ struct KeptCopiesStoresTests {
     private static let settingsKey = "appSettings"
 
     /// A model over real stores on `suite`, saving into `folder`.
-    private static func model(over suite: DefaultsSuite, marks: DefaultsSuite, saveInto folder: URL) async -> (KeptCopies, SettingsStore, VersePoolStore, KeptVerseBridge) {
+    private static func model(over suite: DefaultsSuite, marks: InMemoryAppPrivateKeyValueStore, saveInto folder: URL) async -> (KeptCopies, SettingsStore, VersePoolStore, KeptVerseBridge) {
         let settings = SettingsStore(defaults: suite.defaults, isShared: true)
         let pools = VersePoolStore(defaults: suite.defaults)
         let verse = await KeptVerseBridge(cache: VerseCache(defaults: suite.defaults))
@@ -22,7 +22,7 @@ struct KeptCopiesStoresTests {
                 KeptCopySource(kind: .verse, copy: { verse.copy }, discard: { verse.discard() }),
                 KeptCopySource(kind: .shuffleOrder, copy: { bag.keptUnreadableBag }, discard: { bag.discardUnreadableBag() }),
             ],
-            marks: marks.defaults,
+            marks: KeptCopyMarks(store: marks),
             chooseDestination: { folder.appendingPathComponent($0) },
             write: { try $0.write(to: $1) }
         )
@@ -38,8 +38,8 @@ struct KeptCopiesStoresTests {
 
     @Test func settingsThatAreNotAnObjectAreToldOfAsNotInTheExpectedFormAndSavedByteForByte() async throws {
         let suite = DefaultsSuite()
-        let marks = DefaultsSuite()
-        defer { suite.drop(); marks.drop() }
+        let marks = InMemoryAppPrivateKeyValueStore()
+        defer { suite.drop() }
         let stored = Data(#"["a newer shape"]"#.utf8)
         suite.defaults.set(stored, forKey: Self.settingsKey)
         let folder = try Self.folder()
@@ -57,8 +57,8 @@ struct KeptCopiesStoresTests {
 
     @Test func discardingThroughTheModelLeavesNoCopyInAnyStore() async throws {
         let suite = DefaultsSuite()
-        let marks = DefaultsSuite()
-        defer { suite.drop(); marks.drop() }
+        let marks = InMemoryAppPrivateKeyValueStore()
+        defer { suite.drop() }
         suite.defaults.set(Data("{".utf8), forKey: Self.settingsKey)
         suite.defaults.set(Data(#"{"not":"a list"}"#.utf8), forKey: VersePoolStoreTests.releasedKey)
         suite.defaults.set(Data("x".utf8), forKey: VerseCacheTests.key)

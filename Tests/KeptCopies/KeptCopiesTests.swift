@@ -36,12 +36,12 @@ final class KeptValue {
 /// that saving writes the kept bytes unchanged while only discarding removes a copy.
 @MainActor
 struct KeptCopiesTests {
-    /// Everything one test needs: the model, its suite of marks and a folder to save into.
+    /// Everything one test needs: the model, its store of marks and a folder to save into.
     struct Harness {
         /// The model under test.
         let model: KeptCopies
-        /// The suite holding the saved marks.
-        let marks: DefaultsSuite
+        /// The app-private store holding the saved marks.
+        let marks: InMemoryAppPrivateKeyValueStore
         /// Folder the save panel stand-in picks files in.
         let folder: URL
         /// File names the save panel stand-in was offered, in order.
@@ -56,14 +56,14 @@ struct KeptCopiesTests {
 
     /// A model over `values`, saving into a fresh folder unless `cancel` or `failing`.
     static func harness(
-        _ values: [KeptValue], marks: DefaultsSuite = DefaultsSuite(), cancel: Bool = false, failing: Bool = false
+        _ values: [KeptValue], marks: InMemoryAppPrivateKeyValueStore = InMemoryAppPrivateKeyValueStore(), cancel: Bool = false, failing: Bool = false
     ) throws -> Harness {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("bibliada-kept-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let offered = Offered()
         let model = KeptCopies(
             sources: values.map(\.source),
-            marks: marks.defaults,
+            marks: KeptCopyMarks(store: marks),
             chooseDestination: { name in
                 offered.names.append(name)
                 return cancel ? nil : folder.appendingPathComponent(name)
@@ -147,8 +147,7 @@ struct KeptCopiesTests {
     }
 
     @Test func theNextLaunchAlertsAgainForACopyNeitherSavedNorDiscarded() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
+        let marks = InMemoryAppPrivateKeyValueStore()
         let settings = KeptValue(.settings, stored: Self.corrupt)
         _ = try Self.harness([settings], marks: marks).model.takeLaunchAlerts()
 
@@ -156,8 +155,7 @@ struct KeptCopiesTests {
     }
 
     @Test func savingWritesTheKeptBytesUnchangedAndLeavesTheCopyKept() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
+        let marks = InMemoryAppPrivateKeyValueStore()
         let pools = KeptValue(.pools, stored: Self.corrupt)
         let harness = try Self.harness([pools], marks: marks)
 
@@ -171,8 +169,7 @@ struct KeptCopiesTests {
     }
 
     @Test func aSavedCopyIsNotToldOfAgainThisLaunchOrTheNext() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
+        let marks = InMemoryAppPrivateKeyValueStore()
         let settings = KeptValue(.settings, stored: Self.corrupt)
         let harness = try Self.harness([settings], marks: marks)
 
@@ -185,8 +182,7 @@ struct KeptCopiesTests {
     }
 
     @Test func aDifferentValueKeptAfterASaveIsToldOfAgain() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
+        let marks = InMemoryAppPrivateKeyValueStore()
         let settings = KeptValue(.settings, stored: Self.corrupt)
         let harness = try Self.harness([settings], marks: marks)
         _ = harness.model.save(.settings, language: .en)
@@ -198,8 +194,7 @@ struct KeptCopiesTests {
     }
 
     @Test func aCopyThatGoesAwayAndComesBackWithTheSameBytesIsToldOfAgain() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
+        let marks = InMemoryAppPrivateKeyValueStore()
         let settings = KeptValue(.settings, stored: Self.corrupt)
         let harness = try Self.harness([settings], marks: marks)
         _ = harness.model.save(.settings, language: .en)
@@ -255,20 +250,16 @@ struct KeptCopiesTests {
     }
 
     @Test func marksThatCannotBeReadCountAsNoneAndAreNotWrittenOver() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
-        marks.defaults.set("a newer version's marks", forKey: KeptCopies.marksKey)
+        let marks = InMemoryAppPrivateKeyValueStore([KeptCopyMarks.key: "a newer version's marks"])
         let harness = try Self.harness([KeptValue(.settings, stored: Self.corrupt)], marks: marks)
 
         #expect(harness.model.notices.map(\.kind) == [.settings])
         #expect(harness.model.save(.settings, language: .en) == .saved)
-        #expect(marks.defaults.string(forKey: KeptCopies.marksKey) == "a newer version's marks")
+        #expect(marks.backing.peek(KeptCopyMarks.key) as? String == "a newer version's marks")
     }
 
     @Test func aMarkWrittenInTheStoredFormCountsAsSaved() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
-        marks.defaults.set(["settings": "1-af63dc4c8601ec8c"], forKey: KeptCopies.marksKey)
+        let marks = InMemoryAppPrivateKeyValueStore([KeptCopyMarks.key: ["settings": "1-af63dc4c8601ec8c"]])
 
         let harness = try Self.harness([KeptValue(.settings, stored: Data("a".utf8))], marks: marks)
 
@@ -276,28 +267,24 @@ struct KeptCopiesTests {
     }
 
     @Test func aMarkUnderAKindThisVersionDoesNotKnowIsKept() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
-        marks.defaults.set(["laterKind": "3-abc"], forKey: KeptCopies.marksKey)
+        let marks = InMemoryAppPrivateKeyValueStore([KeptCopyMarks.key: ["laterKind": "3-abc"]])
         let harness = try Self.harness([KeptValue(.settings, stored: Self.corrupt)], marks: marks)
 
         _ = harness.model.save(.settings, language: .en)
 
-        let stored = try #require(marks.defaults.dictionary(forKey: KeptCopies.marksKey) as? [String: String])
+        let stored = try #require(marks.backing.peek(KeptCopyMarks.key) as? [String: String])
         #expect(stored["laterKind"] == "3-abc")
         #expect(stored["settings"] != nil)
     }
 
     @Test func marksHoldingAValueThatIsNotAStringCountAsNoneAndAreNotWrittenOver() throws {
-        let marks = DefaultsSuite()
-        defer { marks.drop() }
         let newer: [String: Any] = ["settings": ["length": 1, "hash": "af63dc4c8601ec8c"]]
-        marks.defaults.set(newer, forKey: KeptCopies.marksKey)
+        let marks = InMemoryAppPrivateKeyValueStore([KeptCopyMarks.key: newer])
         let harness = try Self.harness([KeptValue(.settings, stored: Data("a".utf8))], marks: marks)
 
         #expect(harness.model.notices.map(\.kind) == [.settings])
         #expect(harness.model.save(.settings, language: .en) == .saved)
-        #expect((marks.defaults.dictionary(forKey: KeptCopies.marksKey) as NSDictionary?) == (newer as NSDictionary))
+        #expect((marks.backing.peek(KeptCopyMarks.key) as? NSDictionary) == (newer as NSDictionary))
     }
 
     @Test func inTheLaunchAlertACancelledSaveOrAnUnconfirmedDiscardBringsItBack() throws {
@@ -330,5 +317,24 @@ struct KeptCopiesTests {
         #expect(pools.discards == 1)
         #expect(settings.discards == 0)
         #expect(harness.model.notices.isEmpty)
+    }
+
+    @Test func readingMarksWritesNothingAndTheKeyIsTheReleasedOne() throws {
+        let marks = InMemoryAppPrivateKeyValueStore([KeptCopyMarks.key: ["settings": "1-af63dc4c8601ec8c"]])
+
+        let harness = try Self.harness([KeptValue(.settings, stored: Data("a".utf8))], marks: marks)
+
+        #expect(KeptCopyMarks.key == "keptCopiesSaved")
+        #expect(harness.model.notices.isEmpty)
+        #expect(marks.backing.calls == [.read(KeptCopyMarks.key), .read(KeptCopyMarks.key)])
+    }
+
+    @Test func aCopyThatIsNoLongerKeptHasItsMarkRemovedAndEmptyMarksRemoveTheKey() throws {
+        let marks = InMemoryAppPrivateKeyValueStore([KeptCopyMarks.key: ["settings": "1-af63dc4c8601ec8c"]])
+
+        _ = try Self.harness([KeptValue(.settings, stored: nil)], marks: marks)
+
+        #expect(marks.backing.peek(KeptCopyMarks.key) == nil)
+        #expect(marks.backing.calls == [.read(KeptCopyMarks.key), .read(KeptCopyMarks.key), .delete(KeptCopyMarks.key)])
     }
 }

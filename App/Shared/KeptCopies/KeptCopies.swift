@@ -94,19 +94,16 @@ enum KeptCopyAlertStep: Equatable, Sendable {
 /// model, which the app builds once per launch. `save` writes the kept bytes, byte for byte, to the
 /// file the person picks, and never changes the kept copy; it then marks the copy saved, so it is
 /// not told of again until a different value is kept. `discard` is the only way a copy is removed.
-/// The saved marks live in `marks` under `marksKey`; marks that cannot be read count as none and are
+/// The saved marks live in `marks`; marks that cannot be read count as none and are
 /// never written over.
 /// Main actor only.
 @MainActor
 @Observable
 final class KeptCopies {
-    /// Key of the saved marks in `marks`: kind raw value to `fingerprint` of the saved bytes.
-    static let marksKey = "keptCopiesSaved"
-
     /// The stores' kept copies, in the order notices are listed.
     @ObservationIgnored private let sources: [KeptCopySource]
     /// Where the saved marks are kept: the app's own preferences in the app.
-    @ObservationIgnored private let marks: UserDefaults
+    @ObservationIgnored private let marks: KeptCopyMarks
     /// Asks the person where to save, given a suggested file name; `nil` when they cancel.
     @ObservationIgnored private let chooseDestination: @MainActor (String) -> URL?
     /// Writes bytes to a file, throwing when it cannot.
@@ -120,7 +117,7 @@ final class KeptCopies {
     /// Builds the model and reads the kept copies once.
     init(
         sources: [KeptCopySource],
-        marks: UserDefaults,
+        marks: KeptCopyMarks,
         chooseDestination: @escaping @MainActor (String) -> URL?,
         write: @escaping (Data, URL) throws -> Void
     ) {
@@ -133,7 +130,7 @@ final class KeptCopies {
 
     /// Reads every store's kept copy again and drops the marks of copies no longer kept.
     func refresh() {
-        var saved = savedMarks()
+        var saved = marks.saved
         var found: [KeptCopyNotice] = []
         for source in sources {
             guard let copy = source.copy() else {
@@ -143,7 +140,7 @@ final class KeptCopies {
             if let bytes = copy.bytes, saved[source.kind.rawValue] == Self.fingerprint(bytes) { continue }
             found.append(KeptCopyNotice(kind: source.kind, extent: copy.extent))
         }
-        storeMarks(saved)
+        marks.save(saved)
         if found != notices { notices = found }
     }
 
@@ -172,9 +169,9 @@ final class KeptCopies {
         } catch {
             return .failed(error.localizedDescription)
         }
-        var saved = savedMarks()
+        var saved = marks.saved
         saved[kind.rawValue] = Self.fingerprint(bytes)
-        storeMarks(saved)
+        marks.save(saved)
         refresh()
         return .saved
     }
@@ -215,23 +212,6 @@ final class KeptCopies {
     /// The source of `kind`, or `nil` when none was given.
     private func source(_ kind: KeptCopyKind) -> KeptCopySource? {
         sources.first { $0.kind == kind }
-    }
-
-    /// The saved marks, or none when they cannot be read.
-    private func savedMarks() -> [String: String] {
-        marks.dictionary(forKey: Self.marksKey) as? [String: String] ?? [:]
-    }
-
-    /// Writes `saved` when it changed, removing the key when it is empty; a stored value that is not
-    /// marks, such as a newer version's, is left alone.
-    private func storeMarks(_ saved: [String: String]) {
-        let current = marks.object(forKey: Self.marksKey)
-        guard current == nil || current is [String: String], (current as? [String: String] ?? [:]) != saved else { return }
-        if saved.isEmpty {
-            marks.removeObject(forKey: Self.marksKey)
-        } else {
-            marks.set(saved, forKey: Self.marksKey)
-        }
     }
 
     /// Where `kind` sits in `KeptCopyKind.allCases`.

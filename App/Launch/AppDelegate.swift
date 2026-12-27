@@ -224,7 +224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 KeptCopySource(kind: .verse, copy: { keptVerse.copy }, discard: { keptVerse.discard() }),
                 KeptCopySource(kind: .shuffleOrder, copy: { shuffleBag.keptUnreadableBag }, discard: { shuffleBag.discardUnreadableBag() }),
             ],
-            marks: .standard,
+            marks: KeptCopyMarks(),
             chooseDestination: { KeptCopyPanels.chooseDestination(suggestedName: $0) },
             write: { try KeptCopyPanels.write($0, to: $1) }
         )
