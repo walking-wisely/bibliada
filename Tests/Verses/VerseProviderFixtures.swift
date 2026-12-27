@@ -80,13 +80,6 @@ enum VerseProviderFixtures {
         return drawn
     }
 
-    /// The keys `write` stored in an empty `suite`.
-    static func keysWritten(in suite: DefaultsSuite, by write: () -> Void) -> Set<String> {
-        let before = Set((suite.defaults.persistentDomain(forName: suite.name) ?? [:]).keys)
-        write()
-        return Set((suite.defaults.persistentDomain(forName: suite.name) ?? [:]).keys).subtracting(before)
-    }
-
     /// Whether some value in `suite` is exactly `bytes`.
     static func suiteHolds(_ bytes: Data, in suite: DefaultsSuite) -> Bool {
         (suite.defaults.persistentDomain(forName: suite.name) ?? [:]).values.contains { ($0 as? Data) == bytes }
@@ -94,10 +87,7 @@ enum VerseProviderFixtures {
 
     /// Stores `garbage` under the key the shuffle bag uses; the suite must not hold a bag yet.
     static func storeUnreadableBag(in suite: DefaultsSuite) {
-        let keys = keysWritten(in: suite) {
-            ShuffleBagStore(defaults: suite.defaults).save(ShuffleBagRound(fingerprint: "0", order: []))
-        }
-        for key in keys { suite.defaults.set(garbage, forKey: key) }
+        suite.defaults.set(garbage, forKey: ShuffleBagFixtures.roundKey)
     }
 
     /// Stores `garbage` under the key the verse cache uses; the suite must not hold a cached verse yet.

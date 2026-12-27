@@ -132,18 +132,22 @@ struct StoreSubject {
         migratedKeys: [],
         feeds: [:],
         load: { defaults in
-            let store = ShuffleBagStore(defaults: defaults)
+            let store = await ShuffleBagStore.loaded(defaults: defaults)
             _ = store.keepsUnreadableBag
-            return store.loadReleased().flatMap { JSONValue(encoding: $0) }
+            return await store.loadReleased().flatMap { JSONValue(encoding: $0) }
         },
-        keepsCopy: { ShuffleBagStore(defaults: $0).keepsUnreadableBag },
+        keepsCopy: { await ShuffleBagStore.loaded(defaults: $0).keepsUnreadableBag },
         rewrite: { defaults in
-            let store = ShuffleBagStore(defaults: defaults)
+            let store = await ShuffleBagStore.loaded(defaults: defaults)
             var generator = SeededGenerator(seed: 1)
-            _ = store.draw(pool: ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID), resolved: ShuffleBagFixtures.sampleResolved, using: &generator)
+            _ = await store.draw(pool: ShuffleBagFixtures.pool(id: ShuffleBagFixtures.samplePoolID), resolved: ShuffleBagFixtures.sampleResolved, using: &generator)
         },
-        keptCopy: { ShuffleBagStore(defaults: $0).keptUnreadableBag },
-        discard: { ShuffleBagStore(defaults: $0).discardUnreadableBag() }
+        keptCopy: { await ShuffleBagStore.loaded(defaults: $0).keptUnreadableBag },
+        discard: {
+            let store = await ShuffleBagStore.loaded(defaults: $0)
+            store.discardUnreadableBag()
+            await store.flush()
+        }
     )
 
     /// `ShuffleBagStore` over the round it stores.
@@ -152,17 +156,21 @@ struct StoreSubject {
         migratedKeys: [],
         feeds: [:],
         load: { defaults in
-            let store = ShuffleBagStore(defaults: defaults)
+            let store = await ShuffleBagStore.loaded(defaults: defaults)
             _ = store.keepsUnreadableBag
-            return store.load().flatMap { JSONValue(encoding: $0) }
+            return await store.load().flatMap { JSONValue(encoding: $0) }
         },
-        keepsCopy: { ShuffleBagStore(defaults: $0).keepsUnreadableBag },
+        keepsCopy: { await ShuffleBagStore.loaded(defaults: $0).keepsUnreadableBag },
         rewrite: { defaults in
-            let store = ShuffleBagStore(defaults: defaults)
-            store.save(store.load() ?? ShuffleBagRound(fingerprint: "0", order: []))
+            let store = await ShuffleBagStore.loaded(defaults: defaults)
+            await store.save(await store.load() ?? ShuffleBagRound(fingerprint: "0", order: []))
         },
-        keptCopy: { ShuffleBagStore(defaults: $0).keptUnreadableBag },
-        discard: { ShuffleBagStore(defaults: $0).discardUnreadableBag() }
+        keptCopy: { await ShuffleBagStore.loaded(defaults: $0).keptUnreadableBag },
+        discard: {
+            let store = await ShuffleBagStore.loaded(defaults: $0)
+            store.discardUnreadableBag()
+            await store.flush()
+        }
     )
 
     /// `SettingsStore`.
