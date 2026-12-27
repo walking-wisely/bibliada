@@ -1,7 +1,7 @@
 import Foundation
 
 /// The widget extension's stores and its verse provider, one of each per process. The stores are
-/// built on first use over defaults resolved with `SharedDefaults.resolveDetached()`, so the
+/// built on first use over stores resolved with `SharedDefaults.resolveDetached()`, so the
 /// shared-defaults probe never runs on the main actor; calls made while that runs wait for it. They
 /// are read through a `WidgetStoreReader`, which decides when they are re-read.
 @MainActor
@@ -24,9 +24,9 @@ final class WidgetStores {
         if let building { return await building.value }
         let task = Task { @MainActor in
             let settings = await SharedDefaults.settings.resolveDetached()
-            let pools = await SharedDefaults.versePools.resolveDetached()
+            let pools = await SharedDefaults.versePools.legacyResolveDetached()
             return WidgetStoreReader(
-                settingsStore: SettingsStore(defaults: settings.defaults, isShared: settings.isShared),
+                settingsStore: await SettingsStore(store: settings.store, isShared: settings.isShared),
                 poolStore: VersePoolStore(defaults: pools.defaults)
             )
         }

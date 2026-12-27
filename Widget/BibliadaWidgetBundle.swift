@@ -23,7 +23,7 @@ struct VerseWidget: Widget {
             kind: kind,
             provider: VerseTimelineProvider(
                 stores: { await WidgetStores.shared.reader() },
-                cachedVerse: { VerseCache.load() },
+                cachedVerse: { await VerseCache.load() },
                 nextVerse: { await WidgetStores.verseProvider.nextVerse(enabledTranslations: $0) }
             )
         ) { entry in

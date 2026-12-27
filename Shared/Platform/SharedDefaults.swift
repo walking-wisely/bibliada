@@ -1,9 +1,10 @@
 import Foundation
 
-/// Chooses the `UserDefaults` domain a store uses. `resolve()` returns the App Group suite with
+/// Chooses the key-value domain a store uses. `resolve()` returns the App Group store with
 /// `isShared` true only when a probe value written there reads back unchanged; in every other case,
-/// including a suite that cannot be opened, it returns standard defaults with `isShared` false, so
-/// `isShared` always says which of the two the caller got.
+/// including a suite that cannot be opened, it returns the app-private store with `isShared` false, so
+/// `isShared` always says which of the two the caller got. Stores read and write the result through
+/// `ResolvedKeyValueStore`, which is `async`; only the probe blocks.
 ///
 /// A shared result is remembered: later calls on this value or a copy of it, in the same process,
 /// return that suite without probing again, and a call made while a probe runs waits for it instead
@@ -17,7 +18,8 @@ import Foundation
 /// was stored under it, and touches no other key; each store domain has its own `probeKey`. A probe is
 /// blocking defaults I/O on the calling thread, so the first call, and every call while falling back,
 /// blocks there, on the main actor too; `resolveDetached()` gives the same result from a detached
-/// task, so its probe never runs on the caller's actor. It checks this process only: when one process falls back and
+/// task, so its probe never runs on the caller's actor, and is what a caller on the main actor awaits.
+/// It checks this process only: when one process falls back and
 /// the other does not, app and widget use different stores, which `isShared` reports but cannot
 /// prevent. Stored data rules are in `docs/compatibility.md`.
 struct SharedDefaults: Sendable {
@@ -31,8 +33,10 @@ struct SharedDefaults: Sendable {
     /// Makes the value the probe writes and expects back.
     private let probeToken: @Sendable () -> String
     /// Opens the suite named `suiteName`; `nil` when it cannot be opened.
-    private let makeDefaults: @Sendable (String) -> UserDefaults?
-    /// The remembered shared suite, held by reference so copies of this value share it.
+    private let makeStore: @Sendable (String) -> (any SharedKeyValueStore)?
+    /// The store used when the suite is not usable.
+    private let appPrivate: any AppPrivateKeyValueStore
+    /// The remembered shared store, held by reference so copies of this value share it.
     private let memo = SharedSuiteMemo()
 
     init(
@@ -40,68 +44,54 @@ struct SharedDefaults: Sendable {
         probeKey: String,
         processID: Int32 = ProcessInfo.processInfo.processIdentifier,
         probeToken: @escaping @Sendable () -> String = { UUID().uuidString },
-        makeDefaults: @escaping @Sendable (String) -> UserDefaults? = { LiveSharedKeyValueStore(suiteName: $0)?.userDefaults }
+        makeStore: @escaping @Sendable (String) -> (any SharedKeyValueStore)? = { LiveSharedKeyValueStore(suiteName: $0) },
+        appPrivate: any AppPrivateKeyValueStore = LiveAppPrivateKeyValueStore()
     ) {
         self.suiteName = suiteName
         self.probeKey = probeKey
         processProbeKey = "\(probeKey).\(processID)"
         self.probeToken = probeToken
-        self.makeDefaults = makeDefaults
+        self.makeStore = makeStore
+        self.appPrivate = appPrivate
     }
 
-    /// The remembered App Group defaults, else the suite if a probe now passes, else standard defaults.
-    func resolve() -> (defaults: UserDefaults, isShared: Bool) {
+    /// The remembered App Group store, else the suite's store if a probe now passes, else the app-private store.
+    func resolve() -> (store: ResolvedKeyValueStore, isShared: Bool) {
         let shared = memo.shared {
-            guard let suite = makeDefaults(suiteName), isUsable(suite) else { return nil }
-            return suite
+            guard let store = makeStore(suiteName), isUsable(store) else { return nil }
+            return store
         }
-        guard let shared else { return (.standard, false) }
-        return (shared, true)
+        guard let shared else { return (.appPrivate(appPrivate), false) }
+        return (.shared(shared), true)
     }
 
     /// What `resolve()` gives, worked out in a detached task so the probe never runs on the caller's actor.
-    func resolveDetached() async -> (defaults: UserDefaults, isShared: Bool) {
-        let resolved = await Task.detached { ResolvedDomain(resolve()) }.value
-        return (resolved.defaults, resolved.isShared)
+    func resolveDetached() async -> (store: ResolvedKeyValueStore, isShared: Bool) {
+        await Task.detached { resolve() }.value
     }
 
-    /// Whether a probe value written to `defaults` reads back, then removes it.
-    func isUsable(_ defaults: UserDefaults) -> Bool {
-        // `UserDefaults(suiteName:)` and `containerURL` succeed even without the entitlement; only a
+    /// Whether a probe value written to `store` reads back, then removes it.
+    func isUsable(_ store: any SharedKeyValueStore) -> Bool {
+        // The suite opens and `containerURL` succeeds even without the entitlement; only a
         // round trip shows the write is dropped. It checks this process only, not the widget's access.
-        LiveSharedKeyValueStore(defaults: defaults).blockingRoundTrip(key: processProbeKey, token: probeToken())
+        store.blockingRoundTrip(key: processProbeKey, token: probeToken())
     }
 }
 
-/// A `resolve()` result carried out of the detached task. `UserDefaults` is thread-safe but not
-/// marked `Sendable`.
-private struct ResolvedDomain: @unchecked Sendable {
-    /// The defaults resolved.
-    let defaults: UserDefaults
-    /// Whether they are the App Group suite.
-    let isShared: Bool
-
-    /// Wraps a `resolve()` result.
-    init(_ resolved: (defaults: UserDefaults, isShared: Bool)) {
-        defaults = resolved.defaults
-        isShared = resolved.isShared
-    }
-}
-
-/// The suite a `SharedDefaults` value resolved as shared, once one probe passed. Its lock is held for
+/// The store a `SharedDefaults` value resolved as shared, once one probe passed. Its lock is held for
 /// the whole probe, so concurrent callers in one process wait instead of probing alongside it.
 private final class SharedSuiteMemo: @unchecked Sendable {
-    /// Guards `suite`.
+    /// Guards `store`.
     private let lock = NSLock()
-    /// The shared suite; `nil` until a probe passes, and never cleared after that.
-    private var suite: UserDefaults?
+    /// The shared store; `nil` until a probe passes, and never cleared after that.
+    private var store: (any SharedKeyValueStore)?
 
-    /// The remembered suite, or the result of `probe`, remembered when it is not `nil`.
-    func shared(probe: () -> UserDefaults?) -> UserDefaults? {
+    /// The remembered store, or the result of `probe`, remembered when it is not `nil`.
+    func shared(probe: () -> (any SharedKeyValueStore)?) -> (any SharedKeyValueStore)? {
         lock.withLock {
-            if let suite { return suite }
-            suite = probe()
-            return suite
+            if let store { return store }
+            store = probe()
+            return store
         }
     }
 }

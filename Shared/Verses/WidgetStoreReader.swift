@@ -29,9 +29,9 @@ final class WidgetStoreReader {
     }
 
     /// The settings to answer `request` with, after re-reading the stores when it asks for that.
-    func settings(for request: WidgetRequest) -> AppSettings {
+    func settings(for request: WidgetRequest) async -> AppSettings {
         if request.rereadsStores {
-            settingsStore.reload()
+            await settingsStore.reload()
             poolStore.reload()
         }
         return settingsStore.settings

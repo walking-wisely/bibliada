@@ -45,11 +45,11 @@ actor VerseProvider {
 
     /// Picks and caches the next verse in one of `enabledTranslations`; always returns a verse.
     func nextVerse(enabledTranslations: [String]) async -> Verse {
-        let cached = verseCache.load()?.verse
+        let cached = await verseCache.load()?.verse
         let pool = await activePool()
         let source = source(pool: pool, translations: Self.bundled(enabledTranslations))
         let result = Self.pick(from: source, avoiding: cached, shuffleBag: shuffleBag, using: &generator)
-        verseCache.save(result)
+        await verseCache.save(result)
         return result
     }
 
