@@ -44,6 +44,7 @@ struct WidgetStoreReaderTests {
         let added = p.appPools.add(Self.pool("Comfort", "PSA.23"))
         p.appSettings.settings.activePoolID = added.id
         await p.appSettings.flush()
+        await p.appPools.flush()
         _ = await p.widget.settings(for: .timeline)
 
         #expect(p.widget.activePool().id == added.id)
@@ -60,6 +61,7 @@ struct WidgetStoreReaderTests {
         edited.rules = [PoolRule(range: VerseRange(key: "ROM.8")!)]
 
         p.appPools.update(edited)
+        await p.appPools.flush()
         _ = await p.widget.settings(for: .timeline)
 
         #expect(p.widget.activePool().rules.map(\.range.key) == ["ROM.8"])
@@ -75,6 +77,7 @@ struct WidgetStoreReaderTests {
         #expect(p.widget.activePool().id == active?.id)
 
         p.appPools.delete(id: try #require(active).id)
+        await p.appPools.flush()
         _ = await p.widget.settings(for: .timeline)
 
         #expect(p.widget.activePool().id == VersePool.curatedID)
