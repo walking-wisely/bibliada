@@ -106,24 +106,24 @@ struct PoolInterchange {
 
         let pool = addPool(pool)
 
-        var lines = [language.t(PoolIOLoc.importSucceededMessage, pool.name, report.verseCount)]
+        var lines = [language.t(PoolIOLoc.importSucceededMessage, count: report.verseCount, pool.name)]
         if !report.missingInTranslation.isEmpty {
             lines.append("")
-            lines.append(language.t(PoolIOLoc.importMissingInTranslation, report.missingInTranslation.count, translationID))
+            lines.append(language.t(PoolIOLoc.importMissingInTranslation, count: report.missingInTranslation.count, translationID))
             lines.append(contentsOf: summarize(report.missingInTranslation.map {
                 ReferenceParser.displayString(for: VerseRange($0), translationID: translationID)
             }))
         }
         lines.append(contentsOf: lineFailureLines(lineFailures))
-        let findings: [(PoolIOLoc, [PoolRule])] = [
-            (.importRulesNamingNothing, report.rulesNamingNothing),
-            (.importDuplicateRules, report.duplicateRules),
-            (.importOverlappingRules, report.overlappingRules),
-            (.importRulesOutOfOrder, report.rulesOutOfOrder),
+        let findings: [(PluralKeys<PoolIOLoc>, [PoolRule])] = [
+            (PoolIOLoc.importRulesNamingNothing, report.rulesNamingNothing),
+            (PoolIOLoc.importDuplicateRules, report.duplicateRules),
+            (PoolIOLoc.importOverlappingRules, report.overlappingRules),
+            (PoolIOLoc.importRulesOutOfOrder, report.rulesOutOfOrder),
         ]
         for (heading, rules) in findings where !rules.isEmpty {
             lines.append("")
-            lines.append(language.t(heading, rules.count))
+            lines.append(language.t(heading, count: rules.count))
             lines.append(contentsOf: summarize(rules.map(ruleText)))
         }
         return PoolImportOutcome(
@@ -135,7 +135,7 @@ struct PoolInterchange {
     /// A blank line, a count and one line per failure naming its line and reason; nothing when there are none.
     private func lineFailureLines(_ failures: [PoolTextFormat.LineFailure]) -> [String] {
         guard !failures.isEmpty else { return [] }
-        return ["", language.t(PoolIOLoc.importLinesFailed, failures.count)] + summarize(failures.map { $0.message(in: language) })
+        return ["", language.t(PoolIOLoc.importLinesFailed, count: failures.count)] + summarize(failures.map { $0.message(in: language) })
     }
 
     /// A failed-import outcome carrying `message`.

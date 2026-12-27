@@ -17,8 +17,9 @@ struct ThemeEntity: AppEntity {
 
     /// Shows "Match the app" for the sentinel, otherwise the preset name.
     var displayRepresentation: DisplayRepresentation {
-        let title = id == Self.useAppSettingsID ? "Match the app" : id
-        return DisplayRepresentation(title: "\(title)")
+        guard id != Self.useAppSettingsID else { return DisplayRepresentation(title: "Match the app") }
+        let name = GradientTheme.presets.first { $0.name == id }?.displayName(in: .systemDefault) ?? id
+        return DisplayRepresentation(title: "\(name)")
     }
 
     /// Id of the sentinel that follows the app's theme; stored in widget configurations.

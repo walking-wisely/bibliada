@@ -24,7 +24,7 @@ enum MenuBarItemPhase: Equatable, Sendable {
 
 /// Strings shown while the app launches, before the settings are read, so they are looked up in
 /// `AppLanguage.systemDefault`.
-enum LaunchLoc: String, LocalizedKeySet {
+enum LaunchLoc: String, CaseIterable, LocalizedKeySet {
     case menuBarItemLoading
 
     /// English and Ukrainian text per key.

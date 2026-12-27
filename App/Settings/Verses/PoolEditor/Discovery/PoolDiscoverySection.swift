@@ -31,6 +31,7 @@ struct PoolDiscoverySection: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
+            .accessibilityLabel(language.t(PoolBrowserLoc.discoveryPickerLabel))
             .fixedSize()
 
             switch surface {

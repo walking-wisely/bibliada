@@ -24,7 +24,7 @@ struct FontPicker: View {
             set: { selection = FontChoice(storageValue: $0) }
         )) {
             ForEach(FontChoice.SystemDesign.allCases) { design in
-                Text(design.displayName)
+                Text(design.displayName(in: language))
                     .tag(FontChoice.system(design).storageValue)
             }
 

@@ -68,6 +68,7 @@ struct PoolRuleTable: View {
             Text(language.t(PoolLoc.ruleTableExclude)).tag(true)
         }
         .labelsHidden()
+        .accessibilityLabel(ReferenceParser.displayString(for: rule.range, translationID: translationID))
         .pickerStyle(.segmented)
         .controlSize(.small)
         .frame(width: 140)

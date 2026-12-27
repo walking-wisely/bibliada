@@ -3,7 +3,7 @@ import Foundation
 /// Strings for telling the person about kept copies, at launch and in Settings.
 ///
 /// Includes its own button titles: `NSAlert`'s defaults follow the system language, not the app's.
-enum KeptCopyLoc: String, LocalizedKeySet {
+enum KeptCopyLoc: String, CaseIterable, LocalizedKeySet {
     case titleSettings
     case titlePools
     case titleVerse

@@ -56,6 +56,7 @@ struct PoolEditorView: View {
                 .keyboardShortcut("f", modifiers: .command)
                 .frame(width: 0, height: 0)
                 .opacity(0)
+                .accessibilityHidden(true)
         )
     }
 
@@ -159,11 +160,9 @@ struct PoolEditorView: View {
         }
     }
 
-    /// Singular or plural verse count label.
+    /// The verse count worded for its number.
     private var counterText: String {
-        resolvedCount == 1
-            ? language.t(PoolLoc.verseCounterSingular, resolvedCount)
-            : language.t(PoolLoc.verseCounterPlural, resolvedCount)
+        language.t(PoolLoc.verseCount, count: resolvedCount)
     }
 
     /// Adds the parsed ranges as rules, as exclusions when the omnibar toggle is on; false when refused.

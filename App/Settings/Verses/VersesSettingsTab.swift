@@ -111,10 +111,13 @@ struct VersesSettingsTab: View {
                     .foregroundStyle(isActive(pool) ? Color.accentColor : Color.secondary)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(PoolNaming.displayName(of: pool, in: language))
+            .accessibilityHint(language.t(PoolLoc.activatePoolHint))
+            .accessibilityAddTraits(isActive(pool) ? .isSelected : [])
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(PoolNaming.displayName(of: pool, in: language))
-                Text(language.t(PoolLoc.poolVerseCount, VersePoolResolver.count(rules: pool.rules)))
+                Text(language.t(PoolLoc.verseCount, count: VersePoolResolver.count(rules: pool.rules)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
