@@ -88,7 +88,7 @@ New files: `state_home.tsv` (11), `state_value.tsv` (45), `invariant_ref.tsv` (2
 
 | Kind | Nodes |
 |---|---|
-| state (11, 1 planned) | `settings_group`, `settings_app`, `pools_group`, `pools_app`, `verse_cache_group`, `verse_cache_app`, `shuffle_bag_group`, `shuffle_bag_app`, `first_launch_flag`, `login_item`, `unreadable_backup` (planned) |
+| state (11, 1 planned) | `settings_shared`, `settings_app_private`, `pools_shared`, `pools_app_private`, `verse_cache_shared`, `verse_cache_app_private`, `shuffle_bag_shared`, `shuffle_bag_app_private`, `first_launch_flag`, `login_item`, `unreadable_backup` (planned) |
 | party (9) | `launchd`, `login_item_service`, `system_settings_login_items`, `app_group`, `widgetkit`, `menu_bar`, `dock`, `screen_layout`, `network` |
 | resource (2) | `curated_verses`, `translations` |
 
@@ -121,13 +121,13 @@ New gaps, all kind `other` (the gate's `close-gaps` set them to `needs_owner`):
 
 | Id | Subject | Question |
 |---|---|---|
-| 16 | `state:settings_app` | Which copy wins when the group is granted or refused again, and is either copied into the other? |
+| 16 | `state:settings_app_private` | Which copy wins when the group is granted or refused again, and is either copied into the other? |
 | 17 | `state:unreadable_backup` | Where and how many backups, does the notice read the backup or a marker, when is it cleared? |
-| 18 | `state:verse_cache_group` | Is the cached verse's draw time stored with it, apart, or only in memory? |
+| 18 | `state:verse_cache_shared` | Is the cached verse's draw time stored with it, apart, or only in memory? |
 | 19 | `step:start.menus` | Is the launch-time language a setting, macOS's per-app language, or the system language? |
 | 20 | `actor:other_process` | Which states does the widget write? |
 | 21 | `resource:curated_verses` | Is the curated list also a pool; is every offered translation shipped? |
-| 22 | `state:settings_group` | Is the card's place kept in settings or elsewhere? |
+| 22 | `state:settings_shared` | Is the card's place kept in settings or elsewhere? |
 
 Gate after pass 2a: `unreferenced_invariant` 6 to 0, `unhomed_state` 0, `wrong_kind` 0. `uncovered_ref`
 went from 0 to 168 because no step has effect edges until pass 2b writes `intends`; the offline
