@@ -62,12 +62,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             showItem: { [weak self] in self?.showLoadingItem() },
             resolve: {
                 let settings = await SharedDefaults.settings.resolveDetached()
-                let pools = await SharedDefaults.versePools.legacyResolveDetached()
+                let pools = await SharedDefaults.versePools.resolveDetached()
                 let cache = await SharedDefaults.verseCache.resolveDetached()
                 let verseCache = VerseCache(store: cache.store)
                 return LaunchStores(
                     settingsStore: await SettingsStore(store: settings.store, isShared: settings.isShared),
-                    poolStore: VersePoolStore(defaults: pools.defaults),
+                    poolStore: await VersePoolStore(store: pools.store),
                     cachedVerse: await verseCache.load(),
                     keptVerse: await KeptVerseBridge(cache: verseCache)
                 )

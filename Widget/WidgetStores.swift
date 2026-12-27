@@ -24,10 +24,10 @@ final class WidgetStores {
         if let building { return await building.value }
         let task = Task { @MainActor in
             let settings = await SharedDefaults.settings.resolveDetached()
-            let pools = await SharedDefaults.versePools.legacyResolveDetached()
+            let pools = await SharedDefaults.versePools.resolveDetached()
             return WidgetStoreReader(
                 settingsStore: await SettingsStore(store: settings.store, isShared: settings.isShared),
-                poolStore: VersePoolStore(defaults: pools.defaults)
+                poolStore: await VersePoolStore(store: pools.store)
             )
         }
         building = task

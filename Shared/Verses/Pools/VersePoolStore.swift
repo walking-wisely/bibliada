@@ -29,14 +29,19 @@ import Observation
 /// pool as stored; callers take its id from there. It also stores every pool as one the person can
 /// edit and delete, with `isBuiltIn` cleared, so only the curated pool, which is never stored, is built in.
 ///
-/// It has no shared instance: a composition root resolves the defaults once, off the main actor
-/// with `SharedDefaults.resolveDetached()`, and builds the store over them.
+/// It has no shared instance: a composition root resolves the store once, off the main actor
+/// with `SharedDefaults.resolveDetached()`, and builds the pool store over it.
+///
+/// The shared store is asynchronous, so the initializer and `reload()` are `async`, and a change to
+/// `pools` is written by a task that runs after it, in order; `flush()` returns when every write
+/// made so far has landed. `keepsUnreadablePools` and `keptUnreadablePools` answer at once from
+/// what was last read, with each change and discard applied to it, never from a blocking read.
 ///
 /// The storage keys and the JSON under `versePools.v1` are read by released versions and must not
 /// change; see `docs/compatibility.md`.
 @MainActor
 @Observable
-final class VersePoolStore {
+final class VersePoolStore: EffectWrapper {
     /// Defaults key of the user pools' JSON array; released versions read it, so it must not change.
     private static let poolsKey = "versePools.v1"
 
@@ -45,8 +50,8 @@ final class VersePoolStore {
     /// value is overwritten and never removed.
     private static let unreadableKey = "versePoolsUnreadable"
 
-    /// The defaults pools are read from and written to.
-    private let defaults: UserDefaults
+    /// The App Group store, or the app-private store when the App Group is unusable.
+    private let store: ResolvedKeyValueStore
 
     /// Whether stored pools that could not be read are being kept: left out of `pools` at the last
     /// read, or already moved to `unreadableKey`. Main actor only.
@@ -55,8 +60,17 @@ final class VersePoolStore {
     /// Set while `reload()` assigns `pools`, so a read does not write.
     @ObservationIgnored private var isReading = false
 
-    /// The user's pools in order, without the curated one; every change is written to `defaults`
-    /// at once. Main actor.
+    /// The value under `poolsKey` as last read or written; `nil` when none was stored.
+    @ObservationIgnored private var storedValue: StoredValue?
+    /// The value under `unreadableKey` as last read or written; `nil` when none was stored.
+    @ObservationIgnored private var backupValue: StoredValue?
+    /// The write queued last; each write waits for the one before it.
+    @ObservationIgnored private var lastWrite: Task<Void, Never>?
+    /// Counts changes to `pools`, so a `reload()` that raced a change does not undo it.
+    @ObservationIgnored private var changeCount = 0
+
+    /// The user's pools in order, without the curated one; every change is written to `store`
+    /// after it, in order. Main actor.
     var pools: [VersePool] {
         didSet {
             if !isReading { persist() }
@@ -66,34 +80,69 @@ final class VersePoolStore {
     /// The curated pool followed by the user's pools.
     var allPools: [VersePool] { [VersePool.curated] + pools }
 
-    /// Loads pools from `defaults`, or none if nothing readable is stored; writes nothing.
-    init(defaults: UserDefaults) {
-        self.defaults = defaults
-        let loaded = Self.read(from: defaults)
+    /// What was stored under the pool keys when it was read.
+    struct Snapshot: Sendable {
+        /// The value under the pools key, or `nil`.
+        let value: StoredValue?
+        /// The value under the backup key, or `nil`.
+        let backup: StoredValue?
+    }
+
+    /// Loads pools from `store`, or none if nothing readable is stored; writes nothing.
+    convenience init(store: ResolvedKeyValueStore) async {
+        let snapshot = await Self.snapshot(of: store)
+        self.init(store: store, snapshot: snapshot)
+    }
+
+    /// Builds the store from values already read from `store`; writes nothing.
+    init(store: ResolvedKeyValueStore, snapshot: Snapshot) {
+        self.store = store
+        storedValue = snapshot.value
+        backupValue = snapshot.backup
+        let loaded = Self.read(snapshot)
         pools = loaded.pools
         keepsUnreadablePools = loaded.keepsUnreadable
     }
 
     /// The stored pools being kept, as they are stored now, or `nil` when none are; reading it writes nothing.
     var keptUnreadablePools: KeptCopy? {
-        KeptCopy.find(in: defaults, key: Self.poolsKey, backupKey: Self.unreadableKey) { Self.read($0) }
+        KeptCopy.find(stored: storedValue?.raw, backup: backupValue?.raw) { Self.read($0) }
     }
 
     /// Removes the kept pools, writing the loaded pools over a stored list that did not all load.
     func discardUnreadablePools() {
-        KeptCopy.discard(in: defaults, key: Self.poolsKey, backupKey: Self.unreadableKey, read: { Self.read($0) }) {
-            if let data = try? JSONEncoder().encode(pools) { defaults.set(data, forKey: Self.poolsKey) }
+        backupValue = nil
+        if let storedValue, Self.read(storedValue.raw).leftOut, let data = try? JSONEncoder().encode(pools) {
+            self.storedValue = StoredValue(data)
         }
         keepsUnreadablePools = keptUnreadablePools != nil
+        enqueue { [self] in
+            await store.removeObject(forKey: Self.unreadableKey)
+            if let stored = await store.object(forKey: Self.poolsKey), Self.read(stored.raw).leftOut,
+                let data = try? JSONEncoder().encode(pools) {
+                await store.set(StoredValue(data), forKey: Self.poolsKey)
+            }
+        }
     }
 
     /// Re-reads stored pools, picking up changes the other process made; writes nothing.
-    func reload() {
-        let loaded = Self.read(from: defaults)
+    func reload() async {
+        await flush()
+        let before = changeCount
+        let snapshot = await Self.snapshot(of: store)
+        guard changeCount == before else { return }
+        storedValue = snapshot.value
+        backupValue = snapshot.backup
+        let loaded = Self.read(snapshot)
         isReading = true
         pools = loaded.pools
         isReading = false
         keepsUnreadablePools = loaded.keepsUnreadable
+    }
+
+    /// Returns once every write made so far has landed in `store`.
+    func flush() async {
+        await lastWrite?.value
     }
 
     /// The pool with `id`, including the curated one.
@@ -143,21 +192,43 @@ final class VersePoolStore {
         pools[index].rules.append(rule)
     }
 
-    /// Writes the user pools as JSON, first copying a stored value a rewrite would lose to `unreadableKey`.
+    /// Queues the write of the user pools as JSON, which first copies a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = try? JSONEncoder().encode(pools) else { return }
-        if let stored = defaults.object(forKey: Self.poolsKey), Self.read(stored).rewriteLoses {
-            defaults.set(stored, forKey: Self.unreadableKey)
+        if let storedValue, Self.read(storedValue.raw).rewriteLoses {
+            backupValue = storedValue
             keepsUnreadablePools = true
         }
-        defaults.set(data, forKey: Self.poolsKey)
+        storedValue = StoredValue(data)
+        enqueue { [self] in
+            if let stored = await store.object(forKey: Self.poolsKey), Self.read(stored.raw).rewriteLoses {
+                await store.set(stored, forKey: Self.unreadableKey)
+                backupValue = stored
+                keepsUnreadablePools = true
+            }
+            await store.set(StoredValue(data), forKey: Self.poolsKey)
+        }
+    }
+
+    /// Runs `work` on the main actor after every earlier queued write.
+    private func enqueue(_ work: @escaping @MainActor () async -> Void) {
+        changeCount += 1
+        let previous = lastWrite
+        lastWrite = Task { @MainActor in
+            await previous?.value
+            await work()
+        }
+    }
+
+    /// Reads both pool keys from `store`.
+    private static func snapshot(of store: ResolvedKeyValueStore) async -> Snapshot {
+        Snapshot(value: await store.object(forKey: poolsKey), backup: await store.object(forKey: unreadableKey))
     }
 
     /// Reads the stored pools that can be read, and whether stored pools that cannot be read are kept.
-    private static func read(from defaults: UserDefaults) -> (pools: [VersePool], keepsUnreadable: Bool) {
-        let loaded = read(defaults.object(forKey: poolsKey))
-        let keptBefore = defaults.object(forKey: unreadableKey) != nil
-        return (loaded.value?.pools ?? [], loaded.leftOut || keptBefore)
+    private static func read(_ snapshot: Snapshot) -> (pools: [VersePool], keepsUnreadable: Bool) {
+        let loaded = read(snapshot.value?.raw)
+        return (loaded.value?.pools ?? [], loaded.leftOut || snapshot.backup != nil)
     }
 
     /// Reads a stored value through `JSONIngest` as the pools the person made.

@@ -16,6 +16,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 SOURCES=(
   Shared/Platform/JSONIngest.swift
+  Shared/Platform/FileAccess.swift
+  Shared/Platform/LiveFileAccess.swift
+  Shared/Platform/EffectWrapper.swift
   Shared/Verses/BibleCanon.swift
   Shared/Verses/Pools/VersePool.swift
   Shared/Verses/Pools/VersePoolResolver.swift

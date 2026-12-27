@@ -19,7 +19,8 @@ enum PoolEditorFixtures {
     }
 
     /// The rules stored for the pool with `id` as a fresh store over `suite` reads them.
-    static func storedSummary(_ id: UUID, in suite: DefaultsSuite) -> [String]? {
-        VersePoolStore(defaults: suite.defaults).pool(id: id).map { summary($0.rules) }
+    static func storedSummary(_ id: UUID, in suite: DefaultsSuite) async -> [String]? {
+        await VersePoolStore.flushAll()
+        return VersePoolStore(defaults: suite.defaults).pool(id: id).map { summary($0.rules) }
     }
 }

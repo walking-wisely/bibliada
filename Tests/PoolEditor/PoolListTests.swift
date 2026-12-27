@@ -32,7 +32,7 @@ struct PoolListTests {
         }
     }
 
-    @Test func aNewPoolIsEmptyNamedAsGivenStoredAndNotMadeActive() {
+    @Test func aNewPoolIsEmptyNamedAsGivenStoredAndNotMadeActive() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -40,13 +40,14 @@ struct PoolListTests {
 
         let id = list.create(named: "Новий набір")
 
+        await VersePoolStore.flushAll()
         let stored = VersePoolStore(defaults: suite.defaults).pool(id: id)
         #expect(stored?.name == "Новий набір")
         #expect(stored?.rules.isEmpty == true)
         #expect(!list.isActive(store.pool(id: id)!, settings: .default))
     }
 
-    @Test func aDuplicateIsAStoredCopyWithTheSameRulesUnderANewID() throws {
+    @Test func aDuplicateIsAStoredCopyWithTheSameRulesUnderANewID() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -56,6 +57,7 @@ struct PoolListTests {
         let copy = try #require(list.duplicate(original.id))
 
         #expect(copy != original.id)
+        await VersePoolStore.flushAll()
         let stored = try #require(VersePoolStore(defaults: suite.defaults).pool(id: copy))
         #expect(F.summary(stored.rules) == ["+PSA", "-PSA.137"])
         #expect(!stored.isBuiltIn)
@@ -92,7 +94,7 @@ struct PoolListTests {
         #expect(store.allPools.map(\.id) == [VersePool.curatedID, kept.id])
     }
 
-    @Test func deletingTheActivePoolMakesCuratedActiveAndRemovesItFromStorage() {
+    @Test func deletingTheActivePoolMakesCuratedActiveAndRemovesItFromStorage() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -104,6 +106,7 @@ struct PoolListTests {
         #expect(list.delete(active.id, settings: &settings))
 
         #expect(settings.activePoolID == nil)
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).pool(id: active.id) == nil)
         #expect(list.isActive(.curated, settings: settings))
     }

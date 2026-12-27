@@ -33,19 +33,21 @@ struct VersePoolStoreNewerDataTests {
         ])
     }
 
-    @Test func readingPoolsANewerVersionStoredWritesNothing() throws {
+    @Test func readingPoolsANewerVersionStoredWritesNothing() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try StoredSettingsTests.sample(Self.newerSample), forKey: VersePoolStoreTests.releasedKey)
         let before = Self.domain(suite)
 
         let store = VersePoolStore(defaults: suite.defaults)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
 
+        await VersePoolStore.flushAll()
         #expect(Self.domain(suite) == before)
     }
 
-    @Test func poolsANewerVersionStoredSurviveTheNextChangesUnchanged() throws {
+    @Test func poolsANewerVersionStoredSurviveTheNextChangesUnchanged() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let original = try StoredSettingsTests.sample(Self.newerSample)
@@ -57,11 +59,12 @@ struct VersePoolStoreNewerDataTests {
         store.add(VersePoolStoreTests.pool("Second", "ROM.8"))
 
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
+        await VersePoolStore.flushAll()
         #expect(VersePoolStoreTests.summary(VersePoolStore(defaults: suite.defaults).pools)
             == VersePoolStoreTests.summary(store.pools))
     }
 
-    @Test func poolsANewerVersionStoredAreReportedKeptOnceTheNextChangeKeepsThem() throws {
+    @Test func poolsANewerVersionStoredAreReportedKeptOnceTheNextChangeKeepsThem() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try StoredSettingsTests.sample(Self.newerSample), forKey: VersePoolStoreTests.releasedKey)
@@ -70,6 +73,7 @@ struct VersePoolStoreNewerDataTests {
         store.add(VersePoolStoreTests.pool("New", "PSA.23"))
 
         #expect(store.keepsUnreadablePools)
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).keepsUnreadablePools)
     }
 }

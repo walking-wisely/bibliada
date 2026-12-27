@@ -49,3 +49,15 @@ ShuffleBagStore.flush	store	call	shared	state:shuffle_bag_shared	Returns once ev
 ShuffleBagStore.keepsUnreadableBag	store	read	shared	state:kept_backup	From the values last read or written; no I/O
 ShuffleBagStore.keptUnreadableBag	store	read	shared	state:kept_backup	From the values last read or written; no I/O
 ShuffleBagStore.discardUnreadableBag	store	delete	shared	state:kept_backup	Removes the backup key, and a round that cannot be read; stores an empty round when the kept copy is the released bag
+VersePoolStore.pools	store	write	shared	state:pools_shared	Each change is queued as a write of the pools JSON, first copying a stored value a rewrite would lose to the backup key; app-private copy when the App Group is not granted
+VersePoolStore.reload	store	read	shared	state:pools_shared	Re-reads the pools and backup keys; writes nothing
+VersePoolStore.flush	store	call	shared	state:pools_shared	Returns once every queued pool write has landed
+VersePoolStore.pool	store	read	shared	state:pools_shared	From the pools last read or written; no I/O
+VersePoolStore.activePool	store	read	shared	state:pools_shared	From the pools last read or written; no I/O
+VersePoolStore.add	store	write	shared	state:pools_shared	Appends the pool and queues the write of the pools JSON
+VersePoolStore.update	store	write	shared	state:pools_shared	Replaces the pool and queues the write of the pools JSON
+VersePoolStore.delete	store	write	shared	state:pools_shared	Removes the pool and queues the write of the pools JSON
+VersePoolStore.duplicate	store	write	shared	state:pools_shared	Adds a copy and queues the write of the pools JSON
+VersePoolStore.append	store	write	shared	state:pools_shared	Appends the rule and queues the write of the pools JSON
+VersePoolStore.keptUnreadablePools	store	read	shared	state:kept_backup	From the values last read or written; no I/O
+VersePoolStore.discardUnreadablePools	store	delete	shared	state:kept_backup	Removes the backup key and rewrites a stored list that did not all load

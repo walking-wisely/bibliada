@@ -14,19 +14,20 @@ struct VersePoolStoreTests {
         #expect(store.allPools.map(\.id) == [VersePool.curatedID])
     }
 
-    @Test func anAddedPoolIsReadByAnotherStoreOverTheSameSuite() {
+    @Test func anAddedPoolIsReadByAnotherStoreOverTheSameSuite() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let writer = VersePoolStore(defaults: suite.defaults)
         let pool = Self.pool("Comfort", "PSA.23")
         writer.add(pool)
+        await VersePoolStore.flushAll()
         let reader = VersePoolStore(defaults: suite.defaults)
         #expect(reader.pools.map(\.id) == [pool.id])
         #expect(Self.summary(reader.pools) == Self.summary([pool]))
         #expect(reader.allPools.map(\.id) == [VersePool.curatedID, pool.id])
     }
 
-    @Test func anUpdatedPoolReplacesTheOneWithTheSameIdInAnotherStore() {
+    @Test func anUpdatedPoolReplacesTheOneWithTheSameIdInAnotherStore() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let writer = VersePoolStore(defaults: suite.defaults)
@@ -38,12 +39,13 @@ struct VersePoolStoreTests {
         edited.name = "Renamed"
         edited.rules.append(PoolRule(range: VerseRange(key: "JHN.3.16")!, isExclusion: true))
         writer.update(edited)
+        await VersePoolStore.flushAll()
         let reader = VersePoolStore(defaults: suite.defaults)
         #expect(reader.pools.map(\.id) == [first.id, second.id])
         #expect(Self.summary(reader.pools) == Self.summary([edited, second]))
     }
 
-    @Test func aDeletedPoolIsGoneFromAnotherStore() {
+    @Test func aDeletedPoolIsGoneFromAnotherStore() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let writer = VersePoolStore(defaults: suite.defaults)
@@ -52,11 +54,12 @@ struct VersePoolStoreTests {
         writer.add(kept)
         writer.add(removed)
         writer.delete(id: removed.id)
+        await VersePoolStore.flushAll()
         let reader = VersePoolStore(defaults: suite.defaults)
         #expect(reader.pools.map(\.id) == [kept.id])
     }
 
-    @Test func anAppendedRuleIsReadByAnotherStore() {
+    @Test func anAppendedRuleIsReadByAnotherStore() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let writer = VersePoolStore(defaults: suite.defaults)
@@ -64,27 +67,30 @@ struct VersePoolStoreTests {
         writer.add(pool)
         let rule = PoolRule(range: VerseRange(key: "PSA.23.4")!, isExclusion: true)
         writer.append(rule: rule, toPoolWithID: pool.id)
+        await VersePoolStore.flushAll()
         let reader = VersePoolStore(defaults: suite.defaults)
         #expect(Self.summary(reader.pools).first?.rules == ["PSA.23", "-PSA.23.4"])
     }
 
-    @Test func appendingToAnUnknownPoolChangesNothing() {
+    @Test func appendingToAnUnknownPoolChangesNothing() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
         let pool = Self.pool("Comfort", "PSA.23")
         store.add(pool)
         store.append(rule: PoolRule(range: VerseRange(key: "ROM")!), toPoolWithID: UUID())
+        await VersePoolStore.flushAll()
         #expect(Self.summary(VersePoolStore(defaults: suite.defaults).pools) == Self.summary([pool]))
     }
 
-    @Test func updatingWithABuiltInPoolIsIgnored() {
+    @Test func updatingWithABuiltInPoolIsIgnored() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
         let pool = Self.pool("Comfort", "PSA.23")
         store.add(pool)
         store.update(VersePool(id: pool.id, name: "Hijacked", rules: [], isBuiltIn: true))
+        await VersePoolStore.flushAll()
         #expect(Self.summary(VersePoolStore(defaults: suite.defaults).pools) == Self.summary([pool]))
     }
 
@@ -96,7 +102,7 @@ struct VersePoolStoreTests {
         #expect(store.pools.isEmpty)
     }
 
-    @Test func aDuplicateIsStoredAsAnEditableCopyWithTheSameRulesAndANewId() {
+    @Test func aDuplicateIsStoredAsAnEditableCopyWithTheSameRulesAndANewId() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -107,10 +113,11 @@ struct VersePoolStoreTests {
         #expect(copy.id != original.id)
         #expect(!copy.isBuiltIn)
         #expect(copy.rules.map(\.range) == original.rules.map(\.range))
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.id) == [original.id, copy.id])
     }
 
-    @Test func addingAPoolWhoseIDIsTakenStoresItUnderANewIDAndReturnsIt() {
+    @Test func addingAPoolWhoseIDIsTakenStoresItUnderANewIDAndReturnsIt() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -124,6 +131,7 @@ struct VersePoolStoreTests {
         #expect(added.name == "Hope")
         #expect(added.rules.map(\.range) == clash.rules.map(\.range))
         #expect(Self.summary(store.pools) == Self.summary([first, added]))
+        await VersePoolStore.flushAll()
         #expect(Self.summary(VersePoolStore(defaults: suite.defaults).pools) == Self.summary([first, added]))
     }
 
@@ -139,7 +147,7 @@ struct VersePoolStoreTests {
         #expect(store.pools.map(\.id) == [added.id])
     }
 
-    @Test func anAddedPoolMarkedBuiltInIsStoredAsAnEditablePool() {
+    @Test func anAddedPoolMarkedBuiltInIsStoredAsAnEditablePool() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -149,12 +157,13 @@ struct VersePoolStoreTests {
 
         #expect(!added.isBuiltIn)
         #expect(store.pools.map(\.isBuiltIn) == [false])
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.isBuiltIn) == [false])
         store.delete(id: added.id)
         #expect(store.pools.isEmpty)
     }
 
-    @Test func addingTheCuratedPoolStoresAnEditableCopyAndLeavesTheCuratedOneBuiltIn() {
+    @Test func addingTheCuratedPoolStoresAnEditableCopyAndLeavesTheCuratedOneBuiltIn() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -164,6 +173,7 @@ struct VersePoolStoreTests {
         #expect(!added.isBuiltIn)
         #expect(added.id != VersePool.curatedID)
         #expect(store.pool(id: VersePool.curatedID)?.isBuiltIn == true)
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).allPools.filter(\.isBuiltIn).map(\.id) == [VersePool.curatedID])
     }
 
@@ -190,43 +200,49 @@ struct VersePoolStoreTests {
         #expect(ids[0] != pool.id)
     }
 
-    @Test func theCuratedPoolCanBeDuplicatedIntoAnEditablePool() {
+    @Test func theCuratedPoolCanBeDuplicatedIntoAnEditablePool() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
         let copy = store.duplicate(VersePool.curated)
         #expect(!copy.isBuiltIn)
         #expect(copy.rules.count == VersePool.curated.rules.count)
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.id) == [copy.id])
     }
 
-    @Test func theCuratedPoolIsNeverStored() {
+    @Test func theCuratedPoolIsNeverStored() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
         store.add(Self.pool("Comfort", "PSA.23"))
+        await VersePoolStore.flushAll()
         let stored = try? JSONDecoder().decode([VersePool].self, from: suite.defaults.data(forKey: Self.releasedKey) ?? Data())
         #expect(stored?.contains { $0.id == VersePool.curatedID } == false)
     }
 
-    @Test func reloadPicksUpAChangeAnotherStoreMade() {
+    @Test func reloadPicksUpAChangeAnotherStoreMade() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let reader = VersePoolStore(defaults: suite.defaults)
+        await VersePoolStore.flushAll()
         let writer = VersePoolStore(defaults: suite.defaults)
         let pool = Self.pool("Comfort", "PSA.23")
         writer.add(pool)
-        reader.reload()
+        await VersePoolStore.flushAll()
+        await reader.reload()
         #expect(reader.pools.map(\.id) == [pool.id])
     }
 
-    @Test func aChangeAfterAReloadIsStillSaved() {
+    @Test func aChangeAfterAReloadIsStillSaved() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
         let pool = Self.pool("Comfort", "PSA.23")
         store.add(pool)
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.id) == [pool.id])
     }
 
@@ -269,20 +285,22 @@ struct VersePoolStoreTests {
     }
 
     @Test(arguments: PoolBlob.allCases)
-    func readingNeverWritesToStorage(_ blob: PoolBlob) throws {
+    func readingNeverWritesToStorage(_ blob: PoolBlob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try blob.seed(in: suite)
         let before = Self.domain(suite)
 
         let store = VersePoolStore(defaults: suite.defaults)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
 
+        await VersePoolStore.flushAll()
         #expect(Self.domain(suite) == before)
     }
 
     @Test(arguments: PoolBlob.unreadable)
-    func unreadableStoredPoolsSurviveAddingAPool(_ blob: PoolBlob) throws {
+    func unreadableStoredPoolsSurviveAddingAPool(_ blob: PoolBlob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try blob.seed(in: suite)
@@ -293,25 +311,27 @@ struct VersePoolStoreTests {
         store.add(added)
 
         #expect(Self.storedValues(suite).contains { $0.isEqual(original) })
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).pools.map(\.id) == [added.id])
     }
 
     @Test(arguments: PoolBlob.kept)
-    func unreadableStoredPoolsSurviveAReloadAndTheNextChange(_ blob: PoolBlob) throws {
+    func unreadableStoredPoolsSurviveAReloadAndTheNextChange(_ blob: PoolBlob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try blob.seed(in: suite)
         let original = try blob.stored()
 
         let store = VersePoolStore(defaults: suite.defaults)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
         store.add(Self.pool("New", "PSA.23"))
 
         #expect(Self.storedValues(suite).contains { $0.isEqual(original) })
     }
 
     @Test(arguments: PoolBlob.kept)
-    func unreadableStoredPoolsSurviveFurtherChanges(_ blob: PoolBlob) throws {
+    func unreadableStoredPoolsSurviveFurtherChanges(_ blob: PoolBlob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try blob.seed(in: suite)
@@ -322,7 +342,8 @@ struct VersePoolStoreTests {
         store.add(first)
         store.add(Self.pool("Second", "ROM.8"))
         store.delete(id: first.id)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
 
         #expect(Self.storedValues(suite).contains { $0.isEqual(original) })
     }
@@ -336,7 +357,7 @@ struct VersePoolStoreTests {
     }
 
     @Test(arguments: PoolBlob.kept)
-    func aStoreOverUnreadablePoolsSaysSoUntilTheyAreMovedToTheBackupAndAfter(_ blob: PoolBlob) throws {
+    func aStoreOverUnreadablePoolsSaysSoUntilTheyAreMovedToTheBackupAndAfter(_ blob: PoolBlob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try blob.seed(in: suite)
@@ -344,21 +365,24 @@ struct VersePoolStoreTests {
         let store = VersePoolStore(defaults: suite.defaults)
         #expect(store.keepsUnreadablePools)
         store.add(Self.pool("New", "PSA.23"))
+        await VersePoolStore.flushAll()
         let other = VersePoolStore(defaults: suite.defaults)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
 
         #expect(store.keepsUnreadablePools)
         #expect(other.keepsUnreadablePools)
     }
 
     @Test(arguments: [PoolBlob.absent, PoolBlob.released])
-    func aStoreOverNothingOrReadablePoolsDoesNotReportUnreadableOnes(_ blob: PoolBlob) throws {
+    func aStoreOverNothingOrReadablePoolsDoesNotReportUnreadableOnes(_ blob: PoolBlob) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         try blob.seed(in: suite)
         let store = VersePoolStore(defaults: suite.defaults)
         store.add(Self.pool("New", "PSA.23"))
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
         #expect(!store.keepsUnreadablePools)
     }
 

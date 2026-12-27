@@ -7,10 +7,11 @@ import Testing
 struct PoolEditTakesEffectTests {
     typealias F = PoolEditorFixtures
 
-    @Test func anEditToTheActivePoolIsWhatTheAppAndTheWidgetDrawFromNext() {
+    @Test func anEditToTheActivePoolIsWhatTheAppAndTheWidgetDrawFromNext() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = VersePoolStore(defaults: suite.defaults)
+        await VersePoolStore.flushAll()
         let widget = VersePoolStore(defaults: suite.defaults)
         let pool = app.add(F.pool("Comfort", "PSA.23"))
         var settings = AppSettings.default
@@ -19,17 +20,19 @@ struct PoolEditTakesEffectTests {
 
         editor.add([VerseRange(key: "PSA.23.1-3")!], isExclusion: true)
         ShownVerseRules.exclude(Verse(reference: "Psalm 23:6", text: "", translation: "WEB"), in: app, settings: settings)
-        widget.reload()
+        await VersePoolStore.flushAll()
+        await widget.reload()
 
         let expected = ["PSA.23.4", "PSA.23.5"]
         #expect(VersePoolResolver.resolve(rules: app.activePool(settings: settings).rules).map(\.key) == expected)
         #expect(VersePoolResolver.resolve(rules: widget.activePool(settings: settings).rules).map(\.key) == expected)
     }
 
-    @Test func aPoolCreatedAndChosenInTheAppIsWhatTheWidgetDrawsFromAfterItsReload() {
+    @Test func aPoolCreatedAndChosenInTheAppIsWhatTheWidgetDrawsFromAfterItsReload() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = VersePoolStore(defaults: suite.defaults)
+        await VersePoolStore.flushAll()
         let widget = VersePoolStore(defaults: suite.defaults)
         let list = PoolList(store: app)
         let id = list.create(named: "Fresh")
@@ -37,7 +40,8 @@ struct PoolEditTakesEffectTests {
         var settings = AppSettings.default
         list.choose(app.pool(id: id)!, settings: &settings)
 
-        widget.reload()
+        await VersePoolStore.flushAll()
+        await widget.reload()
 
         #expect(widget.activePool(settings: settings).id == id)
     }

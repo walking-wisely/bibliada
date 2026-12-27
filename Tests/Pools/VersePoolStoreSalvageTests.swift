@@ -110,18 +110,20 @@ struct VersePoolStoreSalvageTests {
         #expect(store.keepsUnreadablePools)
     }
 
-    @Test func readingAListWithPoolsLeftOutWritesNothing() throws {
+    @Test func readingAListWithPoolsLeftOutWritesNothing() async throws {
         let (suite, _) = try Self.seededSuite()
         defer { suite.drop() }
         let before = Self.domain(suite)
 
         let store = VersePoolStore(defaults: suite.defaults)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
 
+        await VersePoolStore.flushAll()
         #expect(Self.domain(suite) == before)
     }
 
-    @Test func theNextChangeKeepsTheStoredListUnchangedAndStoresOnlyThePoolsThatLoaded() throws {
+    @Test func theNextChangeKeepsTheStoredListUnchangedAndStoresOnlyThePoolsThatLoaded() async throws {
         let (suite, original) = try Self.seededSuite()
         defer { suite.drop() }
 
@@ -130,9 +132,11 @@ struct VersePoolStoreSalvageTests {
         store.add(added)
 
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
+        await VersePoolStore.flushAll()
         let stored = try #require(suite.defaults.data(forKey: VersePoolStoreTests.releasedKey))
         let pools = try JSONDecoder().decode([VersePool].self, from: stored)
         #expect(VersePoolStoreTests.summary(pools) == Self.samplePools + VersePoolStoreTests.summary([added]))
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).keepsUnreadablePools)
     }
 
@@ -149,18 +153,22 @@ struct VersePoolStoreSalvageTests {
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
     }
 
-    @Test func reloadLeavesOutPoolsThatCannotBeReadAndLoadsTheRest() throws {
+    @Test func reloadLeavesOutPoolsThatCannotBeReadAndLoadsTheRest() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
         let original = try StoredSettingsTests.sample(Self.sample)
+        await VersePoolStore.flushAll()
         suite.defaults.set(original, forKey: VersePoolStoreTests.releasedKey)
+        await VersePoolStore.flushAll()
         let before = Self.domain(suite)
 
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
 
         #expect(VersePoolStoreTests.summary(store.pools) == Self.samplePools)
         #expect(store.keepsUnreadablePools)
+        await VersePoolStore.flushAll()
         #expect(Self.domain(suite) == before)
     }
 }

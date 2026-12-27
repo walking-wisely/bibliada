@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 # One switch: 1 makes a raw use outside the wrappers fail the build. Off until every call site is migrated.
-STRICT="${STRICT:-0}"
+STRICT="${STRICT:-1}"
 
 if ! command -v semgrep >/dev/null; then echo "effect check failed: semgrep is not installed"; exit 1; fi
 semgrep_run() { semgrep --metrics=off --disable-version-check --quiet --json "$@" 2>/dev/null; }

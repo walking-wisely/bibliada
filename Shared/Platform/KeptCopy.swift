@@ -41,28 +41,4 @@ struct KeptCopy {
 
     /// Whether `bytes` are the stored bytes themselves rather than a property list of the value.
     var isStoredBytes: Bool { stored is Data }
-
-    /// The copy kept in `defaults`: the value under `backupKey`, else the value under `key` when part
-    /// of it does not load; `nil` when neither. Writes nothing.
-    static func find<Value>(
-        in defaults: UserDefaults, key: String, backupKey: String, read: (Any) -> JSONIngest.Read<Value>
-    ) -> KeptCopy? {
-        if let backup = defaults.object(forKey: backupKey) {
-            return KeptCopy(stored: backup, read: read(backup))
-        }
-        guard let stored = defaults.object(forKey: key) else { return nil }
-        let loaded = read(stored)
-        return loaded.leftOut ? KeptCopy(stored: stored, read: loaded) : nil
-    }
-
-    /// Removes the copy kept in `defaults`: deletes `backupKey`, then runs `replace` when the value
-    /// under `key` does not all load, so that `replace` can write over it what the store read.
-    static func discard<Value>(
-        in defaults: UserDefaults, key: String, backupKey: String, read: (Any) -> JSONIngest.Read<Value>, replace: () -> Void
-    ) {
-        defaults.removeObject(forKey: backupKey)
-        if let stored = defaults.object(forKey: key), read(stored).leftOut {
-            replace()
-        }
-    }
 }
