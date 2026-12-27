@@ -131,3 +131,73 @@ card:21509d	4	('gap', 'state:ci_runs', 'gap:2a.rel21')	rule	keep	A	A	6221ee7441d
 card:a6de4b	4	('gap', 'resource:translations_src', 'gap:2a.rel18')	rule	keep	A	A	96f1548559dcd7ed	owner
 card:25a365	4	('gap', 'party:actions_upstream', 'gap:2a.rel19')	rule	keep	A	A	2621d2286ed6820d	owner
 card:4f0340	4	('gap', 'state:kept_backup', 'gap:2b.kc03')	defer	defer	C	C Why would the app read settings from a newer version? Can we not keep unknown fields, so the newer format stays compatible with older ones? How do we keep it that way?	b9b0452987f23977	owner
+card:af400c	4	('unplaced', 'inv:data.malformed_json')	change	change	B	B	98b2796f7bbda202	owner
+card:17cabb	4	('unplaced', 'inv:app.findable')	change	change	B	B	a93abeb078ddc91c	owner
+card:8d23eb	4	('unreferenced_invariant', 'inv:settings.widget_only_from_app')	change	change	B	B	d05fbd0c325f3b7e	owner
+card:58793d	4	('gap', 'state:kept_saved_marks', 'gap:2b.kc10')	rule	keep	A	A	0a021bd7cfd44402	owner
+card:ddf63a	4	('gap', 'actor:repo_writer', 'gap:2a.rel24')	rule	keep	A	A	3baf8aeebf4ea576	owner
+card:039c10	4	('uncovered_ref', 'inv:settings.card_live', 'step:settings.other_surface')	change	change	C	C	22b2326060d30409	owner
+card:5d3110	4	('uncovered_ref', 'inv:settings.card_live', 'step:settings.commit_number')	change	change	C	C	176752723ebdf549	owner
+card:5f4b2d	4	('uncovered_ref', 'inv:settings.card_live', 'step:settings.poll')	change	change	C	C	38252785a681fd60	owner
+card:8568ea	4	('uncovered_ref', 'inv:settings.widget_follows', 'step:settings.widget_open')	change	change	C	C	951ea9dfe754e3ef	owner
+card:93389b	4	('uncovered_ref', 'inv:settings.card_live', 'step:settings.edit')	change	change	C	C	7e20a727e52b7731	owner
+card:b3bf16	4	('uncovered_ref', 'inv:settings.card_live', 'step:settings.translation_fetch')	change	change	C	C	96c28bd698f5b319	owner
+card:d88d5d	4	('uncovered_ref', 'inv:settings.card_live', 'step:settings.views_redraw')	change	change	C	C	10fe593fcce11993	owner
+card:32a1dc	4	('uncovered_ref', 'inv:settings.widget_follows', 'step:settings.persist')	change	change	C	C	de7d9121438f12e6	owner
+card:381851	4	('uncovered_ref', 'inv:settings.widget_follows', 'step:settings.widget_reload')	change	change	C	C	d054646167d074be	owner
+card:5062db	4	('uncovered_ref', 'inv:settings.widget_follows', 'step:settings.widget_read')	change	change	C	C	2c3f59d2fca4bd53	owner
+card:680059	4	('uncovered_ref', 'inv:settings.card_live', 'step:settings.overlay_apply')	change	change	C	C	52ecfd60e1ea03d7	owner
+card:d72ff8	4	('uncovered_ref', 'inv:settings.sharing_told', 'step:settings.shared_warning')	change	change	C	C	5b7a79710f98a067	owner
+card:fb993a	4	('uncovered_ref', 'inv:settings.widget_follows', 'step:settings.widget_timeline')	change	change	C	C	97e0f5c741c03c11	owner
+card:0d8ee7	4	('uncovered_ref', 'inv:settings.sharing_told', 'step:settings.widget_open')	change	change	C	C	0e1c86d701cf3313	owner
+card:3ca898	4	('uncovered_ref', 'inv:settings.widget_follows', 'step:settings.widget_render')	change	change	C	C	c830a63259e21f5a	owner
+card:d4edca	4	('uncovered_ref', 'inv:rel.secrets_contained', 'step:rel.write_api_key')	change	change	C	C	d07954d837ef1350	owner
+card:319023	4	('uncovered_ref', 'inv:rel.one_commit', 'step:rel.derive_version')	change	change	C	C	410444d378e917a7	owner
+card:682c78	4	('uncovered_ref', 'inv:rel.signed_notarized', 'step:rel.notarize_dmg')	change	change	C	C	4be5432b303e7643	owner
+card:6bbbd4	4	('uncovered_ref', 'inv:rel.signed_notarized', 'step:rel.export')	change	change	C	C	c812a9b636f0103f	owner
+card:9b6516	4	('uncovered_ref', 'inv:rel.signed_notarized', 'step:rel.publish')	change	change	C	C	351a21adcbccef37	owner
+card:d5ae93	4	('uncovered_ref', 'inv:rel.secrets_contained', 'step:rel.cleanup')	change	change	C	C	1dfc46c59cf62349	owner
+card:e68632	4	('uncovered_ref', 'inv:rel.one_commit', 'step:rel.archive')	change	change	C	C	5976c7db85e69db3	owner
+card:ff3059	4	('uncovered_ref', 'inv:rel.signed_notarized', 'step:rel.make_dmg')	change	change	C	C	d56c6d7ab3b2e58f	owner
+card:28adff	4	('uncovered_ref', 'inv:rel.secrets_contained', 'step:rel.import_cert')	change	change	C	C	dc2dfb12737efbf6	owner
+card:489684	4	('uncovered_ref', 'inv:rel.owner_chose', 'step:rel.dispatch')	change	change	C	C	01c3d6e2d352e600	owner
+card:a5bab2	4	('uncovered_ref', 'inv:rel.signed_notarized', 'step:rel.notarize_app')	change	change	C	C	6f821c67d09aaa07	owner
+card:a8aa42	4	('uncovered_ref', 'inv:rel.one_commit', 'step:rel.checkout')	change	change	C	C	847fb6ccee00be84	owner
+card:c91379	4	('uncovered_ref', 'inv:rel.one_commit', 'step:rel.manifest')	change	change	C	C	d0cf9bf9a8feb819	owner
+card:0d7ad9	4	('uncovered_ref', 'inv:rel.entitlements', 'step:rel.archive')	change	change	C	C	79210b20b7087a65	owner
+card:387637	4	('uncovered_ref', 'inv:rel.checksums', 'step:rel.manifest')	change	change	C	C	d1c14c71e644ea22	owner
+card:38f94b	4	('uncovered_ref', 'inv:rel.right_to_distribute', 'step:rel.archive')	change	change	C	C	e81cf2e320b9cec9	owner
+card:3d8957	4	('uncovered_ref', 'inv:rel.one_commit', 'step:rel.publish')	change	change	C	C	858bd074ff5e9f1b	owner
+card:d5b202	4	('uncovered_ref', 'inv:rel.owner_chose', 'step:rel.tag_push')	change	change	C	C	9d1d7046b3927a55	owner
+card:e18db6	4	('uncovered_ref', 'inv:rel.one_commit', 'step:rel.preflight')	change	change	C	C	eff012219d86c411	owner
+card:e659ad	4	('uncovered_ref', 'inv:rel.right_to_distribute', 'step:rel.publish')	change	change	C	C	3e3784119abb079b	owner
+card:f290cb	4	('uncovered_ref', 'inv:rel.signed_notarized', 'step:rel.staple_app')	change	change	C	C	0b00426b44d8451e	owner
+card:48a9b3	4	('uncovered_ref', 'inv:ci.checks_run', 'step:ci.pr_opened')	change	change	C	C	a7ff0bab8ca69161	owner
+card:faaf07	4	('uncovered_ref', 'inv:as.owner_uploads', 'step:as.by_hand')	change	change	C	C	121314191aa375f7	owner
+card:615a79	4	('unproduced_input', 'flow:settings_change', 'settings')	waive	keep	A	A	6a9959782e174f4e	owner
+card:141819	4	('unproduced_input', 'flow:settings_change', 'entry settings')	change	change	B	B	a4aa161fcab59295	owner
+card:c9b83a	4	('unproduced_input', 'flow:settings_change', 'chosen store')	change	change	B	B	d238d179ab036db7	owner
+card:06d766	4	('gap', 'step:kept.write_file', 'gap:2b.kc07')	rule	keep	A	A	744de09b317f5c17	owner
+card:09939b	4	('gap', 'step:settings.persist', 'gap:settings.14')	rule	keep	A	A	bda34f6e098441f3	owner
+card:0ad268	4	('gap', 'step:rel.dispatch', 'gap:2a.rel13')	rule	keep	A	A	ff8f95d3ecf3c9b6	owner
+card:0c286e	4	('gap', 'step:settings.open_window', 'gap:settings.18')	rule	keep	A	A	62a51a7c6aad4c2d	owner
+card:13e6e7	4	('gap', 'step:kept.discard', 'gap:2b.kc02')	rule	keep	A	A	8665a2cc7ead5d69	owner
+card:17fffc	4	('gap', 'step:settings.views_redraw', 'gap:settings.13')	rule	keep	A	A	317351b8143624c4	owner
+card:18aead	4	('gap', 'step:settings.commit_number', 'gap:settings.15')	rule	keep	A	A	3793b7382cc2c9f2	owner
+card:31bc09	4	('gap', 'step:settings.widget_reload', 'gap:settings.09')	rule	keep	A	A	b6c796adbe41a6d5	owner
+card:388b59	4	('gap', 'step:kept.find', 'gap:2b.kc11')	rule	keep	A	A	4118b22607060964	owner
+card:52ff79	4	('gap', 'step:kept.settings_line', 'gap:2b.kc08')	rule	keep	A	A	9ae99eaab2be1b5d	owner
+card:62da4e	4	('gap', 'step:settings.edit', 'gap:settings.16')	rule	keep	A	A	5789b213baaa0fb8	owner
+card:69dac4	4	('gap', 'step:kept.confirm_discard', 'gap:2b.kc06')	rule	keep	A	A	039d04f227172a3f	owner
+card:701669	4	('gap', 'step:kept.choose_file', 'gap:2b.kc01')	rule	keep	A	A	1b036dddfc46bb81	owner
+card:7d9384	4	('gap', 'step:rel.import_cert', 'gap:2a.rel20')	rule	keep	A	A	0f46dc06e77159c2	owner
+card:93ef33	4	('gap', 'step:kept.launch_alert', 'gap:2b.kc13')	rule	keep	A	A	0700e8a4e4d8dac1	owner
+card:9930f5	4	('gap', 'step:kept.find', 'gap:2b.kc12')	rule	keep	B	B	2b4cd410dde0b1fa	owner
+card:ab562b	4	('gap', 'step:settings.persist', 'gap:settings.17')	rule	keep	A	A	9e784ccc6d9e2983	owner
+card:b80a04	4	('gap', 'step:rel.by_hand', 'gap:2a.rel15')	defer	defer	C	C there should be nothing running by hand.	07d7906355020961	owner
+card:d2b8c0	4	('gap', 'step:kept.mark_saved', 'gap:2b.kc04')	rule	keep	A	A	8981e988ea57ae42	owner
+card:ec9e1a	4	('gap', 'step:kept.find', 'gap:2b.kc09')	rule	keep	A	A	a223694a76b6b410	owner
+card:eed5da	4	('gap', 'step:settings.widget_timeline', 'gap:settings.11')	rule	keep	A	A	d8ffe9058600440c	owner
+card:eeefe6	4	('gap', 'step:rel.derive_version', 'gap:2a.rel14')	rule	keep	A	A	00d8bc9462839307	owner
+card:f8efeb	4	('gap', 'step:kept.launch_alert', 'gap:2b.kc05')	rule	keep	A	A	03a3b9447f9c2039	owner
+card:faab65	4	('gap', 'step:settings.widget_timeline', 'gap:settings.10')	rule	keep	A	A	3a82a4273755b250	owner

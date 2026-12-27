@@ -385,3 +385,174 @@ card:21509d	4	gap	gap:2a.rel21	The release never looks at CI, and the CI test jo
 card:a6de4b	4	gap	gap:2a.rel18	The KJV file says public-domain-outside-england, while the app's Info.plist says all texts are public domain, and nothing records how the texts were made. The KJV is under Crown letters patent in the United Kingdom. Confirm the distribution terms before publishing worldwide? Options: A. Confirm the terms first (a lawyer if unsure) and record the source of each text; do not publish worldwide until then. | B. Publish everywhere except the United Kingdom. | C. Accept the risk and publish worldwide. | D. Not decided yet Recommend: A Details: Invariant 7 cannot be checked until the terms and sources are written down; the Info.plist claim is wrong for one territory either way.
 card:25a365	4	gap	gap:2a.rel19	The release job runs actions/checkout@v4 and actions/upload-artifact@v4 by tag and the newest Homebrew xcodegen while the signing keychain is unlocked and the key file is on disk. Pin them? Options: A. Pin both actions to a full commit hash and xcodegen to one version with a checksum, and turn on SHA pinning for the repository. | B. Pin the actions only. | C. Keep tags. | D. Not decided yet Recommend: A Details: A moved tag or a changed formula runs with access to the private key, and the release would look normal.
 card:4f0340	4	gap	gap:2b.kc03	The backup holds only the last value a store could not read. An earlier copy that was never saved is replaced, without a word, when a later unreadable value is rewritten. Keep that rule? Options: A. Keep it, as docs/compatibility.md says; it needs another writer, such as a newer version, between two launches. | B. Never replace a copy that was not saved; keep the later one beside it. | C. Not decided yet Recommend: A Details: This fails silently: the earlier copy is gone with no alert. It is recommended only because it needs a second lossy value from another writer before the person acts, and B needs a second backup key per store and a format change (fl:X.two_writers:step:kept.find).
+card:af400c	4	unplaced	inv:data.malformed_json|step:login.choose	
+card:af400c	4	unplaced	inv:data.malformed_json|step:login.open_login_items	
+card:af400c	4	unplaced	inv:data.malformed_json|step:login.read_status	
+card:af400c	4	unplaced	inv:data.malformed_json|step:login.register	
+card:af400c	4	unplaced	inv:data.malformed_json|step:login.show_result	
+card:af400c	4	unplaced	inv:data.malformed_json|step:quit.choose	
+card:af400c	4	unplaced	inv:data.malformed_json|step:quit.terminate	
+card:af400c	4	unplaced	inv:data.malformed_json|step:reopen.open_settings	
+card:af400c	4	unplaced	inv:data.malformed_json|step:reopen.request	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.commit_number	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.edit	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.open_window	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.other_surface	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.overlay_apply	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.persist	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.poll	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.rearm	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.shared_warning	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.translation_fetch	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.views_redraw	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.widget_open	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.widget_read	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.widget_reload	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.widget_render	
+card:af400c	4	unplaced	inv:data.malformed_json|step:settings.widget_timeline	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.card	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.first_launch_check	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.first_verse	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.fresh_verse	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.menubar	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.menus	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.pool_handoff	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.process	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.refresh_due	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.schedule	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.settings	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.settings_backup	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.welcome	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.widget_reload	
+card:af400c	4	unplaced	inv:data.malformed_json|step:start.write_flag	
+card:af400c	4	unplaced	inv:data.malformed_json|step:window.close	
+card:af400c	4	unplaced	inv:data.malformed_json|step:window.close_request	
+card:af400c	4	unplaced	inv:data.malformed_json|step:window.dock_hidden	
+card:af400c	4	unplaced	inv:data.malformed_json|step:window.last_check	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.commit_number	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.edit	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.open_window	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.other_surface	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.overlay_apply	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.persist	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.poll	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.rearm	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.shared_warning	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.translation_fetch	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.views_redraw	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.widget_open	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.widget_read	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.widget_reload	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.widget_render	
+card:17cabb	4	unplaced	inv:app.findable|step:settings.widget_timeline	
+card:8d23eb	4	unreferenced_invariant	inv:settings.widget_only_from_app	
+card:58793d	4	gap	gap:2b.kc10	Another program of the same user can write a saved mark for a copy the person never saved, which hides the alert and the line. Accept that? Options: A. Accept: such a program can already rewrite or delete the stored data itself. | B. No: make the mark something only the app can make. | C. Not decided yet Recommend: A Details: The mark is the length and an unkeyed FNV-1a hash in standard defaults (KeptCopies.swift:210-213). This fails silently, but the same program can delete the backup directly, so B protects nothing it could not do anyway (fl:T.spoofing:step:kept.settings_line).
+card:ddf63a	4	gap	gap:2a.rel24	The release flows use five new kinds of attacker or actor (someone with push rights, third-party code in the job, a reader of public output, you by mistake, and a network attacker). Are these the ones to analyse against? Options: A. Yes, keep these five. | B. Add or remove some. | C. Not decided yet Recommend: A Details: They are the attackers listed in the release README; the start-up flows' actors are about the running app.
+card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|party:screen_layout	
+card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|state:settings_app	
+card:039c10	4	uncovered_ref	inv:settings.card_live|step:settings.other_surface|state:settings_group	
+card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|party:screen_layout	
+card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|state:settings_app	
+card:5d3110	4	uncovered_ref	inv:settings.card_live|step:settings.commit_number|state:settings_group	
+card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|party:screen_layout	
+card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|state:settings_app	
+card:5f4b2d	4	uncovered_ref	inv:settings.card_live|step:settings.poll|state:settings_group	
+card:8568ea	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_open|party:widgetkit	
+card:8568ea	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_open|state:settings_group	
+card:8568ea	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_open|state:widget_timeline	
+card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|party:screen_layout	
+card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|state:settings_app	
+card:93389b	4	uncovered_ref	inv:settings.card_live|step:settings.edit|state:settings_group	
+card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|party:screen_layout	
+card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|state:settings_app	
+card:b3bf16	4	uncovered_ref	inv:settings.card_live|step:settings.translation_fetch|state:settings_group	
+card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|party:screen_layout	
+card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|state:settings_app	
+card:d88d5d	4	uncovered_ref	inv:settings.card_live|step:settings.views_redraw|state:settings_group	
+card:32a1dc	4	uncovered_ref	inv:settings.widget_follows|step:settings.persist|party:widgetkit	
+card:32a1dc	4	uncovered_ref	inv:settings.widget_follows|step:settings.persist|state:widget_timeline	
+card:381851	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_reload|state:settings_group	
+card:381851	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_reload|state:widget_timeline	
+card:5062db	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_read|party:widgetkit	
+card:5062db	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_read|state:widget_timeline	
+card:680059	4	uncovered_ref	inv:settings.card_live|step:settings.overlay_apply|state:settings_app	
+card:680059	4	uncovered_ref	inv:settings.card_live|step:settings.overlay_apply|state:settings_group	
+card:d72ff8	4	uncovered_ref	inv:settings.sharing_told|step:settings.shared_warning|party:app_group	
+card:d72ff8	4	uncovered_ref	inv:settings.sharing_told|step:settings.shared_warning|state:settings_widget_own	
+card:fb993a	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_timeline|party:widgetkit	
+card:fb993a	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_timeline|state:settings_group	
+card:0d8ee7	4	uncovered_ref	inv:settings.sharing_told|step:settings.widget_open|state:settings_widget_own	
+card:3ca898	4	uncovered_ref	inv:settings.widget_follows|step:settings.widget_render|state:settings_group	
+card:d4edca	4	uncovered_ref	inv:rel.secrets_contained|step:rel.write_api_key|state:p12_file	
+card:d4edca	4	uncovered_ref	inv:rel.secrets_contained|step:rel.write_api_key|state:temp_keychain	
+card:d4edca	4	uncovered_ref	inv:rel.secrets_contained|step:rel.write_api_key|state:workflow_artifact	
+card:d4edca	4	uncovered_ref	inv:rel.secrets_contained|step:rel.write_api_key|state:workflow_log	
+card:319023	4	uncovered_ref	inv:rel.one_commit|step:rel.derive_version|state:gh_release	
+card:319023	4	uncovered_ref	inv:rel.one_commit|step:rel.derive_version|state:release_dir	
+card:319023	4	uncovered_ref	inv:rel.one_commit|step:rel.derive_version|state:source_tree	
+card:682c78	4	uncovered_ref	inv:rel.signed_notarized|step:rel.notarize_dmg|party:gatekeeper	
+card:682c78	4	uncovered_ref	inv:rel.signed_notarized|step:rel.notarize_dmg|state:gh_release	
+card:682c78	4	uncovered_ref	inv:rel.signed_notarized|step:rel.notarize_dmg|state:shipped_app	
+card:6bbbd4	4	uncovered_ref	inv:rel.signed_notarized|step:rel.export|party:gatekeeper	
+card:6bbbd4	4	uncovered_ref	inv:rel.signed_notarized|step:rel.export|state:gh_release	
+card:6bbbd4	4	uncovered_ref	inv:rel.signed_notarized|step:rel.export|state:notary_submission	
+card:9b6516	4	uncovered_ref	inv:rel.signed_notarized|step:rel.publish|party:gatekeeper	
+card:9b6516	4	uncovered_ref	inv:rel.signed_notarized|step:rel.publish|state:notary_submission	
+card:9b6516	4	uncovered_ref	inv:rel.signed_notarized|step:rel.publish|state:shipped_app	
+card:d5ae93	4	uncovered_ref	inv:rel.secrets_contained|step:rel.cleanup|state:repo_secrets	
+card:d5ae93	4	uncovered_ref	inv:rel.secrets_contained|step:rel.cleanup|state:workflow_artifact	
+card:d5ae93	4	uncovered_ref	inv:rel.secrets_contained|step:rel.cleanup|state:workflow_log	
+card:e68632	4	uncovered_ref	inv:rel.one_commit|step:rel.archive|state:gh_release	
+card:e68632	4	uncovered_ref	inv:rel.one_commit|step:rel.archive|state:git_tag	
+card:e68632	4	uncovered_ref	inv:rel.one_commit|step:rel.archive|state:release_dir	
+card:ff3059	4	uncovered_ref	inv:rel.signed_notarized|step:rel.make_dmg|party:gatekeeper	
+card:ff3059	4	uncovered_ref	inv:rel.signed_notarized|step:rel.make_dmg|state:gh_release	
+card:ff3059	4	uncovered_ref	inv:rel.signed_notarized|step:rel.make_dmg|state:notary_submission	
+card:28adff	4	uncovered_ref	inv:rel.secrets_contained|step:rel.import_cert|state:p8_file	
+card:28adff	4	uncovered_ref	inv:rel.secrets_contained|step:rel.import_cert|state:workflow_artifact	
+card:489684	4	uncovered_ref	inv:rel.owner_chose|step:rel.dispatch|state:gh_release	
+card:489684	4	uncovered_ref	inv:rel.owner_chose|step:rel.dispatch|state:git_tag	
+card:a5bab2	4	uncovered_ref	inv:rel.signed_notarized|step:rel.notarize_app|party:gatekeeper	
+card:a5bab2	4	uncovered_ref	inv:rel.signed_notarized|step:rel.notarize_app|state:gh_release	
+card:a8aa42	4	uncovered_ref	inv:rel.one_commit|step:rel.checkout|state:gh_release	
+card:a8aa42	4	uncovered_ref	inv:rel.one_commit|step:rel.checkout|state:release_dir	
+card:c91379	4	uncovered_ref	inv:rel.one_commit|step:rel.manifest|state:gh_release	
+card:c91379	4	uncovered_ref	inv:rel.one_commit|step:rel.manifest|state:git_tag	
+card:0d7ad9	4	uncovered_ref	inv:rel.entitlements|step:rel.archive|state:shipped_app	
+card:387637	4	uncovered_ref	inv:rel.checksums|step:rel.manifest|state:gh_release	
+card:38f94b	4	uncovered_ref	inv:rel.right_to_distribute|step:rel.archive|state:gh_release	
+card:3d8957	4	uncovered_ref	inv:rel.one_commit|step:rel.publish|state:source_tree	
+card:d5b202	4	uncovered_ref	inv:rel.owner_chose|step:rel.tag_push|state:gh_release	
+card:e18db6	4	uncovered_ref	inv:rel.one_commit|step:rel.preflight|state:gh_release	
+card:e659ad	4	uncovered_ref	inv:rel.right_to_distribute|step:rel.publish|resource:translations_src	
+card:f290cb	4	uncovered_ref	inv:rel.signed_notarized|step:rel.staple_app|state:gh_release	
+card:48a9b3	4	uncovered_ref	inv:ci.checks_run|step:ci.pr_opened|state:ci_runs	
+card:faaf07	4	uncovered_ref	inv:as.owner_uploads|step:as.by_hand|state:asc_build	
+card:615a79	4	unproduced_input	flow:settings_change|step:settings.edit|settings	
+card:615a79	4	unproduced_input	flow:settings_change|step:settings.open_window|settings	
+card:141819	4	unproduced_input	flow:settings_change|step:settings.widget_timeline|entry settings	
+card:c9b83a	4	unproduced_input	flow:settings_change|step:settings.shared_warning|chosen store	
+card:06d766	4	gap	gap:2b.kc07	When saving fails, the reason shown comes from macOS in its own language, which can differ from the app's. Is that fine? Options: A. No: say it in the app's words and add the system's reason below. | B. Yes, the system's words are enough. | C. Not decided yet Recommend: A Details: presentSaveFailure and the Settings alert show error.localizedDescription only (KeptCopies.swift:173, KeptCopyPanels.swift:55-61); the bundle has no uk.lproj, so a person using the app in Ukrainian reads an English reason (fl:A.shows:step:kept.write_file).
+card:09939b	4	gap	gap:settings.14	A stored value outside its range (for example opacity 0 or text size 50, from a hand edit or another app) is used as stored and can hide the card. What should happen? Options: A. Treat it as a field that cannot be read: use the default, keep the stored value and say so, as for other unreadable fields; this would change the app. | B. Clamp it to the range when drawing and leave the stored value alone. | C. Leave it as today. Recommend: A Because: It follows inv:data.malformed_json for what the person set: salvage by field, keep the original, tell the person; clamping silently would hide that the stored value was wrong.
+card:0ad268	4	gap	gap:2a.rel13	A manual run on a tag with 'Skip notarization' ticked publishes an unnotarized build as the release, whose notes say DO NOT DISTRIBUTE. Is that intended? Options: A. No: a run with notarization skipped never publishes. | B. Yes, keep it. | C. Not decided yet Recommend: A Details: Invariants 1 and 2 both say a dry run publishes nothing; the publish step only checks for a tag and success.
+card:0c286e	4	gap	gap:settings.18	The mark that says a kept copy was already saved can be written by any app of the same user, which then hides the notice. Accept that? Options: A. Yes, accept it: an app that can write that mark can already rewrite or delete the settings themselves. | B. No, protect the marks; this would change the app. Recommend: A Because: It gives such an app nothing it does not already have, and the kept copy itself stays in the store.
+card:13e6e7	4	gap	gap:2b.kc02	When a store keeps a backup and its current value also reads only in part, Discard deletes the backup and also rewrites the current value, whose unread parts nobody was told of. What should Discard do? Options: A. Delete only the backup; the current value then becomes the next kept copy and is told of. | B. Keep today's behaviour and say in the confirmation that both go. | C. Not decided yet Recommend: A Details: KeptCopy.discard removes backupKey, then runs replace when the own key's value does not all load (Shared/Platform/KeptCopy.swift:63-65); settings and pools then write what they read over it (SettingsStore.swift:69-71, VersePoolStore.swift:83-85). Only the backup was shown and could be saved, so this loses data without a copy, against the Malformed JSON rule (fl:A.writes:step:kept.discard).
+card:17fffc	4	gap	gap:settings.13	When you change the interface language, should the app menu and an open Settings window's title change at once? Today they change after a restart or when Settings is opened again. Options: A. Yes, rebuild the menu and retitle the window on a language change; this would change the app. | B. No, keep it as today. | C. Not now; ask me again next round. Recommend: A Because: VoiceOver reads the window title as the window's name, so a stale title is heard as the wrong language; the menu is built by one function that can run again.
+card:18aead	4	gap	gap:settings.15	When Settings is closed or you switch tab while a number you typed is not yet committed, should the number be saved or dropped? Options: A. Save it, as Return would. | B. Drop it and keep the stored value. | C. Not decided yet. Recommend: A Because: The person typed it and saw it; dropping it silently looks like the setting did not stick. Whether SwiftUI already commits on close is untested.
+card:31bc09	4	gap	gap:settings.09	Should a change of look, font, text size, pool or interval ask widgets to reload at once? Today only a new verse does. Options: A. Yes, after any change a widget shows, held back about a second while a control keeps changing; this would change the app. | B. No, keep it as today: widgets catch up at the app's next verse change. | C. Not now; ask me again next round. Recommend: A Because: It is what inv:settings.widget_follows needs; the test aSettingsChangeOtherThanTheTranslationDoesNotReloadTheWidget pins today's behaviour and would change with it.
+card:388b59	4	gap	gap:2b.kc11	Reading the shuffle-order copy checks the shared storage on the main thread, at launch and each time Settings opens while the shared storage is refused. Should it be checked once in the background like the other stores? Options: A. Yes: resolve it in the background at launch and hand the result in, as for settings, pools and the verse. | B. Leave it. | C. Not decided yet Recommend: A Details: makeKeptCopies builds ShuffleBagStore() (AppDelegate.swift:106), whose reads call SharedDefaults.shuffleBag.resolve() (ShuffleBag+Storage.swift:43-44), a blocking probe on the main actor; scripts/check-seams.sh does not catch it because the call is not written in an initializer (fl:G.more.calls:step:kept.find).
+card:52ff79	4	gap	gap:2b.kc08	In the Verses tab up to three kept-copy lines each have buttons named only "Save a Copy..." and "Discard...". Should each button name its copy for VoiceOver? Options: A. Yes: give each button a label naming the copy, such as Save a copy of the verse pools. | B. No: the heading above is enough. | C. Not decided yet Recommend: A Details: The rows are not grouped and the buttons carry no accessibility label (KeptCopySection.swift:53-56), so a VoiceOver user moving by button hears the same two names up to three times (fl:A.shows:step:kept.settings_line).
+card:62da4e	4	gap	gap:settings.16	A stored font name the Mac does not have now shows as the default font with no notice. Should that count as a field that could not be read? Options: A. Yes: keep the stored value and tell the person, as for other unreadable fields; this would change the app. | B. No: the font is not lost, it comes back when the font is installed again. | C. Not decided yet. Recommend: B Because: The stored name is not overwritten until the person changes something, and the font returns by itself once installed; a notice for a missing font would mostly alarm.
+card:69dac4	4	gap	gap:2b.kc06	In Settings, the Discard confirmation does not say which button Return presses. Should Cancel be made the default there, as it is at launch? Options: A. Yes: make Cancel the default and test that Return keeps the copy. | B. Leave it to SwiftUI. | C. Not decided yet Recommend: A Details: The confirmationDialog in KeptCopySection.swift:60-63 sets roles but no keyboard shortcut; whether Return discards on macOS was not observed (fl:A.takes_input:step:kept.confirm_discard). The launch confirmation's Escape handling is being changed separately and is not asked here.
+card:701669	4	gap	gap:2b.kc01	Save a Copy needs permission to write a file the person picks, and the app's entitlements do not ask for it. Should they? Options: A. Yes: add the user-selected read-write entitlement and check Save a Copy on a signed build. | B. No: remove Save a Copy. | C. Not decided yet Recommend: A Details: App/Bibliada.entitlements and the signed /Applications/Bibliada.app hold only app-sandbox and application-groups. Without the entitlement the sandboxed save panel is refused; the app reads that as Cancel, so the launch alert just comes back and the Settings button does nothing, with no reason shown (fl:A.calls:step:kept.choose_file). The same entitlement is missing for pool import and export.
+card:7d9384	4	gap	gap:2a.rel20	The signing key is imported with /usr/bin/security allowed to use it and the keychain unlocked for six hours, so any later step can export the private key with the security tool. Narrow it? Options: A. Import with codesign only, unlock right before signing and lock or delete the keychain after the last signature. | B. Keep it; the hosted runner is thrown away. | C. Not decided yet Recommend: A Details: Throwing the runner away does not help when the key has already been copied out during the job.
+card:93ef33	4	gap	gap:2b.kc13	The alert says the app keeps a copy until you save it or discard it, but after saving the copy is still kept. Change the words? Options: A. Yes: say it keeps the copy until you discard it, and that saving puts a copy in a file. | B. No. | C. Not decided yet Recommend: A Details: save never removes the copy (KeptCopies.swift:162-180) while every message in KeptCopyLoc.swift ends with until you save it to a file or discard it (fl:C.belief:step:kept.launch_alert).
+card:9930f5	4	gap	gap:2b.kc12	A very large stored value is read, converted and hashed on the main thread before the menu bar item appears. Set a size limit? Options: A. Not now: measure first and set a limit only if a real value is slow. | B. Yes: tell of a value over a fixed size without reading it. | C. Not decided yet Recommend: A Details: KeptCopies.init runs before MenuBarController (AppDelegate.swift:70-73) and reads every copy with no size limit (fl:G.more.reads:step:kept.find). Only another program or a broken state can make one huge, and the stores already read the same values at launch.
+card:ab562b	4	gap	gap:settings.17	A second copy of the app can be started (for example with 'open -n'), and each copy then writes its own settings over the other's. Should the app refuse to run twice? Options: A. Yes, allow one running copy only; this would change the app. | B. No, leave it: starting a second copy is not something a person does by accident. Recommend: A Because: Each copy never reads the store again, so the last one to change anything wins and the other's changes vanish without a kept copy; one Info.plist key prevents it.
+card:b80a04	4	gap	gap:2a.rel15	Running release.sh by hand and then tagging, as it suggests, builds the same version twice with different build numbers and different files. Which build is the release? Options: A. The CI build from the tag; a run by hand is only a rehearsal and its files are never published. | B. The build made by hand; CI should not build again. | C. Not decided yet Recommend: A Details: Only the CI build is tied to a tag, a clean checkout and recorded logs; a hand build can come from a dirty tree with BIBLIADA_ALLOW_DIRTY.
+card:d2b8c0	4	gap	gap:2b.kc04	After Save a Copy the line goes away, and with it the only Discard button, while the copy stays in the app's preferences. Should a saved copy stay discardable? Options: A. Yes: keep the line, marked as saved, with Discard. | B. No: once saved it is left alone for good. | C. Not decided yet Recommend: A Details: refresh skips a copy whose bytes match the saved mark (KeptCopies.swift:143), so Settings no longer lists it and nothing in the app can remove it; if the saved file is lost the copy can never be saved again (fl:C.stopped_early:step:kept.find).
+card:ec9e1a	4	gap	gap:2b.kc09	The list of kept copies is read only at launch, when Settings opens and after a save or discard, so a copy kept later is not told of until Settings is opened again or the next launch. Is that enough? Options: A. No: read the list again whenever a store keeps a new copy. | B. Yes: the next launch or Settings opening is soon enough. | C. Not decided yet Recommend: A Details: A settings change that backs up a newer version's value, or a verse or shuffle backup the widget writes, leaves Settings showing no line while it is open (fl:C.belief:step:kept.settings_line).
+card:eed5da	4	gap	gap:settings.11	Should the later verses in a widget's day come from your chosen pool? Today only the first does; the other 23 come from the curated list. Options: A. Yes, take them from the active pool without advancing the shared shuffle order; this would change the app. | B. No, keep curated verses after the first. | C. Not now; ask me again next round. Recommend: A Because: A person who chose a pool sees mostly verses outside it on the widget; picking without advancing the shared order keeps the app's draw unchanged.
+card:eeefe6	4	gap	gap:2a.rel14	Nothing checks that the tag's version equals project.yml's, and a manual run's version input can differ from the tag. Which is the version of record? Options: A. The tag; the run stops when project.yml or the input says otherwise. | B. project.yml; the tag must match it. | C. The input when given, else the tag, as today. | D. Not decided yet Recommend: A Details: The tag is what people see on the release page; refusing a mismatch keeps the app's own version and the release name equal.
+card:f8efeb	4	gap	gap:2b.kc05	The launch alert can open behind other windows, most likely at login, and while it waits the menu bar item does nothing and the app cannot be quit from it. What should happen? Options: A. Bring the alert forward as the Settings window does, by switching to a regular app while it is open. | B. Show no alert at launch; tell only in Settings and the menu bar popover. | C. Not decided yet Recommend: A Details: presentLaunchAlerts only asks to activate after a fixed 0.5 s (KeptCopyPanels.swift:26-28); SettingsWindowController.show also sets the regular activation policy, which its comment says is what really brings the app forward. The app has no Dock icon, so a hidden modal alert cannot be found (fl:G.before.shows:step:kept.launch_alert).
+card:faab65	4	gap	gap:settings.10	Should the widget read the verse pools again before each timeline, as it does the settings? Today it reads them once per widget process. Options: A. Yes, reload the pools before each timeline; this would change the app. | B. No, keep it: the widget process is short-lived, so it catches up soon enough. | C. Not now; ask me again next round. Recommend: A Because: A pool made and chosen after the widget process started reads as the curated pool with no notice; the reload already exists and writes nothing.
