@@ -26,6 +26,15 @@ final class RecordingFileAccess: FileAccess, @unchecked Sendable {
         }
     }
 
+    /// The first `count` bytes at `url`; throws a no-such-file error when absent.
+    func read(_ url: URL, upToCount count: Int) throws -> Data {
+        try lock.withLock {
+            log.append("read \(url.path) upTo \(count)")
+            guard let data = files[url.path] else { throw CocoaError(.fileReadNoSuchFile) }
+            return data.prefix(count)
+        }
+    }
+
     /// Stores `data` at `url`.
     func write(_ data: Data, to url: URL, atomically: Bool) throws {
         lock.withLock {

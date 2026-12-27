@@ -46,7 +46,7 @@ struct LiveSystemServices: SystemServices {
     /// Runs an open panel.
     func chooseFileToOpen(_ request: OpenPanelRequest) -> URL? {
         let panel = NSOpenPanel()
-        panel.allowedContentTypes = request.allowedTypeIdentifiers.compactMap { UTType($0) }
+        panel.allowedContentTypes = request.allowedTypeIdentifiers.map { UTType($0) ?? UTType(exportedAs: $0) }
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         return panel.runModal() == .OK ? panel.url : nil
@@ -56,7 +56,7 @@ struct LiveSystemServices: SystemServices {
     func chooseFileToSave(_ request: SavePanelRequest) -> URL? {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = request.suggestedName
-        panel.allowedContentTypes = request.allowedTypeIdentifiers.compactMap { UTType($0) }
+        panel.allowedContentTypes = request.allowedTypeIdentifiers.map { UTType($0) ?? UTType(exportedAs: $0) }
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
         return panel.runModal() == .OK ? panel.url : nil

@@ -6,7 +6,7 @@ AppPrivateKeyValueStore.object	primitive	read	app_private	-	App-private preferen
 AppPrivateKeyValueStore.set	primitive	write	app_private	-	App-private preferences value by key
 AppPrivateKeyValueStore.removeObject	primitive	delete	app_private	-	App-private preferences value by key
 SharedKeyValueStore.blockingRoundTrip	primitive	write	shared	-	Writes then removes a probe key; only SharedDefaults calls it
-FileAccess.read	primitive	read	file	-	Any file URL the caller names
+FileAccess.read	primitive	read	file	-	Any file URL the caller names, whole or up to a byte count
 FileAccess.write	primitive	write	file	-	Any file URL the caller names
 FileAccess.remove	primitive	delete	file	-	Any file URL the caller names
 FileAccess.exists	primitive	read	file	-	Any file URL the caller names

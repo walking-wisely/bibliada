@@ -7,6 +7,13 @@ struct LiveFileAccess: FileAccess {
         try Data(contentsOf: url)
     }
 
+    /// At most `count` bytes from the start of the file at `url`.
+    func read(_ url: URL, upToCount count: Int) throws -> Data {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        return try handle.read(upToCount: count) ?? Data()
+    }
+
     /// Writes `data` to `url`.
     func write(_ data: Data, to url: URL, atomically: Bool) throws {
         try data.write(to: url, options: atomically ? .atomic : [])

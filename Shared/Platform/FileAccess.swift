@@ -5,6 +5,8 @@ import Foundation
 protocol FileAccess: EffectWrapper, Sendable {
     /// The bytes of the file at `url`.
     func read(_ url: URL) throws -> Data
+    /// At most `count` bytes from the start of the file at `url`; never loads the rest.
+    func read(_ url: URL, upToCount count: Int) throws -> Data
     /// Writes `data` to `url`, atomically when `atomically` is true.
     func write(_ data: Data, to url: URL, atomically: Bool) throws
     /// Deletes the file or folder at `url`.

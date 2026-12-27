@@ -119,8 +119,8 @@ enum JSONIngest {
     }
 
     /// Decodes `<name>.json` from the root of `bundle`, or `nil`.
-    static func bundledResource<T: Decodable>(_ use: BundledResource, named name: String, in bundle: Bundle, as type: T.Type) -> T? {
-        guard let url = bundle.url(forResource: name, withExtension: "json"), let data = try? Data(contentsOf: url) else { return nil }
+    static func bundledResource<T: Decodable>(_ use: BundledResource, named name: String, in bundle: Bundle, as type: T.Type, files: any FileAccess = LiveFileAccess()) -> T? {
+        guard let url = bundle.url(forResource: name, withExtension: "json"), let data = try? files.read(url) else { return nil }
         return bundledResource(use, data, as: type)
     }
 

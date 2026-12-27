@@ -5,18 +5,13 @@ import AppKit
 @MainActor
 enum KeptCopyPanels {
     /// The file the person picks to save a copy as, starting from `suggestedName`; `nil` when cancelled.
-    static func chooseDestination(suggestedName: String) -> URL? {
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = suggestedName
-        panel.canCreateDirectories = true
-        panel.isExtensionHidden = false
-        guard panel.runModal() == .OK else { return nil }
-        return panel.url
+    static func chooseDestination(suggestedName: String, services: any SystemServices = LiveSystemServices()) -> URL? {
+        services.chooseFileToSave(SavePanelRequest(suggestedName: suggestedName))
     }
 
     /// Writes `data` to `url` atomically, exactly as given.
-    static func write(_ data: Data, to url: URL) throws {
-        try data.write(to: url, options: .atomic)
+    static func write(_ data: Data, to url: URL, files: any FileAccess = LiveFileAccess()) throws {
+        try files.write(data, to: url, atomically: true)
     }
 
     /// Shows each due launch alert in turn, until the person has answered every one.

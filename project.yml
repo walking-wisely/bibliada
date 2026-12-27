@@ -117,6 +117,9 @@ targets:
       - path: App/Settings/Verses/PoolEditor/Discovery/VerseSelection.swift
       - path: App/Settings/Verses/ImportExport/PoolInterchange.swift
       - path: App/Settings/Verses/ImportExport/PoolIOOutcome.swift
+      - path: App/Settings/Verses/ImportExport/PoolIOPanels.swift
+      - path: App/Settings/Verses/ImportExport/PoolFileAccess.swift
+      - path: App/Settings/General/SystemLoginItem.swift
       - path: Tests
     settings:
       base:

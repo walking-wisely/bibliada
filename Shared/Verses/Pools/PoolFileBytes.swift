@@ -15,10 +15,8 @@ enum PoolFileBytes {
     static let maxByteCount = 32 * 1024 * 1024
 
     /// The file at `url`, read only up to one byte past `limit` so an oversized file is never loaded whole.
-    static func read(contentsOf url: URL, limit: Int = maxByteCount) throws -> Data {
-        let handle = try FileHandle(forReadingFrom: url)
-        defer { try? handle.close() }
-        return try handle.read(upToCount: limit + 1) ?? Data()
+    static func read(contentsOf url: URL, limit: Int = maxByteCount, files: any FileAccess = LiveFileAccess()) throws -> Data {
+        try files.read(url, upToCount: limit + 1)
     }
 
     /// The text `data` holds, refusing it as too large or as not UTF-8 or byte-order-marked UTF-16.
