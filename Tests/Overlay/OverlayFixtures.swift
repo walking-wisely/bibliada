@@ -91,7 +91,12 @@ final class OverlayHarness {
     var storedBytes: Data? { suite.defaults.data(forKey: Self.settingsKey) }
 
     /// The stored settings as a fresh store reads them.
-    var storedSettings: AppSettings { SettingsStore(defaults: suite.defaults, isShared: true).settings }
+    var storedSettings: AppSettings {
+        get async {
+            await settingsStore.flush()
+            return SettingsStore(defaults: suite.defaults, isShared: true).settings
+        }
+    }
 
     /// Moves the panel as a user drag would.
     func drag(to frame: CGRect) {

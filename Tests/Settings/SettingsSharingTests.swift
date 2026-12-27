@@ -25,40 +25,45 @@ struct SettingsSharingTests {
         clickThrough: true
     )
 
-    @Test func everyFieldOneStoreWritesReachesTheOtherAfterReload() {
+    @Test func everyFieldOneStoreWritesReachesTheOtherAfterReload() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         app.settings = Self.everyFieldChanged
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         #expect(widget.settings == Self.everyFieldChanged)
     }
 
-    @Test func aStoreOpenedAfterTheOtherChangedSettingsStartsWithThem() {
+    @Test func aStoreOpenedAfterTheOtherChangedSettingsStartsWithThem() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
 
         app.settings = Self.everyFieldChanged
+        await app.flush()
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         #expect(widget.settings == Self.everyFieldChanged)
     }
 
-    @Test func changesTravelBothWaysBetweenTheTwoStores() {
+    @Test func changesTravelBothWaysBetweenTheTwoStores() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         app.settings = Self.everyFieldChanged
-        widget.reload()
+        await app.flush()
+        await widget.reload()
         widget.settings.overlayFrame = CGRect(x: -1920, y: 0.5, width: 300, height: 640)
+        await widget.flush()
         widget.settings.fontScale = 0.6
-        app.reload()
+        await widget.flush()
+        await app.reload()
 
         var expected = Self.everyFieldChanged
         expected.overlayFrame = CGRect(x: -1920, y: 0.5, width: 300, height: 640)
@@ -66,46 +71,51 @@ struct SettingsSharingTests {
         #expect(app.settings == expected)
     }
 
-    @Test func aClearedActivePoolReachesTheOtherStoreAsTheCuratedPool() {
+    @Test func aClearedActivePoolReachesTheOtherStoreAsTheCuratedPool() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         app.settings = Self.everyFieldChanged
-        widget.reload()
+        await app.flush()
+        await widget.reload()
         app.settings.activePoolID = nil
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         #expect(widget.settings.activePoolID == nil)
         #expect(widget.settings.translationID == "KJV")
     }
 
-    @Test func aStoreRunsOnDefaultsWhenTheSuiteIsEmptiedUnderIt() {
+    @Test func aStoreRunsOnDefaultsWhenTheSuiteIsEmptiedUnderIt() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
         app.settings = Self.everyFieldChanged
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         suite.defaults.removePersistentDomain(forName: suite.name)
-        widget.reload()
+        await widget.reload()
 
         #expect(widget.settings == AppSettings.default)
     }
 
-    @Test func theNextChangeAfterTheSuiteWasEmptiedReachesTheOtherStoreWhole() {
+    @Test func theNextChangeAfterTheSuiteWasEmptiedReachesTheOtherStoreWhole() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
         app.settings = Self.everyFieldChanged
+        await app.flush()
 
         suite.defaults.removePersistentDomain(forName: suite.name)
-        widget.reload()
+        await widget.reload()
         app.settings.opacity = 0.9
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         var expected = Self.everyFieldChanged
         expected.opacity = 0.9
@@ -124,22 +134,23 @@ struct SettingsSharingTests {
     }
 
     @Test(arguments: SettingsSharingSeeds.unreadable)
-    func aStoreReloadingUnreadableSettingsRunsOnDefaults(seed: SettingsSharingSeed) {
+    func aStoreReloadingUnreadableSettingsRunsOnDefaults(seed: SettingsSharingSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = SettingsStore(defaults: suite.defaults, isShared: true)
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
         app.settings = Self.everyFieldChanged
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         suite.defaults.set(seed.bytes, forKey: SettingsSharingSeeds.key)
-        widget.reload()
+        await widget.reload()
 
         #expect(widget.settings == AppSettings.default)
     }
 
     @Test(arguments: SettingsSharingSeeds.unreadable)
-    func aChangeOverUnreadableSettingsReachesTheOtherStore(seed: SettingsSharingSeed) {
+    func aChangeOverUnreadableSettingsReachesTheOtherStore(seed: SettingsSharingSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(seed.bytes, forKey: SettingsSharingSeeds.key)
@@ -147,7 +158,8 @@ struct SettingsSharingTests {
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         app.settings.fontScale = 1.5
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         var expected = AppSettings.default
         expected.fontScale = 1.5
@@ -205,7 +217,7 @@ struct SettingsSharingTests {
         #expect(app.settings.activePoolID == nil)
     }
 
-    @Test func migratedReleasedSettingsSurviveAChangeAndReachTheOtherStore() {
+    @Test func migratedReleasedSettingsSurviveAChangeAndReachTheOtherStore() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(Data(SettingsSharingSeeds.firstReleasedShape.utf8), forKey: SettingsSharingSeeds.key)
@@ -213,7 +225,8 @@ struct SettingsSharingTests {
         let widget = SettingsStore(defaults: suite.defaults, isShared: true)
 
         app.settings.showReference = true
-        widget.reload()
+        await app.flush()
+        await widget.reload()
 
         #expect(widget.settings.showReference == true)
         #expect(widget.settings.refreshMinutes == 180)

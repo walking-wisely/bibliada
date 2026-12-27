@@ -96,15 +96,15 @@ struct StoreSubject {
     /// For a top-level key, the other top-level keys whose loaded value comes from it.
     let feeds: [String: Set<String>]
     /// Reads the store every way it reads, and returns what loaded as JSON, `nil` when nothing did.
-    let load: (UserDefaults) -> JSONValue?
+    let load: @MainActor (UserDefaults) async -> JSONValue?
     /// Whether the store reports that it keeps a copy of stored data.
-    let keepsCopy: (UserDefaults) -> Bool
+    let keepsCopy: @MainActor (UserDefaults) async -> Bool
     /// Writes back what the store loaded, unchanged where it can.
-    let rewrite: (UserDefaults) -> Void
+    let rewrite: @MainActor (UserDefaults) async -> Void
     /// The copy the store keeps, as it hands it over.
-    let keptCopy: (UserDefaults) -> KeptCopy?
+    let keptCopy: @MainActor (UserDefaults) async -> KeptCopy?
     /// Discards the copy the store keeps.
-    let discard: (UserDefaults) -> Void
+    let discard: @MainActor (UserDefaults) async -> Void
 
     /// `VerseCache`.
     static let verseCache = StoreSubject(
@@ -113,17 +113,17 @@ struct StoreSubject {
         feeds: [:],
         load: { defaults in
             let cache = VerseCache(defaults: defaults)
-            _ = cache.keepsUnreadableVerse
-            return cache.load().flatMap { JSONValue(encoding: $0) }
+            _ = await cache.keepsUnreadableVerse
+            return await cache.load().flatMap { JSONValue(encoding: $0) }
         },
-        keepsCopy: { VerseCache(defaults: $0).keepsUnreadableVerse },
+        keepsCopy: { await VerseCache(defaults: $0).keepsUnreadableVerse },
         rewrite: { defaults in
-            let cached = VerseCache(defaults: defaults).load()
+            let cached = await VerseCache(defaults: defaults).load()
                 ?? CachedVerse(verse: VerseCacheTests.verse(), fetchedAt: Date(timeIntervalSinceReferenceDate: 0))
-            VerseCache(defaults: defaults, now: { cached.fetchedAt }).save(cached.verse)
+            await VerseCache(defaults: defaults, now: { cached.fetchedAt }).save(cached.verse)
         },
-        keptCopy: { VerseCache(defaults: $0).keptUnreadableVerse },
-        discard: { VerseCache(defaults: $0).discardUnreadableVerse() }
+        keptCopy: { await VerseCache(defaults: $0).keptUnreadableVerse },
+        discard: { await VerseCache(defaults: $0).discardUnreadableVerse() }
     )
 
     /// `ShuffleBagStore` over the bag released versions store, which it reads and never writes.
@@ -176,7 +176,7 @@ struct StoreSubject {
         ],
         load: { defaults in
             let store = SettingsStore(defaults: defaults, isShared: true)
-            store.reload()
+            await store.reload()
             _ = store.keepsUnreadableSettings
             return StoredSettings.encode(store.settings).flatMap { JSONValue($0) }
         },
@@ -184,9 +184,14 @@ struct StoreSubject {
         rewrite: { defaults in
             let store = SettingsStore(defaults: defaults, isShared: true)
             store.settings = store.settings
+            await store.flush()
         },
         keptCopy: { SettingsStore(defaults: $0, isShared: true).keptUnreadableSettings },
-        discard: { SettingsStore(defaults: $0, isShared: true).discardUnreadableSettings() }
+        discard: { defaults in
+            let store = SettingsStore(defaults: defaults, isShared: true)
+            store.discardUnreadableSettings()
+            await store.flush()
+        }
     )
 
     /// `VersePoolStore`.

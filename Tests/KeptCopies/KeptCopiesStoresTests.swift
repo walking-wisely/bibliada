@@ -10,23 +10,23 @@ struct KeptCopiesStoresTests {
     private static let settingsKey = "appSettings"
 
     /// A model over real stores on `suite`, saving into `folder`.
-    private static func model(over suite: DefaultsSuite, marks: DefaultsSuite, saveInto folder: URL) -> (KeptCopies, SettingsStore, VersePoolStore) {
+    private static func model(over suite: DefaultsSuite, marks: DefaultsSuite, saveInto folder: URL) async -> (KeptCopies, SettingsStore, VersePoolStore, KeptVerseBridge) {
         let settings = SettingsStore(defaults: suite.defaults, isShared: true)
         let pools = VersePoolStore(defaults: suite.defaults)
-        let cache = VerseCache(defaults: suite.defaults)
+        let verse = await KeptVerseBridge(cache: VerseCache(defaults: suite.defaults))
         let bag = ShuffleBagStore(defaults: suite.defaults)
         let model = KeptCopies(
             sources: [
                 KeptCopySource(kind: .settings, copy: { settings.keptUnreadableSettings }, discard: { settings.discardUnreadableSettings() }),
                 KeptCopySource(kind: .pools, copy: { pools.keptUnreadablePools }, discard: { pools.discardUnreadablePools() }),
-                KeptCopySource(kind: .verse, copy: { cache.keptUnreadableVerse }, discard: { cache.discardUnreadableVerse() }),
+                KeptCopySource(kind: .verse, copy: { verse.copy }, discard: { verse.discard() }),
                 KeptCopySource(kind: .shuffleOrder, copy: { bag.keptUnreadableBag }, discard: { bag.discardUnreadableBag() }),
             ],
             marks: marks.defaults,
             chooseDestination: { folder.appendingPathComponent($0) },
             write: { try $0.write(to: $1) }
         )
-        return (model, settings, pools)
+        return (model, settings, pools, verse)
     }
 
     /// A fresh empty folder.
@@ -36,14 +36,14 @@ struct KeptCopiesStoresTests {
         return url
     }
 
-    @Test func settingsThatAreNotAnObjectAreToldOfAsNotInTheExpectedFormAndSavedByteForByte() throws {
+    @Test func settingsThatAreNotAnObjectAreToldOfAsNotInTheExpectedFormAndSavedByteForByte() async throws {
         let suite = DefaultsSuite()
         let marks = DefaultsSuite()
         defer { suite.drop(); marks.drop() }
         let stored = Data(#"["a newer shape"]"#.utf8)
         suite.defaults.set(stored, forKey: Self.settingsKey)
         let folder = try Self.folder()
-        let (model, _, _) = Self.model(over: suite, marks: marks, saveInto: folder)
+        let (model, _, _, _) = await Self.model(over: suite, marks: marks, saveInto: folder)
         let before = suite.defaults.persistentDomain(forName: suite.name) as NSDictionary?
 
         #expect(model.notices == [KeptCopyNotice(kind: .settings, extent: .nothing)])
@@ -55,7 +55,7 @@ struct KeptCopiesStoresTests {
         #expect(suite.defaults.persistentDomain(forName: suite.name) as NSDictionary? == before)
     }
 
-    @Test func discardingThroughTheModelLeavesNoCopyInAnyStore() throws {
+    @Test func discardingThroughTheModelLeavesNoCopyInAnyStore() async throws {
         let suite = DefaultsSuite()
         let marks = DefaultsSuite()
         defer { suite.drop(); marks.drop() }
@@ -63,16 +63,18 @@ struct KeptCopiesStoresTests {
         suite.defaults.set(Data(#"{"not":"a list"}"#.utf8), forKey: VersePoolStoreTests.releasedKey)
         suite.defaults.set(Data("x".utf8), forKey: VerseCacheTests.key)
         suite.defaults.set(Data("x".utf8), forKey: ShuffleBagFixtures.key)
-        let (model, settings, pools) = Self.model(over: suite, marks: marks, saveInto: try Self.folder())
+        let (model, settings, pools, verse) = await Self.model(over: suite, marks: marks, saveInto: try Self.folder())
         #expect(model.notices.map(\.kind) == KeptCopyKind.allCases)
 
         for kind in KeptCopyKind.allCases { model.discard(kind) }
+        await settings.flush()
+        await verse.flush()
 
         #expect(model.notices.isEmpty)
         #expect(!settings.keepsUnreadableSettings)
         #expect(!pools.keepsUnreadablePools)
         #expect(settings.settings == .default)
         #expect(SettingsStore(defaults: suite.defaults, isShared: true).settings == .default)
-        #expect(Self.model(over: suite, marks: marks, saveInto: try Self.folder()).0.notices.isEmpty)
+        #expect(await Self.model(over: suite, marks: marks, saveInto: try Self.folder()).0.notices.isEmpty)
     }
 }

@@ -45,8 +45,9 @@ screen needs it, and to `Shared/` only when the widget needs it too.
 - **Injection.** `UserDefaults(suiteName:)` appears only in `LiveKeyValueStores`. The stores have no singletons;
   the composition roots (`AppDelegate`, `Widget/`) build them, and only they touch `VerseSearch.shared`.
   `Date()` appears only in `AppDelegate` and the storage probe. Pass stores, clocks and generators in through
-  initializers. `SharedDefaults.resolve()` blocks on defaults I/O, so no `@MainActor` initializer calls it and
-  `App/` and `Widget/` call only `resolveDetached()`.
+  initializers. `SharedDefaults.resolve()` blocks on its probe, so no `@MainActor` initializer calls it and
+  `App/` and `Widget/` call only `resolveDetached()`, which returns a `ResolvedKeyValueStore` (the shared store, or the
+  app-private one) that stores read and write through with `await`.
 - **JSON.** `JSONDecoder`, `JSONSerialization` and `Data(contentsOf:)` appear only in `Shared/Platform/JSONIngest.swift`;
   every other read names its use there. No `try?` sits directly on a decode in `Shared/`.
 - **Effects.** Raw `UserDefaults`, `FileManager`, `Data(contentsOf:)`, `write(to:)`, `URLSession`, `Process`, `NSWorkspace`,

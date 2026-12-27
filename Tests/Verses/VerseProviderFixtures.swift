@@ -102,9 +102,6 @@ enum VerseProviderFixtures {
 
     /// Stores `garbage` under the key the verse cache uses; the suite must not hold a cached verse yet.
     static func storeUnreadableCache(in suite: DefaultsSuite) {
-        let keys = keysWritten(in: suite) {
-            VerseCache(defaults: suite.defaults).save(Verse(reference: "x", text: "x", translation: "WEB"))
-        }
-        for key in keys { suite.defaults.set(garbage, forKey: key) }
+        suite.defaults.set(garbage, forKey: VerseCacheTests.key)
     }
 }

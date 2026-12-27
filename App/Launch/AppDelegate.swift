@@ -50,8 +50,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let settingsStore: SettingsStore
         /// The pool store.
         let poolStore: VersePoolStore
-        /// The verse cache.
-        let cache: VerseCache
+        /// The verse cached by the last run, read once for the first display.
+        let cachedVerse: CachedVerse?
+        /// The kept verse copy as read at launch.
+        let keptVerse: KeptVerseBridge
     }
 
     /// Shows the menu-bar item loading, resolves the shared defaults off the main actor, then launches.
@@ -60,15 +62,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             showItem: { [weak self] in self?.showLoadingItem() },
             resolve: {
                 let settings = await SharedDefaults.settings.resolveDetached()
-                let pools = await SharedDefaults.versePools.resolveDetached()
+                let pools = await SharedDefaults.versePools.legacyResolveDetached()
                 let cache = await SharedDefaults.verseCache.resolveDetached()
-                return (settings: settings, pools: pools.defaults, cache: cache.defaults)
+                let verseCache = VerseCache(store: cache.store)
+                return LaunchStores(
+                    settingsStore: await SettingsStore(store: settings.store, isShared: settings.isShared),
+                    poolStore: VersePoolStore(defaults: pools.defaults),
+                    cachedVerse: await verseCache.load(),
+                    keptVerse: await KeptVerseBridge(cache: verseCache)
+                )
             },
-            finish: { [weak self] resolved in
+            finish: { [weak self] stores in
                 self?.launch(
-                    settingsStore: SettingsStore(defaults: resolved.settings.defaults, isShared: resolved.settings.isShared),
-                    poolStore: VersePoolStore(defaults: resolved.pools),
-                    cache: VerseCache(defaults: resolved.cache)
+                    settingsStore: stores.settingsStore,
+                    poolStore: stores.poolStore,
+                    cachedVerse: stores.cachedVerse,
+                    keptVerse: stores.keptVerse
                 )
             }
         )
@@ -92,8 +101,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Keeps the stores, then runs the launch steps after the defaults in `LaunchStep` order.
-    private func launch(settingsStore: SettingsStore, poolStore: VersePoolStore, cache: VerseCache) {
-        launchInputs = LaunchInputs(settingsStore: settingsStore, poolStore: poolStore, cache: cache)
+    private func launch(
+        settingsStore: SettingsStore, poolStore: VersePoolStore, cachedVerse: CachedVerse?, keptVerse: KeptVerseBridge
+    ) {
+        launchInputs = LaunchInputs(
+            settingsStore: settingsStore, poolStore: poolStore, cachedVerse: cachedVerse, keptVerse: keptVerse
+        )
         LaunchStep.run(on: scheduler) { [weak self] in self?.perform($0) }
     }
 
@@ -102,7 +115,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let inputs = launchInputs else { return }
         let settingsStore = inputs.settingsStore
         let poolStore = inputs.poolStore
-        let cache = inputs.cache
+        let cachedVerse = inputs.cachedVerse
+        let keptVerse = inputs.keptVerse
         switch step {
         case .showLoadingItem, .resolveDefaults:
             break
@@ -117,9 +131,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 MainMenu.install(language: $0, openSettings: openSettings)
             }
         case .buildAppState:
-            appState = makeAppState(settingsStore: settingsStore, poolStore: poolStore, cache: cache)
+            appState = makeAppState(settingsStore: settingsStore, poolStore: poolStore, cachedVerse: cachedVerse)
         case .buildKeptCopies:
-            keptCopies = Self.makeKeptCopies(settingsStore: settingsStore, poolStore: poolStore, verseCache: cache)
+            keptCopies = Self.makeKeptCopies(settingsStore: settingsStore, poolStore: poolStore, keptVerse: keptVerse)
         case .startAppState:
             appState?.start()
         case .buildMenuBarController:
@@ -171,7 +185,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Builds the verse state over the stores, with its overlay factory.
-    private func makeAppState(settingsStore: SettingsStore, poolStore: VersePoolStore, cache: VerseCache) -> AppState {
+    private func makeAppState(settingsStore: SettingsStore, poolStore: VersePoolStore, cachedVerse: CachedVerse?) -> AppState {
         let provider = VerseProvider(
             activePool: { @MainActor in poolStore.activePool(settings: settingsStore.settings) },
             verseCache: VerseCache(),
@@ -181,7 +195,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let workspaceCenter = services.workspaceNotificationCenter()
         return AppState(
             settings: { settingsStore.settings },
-            cachedVerse: { cache.load() },
+            cachedVerse: { cachedVerse },
             bundledVerse: { VerseProvider.bundledRandom(enabledTranslations: $0) },
             nextVerse: { await provider.nextVerse(enabledTranslations: $0) },
             now: { Date() },
@@ -201,13 +215,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// The kept copies of the four stores, saved through the save panel and marked in standard defaults.
-    private static func makeKeptCopies(settingsStore: SettingsStore, poolStore: VersePoolStore, verseCache: VerseCache) -> KeptCopies {
+    private static func makeKeptCopies(settingsStore: SettingsStore, poolStore: VersePoolStore, keptVerse: KeptVerseBridge) -> KeptCopies {
         let shuffleBag = ShuffleBagStore()
         return KeptCopies(
             sources: [
                 KeptCopySource(kind: .settings, copy: { settingsStore.keptUnreadableSettings }, discard: { settingsStore.discardUnreadableSettings() }),
                 KeptCopySource(kind: .pools, copy: { poolStore.keptUnreadablePools }, discard: { poolStore.discardUnreadablePools() }),
-                KeptCopySource(kind: .verse, copy: { verseCache.keptUnreadableVerse }, discard: { verseCache.discardUnreadableVerse() }),
+                KeptCopySource(kind: .verse, copy: { keptVerse.copy }, discard: { keptVerse.discard() }),
                 KeptCopySource(kind: .shuffleOrder, copy: { shuffleBag.keptUnreadableBag }, discard: { shuffleBag.discardUnreadableBag() }),
             ],
             marks: .standard,
@@ -235,4 +249,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         PoolImportExport.handleOpen(urls: urls, store: poolStore, settings: settingsStore)
     }
+}
+
+/// What launch builds off the main actor from the resolved domains, handed to `launch`.
+private struct LaunchStores {
+    /// The settings store, already read.
+    let settingsStore: SettingsStore
+    /// The pool store.
+    let poolStore: VersePoolStore
+    /// The verse cached by the last run, read once for the first display; `nil` when none.
+    let cachedVerse: CachedVerse?
+    /// The kept verse copy as read at launch.
+    let keptVerse: KeptVerseBridge
 }

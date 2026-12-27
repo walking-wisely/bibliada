@@ -60,65 +60,65 @@ struct VerseCacheTests {
     }
 
     @Test(arguments: releasedSamples.map(\.name))
-    func aCachedVerseAReleasedVersionStoredStillLoads(name: String) throws {
+    func aCachedVerseAReleasedVersionStoredStillLoads(name: String) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try Self.sample(name), forKey: Self.key)
         let expected = try #require(Self.releasedSamples.first { $0.name == name })
 
-        let cached = try #require(VerseCache(defaults: suite.defaults).load())
+        let cached = try #require(await VerseCache(defaults: suite.defaults).load())
 
         #expect(cached.verse == expected.verse)
         #expect(cached.fetchedAt == Date(timeIntervalSinceReferenceDate: expected.fetchedAt))
     }
 
-    @Test func aSavedVerseLoadsBackWithItsTranslationAndTheTimeItWasSaved() throws {
+    @Test func aSavedVerseLoadsBackWithItsTranslationAndTheTimeItWasSaved() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let savedAt = Date(timeIntervalSinceReferenceDate: 800_000_000.5)
         let verse = Self.verse(reference: "Псалом 23:1", translation: "UBIO")
 
-        VerseCache(defaults: suite.defaults, now: { savedAt }).save(verse)
-        let cached = try #require(VerseCache(defaults: suite.defaults).load())
+        await VerseCache(defaults: suite.defaults, now: { savedAt }).save(verse)
+        let cached = try #require(await VerseCache(defaults: suite.defaults).load())
 
         #expect(cached.verse == verse)
         #expect(cached.fetchedAt == savedAt)
     }
 
-    @Test func aSaveReplacesTheVerseSavedBefore() throws {
+    @Test func aSaveReplacesTheVerseSavedBefore() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let cache = VerseCache(defaults: suite.defaults)
 
-        cache.save(Self.verse(reference: "Psalm 23:1"))
-        cache.save(Self.verse(reference: "Romans 8:28"))
+        await cache.save(Self.verse(reference: "Psalm 23:1"))
+        await cache.save(Self.verse(reference: "Romans 8:28"))
 
-        #expect(try #require(cache.load()).verse.reference == "Romans 8:28")
+        #expect(try #require(await cache.load()).verse.reference == "Romans 8:28")
     }
 
-    @Test func aVerseSavedLongAgoInAnotherTranslationStillLoads() throws {
+    @Test func aVerseSavedLongAgoInAnotherTranslationStillLoads() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let verse = Self.verse(translation: "KJV")
 
-        VerseCache(defaults: suite.defaults, now: { .distantPast }).save(verse)
+        await VerseCache(defaults: suite.defaults, now: { .distantPast }).save(verse)
 
-        #expect(try #require(VerseCache(defaults: suite.defaults).load()).verse == verse)
+        #expect(try #require(await VerseCache(defaults: suite.defaults).load()).verse == verse)
     }
 
-    @Test func nothingStoredLoadsAsNil() {
+    @Test func nothingStoredLoadsAsNil() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
-        #expect(VerseCache(defaults: suite.defaults).load() == nil)
+        #expect(await VerseCache(defaults: suite.defaults).load() == nil)
     }
 
-    @Test func aSavedVerseIsStoredUnderTheReleasedKeyInTheReleasedShape() throws {
+    @Test func aSavedVerseIsStoredUnderTheReleasedKeyInTheReleasedShape() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let savedAt = Date(timeIntervalSinceReferenceDate: 806_198_400.75)
         let verse = Self.verse()
 
-        VerseCache(defaults: suite.defaults, now: { savedAt }).save(verse)
+        await VerseCache(defaults: suite.defaults, now: { savedAt }).save(verse)
 
         let data = try #require(suite.defaults.data(forKey: Self.key))
         let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -130,35 +130,35 @@ struct VerseCacheTests {
     }
 
     @Test(arguments: unreadable)
-    func unreadableStoredDataLoadsAsNil(seed: StoredCacheSeed) {
+    func unreadableStoredDataLoadsAsNil(seed: StoredCacheSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(seed.value, forKey: Self.key)
 
-        #expect(VerseCache(defaults: suite.defaults).load() == nil)
+        #expect(await VerseCache(defaults: suite.defaults).load() == nil)
     }
 
     @Test(arguments: unreadable)
-    func unreadableStoredDataSurvivesTheNextSave(seed: StoredCacheSeed) throws {
+    func unreadableStoredDataSurvivesTheNextSave(seed: StoredCacheSeed) async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(seed.value, forKey: Self.key)
         let cache = VerseCache(defaults: suite.defaults)
 
-        cache.save(Self.verse())
+        await cache.save(Self.verse())
 
         #expect(Self.suite(suite, holds: seed.value))
-        #expect(try #require(cache.load()).verse == Self.verse())
+        #expect(try #require(await cache.load()).verse == Self.verse())
     }
 
     @Test(arguments: unreadable + [readable])
-    func loadingNeverChangesWhatIsStored(seed: StoredCacheSeed) {
+    func loadingNeverChangesWhatIsStored(seed: StoredCacheSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(seed.value, forKey: Self.key)
         let before = suite.defaults.persistentDomain(forName: suite.name) as NSDictionary?
 
-        _ = VerseCache(defaults: suite.defaults).load()
+        _ = await VerseCache(defaults: suite.defaults).load()
 
         #expect(suite.defaults.persistentDomain(forName: suite.name) as NSDictionary? == before)
     }

@@ -1,8 +1,8 @@
 import Foundation
 import Observation
 
-/// Owns the current `AppSettings` and saves every change to the shared App Group defaults, so
-/// the app and widget see the same values. Without the App Group it uses standard defaults and
+/// Owns the current `AppSettings` and saves every change to the shared App Group store, so
+/// the app and widget see the same values. Without the App Group it uses the app-private store and
 /// the widget sees only `AppSettings.default`.
 ///
 /// `settings` is what is stored, read field by field as `StoredSettings` describes: a stored field
@@ -18,15 +18,20 @@ import Observation
 /// only way it is removed: it deletes the backup, and writes the current settings over a stored
 /// value that did not all load. The storage keys are read by released versions and must not change.
 ///
-/// It has no shared instance: a composition root resolves the defaults once, off the main actor
-/// with `SharedDefaults.resolveDetached()`, and builds the store over them.
+/// It has no shared instance: a composition root resolves the store once, off the main actor
+/// with `SharedDefaults.resolveDetached()`, and builds the settings store over it.
+///
+/// The shared store is asynchronous, so the initializer and `reload()` are `async`, and a change to
+/// `settings` is written by a task that runs after it, in order; `flush()` returns when every write
+/// made so far has landed. `keepsUnreadableSettings` and `keptUnreadableSettings` answer at once from
+/// what was last read, with each change and discard applied to it, never from a blocking read.
 @MainActor
 @Observable
-final class SettingsStore {
+final class SettingsStore: EffectWrapper {
     /// Defaults key of the stored `StoredSettings` JSON; released versions read it.
     private static let key = "appSettings"
-    /// The App Group defaults, or standard defaults when the App Group is unusable.
-    private let defaults: UserDefaults
+    /// The App Group store, or the app-private store when the App Group is unusable.
+    private let store: ResolvedKeyValueStore
     /// Defaults key holding, unchanged, the last value under `key` that could not be read or would
     /// be written back without some of its data; it is set just before that value is overwritten and
     /// never removed.
@@ -43,58 +48,124 @@ final class SettingsStore {
     /// Set while `reload()` assigns `settings`, so a read does not write.
     @ObservationIgnored private var isReading = false
 
-    /// The current settings; every change is written to `defaults` at once. Main actor only.
+    /// The value under `key` as last read or written; `nil` when none was stored.
+    @ObservationIgnored private var storedValue: StoredValue?
+    /// The value under `unreadableKey` as last read or written; `nil` when none was stored.
+    @ObservationIgnored private var backupValue: StoredValue?
+    /// The write queued last; each write waits for the one before it.
+    @ObservationIgnored private var lastWrite: Task<Void, Never>?
+    /// Counts changes to `settings`, so a `reload()` that raced a change does not undo it.
+    @ObservationIgnored private var changeCount = 0
+
+    /// The current settings; every change is written to `store` after it, in order. Main actor only.
     var settings: AppSettings {
         didSet {
             if !isReading { persist() }
         }
     }
 
-    /// Loads settings from `defaults`, or the defaults if none are readable; writes nothing.
-    init(defaults: UserDefaults, isShared: Bool) {
-        self.defaults = defaults
+    /// What was stored under the settings keys when it was read.
+    struct Snapshot: Sendable {
+        /// The value under the settings key, or `nil`.
+        let value: StoredValue?
+        /// The value under the backup key, or `nil`.
+        let backup: StoredValue?
+    }
+
+    /// Loads settings from `store`, or the defaults if none are readable; writes nothing.
+    convenience init(store: ResolvedKeyValueStore, isShared: Bool) async {
+        let snapshot = await Self.snapshot(of: store)
+        self.init(store: store, isShared: isShared, snapshot: snapshot)
+    }
+
+    /// Builds the store from values already read from `store`; writes nothing.
+    init(store: ResolvedKeyValueStore, isShared: Bool, snapshot: Snapshot) {
+        self.store = store
         self.isShared = isShared
-        let loaded = Self.read(from: defaults)
+        storedValue = snapshot.value
+        backupValue = snapshot.backup
+        let loaded = Self.read(snapshot)
         settings = loaded.settings
         keepsUnreadableSettings = loaded.keepsUnreadable
     }
 
     /// The settings being kept, as they are stored now, or `nil` when none are; reading it writes nothing.
     var keptUnreadableSettings: KeptCopy? {
-        KeptCopy.find(in: defaults, key: Self.key, backupKey: Self.unreadableKey) { StoredSettings.read($0) }
+        KeptCopy.find(stored: storedValue?.raw, backup: backupValue?.raw) { StoredSettings.read($0) }
     }
 
     /// Removes the kept settings, writing the current settings over a stored value that did not all load.
     func discardUnreadableSettings() {
-        KeptCopy.discard(in: defaults, key: Self.key, backupKey: Self.unreadableKey, read: { StoredSettings.read($0) }) {
-            if let data = StoredSettings.encode(settings) { defaults.set(data, forKey: Self.key) }
+        backupValue = nil
+        if let storedValue, StoredSettings.read(storedValue.raw).leftOut, let data = StoredSettings.encode(settings) {
+            self.storedValue = StoredValue(data)
         }
         keepsUnreadableSettings = keptUnreadableSettings != nil
+        enqueue { [self] in
+            await store.removeObject(forKey: Self.unreadableKey)
+            if let stored = await store.object(forKey: Self.key), StoredSettings.read(stored.raw).leftOut,
+                let data = StoredSettings.encode(settings) {
+                await store.set(StoredValue(data), forKey: Self.key)
+            }
+        }
     }
 
     /// Re-reads stored settings, picking up changes the other process made; writes nothing.
-    func reload() {
-        let loaded = Self.read(from: defaults)
+    func reload() async {
+        await flush()
+        let before = changeCount
+        let snapshot = await Self.snapshot(of: store)
+        guard changeCount == before else { return }
+        storedValue = snapshot.value
+        backupValue = snapshot.backup
+        let loaded = Self.read(snapshot)
         isReading = true
         settings = loaded.settings
         isReading = false
         keepsUnreadableSettings = loaded.keepsUnreadable
     }
 
-    /// Writes the current settings, first copying a stored value a rewrite would lose to `unreadableKey`.
+    /// Returns once every write made so far has landed in `store`.
+    func flush() async {
+        await lastWrite?.value
+    }
+
+    /// Queues the write of the current settings, which first copies a stored value a rewrite would lose to `unreadableKey`.
     private func persist() {
         guard let data = StoredSettings.encode(settings) else { return }
-        if let stored = defaults.object(forKey: Self.key), StoredSettings.read(stored).rewriteLoses {
-            defaults.set(stored, forKey: Self.unreadableKey)
+        if let storedValue, StoredSettings.read(storedValue.raw).rewriteLoses {
+            backupValue = storedValue
             keepsUnreadableSettings = true
         }
-        defaults.set(data, forKey: Self.key)
+        storedValue = StoredValue(data)
+        enqueue { [self] in
+            if let stored = await store.object(forKey: Self.key), StoredSettings.read(stored.raw).rewriteLoses {
+                await store.set(stored, forKey: Self.unreadableKey)
+                backupValue = stored
+                keepsUnreadableSettings = true
+            }
+            await store.set(StoredValue(data), forKey: Self.key)
+        }
+    }
+
+    /// Runs `work` on the main actor after every earlier queued write.
+    private func enqueue(_ work: @escaping @MainActor () async -> Void) {
+        changeCount += 1
+        let previous = lastWrite
+        lastWrite = Task { @MainActor in
+            await previous?.value
+            await work()
+        }
+    }
+
+    /// Reads both settings keys from `store`.
+    private static func snapshot(of store: ResolvedKeyValueStore) async -> Snapshot {
+        Snapshot(value: await store.object(forKey: key), backup: await store.object(forKey: unreadableKey))
     }
 
     /// Reads stored settings, with defaults for whatever cannot be read, and whether unreadable ones are kept.
-    private static func read(from defaults: UserDefaults) -> (settings: AppSettings, keepsUnreadable: Bool) {
-        let loaded = StoredSettings.read(defaults.object(forKey: key))
-        let keptBefore = defaults.object(forKey: unreadableKey) != nil
-        return (loaded.value?.settings ?? .default, loaded.leftOut || keptBefore)
+    private static func read(_ snapshot: Snapshot) -> (settings: AppSettings, keepsUnreadable: Bool) {
+        let loaded = StoredSettings.read(snapshot.value?.raw)
+        return (loaded.value?.settings ?? .default, loaded.leftOut || snapshot.backup != nil)
     }
 }

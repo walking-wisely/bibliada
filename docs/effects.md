@@ -24,6 +24,12 @@ These appear only in `Shared/Platform/Live*.swift`: `UserDefaults`, `FileManager
 
 Both layers conform to the marker protocol `EffectWrapper`.
 
+`SharedDefaults.resolveDetached()` probes the App Group and returns a `ResolvedKeyValueStore`: the shared store when the
+probe passes, else the app-private one, with `isShared` saying which. Domain stores (`SettingsStore`, `VerseCache`)
+take it and use `await`; the shared store is async-only, so a synchronous owner such as `SettingsStore` keeps its
+values in memory and queues its writes, and `flush()` returns when they have landed. `legacyResolve()` (in
+`LiveLegacyDefaults.swift`) hands out raw `UserDefaults` only to the stores not yet moved, and goes with them.
+
 ## Compatibility
 
 A wrapper never changes a stored key or JSON shape, and reading never writes. Read `docs/compatibility.md`

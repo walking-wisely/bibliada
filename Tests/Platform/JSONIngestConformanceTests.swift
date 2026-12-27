@@ -28,10 +28,10 @@ struct JSONIngestConformanceTests {
     }
 
     /// What `subject` loads from `value`, and whether it then reports a kept copy.
-    private static func load(_ subject: StoreSubject, from value: Any?) -> (loaded: JSONValue?, keepsCopy: Bool) {
+    private static func load(_ subject: StoreSubject, from value: Any?) async -> (loaded: JSONValue?, keepsCopy: Bool) {
         let suite = seeded(subject, with: value)
         defer { suite.drop() }
-        return (subject.load(suite.defaults), subject.keepsCopy(suite.defaults))
+        return (await subject.load(suite.defaults), await subject.keepsCopy(suite.defaults))
     }
 
     /// Whether `a` and `b` are the same list but for at most one item changed, added or removed.
@@ -57,45 +57,45 @@ struct JSONIngestConformanceTests {
     }
 
     @Test(arguments: StoreCase.all)
-    func readingAnyStoredValueWritesNothing(storeCase: StoreCase) {
+    func readingAnyStoredValueWritesNothing(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         let suite = Self.seeded(subject, with: storeCase.input.value.object)
         defer { suite.drop() }
         let before = Self.domain(suite)
 
-        _ = subject.load(suite.defaults)
-        _ = subject.keepsCopy(suite.defaults)
+        _ = await subject.load(suite.defaults)
+        _ = await subject.keepsCopy(suite.defaults)
 
         #expect(Self.domain(suite) == before)
     }
 
     @Test(arguments: StoreCase.all)
-    func whateverARewriteWouldLoseIsKeptByteForByteAndReported(storeCase: StoreCase) {
+    func whateverARewriteWouldLoseIsKeptByteForByteAndReported(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         let original = storeCase.input.value
         let suite = Self.seeded(subject, with: original.object)
         defer { suite.drop() }
 
-        subject.rewrite(suite.defaults)
+        await subject.rewrite(suite.defaults)
 
         let written = (suite.defaults.object(forKey: subject.key) as? Data).flatMap { JSONValue($0) }
         let stored = original.data.flatMap { JSONValue($0) }
         let lost = stored.map { stored in written.map { !$0.holds(stored.removing(subject.migratedKeys)) } ?? true } ?? true
         if lost {
             #expect(Self.suite(suite, holds: original))
-            #expect(subject.keepsCopy(suite.defaults))
+            #expect(await subject.keepsCopy(suite.defaults))
         }
     }
 
     @Test(arguments: StoreCase.all)
-    func aStoreReportsAKeptCopyOnlyWhenTheCopyIsThere(storeCase: StoreCase) {
+    func aStoreReportsAKeptCopyOnlyWhenTheCopyIsThere(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         let suite = Self.seeded(subject, with: storeCase.input.value.object)
         defer { suite.drop() }
 
-        let keptAtRead = subject.keepsCopy(suite.defaults)
-        subject.rewrite(suite.defaults)
-        let keptAfterRewrite = subject.keepsCopy(suite.defaults)
+        let keptAtRead = await subject.keepsCopy(suite.defaults)
+        await subject.rewrite(suite.defaults)
+        let keptAfterRewrite = await subject.keepsCopy(suite.defaults)
 
         if keptAtRead || keptAfterRewrite {
             #expect(Self.suite(suite, holds: storeCase.input.value))
@@ -103,16 +103,17 @@ struct JSONIngestConformanceTests {
     }
 
     @Test(arguments: StoreCase.all)
-    func theKeptCopyIsThereExactlyWhenTheStoreSaysSoAndHoldsTheStoredValueUnchanged(storeCase: StoreCase) {
+    func theKeptCopyIsThereExactlyWhenTheStoreSaysSoAndHoldsTheStoredValueUnchanged(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         let original = storeCase.input.value
         let suite = Self.seeded(subject, with: original.object)
         defer { suite.drop() }
 
         for moment in ["read", "rewrite"] {
-            if moment == "rewrite" { subject.rewrite(suite.defaults) }
-            let kept = subject.keptCopy(suite.defaults)
-            #expect((kept != nil) == subject.keepsCopy(suite.defaults), "after \(moment)")
+            if moment == "rewrite" { await subject.rewrite(suite.defaults) }
+            let kept = await subject.keptCopy(suite.defaults)
+            let keeps = await subject.keepsCopy(suite.defaults)
+            #expect((kept != nil) == keeps, "after \(moment)")
             guard let kept else { continue }
             #expect((kept.stored as AnyObject).isEqual(original.object), "after \(moment)")
             switch original {
@@ -128,25 +129,25 @@ struct JSONIngestConformanceTests {
     }
 
     @Test(arguments: StoreCase.all)
-    func takingTheKeptCopyWritesNothing(storeCase: StoreCase) {
+    func takingTheKeptCopyWritesNothing(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         let suite = Self.seeded(subject, with: storeCase.input.value.object)
         defer { suite.drop() }
-        subject.rewrite(suite.defaults)
+        await subject.rewrite(suite.defaults)
         let before = Self.domain(suite)
 
-        _ = subject.keptCopy(suite.defaults)
+        _ = await subject.keptCopy(suite.defaults)
 
         #expect(Self.domain(suite) == before)
     }
 
     @Test(arguments: StoreCase.all)
-    func aKeptCopyOfWhichNothingLoadsSaysSo(storeCase: StoreCase) {
+    func aKeptCopyOfWhichNothingLoadsSaysSo(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         let suite = Self.seeded(subject, with: storeCase.input.value.object)
         defer { suite.drop() }
-        subject.rewrite(suite.defaults)
-        let kept = subject.keptCopy(suite.defaults)
+        await subject.rewrite(suite.defaults)
+        let kept = await subject.keptCopy(suite.defaults)
 
         switch storeCase.input.fault {
         case .empty, .null, .wrongTopLevel, .notData:
@@ -162,40 +163,40 @@ struct JSONIngestConformanceTests {
     }
 
     @Test(arguments: StoreCase.all)
-    func discardingRemovesTheKeptCopyAndLeavesWhatTheStoreReadInPlace(storeCase: StoreCase) {
+    func discardingRemovesTheKeptCopyAndLeavesWhatTheStoreReadInPlace(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         for rewriteFirst in [false, true] {
             let suite = Self.seeded(subject, with: storeCase.input.value.object)
             defer { suite.drop() }
-            if rewriteFirst { subject.rewrite(suite.defaults) }
-            let loaded = subject.load(suite.defaults)
+            if rewriteFirst { await subject.rewrite(suite.defaults) }
+            let loaded = await subject.load(suite.defaults)
 
-            subject.discard(suite.defaults)
+            await subject.discard(suite.defaults)
 
-            #expect(subject.keptCopy(suite.defaults) == nil, "rewrite first: \(rewriteFirst)")
-            #expect(!subject.keepsCopy(suite.defaults), "rewrite first: \(rewriteFirst)")
-            #expect(subject.load(suite.defaults) == loaded, "rewrite first: \(rewriteFirst)")
+            #expect(await subject.keptCopy(suite.defaults) == nil, "rewrite first: \(rewriteFirst)")
+            #expect(await subject.keepsCopy(suite.defaults) == false, "rewrite first: \(rewriteFirst)")
+            #expect(await subject.load(suite.defaults) == loaded, "rewrite first: \(rewriteFirst)")
         }
     }
 
     @Test(arguments: StoreCase.all)
-    func discardingWhenNoCopyIsKeptWritesNothing(storeCase: StoreCase) {
+    func discardingWhenNoCopyIsKeptWritesNothing(storeCase: StoreCase) async {
         let subject = storeCase.use.subject
         let suite = Self.seeded(subject, with: storeCase.input.value.object)
         defer { suite.drop() }
-        guard subject.keptCopy(suite.defaults) == nil else { return }
+        guard await subject.keptCopy(suite.defaults) == nil else { return }
         let before = Self.domain(suite)
 
-        subject.discard(suite.defaults)
+        await subject.discard(suite.defaults)
 
         #expect(Self.domain(suite) == before)
     }
 
     @Test(arguments: StoreCase.derived)
-    func derivedStateLoadsWholeOrNotAtAllUnknownKeysAside(storeCase: StoreCase) throws {
+    func derivedStateLoadsWholeOrNotAtAllUnknownKeysAside(storeCase: StoreCase) async throws {
         let subject = storeCase.use.subject
-        let base = try #require(Self.load(subject, from: storeCase.sample).loaded)
-        let (loaded, keepsCopy) = Self.load(subject, from: storeCase.input.value.object)
+        let base = try #require(await Self.load(subject, from: storeCase.sample).loaded)
+        let (loaded, keepsCopy) = await Self.load(subject, from: storeCase.input.value.object)
 
         switch storeCase.input.fault {
         case .none, .unknownKeyAdded: #expect(loaded != nil)
@@ -211,11 +212,11 @@ struct JSONIngestConformanceTests {
     }
 
     @Test(arguments: StoreCase.person)
-    func whatThePersonMadeIsSalvagedByFieldOrItemAndWhatFallsBackIsReported(storeCase: StoreCase) throws {
+    func whatThePersonMadeIsSalvagedByFieldOrItemAndWhatFallsBackIsReported(storeCase: StoreCase) async throws {
         let subject = storeCase.use.subject
-        let base = try #require(Self.load(subject, from: storeCase.sample).loaded)
-        let nothing = Self.load(subject, from: nil).loaded
-        let (got, keepsCopy) = Self.load(subject, from: storeCase.input.value.object)
+        let base = try #require(await Self.load(subject, from: storeCase.sample).loaded)
+        let nothing = await Self.load(subject, from: nil).loaded
+        let (got, keepsCopy) = await Self.load(subject, from: storeCase.input.value.object)
         let fault = storeCase.input.fault
 
         if case .unknownKeyAdded = fault {
@@ -223,7 +224,8 @@ struct JSONIngestConformanceTests {
         }
         if fault == .byteOrderMark {
             #expect(got == base)
-            #expect(keepsCopy == Self.load(subject, from: storeCase.sample).keepsCopy)
+            let sampleKeeps = await Self.load(subject, from: storeCase.sample).keepsCopy
+            #expect(keepsCopy == sampleKeeps)
         }
         switch (fault.unit, base, got) {
         case (.key(let key)?, .object, .object?):

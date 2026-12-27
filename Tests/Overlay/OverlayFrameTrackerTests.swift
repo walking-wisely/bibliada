@@ -10,37 +10,38 @@ struct OverlayFrameTrackerTests {
     /// A frame on the right display, where `OverlayHarness` does not start the card.
     private static let onRight = CGRect(x: 2000, y: 200, width: 400, height: 300)
 
-    @Test func aDragThatMovesTheCardIsSavedAsSoonAsItEnds() {
+    @Test func aDragThatMovesTheCardIsSavedAsSoonAsItEnds() async {
         let h = OverlayHarness()
         defer { h.drop() }
 
         h.drag(to: CGRect(x: 300, y: 250, width: 360, height: 360))
 
-        #expect(h.storedSettings.overlayFrame == CGRect(x: 300, y: 250, width: 360, height: 360))
+        #expect(await h.storedSettings.overlayFrame == CGRect(x: 300, y: 250, width: 360, height: 360))
     }
 
-    @Test func aLongDragOrResizeIsSavedAfterEachQuietPeriodWhileItRuns() {
+    @Test func aLongDragOrResizeIsSavedAfterEachQuietPeriodWhileItRuns() async {
         let h = OverlayHarness()
         defer { h.drop() }
         let moved = CGRect(x: 300, y: 250, width: 360, height: 360)
         let resized = CGRect(x: 300, y: 250, width: 500, height: 400)
-        var storedMidDrag: [CGRect] = []
+        var savedMidDrag: [CGRect] = []
 
         h.panel.trackUserInteraction {
             h.panel.setFrame(moved, display: false)
             h.tracker.windowDidMove(Notification(name: NSWindow.didMoveNotification, object: h.panel))
             h.runScheduledSaves()
-            storedMidDrag.append(h.storedSettings.overlayFrame)
+            savedMidDrag.append(h.settingsStore.settings.overlayFrame)
             h.panel.setFrame(resized, display: false)
             h.tracker.windowDidResize(Notification(name: NSWindow.didResizeNotification, object: h.panel))
             h.runScheduledSaves()
-            storedMidDrag.append(h.storedSettings.overlayFrame)
+            savedMidDrag.append(h.settingsStore.settings.overlayFrame)
         }
 
-        #expect(storedMidDrag == [moved, resized])
+        #expect(savedMidDrag == [moved, resized])
+        #expect(await h.storedSettings.overlayFrame == resized)
     }
 
-    @Test func aMoveStillWaitingToBeSavedIsWrittenAtQuit() {
+    @Test func aMoveStillWaitingToBeSavedIsWrittenAtQuit() async {
         let h = OverlayHarness()
         defer { h.drop() }
         let moved = CGRect(x: 640, y: 320, width: 360, height: 360)
@@ -51,7 +52,7 @@ struct OverlayFrameTrackerTests {
             h.tracker.savePendingFrame()
         }
 
-        #expect(h.storedSettings.overlayFrame == moved)
+        #expect(await h.storedSettings.overlayFrame == moved)
     }
 
     @Test func aClickThatDoesNotMoveTheCardWritesNothing() throws {
@@ -167,7 +168,7 @@ struct OverlayFrameTrackerTests {
         #expect(h.storedBytes == stored)
     }
 
-    @Test func anUnreadableStoredFrameIsNeverWrittenOverBeforeThePersonMovesTheCard() throws {
+    @Test func anUnreadableStoredFrameIsNeverWrittenOverBeforeThePersonMovesTheCard() async throws {
         let stored = try OverlayHarness.settingsWithUnreadableFrame()
         let defaultFrame = AppSettings.default.overlayFrame
         let h = OverlayHarness(stored: stored, frame: defaultFrame)
@@ -181,6 +182,6 @@ struct OverlayFrameTrackerTests {
         #expect(h.storedBytes == stored)
 
         h.drag(to: CGRect(x: 200, y: 200, width: 360, height: 360))
-        #expect(h.storedSettings.overlayFrame == CGRect(x: 200, y: 200, width: 360, height: 360))
+        #expect(await h.storedSettings.overlayFrame == CGRect(x: 200, y: 200, width: 360, height: 360))
     }
 }

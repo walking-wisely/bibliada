@@ -41,7 +41,7 @@ struct ShuffleBagStore {
 
     /// Uses the shared defaults, resolving the domain again on every read and write.
     init(sharedDefaults: SharedDefaults = .shuffleBag) {
-        resolveDefaults = { sharedDefaults.resolve().defaults }
+        resolveDefaults = { sharedDefaults.legacyResolve().defaults }
     }
 
     /// Draws with the system generator.

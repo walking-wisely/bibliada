@@ -15,21 +15,21 @@ struct VerseCacheSharingTests {
         return SharedDefaults(suiteName: name, probeKey: probeKey, makeDefaults: { $0 == name ? defaults : nil })
     }
 
-    @Test func aVerseOneStoreSavesIsTheVerseTheOtherLoads() throws {
+    @Test func aVerseOneStoreSavesIsTheVerseTheOtherLoads() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let app = VerseCache(sharedDefaults: Self.domain(suite.name, opening: suite.defaults))
         let widget = VerseCache(sharedDefaults: Self.domain(suite.name, opening: suite.defaults))
 
-        app.save(VerseCacheTests.verse(reference: "Psalm 23:1"))
-        #expect(try #require(widget.load()).verse.reference == "Psalm 23:1")
+        await app.save(VerseCacheTests.verse(reference: "Psalm 23:1"))
+        #expect(try #require(await widget.load()).verse.reference == "Psalm 23:1")
 
-        widget.save(VerseCacheTests.verse(reference: "Romans 8:28"))
-        #expect(try #require(app.load()).verse.reference == "Romans 8:28")
+        await widget.save(VerseCacheTests.verse(reference: "Romans 8:28"))
+        #expect(try #require(await app.load()).verse.reference == "Romans 8:28")
     }
 
     @Test(arguments: VerseCacheTests.unreadable + [VerseCacheTests.readable])
-    func loadingThroughTheSharedDefaultsChangesNothingStored(seed: StoredCacheSeed) {
+    func loadingThroughTheSharedDefaultsChangesNothingStored(seed: StoredCacheSeed) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let recording = KeyRecordingDefaults(suiteName: suite.name)!
@@ -37,7 +37,7 @@ struct VerseCacheSharingTests {
         let before = suite.defaults.persistentDomain(forName: suite.name) as NSDictionary?
         recording.writtenKeys = []
 
-        _ = VerseCache(sharedDefaults: Self.domain(suite.name, opening: recording)).load()
+        _ = await VerseCache(sharedDefaults: Self.domain(suite.name, opening: recording)).load()
 
         #expect(suite.defaults.persistentDomain(forName: suite.name) as NSDictionary? == before)
         #expect(!recording.writtenKeys.contains(VerseCacheTests.key))
@@ -56,7 +56,7 @@ struct VerseCacheSharingTests {
 
         let drawn = await provider.nextVerse(enabledTranslations: ["WEB"])
 
-        #expect(try #require(VerseCache(defaults: suite.defaults).load()).verse == drawn)
+        #expect(try #require(await VerseCache(defaults: suite.defaults).load()).verse == drawn)
         #expect(VerseCacheTests.suite(suite, holds: seed.value))
     }
 }
