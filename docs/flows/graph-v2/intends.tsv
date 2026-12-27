@@ -207,9 +207,6 @@ step:settings.translation_fetch	shows	desktop card
 step:settings.translation_fetch	output	verse	
 step:settings.widget_reload	input	verse	
 step:settings.widget_reload	calls	party:widgetkit	
-step:settings.widget_configure	takes_input	actor:person	
-step:settings.widget_configure	calls	party:widgetkit	
-step:settings.widget_configure	writes	state:widget_config	
 step:settings.widget_open	calls	party:app_group	
 step:settings.widget_open	output	chosen store	
 step:settings.widget_read	input	chosen store	
@@ -217,9 +214,6 @@ step:settings.widget_read	reads	state:settings_group
 step:settings.widget_read	reads	state:settings_widget_own	
 step:settings.widget_read	reads	state:settings_kept	
 step:settings.widget_read	output	settings	
-step:settings.widget_overlay	input	settings	
-step:settings.widget_overlay	reads	state:widget_config	
-step:settings.widget_overlay	output	entry settings	
 step:settings.widget_timeline	input	entry settings	
 step:settings.widget_timeline	reads	state:verse_cache_group	
 step:settings.widget_timeline	reads	state:pools_group	

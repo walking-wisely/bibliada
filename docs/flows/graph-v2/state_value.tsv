@@ -61,9 +61,6 @@ state:settings_kept	valid	bytes or a property list exactly as they were stored b
 state:settings_kept	other	written by another process or a hand edit; kept and told of as found
 state:settings_widget_own	absent	the normal case: nothing writes settings there
 state:settings_widget_own	other	left by an older build that wrote settings from the widget, if one did (not known)
-state:widget_config	valid	Match the app, a preset name, a frequency case and a reference choice
-state:widget_config	legacy	a preset name that no longer exists, or a frequency case renamed since
-state:widget_config	absent	a widget placed before the options existed; WidgetKit gives the defaults
 state:widget_timeline	valid	entries built from the settings read at the last reload
 state:widget_timeline	other	entries built before the person's latest change: stale until the next reload
 state:git_tag	absent	no v* tag exists (observed on 2026-12-23)

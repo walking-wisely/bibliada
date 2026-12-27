@@ -162,4 +162,15 @@ struct WidgetTimelineTests {
         #expect(timeline.entries.count == 1)
         #expect(timeline.reloadDate == Self.fetchedAt.addingTimeInterval(24 * Self.hour))
     }
+
+    @Test func theTimelineIntervalIsTheAppsRefreshSettingRoundedDownToACadence() {
+        let expected: [(minutes: Int, hours: Double)] = [
+            (1, 1), (179, 1), (180, 3), (359, 3), (360, 6), (719, 6), (720, 12), (1439, 12), (1440, 24),
+        ]
+        for (minutes, hours) in expected {
+            var settings = AppSettings.default
+            settings.refreshMinutes = minutes
+            #expect(WidgetTimeline.interval(for: settings) == hours * Self.hour, "\(minutes) minutes")
+        }
+    }
 }

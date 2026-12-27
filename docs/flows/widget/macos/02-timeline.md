@@ -5,7 +5,6 @@ covers:
 - Widget/VerseTimelineProvider.swift
 - Widget/WidgetTimeline.swift
 - Widget/WidgetStores.swift
-- Widget/VerseWidgetConfiguration.swift
 - Shared/Settings/SettingsStore.swift
 - Shared/Settings/AppSettings.swift
 - Shared/Platform/SharedDefaults.swift
@@ -23,8 +22,8 @@ covers:
 
 ## Reload requested
 
-- Comes after: the previous timeline's `.after` date passes, the app calls `WidgetCenter.reloadTimelines(ofKind:)` after each of its own verse changes, or the instance is added or reconfigured.
-- Does: WidgetKit wakes or reuses the extension process and calls `timeline(for:in:)` for one instance. How often it does so is decided by the system budget.
+- Comes after: the previous timeline's `.after` date passes, the app calls `WidgetCenter.reloadTimelines(ofKind:)` after each of its own verse changes, or the instance is added.
+- Does: WidgetKit wakes or reuses the extension process and calls `timeline(in:)` for one instance. How often it does so is decided by the system budget.
 - Runs as: WidgetKit (chronod), then the widget extension.
 - Reads / writes: none of ours.
 - State move: none.
@@ -32,7 +31,7 @@ covers:
 ## Settings resolved
 
 - Comes after: Reload requested.
-- Does: `SettingsStore.shared.reload()` re-reads the App Group settings blob (or `AppSettings.default` if missing or undecodable); then the instance's Theme, Show reference and, unless "Match the app", frequency are laid over it. A theme name no longer in the presets falls back to the app theme. Interval is `widgetFrequency.interval`, floored at 60 s; the app's `refreshMinutes` rounds down to hourly, 3, 6, 12 h or daily.
+- Does: `SettingsStore.shared.reload()` re-reads the App Group settings blob (or `AppSettings.default` if missing or undecodable); nothing is laid over it: theme, reference and frequency are the app's. Interval is `widgetFrequency.interval`, floored at 60 s; the app's `refreshMinutes` rounds down to hourly, 3, 6, 12 h or daily.
 - Runs as: widget extension, main actor.
 - Reads / writes: reads the settings key in the App Group suite, or `UserDefaults.standard` of the extension if the round-trip probe failed at first access.
 - State move: in-memory `SettingsStore.settings` replaced; reading writes nothing.

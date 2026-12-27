@@ -96,7 +96,6 @@ targets:
     sources:
       - path: Shared
       - path: Widget/WidgetTimeline.swift
-      - path: Widget/VerseWidgetConfiguration.swift
       - path: App/Refresh
       - path: App/Overlay
       - path: App/Shared/KeptCopies

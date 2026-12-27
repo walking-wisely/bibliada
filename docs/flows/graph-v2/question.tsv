@@ -1499,54 +1499,6 @@ q:T.information_disclosure:step:settings.widget_reload	step:settings.widget_relo
 q:T.repudiation:step:settings.widget_reload	step:settings.widget_reload	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
 q:T.spoofing:step:settings.widget_reload	step:settings.widget_reload	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
 q:T.tampering:step:settings.widget_reload	step:settings.widget_reload	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
-q:A.calls:step:settings.widget_configure	step:settings.widget_configure	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:widgetkit.	
-q:A.takes_input:step:settings.widget_configure	step:settings.widget_configure	A.takes_input	assumption			What range, shape and size of input does this node assume? Targets: actor:person.	
-q:A.writes:step:settings.widget_configure	step:settings.widget_configure	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:widget_config.	
-q:C.applied_long:step:settings.widget_configure	step:settings.widget_configure	C.applied_long	violation	actor:person		Is the control action applied too long?	
-q:C.belief:step:settings.widget_configure	step:settings.widget_configure	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
-q:C.not_provided:step:settings.widget_configure	step:settings.widget_configure	C.not_provided	violation	actor:person		Is the control action not provided when it is needed?	
-q:C.provided_unsafe:step:settings.widget_configure	step:settings.widget_configure	C.provided_unsafe	violation	actor:person		Is the control action provided when it should not be?	
-q:C.stopped_early:step:settings.widget_configure	step:settings.widget_configure	C.stopped_early	violation	actor:person		Is the control action stopped too soon?	
-q:C.wrong_timing:step:settings.widget_configure	step:settings.widget_configure	C.wrong_timing	violation	actor:person		Is the control action provided too early, too late, or out of order?	
-q:G.after.calls:step:settings.widget_configure	step:settings.widget_configure	G.after.calls	violation			What happens if the calls effect happens after what should have followed it? Targets: party:widgetkit.	
-q:G.after.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.after.takes_input	violation			What happens if the takes_input effect happens after what should have followed it? Targets: actor:person.	
-q:G.after.writes:step:settings.widget_configure	step:settings.widget_configure	G.after.writes	violation			What happens if the writes effect happens after what should have followed it? Targets: state:widget_config.	
-q:G.as_well_as.calls:step:settings.widget_configure	step:settings.widget_configure	G.as_well_as.calls	violation			What happens if the calls effect happens together with something that was not meant? Targets: party:widgetkit.	
-q:G.as_well_as.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.as_well_as.takes_input	violation			What happens if the takes_input effect happens together with something that was not meant? Targets: actor:person.	
-q:G.as_well_as.writes:step:settings.widget_configure	step:settings.widget_configure	G.as_well_as.writes	violation			What happens if the writes effect happens together with something that was not meant? Targets: state:widget_config.	
-q:G.before.calls:step:settings.widget_configure	step:settings.widget_configure	G.before.calls	violation			What happens if the calls effect happens before what it needs? Targets: party:widgetkit.	
-q:G.before.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.before.takes_input	violation			What happens if the takes_input effect happens before what it needs? Targets: actor:person.	
-q:G.before.writes:step:settings.widget_configure	step:settings.widget_configure	G.before.writes	violation			What happens if the writes effect happens before what it needs? Targets: state:widget_config.	
-q:G.early.calls:step:settings.widget_configure	step:settings.widget_configure	G.early.calls	violation			What happens if the calls effect happens earlier than expected? Targets: party:widgetkit.	
-q:G.early.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.early.takes_input	violation			What happens if the takes_input effect happens earlier than expected? Targets: actor:person.	
-q:G.early.writes:step:settings.widget_configure	step:settings.widget_configure	G.early.writes	violation			What happens if the writes effect happens earlier than expected? Targets: state:widget_config.	
-q:G.late.calls:step:settings.widget_configure	step:settings.widget_configure	G.late.calls	violation			What happens if the calls effect happens later than expected? Targets: party:widgetkit.	
-q:G.late.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.late.takes_input	violation			What happens if the takes_input effect happens later than expected? Targets: actor:person.	
-q:G.late.writes:step:settings.widget_configure	step:settings.widget_configure	G.late.writes	violation			What happens if the writes effect happens later than expected? Targets: state:widget_config.	
-q:G.less.calls:step:settings.widget_configure	step:settings.widget_configure	G.less.calls	violation			What happens if the calls effect happens less often, or with less data, than expected? Targets: party:widgetkit.	
-q:G.less.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.less.takes_input	violation			What happens if the takes_input effect happens less often, or with less data, than expected? Targets: actor:person.	
-q:G.less.writes:step:settings.widget_configure	step:settings.widget_configure	G.less.writes	violation			What happens if the writes effect happens less often, or with less data, than expected? Targets: state:widget_config.	
-q:G.more.calls:step:settings.widget_configure	step:settings.widget_configure	G.more.calls	violation			What happens if the calls effect happens more often, or with more data, than expected? Targets: party:widgetkit.	
-q:G.more.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.more.takes_input	violation			What happens if the takes_input effect happens more often, or with more data, than expected? Targets: actor:person.	
-q:G.more.writes:step:settings.widget_configure	step:settings.widget_configure	G.more.writes	violation			What happens if the writes effect happens more often, or with more data, than expected? Targets: state:widget_config.	
-q:G.none.calls:step:settings.widget_configure	step:settings.widget_configure	G.none.calls	violation			What happens if the calls effect does not happen at all? Targets: party:widgetkit.	
-q:G.none.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.none.takes_input	violation			What happens if the takes_input effect does not happen at all? Targets: actor:person.	
-q:G.none.writes:step:settings.widget_configure	step:settings.widget_configure	G.none.writes	violation			What happens if the writes effect does not happen at all? Targets: state:widget_config.	
-q:G.other_than.calls:step:settings.widget_configure	step:settings.widget_configure	G.other_than.calls	violation			What happens if the calls effect does something other than what was meant? Targets: party:widgetkit.	
-q:G.other_than.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.other_than.takes_input	violation			What happens if the takes_input effect does something other than what was meant? Targets: actor:person.	
-q:G.other_than.writes:step:settings.widget_configure	step:settings.widget_configure	G.other_than.writes	violation			What happens if the writes effect does something other than what was meant? Targets: state:widget_config.	
-q:G.part_of.calls:step:settings.widget_configure	step:settings.widget_configure	G.part_of.calls	violation			What happens if the calls effect only partly completes? Targets: party:widgetkit.	
-q:G.part_of.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.part_of.takes_input	violation			What happens if the takes_input effect only partly completes? Targets: actor:person.	
-q:G.part_of.writes:step:settings.widget_configure	step:settings.widget_configure	G.part_of.writes	violation			What happens if the writes effect only partly completes? Targets: state:widget_config.	
-q:G.reverse.calls:step:settings.widget_configure	step:settings.widget_configure	G.reverse.calls	violation			What happens if the calls effect is undone, or runs in the opposite direction? Targets: party:widgetkit.	
-q:G.reverse.takes_input:step:settings.widget_configure	step:settings.widget_configure	G.reverse.takes_input	violation			What happens if the takes_input effect is undone, or runs in the opposite direction? Targets: actor:person.	
-q:G.reverse.writes:step:settings.widget_configure	step:settings.widget_configure	G.reverse.writes	violation			What happens if the writes effect is undone, or runs in the opposite direction? Targets: state:widget_config.	
-q:T.denial_of_service:step:settings.widget_configure	step:settings.widget_configure	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
-q:T.elevation_of_privilege:step:settings.widget_configure	step:settings.widget_configure	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
-q:T.information_disclosure:step:settings.widget_configure	step:settings.widget_configure	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
-q:T.repudiation:step:settings.widget_configure	step:settings.widget_configure	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
-q:T.spoofing:step:settings.widget_configure	step:settings.widget_configure	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
-q:T.tampering:step:settings.widget_configure	step:settings.widget_configure	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:A.calls:step:settings.widget_open	step:settings.widget_open	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:app_group.	
 q:C.applied_long:step:settings.widget_open	step:settings.widget_open	C.applied_long	violation	actor:person		Is the control action applied too long?	
 q:C.belief:step:settings.widget_open	step:settings.widget_open	C.belief	violation	actor:person		What does the controller believe about the process it controls, and how can that belief be wrong?	
@@ -1595,24 +1547,6 @@ q:X.reentrancy:step:settings.widget_read	step:settings.widget_read	X.reentrancy	
 q:X.two_flows:step:settings.widget_read	step:settings.widget_read	X.two_flows	violation	actor:other_process		What happens when two flows interleave here?	
 q:X.two_writers:step:settings.widget_read	step:settings.widget_read	X.two_writers	violation	actor:other_process		What happens when two writers touch the same state?	
 q:X.writer_reader:step:settings.widget_read	step:settings.widget_read	X.writer_reader	violation	actor:other_process		What happens when a writer and a reader touch the same state?	
-q:A.reads:step:settings.widget_overlay	step:settings.widget_overlay	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: state:widget_config.	
-q:G.after.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.after.reads	violation			What happens if the reads effect happens after what should have followed it? Targets: state:widget_config.	
-q:G.as_well_as.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.as_well_as.reads	violation			What happens if the reads effect happens together with something that was not meant? Targets: state:widget_config.	
-q:G.before.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.before.reads	violation			What happens if the reads effect happens before what it needs? Targets: state:widget_config.	
-q:G.early.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.early.reads	violation			What happens if the reads effect happens earlier than expected? Targets: state:widget_config.	
-q:G.late.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.late.reads	violation			What happens if the reads effect happens later than expected? Targets: state:widget_config.	
-q:G.less.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.less.reads	violation			What happens if the reads effect happens less often, or with less data, than expected? Targets: state:widget_config.	
-q:G.more.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.more.reads	violation			What happens if the reads effect happens more often, or with more data, than expected? Targets: state:widget_config.	
-q:G.none.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.none.reads	violation			What happens if the reads effect does not happen at all? Targets: state:widget_config.	
-q:G.other_than.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.other_than.reads	violation			What happens if the reads effect does something other than what was meant? Targets: state:widget_config.	
-q:G.part_of.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.part_of.reads	violation			What happens if the reads effect only partly completes? Targets: state:widget_config.	
-q:G.reverse.reads:step:settings.widget_overlay	step:settings.widget_overlay	G.reverse.reads	violation			What happens if the reads effect is undone, or runs in the opposite direction? Targets: state:widget_config.	
-q:T.denial_of_service:step:settings.widget_overlay	step:settings.widget_overlay	T.denial_of_service	violation	actor:local_attacker		Can another party make this node slow, stuck or unable to run?	
-q:T.elevation_of_privilege:step:settings.widget_overlay	step:settings.widget_overlay	T.elevation_of_privilege	violation	actor:local_attacker		Can this node be made to do something its caller could not?	
-q:T.information_disclosure:step:settings.widget_overlay	step:settings.widget_overlay	T.information_disclosure	violation	actor:local_attacker		What does this node reveal, to whom, in logs, files or the UI?	
-q:T.repudiation:step:settings.widget_overlay	step:settings.widget_overlay	T.repudiation	violation	actor:local_attacker		Can an action here be denied afterwards, and does it matter?	
-q:T.spoofing:step:settings.widget_overlay	step:settings.widget_overlay	T.spoofing	violation	actor:local_attacker		Can another party pose as the one this node trusts?	
-q:T.tampering:step:settings.widget_overlay	step:settings.widget_overlay	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:A.reads:step:settings.widget_timeline	step:settings.widget_timeline	A.reads	assumption			What must be true of the state when this node reads it (present, shape, age, who last wrote it)? Targets: resource:curated_verses, state:pools_group, state:verse_cache_group.	
 q:A.time:step:settings.widget_timeline	step:settings.widget_timeline	A.time	assumption			What must hold about the clock (monotonic, time zone, adjustment)? Targets: actor:time.	
 q:A.writes:step:settings.widget_timeline	step:settings.widget_timeline	A.writes	assumption			What must be true before writing (current value, no other writer, space, permission)? What must stay true after? Targets: state:shuffle_bag_group, state:verse_cache_group, state:widget_timeline.	
@@ -1699,7 +1633,6 @@ q:T.spoofing:step:settings.widget_render	step:settings.widget_render	T.spoofing	
 q:T.tampering:step:settings.widget_render	step:settings.widget_render	T.tampering	violation	actor:local_attacker		Can the data in or out be changed in transit or at rest?	
 q:S.values:state:settings_kept	state:settings_kept	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:S.values:state:settings_widget_own	state:settings_widget_own	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
-q:S.values:state:widget_config	state:widget_config	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:S.values:state:widget_timeline	state:widget_timeline	S.values	violation			What does each reader do for each value the state can hold (absent, valid, legacy, undecodable, other)?	
 q:A.calls:step:as.archive_export	step:as.archive_export	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:app_store_connect, party:apple_developer.	
 q:A.calls:step:ci.build	step:ci.build	A.calls	assumption			What must the other side do (reply, within what time, in what shape, how often)? Targets: party:actions_upstream, party:homebrew.	

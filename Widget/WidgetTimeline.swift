@@ -30,6 +30,11 @@ struct WidgetTimeline: Sendable {
     /// When WidgetKit should ask for the next timeline; later than every entry's date.
     let reloadDate: Date
 
+    /// The seconds between entries: the app's refresh setting rounded down to a cadence a widget can keep, one hour at least.
+    static func interval(for settings: AppSettings) -> TimeInterval {
+        settings.widgetFrequency.interval
+    }
+
     /// How many entries a timeline at `interval` seconds holds: a day's worth, from 1 to `maxEntries`.
     static func entryCount(interval: TimeInterval) -> Int {
         max(1, min(maxEntries, Int(24 * 60 * 60 / interval)))

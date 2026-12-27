@@ -14,10 +14,10 @@ inv:kept.discard_only_kept	flow	flow:kept_copies	Discard removes only the kept c
 inv:kept.reachable	flow	flow:kept_copies	The alert, the confirmation and the Settings line are in the app's language, every choice in them can be made with the keyboard and with VoiceOver, and neither Return nor Escape discards	safety		0
 inv:kept.stays_local	flow	flow:kept_copies	A kept copy leaves the app's preferences only into the file the person picked; nothing is sent off the device	safety		1
 inv:settings.card_live	flow	flow:settings_change	A setting the person changes in the app shows on the desktop card, in the popover and in Settings within a second, without a restart	safety	1 s	0
-inv:settings.widget_follows	flow	flow:settings_change	A setting the person changes shows on every widget left on Match the app no later than that widget's next change of verse, and never later than its own schedule	safety		0
+inv:settings.widget_follows	flow	flow:settings_change	A setting the person changes in the app shows on every widget no later than that widget's next change of verse, and never later than the app's schedule	safety		0
 inv:settings.survive	flow	flow:settings_change	Settings survive quitting, restarting the Mac and updating the app; an update never resets them to defaults	safety		0
 inv:settings.no_silent_reset	flow	flow:settings_change	No action of the widget and no stored value the app cannot read replaces the person's settings with defaults unless the old value is kept unchanged and Settings says so	safety		0
-inv:settings.widget_own	flow	flow:settings_change	A widget given its own colours, schedule or reference choice keeps them whatever the app's settings are	safety		0
+inv:settings.widget_only_from_app	flow	flow:settings_change	A widget has no settings of its own; a setting changes only in the app and every widget follows it	safety		0
 inv:settings.sharing_told	flow	flow:settings_change	When the widget cannot see the app's settings, Settings says so; when it can, Settings does not claim otherwise	safety		0
 inv:settings.on_device	flow	flow:settings_change	Settings stay on the Mac: nothing in this flow sends them off the device or stores them where an app outside the App Group can read them through the sandbox	safety		1
 inv:settings.usable	flow	flow:settings_change	Every setting can be found, read and changed with the keyboard and with VoiceOver, in the interface language the person chose, and the controls show the value that was stored	safety		0

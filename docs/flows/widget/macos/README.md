@@ -1,18 +1,18 @@
 # A widget shows and rotates verses: macOS
 
-A WidgetKit extension (`com.bibliada.Bibliada.Widget`, sandboxed, App Group only, no network) shows a verse on a gradient card. Each instance picks its own theme, cadence and reference visibility; the rest comes from the app's shared settings. One reload yields up to a day of entries that WidgetKit steps through without calling us.
+A WidgetKit extension (`com.bibliada.Bibliada.Widget`, sandboxed, App Group only, no network) shows a verse on a gradient card. A placed widget has no settings of its own: theme, cadence, reference visibility and the rest come from the app's shared settings. One reload yields up to a day of entries that WidgetKit steps through without calling us.
 
 ```
 app verse change ──reloadTimelines──┐
 timeline .after date ───────────────┤
-add / edit instance ────────────────┴─> WidgetKit ─> timeline(for:)
+add instance ─────────────────────┴─> WidgetKit ─> timeline(in:)
      Settings resolved ─> First verse drawn ─> Rotation filled ─> Timeline returned
                                                           WidgetKit ─> Entry advanced ─> Card drawn
 ```
 
 ## Steps
 
-1. [Configure](01-configure.md): Gallery placeholder, Instance configured, Configuration snapshot.
+1. [Configure](01-configure.md): Gallery placeholder, Instance placed, Configuration snapshot.
 2. [Timeline](02-timeline.md): Reload requested, Settings resolved, First verse drawn, Rotation filled, Timeline returned.
 3. [Render](03-render.md): Entry advanced, Card drawn.
 

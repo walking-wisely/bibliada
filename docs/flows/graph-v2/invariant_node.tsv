@@ -183,10 +183,8 @@ inv:settings.card_live	step:settings.rearm	preserves	re-arming must not block th
 inv:settings.card_live	step:settings.overlay_apply	establishes	the card is restyled, shown, hidden or moved here
 inv:settings.card_live	step:settings.translation_fetch	establishes	a new translation shows on the card only after this draw
 inv:settings.card_live	step:settings.widget_reload	none	widget only
-inv:settings.card_live	step:settings.widget_configure	none	widget only
 inv:settings.card_live	step:settings.widget_open	none	widget process
 inv:settings.card_live	step:settings.widget_read	none	widget process
-inv:settings.card_live	step:settings.widget_overlay	none	widget process
 inv:settings.card_live	step:settings.widget_timeline	none	widget process
 inv:settings.card_live	step:settings.widget_render	none	widget process
 inv:settings.widget_follows	step:settings.open_window	none	changes no setting
@@ -201,10 +199,8 @@ inv:settings.widget_follows	step:settings.rearm	none	app schedule only
 inv:settings.widget_follows	step:settings.overlay_apply	none	card only
 inv:settings.widget_follows	step:settings.translation_fetch	preserves	the draw it starts must leave the widget able to show the new translation
 inv:settings.widget_follows	step:settings.widget_reload	establishes	the only request the app sends for the widget to read again
-inv:settings.widget_follows	step:settings.widget_configure	preserves	Match the app must keep following the app
 inv:settings.widget_follows	step:settings.widget_open	establishes	the widget must open the same store the app writes
 inv:settings.widget_follows	step:settings.widget_read	establishes	the widget reads the stored settings again before each timeline
-inv:settings.widget_follows	step:settings.widget_overlay	establishes	on Match the app the app's theme and frequency must pass through
 inv:settings.widget_follows	step:settings.widget_timeline	establishes	entries carry the settings read at build time until the next reload
 inv:settings.widget_follows	step:settings.widget_render	establishes	what the person sees on the widget
 inv:settings.survive	step:settings.open_window	none	changes no setting
@@ -219,10 +215,8 @@ inv:settings.survive	step:settings.rearm	none	writes no setting
 inv:settings.survive	step:settings.overlay_apply	preserves	applying a stored frame must not write back a different one
 inv:settings.survive	step:settings.translation_fetch	none	writes the verse cache and bag, not settings
 inv:settings.survive	step:settings.widget_reload	none	no data
-inv:settings.survive	step:settings.widget_configure	none	WidgetKit keeps the widget's options
 inv:settings.survive	step:settings.widget_open	preserves	opening the store must write nothing over the settings
 inv:settings.survive	step:settings.widget_read	preserves	reading must write nothing
-inv:settings.survive	step:settings.widget_overlay	none	in memory
 inv:settings.survive	step:settings.widget_timeline	none	writes the cache and bag, not settings
 inv:settings.survive	step:settings.widget_render	none	draws only
 inv:settings.no_silent_reset	step:settings.open_window	preserves	the window reads the kept copies again so Settings can say so
@@ -237,30 +231,26 @@ inv:settings.no_silent_reset	step:settings.rearm	none	no setting
 inv:settings.no_silent_reset	step:settings.overlay_apply	preserves	must not write a frame that differs from what the person set
 inv:settings.no_silent_reset	step:settings.translation_fetch	none	no setting
 inv:settings.no_silent_reset	step:settings.widget_reload	none	no data
-inv:settings.no_silent_reset	step:settings.widget_configure	none	widget options only
 inv:settings.no_silent_reset	step:settings.widget_open	preserves	builds the store; must write nothing
 inv:settings.no_silent_reset	step:settings.widget_read	preserves	reading must write nothing, so the widget cannot overwrite the app's settings
-inv:settings.no_silent_reset	step:settings.widget_overlay	none	in memory
 inv:settings.no_silent_reset	step:settings.widget_timeline	none	no setting
 inv:settings.no_silent_reset	step:settings.widget_render	none	draws only
-inv:settings.widget_own	step:settings.open_window	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.edit	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.commit_number	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.other_surface	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.persist	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.views_redraw	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.shared_warning	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.poll	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.rearm	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.overlay_apply	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.translation_fetch	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.widget_reload	none	app side; the widget's own options are not touched
-inv:settings.widget_own	step:settings.widget_configure	establishes	the person sets the widget's own options here
-inv:settings.widget_own	step:settings.widget_open	none	no options read
-inv:settings.widget_own	step:settings.widget_read	none	app settings only
-inv:settings.widget_own	step:settings.widget_overlay	establishes	the widget's own theme, frequency and reference win over the app's
-inv:settings.widget_own	step:settings.widget_timeline	preserves	entry dates follow the widget's own frequency
-inv:settings.widget_own	step:settings.widget_render	preserves	draws the overlaid settings
+inv:settings.widget_only_from_app	step:settings.open_window	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.edit	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.commit_number	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.other_surface	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.persist	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.views_redraw	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.shared_warning	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.poll	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.rearm	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.overlay_apply	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.translation_fetch	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.widget_reload	none	app side; the widget has no options of its own to touch
+inv:settings.widget_only_from_app	step:settings.widget_open	none	no options read
+inv:settings.widget_only_from_app	step:settings.widget_read	none	app settings only
+inv:settings.widget_only_from_app	step:settings.widget_timeline	preserves	entry dates follow the app's frequency
+inv:settings.widget_only_from_app	step:settings.widget_render	preserves	draws the app's settings
 inv:settings.sharing_told	step:settings.open_window	preserves	the window must show the General tab's state as it is
 inv:settings.sharing_told	step:settings.edit	none	no part in telling the person whether the widget sees the settings
 inv:settings.sharing_told	step:settings.commit_number	none	no part in telling the person whether the widget sees the settings
@@ -273,10 +263,8 @@ inv:settings.sharing_told	step:settings.rearm	none	no part in telling the person
 inv:settings.sharing_told	step:settings.overlay_apply	none	no part in telling the person whether the widget sees the settings
 inv:settings.sharing_told	step:settings.translation_fetch	none	no part in telling the person whether the widget sees the settings
 inv:settings.sharing_told	step:settings.widget_reload	none	no part in telling the person whether the widget sees the settings
-inv:settings.sharing_told	step:settings.widget_configure	none	no part in telling the person whether the widget sees the settings
 inv:settings.sharing_told	step:settings.widget_open	establishes	the widget's own probe decides what it sees; the app's warning must follow it
 inv:settings.sharing_told	step:settings.widget_read	preserves	reads the domain the probe chose
-inv:settings.sharing_told	step:settings.widget_overlay	none	no part in telling the person whether the widget sees the settings
 inv:settings.sharing_told	step:settings.widget_timeline	none	no part in telling the person whether the widget sees the settings
 inv:settings.sharing_told	step:settings.widget_render	none	no part in telling the person whether the widget sees the settings
 inv:settings.on_device	step:settings.open_window	none	shows the window; stores and sends nothing
@@ -291,10 +279,8 @@ inv:settings.on_device	step:settings.rearm	none	in memory
 inv:settings.on_device	step:settings.overlay_apply	none	draws only
 inv:settings.on_device	step:settings.translation_fetch	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.on_device	step:settings.widget_reload	preserves	must not send or copy settings off the device or outside the App Group
-inv:settings.on_device	step:settings.widget_configure	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.on_device	step:settings.widget_open	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.on_device	step:settings.widget_read	preserves	must not send or copy settings off the device or outside the App Group
-inv:settings.on_device	step:settings.widget_overlay	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.on_device	step:settings.widget_timeline	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.on_device	step:settings.widget_render	preserves	must not send or copy settings off the device or outside the App Group
 inv:settings.usable	step:settings.open_window	establishes	the window and its tabs must be reachable and named for VoiceOver and the keyboard
@@ -309,10 +295,8 @@ inv:settings.usable	step:settings.rearm	none	shows no control the person reads o
 inv:settings.usable	step:settings.overlay_apply	none	shows no control the person reads or uses
 inv:settings.usable	step:settings.translation_fetch	none	shows no control the person reads or uses
 inv:settings.usable	step:settings.widget_reload	none	shows no control the person reads or uses
-inv:settings.usable	step:settings.widget_configure	establishes	Edit Widget must read in the person's language
 inv:settings.usable	step:settings.widget_open	none	shows no control the person reads or uses
 inv:settings.usable	step:settings.widget_read	none	shows no control the person reads or uses
-inv:settings.usable	step:settings.widget_overlay	none	shows no control the person reads or uses
 inv:settings.usable	step:settings.widget_timeline	none	shows no control the person reads or uses
 inv:settings.usable	step:settings.widget_render	preserves	the widget must show what was chosen
 inv:rel.signed_notarized	step:rel.tag_push	none	signs, notarizes, packages or publishes nothing

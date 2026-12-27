@@ -11,7 +11,7 @@ Three separate things pick a language. They do not follow one another.
 | ---- | --------- | ------- |
 | Interface text of the app (menu bar menu, popover, Settings, alerts, panels, accessibility labels, main menu) | `AppSettings.language`, stored under the settings key `language` as `en` or `uk`. Absent or unreadable, it takes `AppLanguage.systemDefault`: the first of `Locale.preferredLanguages` the app has, else English | Live: every view reads `settings.language`; `MenuLanguageFollower` rebuilds the main menu when it changes |
 | Text before settings are read (the "loading" tooltip of the menu-bar item) | `AppLanguage.systemDefault` | At launch only |
-| Widget configuration UI ("Edit Widget", gallery name and description), the widget's theme names | The system language, through `Widget/<lang>.lproj/Localizable.strings`; theme names through `AppLanguage.systemDefault` | System-drawn; the in-app setting does not reach it |
+| Widget gallery name and description | The system language, through `Widget/<lang>.lproj/Localizable.strings` | System-drawn; the in-app setting does not reach it |
 | System-drawn app UI (open and save panels, text-field context menus, colour panel, standard buttons) | The system language, among the languages the app bundle lists in `CFBundleLocalizations` (`en`, `uk`) | System-drawn; the in-app setting does not reach it |
 | Verse text | The chosen translation (`translationID`), not the interface language. Switching the interface offers to switch the translation to one in that language | |
 
@@ -69,9 +69,8 @@ Not done. Do these together, in this order, and stop at any step that fails.
    files as the source.
 3. **Widget fallback.** The widget draws its text from the `.lproj` of the system language and
    falls back to the development region. Check `Widget/uk.lproj/Localizable.strings` holds every
-   key, and that the English literals in `Widget/VerseWidgetConfiguration.swift` and
-   `BibliadaWidgetBundle.swift` are the keys; if the literals become Ukrainian, the key columns of
-   both files change with them.
+   key, and that the English literals in `BibliadaWidgetBundle.swift` are the keys; if the
+   literals become Ukrainian, the key column of the file changes with them.
 4. **Fallback order of lookups.** `AppLanguage.t` falls back to English, then to the raw key. Decide
    whether a missing Ukrainian-base key should fall back to Ukrainian. The tests make a missing
    key impossible today, so this only matters for a future key.
@@ -84,20 +83,19 @@ Not done. Do these together, in this order, and stop at any step that fails.
    second localization (`docs/publishing/store-listing-draft.md` has English only). The privacy
    policy at `docs/privacy-policy.html` should have a Ukrainian copy linked from the listing.
 7. **Verify.** Run the tests, set the system language to Ukrainian, to English and to a third
-   language, and check the menu bar menu, Settings tabs, each alert, the widget gallery and "Edit
-   Widget", an open panel and VoiceOver on the Settings window.
+   language, and check the menu bar menu, Settings tabs, each alert, the widget gallery, an open
+   panel and VoiceOver on the Settings window.
 
 ## Risks
 
 - **System-drawn text and in-app language disagree.** Panels, context menus and the widget follow
   the system language, while the app follows its own setting. A person whose system is English and
   whose app is Ukrainian sees both. This exists today and a Ukrainian base does not remove it.
-- **Widget theme names** come from `AppLanguage.systemDefault`, not the app setting.
 - **Machine-checked, not read by a native speaker.** The tests catch gaps, not wording. Terms
   to review with a native speaker: "набір" for pool (used throughout), "Системні налаштування →
   Загальні → Елементи входу" for the Login Items path, and the theme names.
 - **Keys are the stored contract only where stated.** Keys of the `Loc` enums are not stored, so
-  they may be renamed; `AppLanguage` raw values, theme preset names (widget configuration ids) and
+  they may be renamed; `AppLanguage` raw values, theme preset names and
   `translationID`s are stored and must not change.
 - **Changing the App Store primary language** later is not a rename: plan the metadata before the
   submission that makes the switch.

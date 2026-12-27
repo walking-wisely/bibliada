@@ -1,6 +1,6 @@
 ---
 name: widget
-description: How the WidgetKit widget works — its per-instance AppIntent configuration (theme, frequency, show-reference), the multi-entry timeline, why its refresh cadence is only best-effort, and the App Group signing requirement that gates app-to-widget settings sharing.
+description: How the WidgetKit widget works — it has no settings of its own and follows the app, the multi-entry timeline, why its refresh cadence is only best-effort, and the App Group signing requirement that gates app-to-widget settings sharing.
 triggers: [widget, widgetkit, timeline, app intent, app group, signing, team id, refresh budget, widget gallery]
 related: [overview, desktop-overlay, settings]
 ---
@@ -48,40 +48,25 @@ the nearest cadence WidgetKit can plausibly deliver:
 
 Settings → Updates displays which cadence the current setting maps to.
 
-## Per-instance configuration
+## No per-widget settings
 
-Each placed widget instance is configured through `VerseWidgetConfigurationIntent`
-(`WidgetConfigurationIntent`, used via `AppIntentConfiguration`) in the system's "Edit
-Widget" UI:
+A placed widget has no settings of its own, and nothing about it can be changed outside the
+app: "Edit Widget" offers no option. The widget reads theme, refresh setting (rounded as in the
+table above) and "Show verse reference" from the app's shared settings, so every widget on the
+desktop looks and changes the same way. All of it is set in the app's Settings.
 
-| Parameter | Type | Default |
-|---|---|---|
-| Theme | `ThemeEntity` (an `AppEntity`) | "Use App Settings" |
-| Update Frequency | `FrequencyOption` (an `AppEnum`) | "Use App Settings" |
-| Show Reference | `Bool` | `true` |
-
-`ThemeEntity` is built **at runtime** from `GradientTheme.presets` via `ThemeEntityQuery`
-rather than hardcoding preset names as enum cases, so the configuration UI can't fall out of
-sync when presets are added or renamed. A reserved sentinel id (`__useAppSettings__`) means
-"read the app's current theme".
-
-### Intent-vs-app-settings precedence
-
-`effectiveSettings(for:request:)` in `VerseTimelineProvider` starts from the settings
-`WidgetStoreReader` gives for the request and overlays the per-instance choices:
-
-- **Theme** — `ThemeEntity.resolvedTheme()`. Falls back to the app's theme for the sentinel
-  *or* for a preset name that no longer exists (e.g. presets changed across an update).
-- **Frequency** — applied only when `FrequencyOption.updateFrequency` is non-`nil`; the
-  sentinel keeps the app's cadence.
-- **Show Reference** — always overlaid; it's a plain `Bool` with no sentinel.
+The widget is a `StaticConfiguration` with the kind `com.bibliada.verse-widget`. Released
+versions used an `AppIntentConfiguration` with theme, frequency and reference parameters; a
+widget placed then keeps its kind, so it stays on the desktop, and it follows the app from its
+next timeline. Why `StaticConfiguration` and not an empty intent, and what stays stored, is in
+`compatibility.md`, "Widget choices".
 
 `AppSettings.cornerRadius` and `AppSettings.overlayFrame` are **intentionally ignored** here:
 widget corner radius and size come from the system.
 
 ## The timeline
 
-`VerseTimelineProvider` is an `AppIntentTimelineProvider`:
+`VerseTimelineProvider` is a `TimelineProvider`:
 
 | Method | Behavior |
 |---|---|
@@ -132,9 +117,8 @@ trusted as a diagnostic. A reliable check would have to be made from the widget 
 | Path | Role |
 |---|---|
 | `Widget/BibliadaWidgetBundle.swift` | `@main` `WidgetBundle`, the `Widget` declaration, entry view, container background |
-| `Widget/VerseTimelineProvider.swift` | Placeholder / snapshot / timeline, settings-vs-intent merging |
+| `Widget/VerseTimelineProvider.swift` | Placeholder / snapshot / timeline |
 | `Widget/WidgetTimeline.swift` | The timeline's verses, dates and reload date as plain values |
-| `Widget/VerseWidgetConfiguration.swift` | `ThemeEntity`, `ThemeEntityQuery`, `FrequencyOption`, the configuration intent |
 | `Widget/BibliadaWidget.entitlements` | Sandbox + App Group + network client |
 | `Shared/Settings/AppSettings.swift` | `widgetFrequency` mapping |
 

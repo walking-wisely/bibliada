@@ -72,7 +72,6 @@ enum Loc: String, CaseIterable, LocalizedKeySet {
     case enableOverlayHint
     case lockedHint
     case showReferenceToggle
-    case perWidgetReferenceHint
     case launchAtLogin
     case launchAtLoginApprovalHint
     case launchAtLoginFailedHint
@@ -213,11 +212,7 @@ enum Loc: String, CaseIterable, LocalizedKeySet {
             .uk: "Не вдалося змінити елемент входу: %@",
         ],
         .openLoginItems: [.en: "Open Login Items…", .uk: "Відкрити «Елементи входу»…"],
-        .showReferenceToggle: [.en: "Show verse reference on the desktop card", .uk: "Показувати посилання на вірш на картці робочого столу"],
-        .perWidgetReferenceHint: [
-            .en: "Each widget has its own setting for the reference, in the widget's own options.",
-            .uk: "Кожен віджет має власне налаштування для посилання, у своїх власних параметрах.",
-        ],
+        .showReferenceToggle: [.en: "Show verse reference on the desktop card and widgets", .uk: "Показувати посилання на вірш на картці робочого столу та у віджетах"],
         .translationsSectionHeader: [.en: "Translations", .uk: "Переклади"],
         .translationsFooter: [
             .en: "Verses come from whichever translation is selected below. Everything is bundled into the app — no network connection needed.",

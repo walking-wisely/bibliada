@@ -50,7 +50,6 @@ step:window.close_request	then	step:window.close	one of the app's own windows is
 step:window.last_check	then	step:window.dock_hidden	no own window is still open
 actor:person	starts	step:settings.open_window	Settings... in the popover or the app menu, or Command-comma
 actor:person	starts	step:settings.other_surface	a popover toggle, the card's lock, a drag or resize of the card, or deleting the active pool
-actor:person	starts	step:settings.widget_configure	Edit Widget on a placed widget
 actor:os	starts	step:settings.widget_open	WidgetKit asks for a timeline: on request, at the end of the last timeline, or on its own budget
 step:settings.open_window	then	step:settings.edit	the person changes a control
 step:settings.open_window	then	step:settings.commit_number	the person types into a number field
@@ -65,10 +64,7 @@ step:settings.poll	then	step:settings.overlay_apply	any field changed
 step:settings.poll	then	step:settings.translation_fetch	the translation changed
 step:settings.translation_fetch	then	step:settings.widget_reload	
 step:settings.widget_reload	then	step:settings.widget_open	macOS runs the reload, when its budget allows
-step:settings.widget_configure	then	step:settings.widget_open	WidgetKit asks that widget for a new timeline
 step:settings.widget_open	then	step:settings.widget_read	
-step:settings.widget_read	then	step:settings.widget_overlay	
-step:settings.widget_overlay	then	step:settings.widget_timeline	
 step:settings.widget_timeline	then	step:settings.widget_render	
 actor:owner	starts	step:rel.tag_push	pushes a v* tag
 actor:repo_writer	starts	step:rel.tag_push	pushes a v* tag on any commit
@@ -120,3 +116,4 @@ step:ci.pr_opened	then	step:ci.checks
 step:ci.checks	then	step:ci.build	the jobs run in parallel; drawn in order
 step:ci.build	then	step:ci.test	the jobs run in parallel; drawn in order
 actor:owner	starts	step:gen.regenerate	runs a generator script by hand
+step:settings.widget_read	then	step:settings.widget_timeline	

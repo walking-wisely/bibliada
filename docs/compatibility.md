@@ -15,7 +15,7 @@ person set or made is lost.
 | First-launch flag | app preferences |
 | Marks of kept copies the person saved | app preferences |
 | `.bibliadapool` files | wherever the person keeps them |
-| Each placed widget's choices | WidgetKit, per placed widget |
+| Each placed widget's retired choices | WidgetKit, per placed widget; no longer read |
 
 Migrations already in the code for pre-release data stay.
 
@@ -136,15 +136,27 @@ in base64, and how many of them have been dealt, about 83 KB for the whole Bible
 
 ## Widget choices
 
-WidgetKit keeps each placed widget's choices and hands them back on every timeline, so their
-stored values are a format the widget reads.
+Released versions let each placed widget carry its own theme, change-verse frequency and
+reference choice, which WidgetKit stores per placed widget. A widget has no settings of its own
+any more: it follows the app's theme, refresh setting and "Show verse reference".
 
-- Theme: the preset's name, or `__useAppSettings__` for "Match the app". A name no preset has any
-  more gives the app's theme, so a preset is renamed or removed only knowing that the widgets
-  that chose it follow the app from then on.
-- Change verse every: `useAppSettings`, `hourly`, `every3Hours`, `every6Hours`, `every12Hours`,
-  `daily`.
-- Show verse reference: a Boolean, shown when absent.
+- The stored values are no longer read and are never written. The widget's kind,
+  `com.bibliada.verse-widget`, does not change, so a widget placed by a released version stays
+  placed and follows the app from the first timeline after the update. Whatever it was set to is
+  dropped, not migrated: a widget left on "Match the app" shows what it showed, and one that had
+  its own choice changes to the app's.
+- The widget is declared with `StaticConfiguration`, which carries no parameters, so "Edit Widget"
+  offers nothing. An `AppIntentConfiguration` with an empty intent was the other way: it keeps the
+  intent type and its stored values alive for nothing, and it can still show an "Edit Widget"
+  menu with nothing in it. WidgetKit identifies a placed widget by its kind, and a kind declared
+  again with a configuration that takes no parameters ignores what was stored, so no placed
+  widget is orphaned.
+- The values released versions stored, for the record: theme, a preset's name or
+  `__useAppSettings__`; change verse every, `useAppSettings`, `hourly`, `every3Hours`,
+  `every6Hours`, `every12Hours` or `daily`; show verse reference, a Boolean. A version that
+  brings per-widget choices back must read them under these names.
+- The app's own `showReference` setting, already in the settings blob, now also decides whether
+  widgets show the reference; no field was added.
 
 ## Samples
 

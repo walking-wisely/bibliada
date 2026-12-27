@@ -24,7 +24,7 @@
 | Timeline has at least one entry, dates ascending | Entry advanced | `WidgetTimeline.build` | `Tests/Widget/WidgetTimelineTests.swift` |
 | The next timeline is asked for after the last entry, never at once | Reload requested | `WidgetTimeline.reloadDate` | `Tests/Widget/WidgetTimelineTests.swift` |
 | Each entry is self-contained (verse plus settings) so rendering reads no store | Card drawn | `VerseEntry` | none |
-| A placed widget's stored theme name and frequency raw value keep meaning the same choice | Settings resolved | `ThemeEntity`, `FrequencyOption`, `docs/compatibility.md` | `Tests/Widget/VerseWidgetConfigurationTests.swift` |
+| The widget's kind string stays `com.bibliada.verse-widget`, so placed widgets are not orphaned | Instance placed | `VerseWidget.kind`, `docs/compatibility.md` | none |
 
 ## Extension reads its own bundle
 

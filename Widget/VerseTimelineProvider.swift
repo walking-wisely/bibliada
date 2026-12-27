@@ -1,14 +1,12 @@
-import AppIntents
 import WidgetKit
 
-/// One moment in the widget's timeline: a verse and the app settings with this widget's
-/// configuration applied.
+/// One moment in the widget's timeline: a verse and the app's settings.
 struct VerseEntry: TimelineEntry {
     /// When WidgetKit shows this entry.
     let date: Date
     /// The verse to show.
     let verse: Verse
-    /// App settings with this widget's theme, frequency and reference choice applied.
+    /// The app's settings, which every widget follows.
     let settings: AppSettings
 }
 
@@ -16,16 +14,15 @@ struct VerseEntry: TimelineEntry {
 ///
 /// macOS rations widget reloads (roughly 40-70 a day across all widgets), so the requested
 /// frequency is only approximate. Each timeline therefore carries up to 24 entries with
-/// different verses, about a day's worth at the resolved interval, for WidgetKit to step
+/// different verses, about a day's worth at the app's interval, for WidgetKit to step
 /// through between reloads.
 ///
 /// Which verses come when, and when to ask again, is `WidgetTimeline`'s: its timing follows the
 /// last fetch date, by `RefreshTiming`, as the app's schedule does, so a reload asked for right
 /// after the app's fetch shows the app's verse and draws nothing. Every entry carries the same
-/// settings: the app's with this widget's choices applied.
-struct VerseTimelineProvider: AppIntentTimelineProvider {
+/// settings: the app's, as a widget has none of its own.
+struct VerseTimelineProvider: TimelineProvider {
     typealias Entry = VerseEntry
-    typealias Intent = VerseWidgetConfigurationIntent
 
     /// Returns the reader over the widget's stores, which lives on the main actor.
     let stores: @Sendable () async -> WidgetStoreReader
@@ -53,23 +50,32 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         VerseEntry(date: now(), verse: VerseProvider.bundledRandom(), settings: .default)
     }
 
+    /// Hands `snapshotEntry()` to WidgetKit.
+    func getSnapshot(in context: Context, completion: @escaping @Sendable (VerseEntry) -> Void) {
+        Task { completion(await snapshotEntry()) }
+    }
+
+    /// Hands `timelineEntries()` to WidgetKit.
+    func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<VerseEntry>) -> Void) {
+        Task { completion(await timelineEntries()) }
+    }
+
     /// Returns the last cached verse, or a bundled one, without advancing the shuffle.
-    func snapshot(for configuration: VerseWidgetConfigurationIntent, in context: Context) async -> VerseEntry {
-        let settings = await effectiveSettings(for: configuration, request: .snapshot)
+    func snapshotEntry() async -> VerseEntry {
+        let settings = await appSettings(request: .snapshot)
         let verse = cachedVerse()?.verse
             ?? VerseProvider.bundledRandom(enabledTranslations: [settings.translationID])
         return VerseEntry(date: now(), verse: verse, settings: settings)
     }
 
     /// Builds a day of entries from the last fetch: the cached verse, or a new one when needed, then other curated verses in its translation.
-    func timeline(for configuration: VerseWidgetConfigurationIntent, in context: Context) async -> Timeline<VerseEntry> {
-        let settings = await effectiveSettings(for: configuration, request: .timeline)
-        let interval = max(settings.widgetFrequency.interval, 60) // guard against a degenerate 0/negative interval
+    func timelineEntries() async -> Timeline<VerseEntry> {
+        let settings = await appSettings(request: .timeline)
 
         var generator = SystemRandomNumberGenerator()
         let built = await WidgetTimeline.build(
             translationID: settings.translationID,
-            interval: interval,
+            interval: WidgetTimeline.interval(for: settings),
             cached: cachedVerse(),
             now: now(),
             draw: { await nextVerse([settings.translationID]) },
@@ -79,15 +85,9 @@ struct VerseTimelineProvider: AppIntentTimelineProvider {
         return Timeline(entries: entries, policy: .after(built.reloadDate))
     }
 
-    /// Returns the app settings with this widget's theme, frequency and reference choices applied.
+    /// Returns the app's settings as the store reader gives them for `request`.
     @MainActor
-    private func effectiveSettings(for configuration: VerseWidgetConfigurationIntent, request: WidgetRequest) async -> AppSettings {
-        var settings = await stores().settings(for: request)
-        settings.theme = configuration.theme.resolvedTheme(appTheme: settings.theme)
-        settings.showReference = configuration.showReference
-        if let frequency = configuration.frequency.updateFrequency {
-            settings.refreshMinutes = Int(frequency.interval / 60)
-        }
-        return settings
+    private func appSettings(request: WidgetRequest) async -> AppSettings {
+        await stores().settings(for: request)
     }
 }

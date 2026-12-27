@@ -39,7 +39,6 @@ inv:settings.survive	state:settings_group	where settings are kept across launche
 inv:settings.survive	state:settings_app	where they are kept when the App Group is not granted
 inv:settings.no_silent_reset	state:settings_group	the value that must not be replaced silently
 inv:settings.no_silent_reset	state:settings_kept	where the value that did not load is kept
-inv:settings.widget_own	state:widget_config	the widget's own options
 inv:settings.sharing_told	state:settings_widget_own	what the widget reads when its probe fails
 inv:settings.sharing_told	party:app_group	grants or refuses the shared store, per process
 inv:settings.on_device	party:network	nothing in this flow may reach it

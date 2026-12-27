@@ -1490,54 +1490,6 @@ q:T.repudiation:step:settings.widget_reload	n/a		no action here needs attributio
 q:T.spoofing:step:settings.widget_reload	n/a		WidgetCenter reloads only the calling app's own widgets, so no other app can pose as this one
 q:T.tampering:step:settings.widget_reload	n/a		the request carries a constant kind with no data to alter
 q:S.values:state:settings_kept	handled	code:Shared/Settings/SettingsStore.swift:95-99;code:Shared/Platform/KeptCopy.swift:30-56;code:App/Shared/KeptCopies/KeptCopies.swift:143;code:App/Shared/KeptCopies/KeptCopies.swift:164	absent: none kept; any value present, readable or not, Data or plist, is reported and saved as stored; a value with no bytes cannot be saved but stays
-q:A.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:66-67;code:Widget/VerseTimelineProvider.swift:96-107	each call uses the configuration WidgetKit passes; when it calls is assumption a1
-q:A.takes_input:step:settings.widget_configure	failure	fl:A.takes_input:step:settings.widget_configure	
-q:A.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	WidgetKit stores the three parameters; each has a default
-q:C.applied_long:step:settings.widget_configure	n/a		Choosing an option is one discrete edit; nothing is held on over time
-q:C.belief:step:settings.widget_configure	failure	fl:G.late.writes:step:settings.widget_timeline	
-q:C.not_provided:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119;code:Widget/VerseTimelineProvider.swift:102-106	untouched options default to Match the app and shown reference
-q:C.provided_unsafe:step:settings.widget_configure	failure	fl:G.as_well_as.reads:step:settings.widget_timeline	
-q:C.stopped_early:step:settings.widget_configure	n/a		Each option is one value WidgetKit stores whole; the app's code runs no sequence that could stop part way
-q:C.wrong_timing:step:settings.widget_configure	failure	fl:G.late.reads:step:settings.widget_read	
-q:G.after.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	the configuration is read fresh on every call, in any order
-q:G.after.takes_input:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	the configuration is read fresh on every call, in any order
-q:G.after.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	the configuration is read fresh on every call, in any order
-q:G.as_well_as.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:76-80	the timeline WidgetKit asks for keeps the cached verse unless due
-q:G.as_well_as.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	the three parameters are independent
-q:G.as_well_as.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:101-106	the overlay changes a copy; app settings are not written
-q:G.before.calls:step:settings.widget_configure	handled	code:Widget/WidgetStores.swift:35-45	a call before the stores exist waits for them
-q:G.before.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119;code:Shared/Settings/SettingsStore.swift:95-98	before the app stored anything the widget uses defaults
-q:G.before.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	defaults stand in for an unset configuration
-q:G.early.calls:step:settings.widget_configure	handled	code:Widget/WidgetStores.swift:35-45	
-q:G.early.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.early.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.late.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	a late call still uses the latest configuration; WidgetKit's latency is assumption a1
-q:G.late.takes_input:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	a late call still uses the latest configuration; WidgetKit's latency is assumption a1
-q:G.late.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:96-107	a late call still uses the latest configuration; WidgetKit's latency is assumption a1
-q:G.less.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:91	the timeline's own policy asks for the next reload
-q:G.less.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.less.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.more.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:76-80	repeated calls draw nothing unless due
-q:G.more.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:65-96;code:Widget/VerseWidgetConfiguration.swift:110-119	only three bounded parameters
-q:G.more.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.none.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:91	the previous timeline's policy still brings a reload
-q:G.none.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.none.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.other_than.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:58-63	a snapshot instead of a timeline draws nothing
-q:G.other_than.takes_input:step:settings.widget_configure	failure	fl:G.other_than.reads:step:settings.widget_overlay	
-q:G.other_than.writes:step:settings.widget_configure	failure	fl:G.other_than.reads:step:settings.widget_overlay	
-q:G.part_of.calls:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:91	the timeline is returned whole
-q:G.part_of.takes_input:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:102-106	each option is applied on its own
-q:G.part_of.writes:step:settings.widget_configure	handled	code:Widget/VerseTimelineProvider.swift:102-106	
-q:G.reverse.calls:step:settings.widget_configure	n/a		WidgetKit's request for a timeline runs one way; the code holds nothing it could undo
-q:G.reverse.takes_input:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:31-33;code:Widget/VerseWidgetConfiguration.swift:89	choosing Match the app again returns to the app's values
-q:G.reverse.writes:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:31-33;code:Widget/VerseWidgetConfiguration.swift:89	
-q:T.denial_of_service:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:42-58	the picker lists are built in memory from presets, no I/O
-q:T.elevation_of_privilege:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/BibliadaWidget.entitlements:5	options only pick among presets in a sandboxed extension
-q:T.information_disclosure:step:settings.widget_configure	handled	code:Widget/VerseWidgetEntryView.swift:15-28	the configuration holds a preset name, a frequency and a flag; only a debug build logs the widget size
-q:T.repudiation:step:settings.widget_configure	n/a		The person's own widget options involve no other party who could deny them
-q:T.spoofing:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:30-36	the provider takes the configuration only from WidgetKit; an unknown id falls back
-q:T.tampering:step:settings.widget_configure	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/VerseWidgetConfiguration.swift:87-96	a rewritten configuration can only pick a preset, the app theme or a fixed frequency
 q:A.calls:step:settings.widget_open	handled	code:Shared/Platform/SharedDefaults.swift:69-77;code:Widget/WidgetStores.swift:37-38	the App Group must accept and read back the probe; assumptions a1-a3
 q:C.applied_long:step:settings.widget_open	failure	fl:G.none.calls:step:settings.widget_open	
 q:C.belief:step:settings.widget_open	failure	fl:G.late.reads:step:settings.widget_timeline	
@@ -1586,24 +1538,6 @@ q:X.reentrancy:step:settings.widget_read	handled	code:Widget/VerseTimelineProvid
 q:X.two_flows:step:settings.widget_read	handled	code:Widget/VerseTimelineProvider.swift:58-59;code:Widget/VerseTimelineProvider.swift:96-100	snapshot and timeline read the same store on the main actor
 q:X.two_writers:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:47-51;code:Shared/Settings/SettingsStore.swift:76-80	the widget is not a writer; only the app writes
 q:X.writer_reader:step:settings.widget_read	handled	code:Shared/Settings/SettingsStore.swift:91;code:Shared/Settings/SettingsStore.swift:96	one defaults value under one key, read whole
-q:A.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107;code:Widget/VerseWidgetConfiguration.swift:110-119	every parameter has a default
-q:G.after.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	
-q:G.as_well_as.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:101-106	only theme, showReference and refreshMinutes of a copy change
-q:G.before.reads:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.early.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	
-q:G.late.reads:step:settings.widget_overlay	failure	fl:G.late.writes:step:settings.widget_timeline	
-q:G.less.reads:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.more.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	
-q:G.none.reads:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:110-119	
-q:G.other_than.reads:step:settings.widget_overlay	failure	fl:G.other_than.reads:step:settings.widget_overlay	
-q:G.part_of.reads:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:102-106	
-q:G.reverse.reads:step:settings.widget_overlay	n/a		Laying options over a copy changes nothing stored that could be undone
-q:T.denial_of_service:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36	a search over eight presets
-q:T.elevation_of_privilege:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/VerseWidgetConfiguration.swift:86-96	only bounded choices
-q:T.information_disclosure:step:settings.widget_overlay	handled	code:Widget/VerseTimelineProvider.swift:96-107	nothing is logged or stored
-q:T.repudiation:step:settings.widget_overlay	n/a		Laying options over settings is no act anyone could later deny
-q:T.spoofing:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36	
-q:T.tampering:step:settings.widget_overlay	handled	code:Widget/VerseWidgetConfiguration.swift:30-36;code:Widget/VerseWidgetConfiguration.swift:86-96;code:Shared/Settings/AppSettings.swift:93-100	any frequency maps back to a fixed step
 q:A.reads:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:84-86;code:Widget/VerseTimelineProvider.swift:76-80;code:Widget/VerseTimelineProvider.swift:87	no cache means a draw; no curated verses means the first verse repeats
 q:A.time:step:settings.widget_timeline	handled	code:Shared/Verses/RefreshTiming.swift:17-37;code:Widget/VerseTimelineProvider.swift:74	elapsed below zero counts as a clock behind
 q:A.writes:step:settings.widget_timeline	handled	code:Shared/Verses/VerseCache.swift:89-97;code:Shared/Verses/ShuffleBag+Storage.swift:127-136	each write keeps an unreadable value first
@@ -1689,7 +1623,6 @@ q:T.repudiation:step:settings.widget_render	n/a		Drawing is no act anyone could 
 q:T.spoofing:step:settings.widget_render	failure	fl:T.spoofing:step:settings.widget_timeline	
 q:T.tampering:step:settings.widget_render	failure	fl:T.tampering:step:settings.widget_render	
 q:S.values:state:settings_widget_own	handled	code:Shared/Settings/SettingsStore.swift:95-98;code:Shared/Settings/StoredSettings.swift:82-110;code:Shared/Platform/JSONIngest.swift:78-84	read only by the widget on fallback, as the group is: absent defaults, bad field its fallback, not an object defaults; nothing writes it
-q:S.values:state:widget_config	failure	fl:G.other_than.reads:step:settings.widget_overlay	
 q:S.values:state:widget_timeline	handled	code:Widget/VerseTimelineProvider.swift:66-91	built fresh at each call; the code never decodes a stored timeline
 q:A.calls:step:as.archive_export	handled	code:scripts/release.sh:58;code:scripts/release.sh:440;code:scripts/release.sh:481	
 q:A.calls:step:ci.build	failure	fl:A.calls:step:ci.build	

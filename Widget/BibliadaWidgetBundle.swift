@@ -1,4 +1,3 @@
-import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -11,17 +10,17 @@ struct BibliadaWidgetBundle: WidgetBundle {
 }
 
 /// The verse widget: wires the timeline provider to the store reader and verse provider in
-/// `WidgetStores` and the shared verse cache, and paints the configured theme as the widget background.
+/// `WidgetStores` and the shared verse cache, and paints the app's theme as the widget background.
+/// It takes no parameters: a widget has no settings of its own and follows the app.
 /// The `kind` string identifies placed widgets, so changing it orphans existing ones.
 struct VerseWidget: Widget {
     /// Identifies placed widgets; changing it orphans existing ones.
     let kind: String = "com.bibliada.verse-widget"
 
-    /// Configures the widget's intent, timeline provider, families and themed background.
+    /// Configures the widget's timeline provider, families and themed background.
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(
+        StaticConfiguration(
             kind: kind,
-            intent: VerseWidgetConfigurationIntent.self,
             provider: VerseTimelineProvider(
                 stores: { await WidgetStores.shared.reader() },
                 cachedVerse: { VerseCache.load() },
@@ -34,7 +33,7 @@ struct VerseWidget: Widget {
                 }
         }
         .configurationDisplayName("Bible Verse")
-        .description("A random Bible verse on a gradient card. Each widget can have its own colours, its own schedule for changing the verse, and its own choice about showing the reference.")
+        .description("A random Bible verse on a gradient card. The colours, how often the verse changes and whether the reference shows are set in the Bibliada app.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge])
         .containerBackgroundRemovable(false)
     }

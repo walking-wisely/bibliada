@@ -75,9 +75,6 @@ struct GeneralSettingsTab: View {
                 }
 
                 Toggle(language.t(.showReferenceToggle), isOn: $settings.showReference)
-                Text(language.t(.perWidgetReferenceHint))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
 
             Section {

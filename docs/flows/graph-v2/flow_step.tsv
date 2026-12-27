@@ -47,12 +47,10 @@ flow:settings_change	9	step:settings.rearm
 flow:settings_change	10	step:settings.overlay_apply
 flow:settings_change	11	step:settings.translation_fetch
 flow:settings_change	12	step:settings.widget_reload
-flow:settings_change	13	step:settings.widget_configure
-flow:settings_change	14	step:settings.widget_open
-flow:settings_change	15	step:settings.widget_read
-flow:settings_change	16	step:settings.widget_overlay
-flow:settings_change	17	step:settings.widget_timeline
-flow:settings_change	18	step:settings.widget_render
+flow:settings_change	13	step:settings.widget_open
+flow:settings_change	14	step:settings.widget_read
+flow:settings_change	15	step:settings.widget_timeline
+flow:settings_change	16	step:settings.widget_render
 flow:release	1	step:rel.tag_push
 flow:release	2	step:rel.dispatch
 flow:release	3	step:rel.by_hand
