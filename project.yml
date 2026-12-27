@@ -99,6 +99,7 @@ targets:
       - path: App/Refresh
       - path: App/Overlay
       - path: App/Shared/KeptCopies
+      - path: App/Launch/FirstLaunchFlag.swift
       - path: App/Launch/LaunchSequence.swift
       - path: App/Launch/MenuBarItemPhase.swift
       - path: App/Shared/Windows

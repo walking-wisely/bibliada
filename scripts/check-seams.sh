@@ -6,10 +6,10 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 status=0
 fail() { echo "seam check failed: $1"; shift; printf '  %s\n' "$@"; status=1; }
 
-hits=$(grep -rlE '^import (SwiftUI|AppKit|WidgetKit)' Shared --include='*.swift' | grep -vE '(\+SwiftUI|View)\.swift$' || true)
+hits=$(grep -rlE '^import (SwiftUI|AppKit|WidgetKit)' Shared --include='*.swift' | grep -vE '(\+SwiftUI|View)\.swift$|^Shared/Platform/Live[A-Za-z]*\.swift$' || true)
 [ -n "$hits" ] && fail "a Shared/ file that is not a view or a +SwiftUI extension imports a UI framework" $hits
 
-hits=$(grep -rn 'UserDefaults(suiteName' App Widget Shared --include='*.swift' | grep -v '^Shared/Platform/SharedDefaults.swift' | grep -vE ':[0-9]+:\s*///' || true)
+hits=$(grep -rn 'UserDefaults(suiteName' App Widget Shared --include='*.swift' | grep -v '^Shared/Platform/LiveKeyValueStores.swift' | grep -vE ':[0-9]+:\s*//' || true)
 [ -n "$hits" ] && fail "UserDefaults(suiteName:) outside SharedDefaults" "$hits"
 
 hits=$(grep -rnE '\b(SettingsStore|VersePoolStore|VerseSearch)\.shared\b' App Widget Shared --include='*.swift' \
@@ -22,7 +22,7 @@ hits=$(grep -rnE '\bDate\(\)' App Widget Shared --include='*.swift' \
   | grep -vE ':[0-9]+:\s*///' || true)
 [ -n "$hits" ] && fail "Date() outside the composition root and the storage probe" "$hits"
 
-ingest='^Shared/Platform/JSONIngest\.swift:'
+ingest='^Shared/Platform/(JSONIngest|LiveFileAccess)\.swift:'
 hits=$(grep -rnE '\bJSONDecoder\b|\bJSONSerialization\b|\bData\(contentsOf' App Widget Shared --include='*.swift' \
   | grep -vE "$ingest" | grep -vE ':[0-9]+:\s*//' || true)
 [ -n "$hits" ] && fail "JSON or a file is read outside JSONIngest" "$hits"
@@ -58,6 +58,8 @@ hits=$(grep -rnE '\.resolve\(\)' App Widget --include='*.swift' | grep -vE ':[0-
 
 scripts/check-layers.py || status=1
 scripts/check-failures.py || status=1
+scripts/check-manifest.sh || status=1
+scripts/check-effects.sh || status=1
 
 [ $status -eq 0 ] && echo "seam checks passed"
 exit $status

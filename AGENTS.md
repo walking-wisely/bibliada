@@ -12,7 +12,7 @@ Before changing anything the app or widget stores, or the `.bibliadapool` format
 
 | Folder | Holds |
 |---|---|
-| `Shared/Platform` | App Group access, `SharedDefaults` (the only place that opens a suite), `JSONIngest` (the only place that reads JSON) |
+| `Shared/Platform` | App Group access, `SharedDefaults` (the only place that opens a suite), `JSONIngest` (the only place that reads JSON), the effect wrappers (`KeyValueStore`, `FileAccess`, `SystemServices`, `Scheduler` and their `Live*` implementations; see `docs/effects.md`) |
 | `Shared/Localization` | Strings and `AppLanguage` |
 | `Shared/Settings` | `AppSettings`, themes, fonts, `StoredSettings` codec, `SettingsStore` |
 | `Shared/Translations` | `Translation`, `TranslationCatalog` |
@@ -32,7 +32,7 @@ screen needs it, and to `Shared/` only when the widget needs it too.
 
 ## Rules, enforced by `scripts/check-seams.sh`
 
-`build.sh` runs it before generating the project. It calls `scripts/check-layers.py`.
+`build.sh` runs it before generating the project. It calls `scripts/check-layers.py`, `check-failures.py`, `check-manifest.sh` and `check-effects.sh` (semgrep rules in `scripts/seams/`).
 
 - **Imports.** Only system frameworks, no packages. `Shared/` logic imports Foundation, CoreGraphics and
   Observation only. A `Shared/` file may import SwiftUI or AppKit only if it is named `*View.swift` or
@@ -42,13 +42,18 @@ screen needs it, and to `Shared/` only when the widget needs it too.
   `Widget/` uses `Shared/` only. `Menu`, `Overlay` and `App/Shared` use `Shared/` only. `Refresh` may also use `Overlay`.
   `Popover` may use `Refresh`, `Overlay`, `Settings` and `Launch`. A settings tab uses `Shared/`, `App/Shared` and itself.
   Only `Launch` may use everything.
-- **Injection.** `UserDefaults(suiteName:)` appears only in `SharedDefaults`. The stores have no singletons;
+- **Injection.** `UserDefaults(suiteName:)` appears only in `LiveKeyValueStores`. The stores have no singletons;
   the composition roots (`AppDelegate`, `Widget/`) build them, and only they touch `VerseSearch.shared`.
   `Date()` appears only in `AppDelegate` and the storage probe. Pass stores, clocks and generators in through
   initializers. `SharedDefaults.resolve()` blocks on defaults I/O, so no `@MainActor` initializer calls it and
   `App/` and `Widget/` call only `resolveDetached()`.
 - **JSON.** `JSONDecoder`, `JSONSerialization` and `Data(contentsOf:)` appear only in `Shared/Platform/JSONIngest.swift`;
   every other read names its use there. No `try?` sits directly on a decode in `Shared/`.
+- **Effects.** Raw `UserDefaults`, `FileManager`, `Data(contentsOf:)`, `write(to:)`, `URLSession`, `Process`, `NSWorkspace`,
+  the panels, `NSPasteboard`, `SMAppService`, `WidgetCenter` and timers appear only in `Shared/Platform/Live*.swift`.
+  Everything else uses the protocols and a domain store; `docs/effects.tsv` has a row per wrapper method, tied to
+  `docs/flows/graph-v2/node.tsv`. The bans report but do not fail until `STRICT=1` is the default in `scripts/check-effects.sh`.
+  Read `docs/effects.md` before adding a wrapper.
 - **Docs.** Every type and every property has a `///` comment (`CodingKeys` and SwiftUI `body` excepted).
 
 ## Comments

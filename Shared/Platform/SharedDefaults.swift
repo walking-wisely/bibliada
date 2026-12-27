@@ -40,7 +40,7 @@ struct SharedDefaults: Sendable {
         probeKey: String,
         processID: Int32 = ProcessInfo.processInfo.processIdentifier,
         probeToken: @escaping @Sendable () -> String = { UUID().uuidString },
-        makeDefaults: @escaping @Sendable (String) -> UserDefaults? = { UserDefaults(suiteName: $0) }
+        makeDefaults: @escaping @Sendable (String) -> UserDefaults? = { LiveSharedKeyValueStore(suiteName: $0)?.userDefaults }
     ) {
         self.suiteName = suiteName
         self.probeKey = probeKey
@@ -69,11 +69,7 @@ struct SharedDefaults: Sendable {
     func isUsable(_ defaults: UserDefaults) -> Bool {
         // `UserDefaults(suiteName:)` and `containerURL` succeed even without the entitlement; only a
         // round trip shows the write is dropped. It checks this process only, not the widget's access.
-        let token = probeToken()
-        defaults.set(token, forKey: processProbeKey)
-        let readBack = defaults.string(forKey: processProbeKey)
-        defaults.removeObject(forKey: processProbeKey)
-        return readBack == token
+        LiveSharedKeyValueStore(defaults: defaults).blockingRoundTrip(key: processProbeKey, token: probeToken())
     }
 }
 

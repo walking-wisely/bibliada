@@ -1,0 +1,43 @@
+rules:
+  - id: effects-workspace
+    languages: [swift]
+    severity: ERROR
+    message: NSWorkspace is named outside SystemServices
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bNSWorkspace\b'
+  - id: effects-open-panel
+    languages: [swift]
+    severity: ERROR
+    message: NSOpenPanel is named outside SystemServices
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bNSOpenPanel\b'
+  - id: effects-save-panel
+    languages: [swift]
+    severity: ERROR
+    message: NSSavePanel is named outside SystemServices
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bNSSavePanel\b'
+  - id: effects-pasteboard
+    languages: [swift]
+    severity: ERROR
+    message: NSPasteboard is named outside SystemServices
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bNSPasteboard\b'
+  - id: effects-login-item
+    languages: [swift]
+    severity: ERROR
+    message: SMAppService is named outside SystemServices
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bSMAppService\b'
+  - id: effects-widget-center
+    languages: [swift]
+    severity: ERROR
+    message: WidgetCenter is named outside SystemServices
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bWidgetCenter\b'

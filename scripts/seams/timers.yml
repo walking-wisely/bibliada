@@ -1,0 +1,15 @@
+rules:
+  - id: effects-dispatch-after
+    languages: [swift]
+    severity: ERROR
+    message: DispatchQueue asyncAfter outside Scheduler
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\.asyncAfter\('
+  - id: effects-task-sleep
+    languages: [swift]
+    severity: ERROR
+    message: Task.sleep outside Scheduler
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bTask\.sleep\('

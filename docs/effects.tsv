@@ -1,0 +1,29 @@
+symbol	layer	effect_kind	domain	target	note
+SharedKeyValueStore.object	primitive	read	shared	-	Shared preferences value by key
+SharedKeyValueStore.set	primitive	write	shared	-	Shared preferences value by key
+SharedKeyValueStore.removeObject	primitive	delete	shared	-	Shared preferences value by key
+AppPrivateKeyValueStore.object	primitive	read	app_private	-	App-private preferences value by key
+AppPrivateKeyValueStore.set	primitive	write	app_private	-	App-private preferences value by key
+AppPrivateKeyValueStore.removeObject	primitive	delete	app_private	-	App-private preferences value by key
+SharedKeyValueStore.blockingRoundTrip	primitive	write	shared	-	Writes then removes a probe key; only SharedDefaults calls it
+FileAccess.read	primitive	read	file	-	Any file URL the caller names
+FileAccess.write	primitive	write	file	-	Any file URL the caller names
+FileAccess.remove	primitive	delete	file	-	Any file URL the caller names
+FileAccess.exists	primitive	read	file	-	Any file URL the caller names
+FileAccess.contents	primitive	read	file	-	Any folder URL the caller names
+FileAccess.createDirectory	primitive	write	file	-	Any folder URL the caller names
+Scheduler.sleep	primitive	call	time	-	Suspends the calling task
+Scheduler.schedule	primitive	call	time	-	Queues main-actor work after a delay
+SystemServices.workspaceNotificationCenter	primitive	read	system	-	NSWorkspace notification center
+SystemServices.open	primitive	call	system	-	Opens a URL in the default app
+SystemServices.loginItemState	primitive	read	system	-	SMAppService status
+SystemServices.registerLoginItem	primitive	write	system	-	SMAppService register
+SystemServices.unregisterLoginItem	primitive	write	system	-	SMAppService unregister
+SystemServices.openLoginItemsSettings	primitive	call	system	-	Opens System Settings
+SystemServices.chooseFileToOpen	primitive	call	system	-	Open panel
+SystemServices.chooseFileToSave	primitive	call	system	-	Save panel
+SystemServices.pasteboardText	primitive	read	system	-	General pasteboard
+SystemServices.setPasteboardText	primitive	write	system	-	General pasteboard
+SystemServices.reloadWidgetTimelines	primitive	call	system	-	WidgetKit reload request
+FirstLaunchFlag.isFirstLaunch	store	read	app_private	state:first_launch_flag	True until markLaunched has run
+FirstLaunchFlag.markLaunched	store	write	app_private	state:first_launch_flag	Sets the launched flag
