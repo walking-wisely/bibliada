@@ -1,24 +1,24 @@
 {
   "timings": {
-    "1_build": 0.039,
-    "2_read": 0.765,
-    "3_anchor": 0.069,
-    "4_5_match_resolve": 0.085,
-    "6_propagate": 0.002
+    "1_build": 0.051,
+    "2_read": 0.402,
+    "3_anchor": 0.049,
+    "4_5_match_resolve": 0.275,
+    "6_propagate": 0.003
   },
   "counts": {
-    "symbols": 3265,
-    "callsites": 4884,
-    "calls": 4768,
-    "effects_direct": 25,
-    "effects_inherited": 76,
-    "unresolved": 121,
-    "unmodelled": 1288,
-    "hashes": 3122
+    "symbols": 2210,
+    "callsites": 3549,
+    "calls": 3449,
+    "effects_direct": 66,
+    "effects_inherited": 445,
+    "unresolved": 115,
+    "unmodelled": 1047,
+    "hashes": 2103
   },
   "sum_check": {
-    "non_implicit_callsites": 4883,
-    "call_expressions": 3504,
+    "non_implicit_callsites": 3548,
+    "call_expressions": 3582,
     "ok": false,
     "syntax_without_index_call": [
       "App/Launch/SettingsOpener.swift:20:13",
@@ -39,8 +39,6 @@
       "App/Overlay/OverlayScreen.swift:68:32",
       "App/Popover/MenuBarController.swift:42:39",
       "App/Refresh/AppState.swift:148:46",
-      "App/Settings/Appearance/FontPicker.swift:18:20",
-      "App/Settings/Verses/ImportExport/PoolImportExport.swift:44:9",
       "App/Settings/Verses/ImportExport/PoolImportExport.swift:45:9",
       "App/Settings/Verses/ImportExport/PoolInterchange.swift:31:27",
       "App/Settings/Verses/ImportExport/PoolInterchange.swift:37:35",
@@ -49,40 +47,24 @@
       "App/Shared/KeptCopies/KeptCopies.swift:211:33",
       "Shared/Platform/AppGroup.swift:14:5",
       "Shared/Platform/AppGroup.swift:25:5",
-      "Shared/Platform/JSONIngest.swift:74:54",
-      "Shared/Platform/JSONIngest.swift:82:25",
       "Shared/Platform/JSONIngest.swift:94:24",
       "Shared/Platform/JSONIngest.swift:217:34",
-      "Shared/Platform/JSONIngest.swift:226:42",
       "Shared/Settings/SettingsStore.swift:49:16",
       "Shared/Settings/SettingsStore.swift:49:29",
       "Shared/Settings/StoredSettings.swift:94:35",
       "Shared/Settings/StoredSettings.swift:94:42",
       "Shared/Settings/StoredSettings.swift:107:16",
-      "Shared/Translations/TranslationCatalog.swift:121:13",
-      "Shared/Translations/TranslationCatalog.swift:128:13",
-      "Shared/Translations/TranslationCatalog.swift:139:13",
-      "Shared/Translations/TranslationCatalog.swift:150:13",
       "Shared/Translations/TranslationCatalog.swift:185:42",
-      "Shared/Verses/BibleCanon.swift:96:13",
-      "Shared/Verses/BibleCanon.swift:103:13",
-      "Shared/Verses/BibleCanon.swift:111:13",
       "Shared/Verses/BibleCanon.swift:112:50",
       "Shared/Verses/Pools/PoolDocument.swift:173:39",
-      "Shared/Verses/Pools/PoolFileBytes.swift:20:9",
-      "Shared/Verses/Pools/PoolValidationReport.swift:42:32",
       "Shared/Verses/Pools/VersePoolResolver.swift:11:29",
       "Shared/Verses/Pools/VersePoolResolver.swift:103:31",
       "Shared/Verses/Pools/VersePoolStore.swift:62:16",
       "Shared/Verses/Pools/VersePoolStore.swift:62:29",
-      "Shared/Verses/Pools/VersePoolStore.swift:108:16",
       "Shared/Verses/Pools/VersePoolStore.swift:181:40",
-      "Shared/Verses/Pools/VersePoolStore.swift:198:20",
-      "Shared/Verses/ReferenceParser.swift:137:32",
       "Shared/Verses/ReferenceParser.swift:186:43",
       "Shared/Verses/ReferenceParser.swift:246:5",
       "Shared/Verses/RefreshTiming.swift:49:24",
-      "Shared/Verses/ShuffleBag.swift:99:9",
       "Shared/Verses/ShuffleBag.swift:106:27",
       "Shared/Verses/ShuffleBag.swift:121:25",
       "Shared/Verses/ShuffleBag.swift:122:25",
@@ -90,8 +72,7 @@
       "Shared/Verses/ShuffleBag.swift:180:37",
       "Shared/Verses/ShuffleBag.swift:189:25",
       "Shared/Verses/VerseProvider.swift:108:57",
-      "Widget/WidgetTimeline.swift:50:71",
-      "Widget/WidgetTimeline.swift:56:25"
+      "Widget/WidgetTimeline.swift:50:71"
     ]
   },
   "files_missing_from_index": [
@@ -188,7 +169,20 @@
     "scripts/smoke/pool-smoke.swift"
   ],
   "rules_without_match": [
-    "swift.notification.post"
+    "swift.filemanager.app_group",
+    "swift.filemanager.copy",
+    "swift.filemanager.create",
+    "swift.filemanager.move",
+    "swift.filemanager.read",
+    "swift.filemanager.remove",
+    "swift.filemanager.replace",
+    "swift.notification.post",
+    "swift.nsworkspace.open",
+    "swift.pasteboard.clear",
+    "swift.pasteboard.write",
+    "swift.process.run",
+    "swift.urlsession.request",
+    "swift.userdefaults.remove_domain"
   ],
   "build": ""
 }

@@ -1,0 +1,1322 @@
+step timings (s): 1_build=0.051, 2_read=0.402, 3_anchor=0.049, 4_5_match_resolve=0.275, 6_propagate=0.003
+counts: symbols=2210, callsites=3549, calls=3449, effects_direct=66, effects_inherited=445, unresolved=115, unmodelled=1047, hashes=2103
+sum check: 3548 non-implicit callsites, 3582 call expressions: MISMATCH
+  call expression with no index call: App/Launch/SettingsOpener.swift:20:13
+  call expression with no index call: App/Menu/MainMenu.swift:43:99
+  call expression with no index call: App/Menu/MainMenu.swift:48:98
+  call expression with no index call: App/Menu/MainMenu.swift:49:121
+  call expression with no index call: App/Menu/MainMenu.swift:51:101
+  call expression with no index call: App/Menu/MainMenu.swift:53:87
+  call expression with no index call: App/Menu/MainMenu.swift:60:87
+  call expression with no index call: App/Menu/MainMenu.swift:61:88
+  call expression with no index call: App/Menu/MainMenu.swift:62:89
+  call expression with no index call: App/Menu/MainMenu.swift:63:93
+  call expression with no index call: App/Menu/MainMenu.swift:66:96
+  call expression with no index call: App/Menu/MainMenu.swift:67:92
+  call expression with no index call: App/Menu/MainMenu.swift:68:93
+  call expression with no index call: App/Menu/MainMenu.swift:70:108
+  call expression with no index call: App/Overlay/OverlayPanel.swift:35:9
+  call expression with no index call: App/Overlay/OverlayScreen.swift:68:32
+  call expression with no index call: App/Popover/MenuBarController.swift:42:39
+  call expression with no index call: App/Refresh/AppState.swift:148:46
+  call expression with no index call: App/Settings/Verses/ImportExport/PoolImportExport.swift:45:9
+  call expression with no index call: App/Settings/Verses/ImportExport/PoolInterchange.swift:31:27
+  call expression with no index call: App/Settings/Verses/ImportExport/PoolInterchange.swift:37:35
+  call expression with no index call: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:26:43
+  call expression with no index call: App/Settings/Verses/PoolEditor/PoolEditorModel.swift:97:9
+  call expression with no index call: App/Shared/KeptCopies/KeptCopies.swift:211:33
+  call expression with no index call: Shared/Platform/AppGroup.swift:14:5
+  call expression with no index call: Shared/Platform/AppGroup.swift:25:5
+  call expression with no index call: Shared/Platform/JSONIngest.swift:94:24
+  call expression with no index call: Shared/Platform/JSONIngest.swift:217:34
+  call expression with no index call: Shared/Settings/SettingsStore.swift:49:16
+  call expression with no index call: Shared/Settings/SettingsStore.swift:49:29
+  call expression with no index call: Shared/Settings/StoredSettings.swift:94:35
+  call expression with no index call: Shared/Settings/StoredSettings.swift:94:42
+  call expression with no index call: Shared/Settings/StoredSettings.swift:107:16
+  call expression with no index call: Shared/Translations/TranslationCatalog.swift:185:42
+  call expression with no index call: Shared/Verses/BibleCanon.swift:112:50
+  call expression with no index call: Shared/Verses/Pools/PoolDocument.swift:173:39
+  call expression with no index call: Shared/Verses/Pools/VersePoolResolver.swift:11:29
+  call expression with no index call: Shared/Verses/Pools/VersePoolResolver.swift:103:31
+  call expression with no index call: Shared/Verses/Pools/VersePoolStore.swift:62:16
+  call expression with no index call: Shared/Verses/Pools/VersePoolStore.swift:62:29
+  call expression with no index call: Shared/Verses/Pools/VersePoolStore.swift:181:40
+  call expression with no index call: Shared/Verses/ReferenceParser.swift:186:43
+  call expression with no index call: Shared/Verses/ReferenceParser.swift:246:5
+  call expression with no index call: Shared/Verses/RefreshTiming.swift:49:24
+  call expression with no index call: Shared/Verses/ShuffleBag.swift:106:27
+  call expression with no index call: Shared/Verses/ShuffleBag.swift:121:25
+  call expression with no index call: Shared/Verses/ShuffleBag.swift:122:25
+  call expression with no index call: Shared/Verses/ShuffleBag.swift:179:9
+  call expression with no index call: Shared/Verses/ShuffleBag.swift:180:37
+  call expression with no index call: Shared/Verses/ShuffleBag.swift:189:25
+  call expression with no index call: Shared/Verses/VerseProvider.swift:108:57
+  call expression with no index call: Widget/WidgetTimeline.swift:50:71
+file not in index: Tests/KeptCopies/KeptCopiesStoresTests.swift
+file not in index: Tests/KeptCopies/KeptCopiesTests.swift
+file not in index: Tests/KeptCopies/KeptCopyAlertButtonsTests.swift
+file not in index: Tests/Launch/LaunchSequenceTests.swift
+file not in index: Tests/Lifecycle/AppWindowsTests.swift
+file not in index: Tests/Lifecycle/SettingsOpenerTests.swift
+file not in index: Tests/Localization/LocalizationCatalogTests.swift
+file not in index: Tests/Localization/WidgetStringsTests.swift
+file not in index: Tests/Login/LaunchAtLoginTests.swift
+file not in index: Tests/Menu/MainMenuTests.swift
+file not in index: Tests/Menu/MenuLanguageFollowerTests.swift
+file not in index: Tests/Overlay/MissionControlObserverTests.swift
+file not in index: Tests/Overlay/OverlayCardRendererTests.swift
+file not in index: Tests/Overlay/OverlayFixtures.swift
+file not in index: Tests/Overlay/OverlayFrameGeometryTests.swift
+file not in index: Tests/Overlay/OverlayFrameSaverTests.swift
+file not in index: Tests/Overlay/OverlayFrameTrackerTests.swift
+file not in index: Tests/Overlay/OverlayHostTests.swift
+file not in index: Tests/Overlay/OverlayPanelTests.swift
+file not in index: Tests/Overlay/OverlayScreenTests.swift
+file not in index: Tests/Overlay/OverlaySettingsApplierTests.swift
+file not in index: Tests/Overlay/OverlayVisibilityTests.swift
+file not in index: Tests/Platform/JSONIngestConformance.swift
+file not in index: Tests/Platform/JSONIngestConformanceTests.swift
+file not in index: Tests/Platform/KeptCopyTests.swift
+file not in index: Tests/Platform/MalformedJSON.swift
+file not in index: Tests/Platform/StoredJSONTests.swift
+file not in index: Tests/PoolEditor/PoolEditTakesEffectTests.swift
+file not in index: Tests/PoolEditor/PoolEditorFixtures.swift
+file not in index: Tests/PoolEditor/PoolEditorModelTests.swift
+file not in index: Tests/PoolEditor/PoolEditorPartsTests.swift
+file not in index: Tests/PoolEditor/PoolInterchangeTests.swift
+file not in index: Tests/PoolEditor/PoolListTests.swift
+file not in index: Tests/PoolEditor/PoolNamingTests.swift
+file not in index: Tests/PoolEditor/ShownVerseRulesTests.swift
+file not in index: Tests/PoolFormat/PoolDocumentErrorMessageTests.swift
+file not in index: Tests/PoolFormat/PoolDocumentTests.swift
+file not in index: Tests/PoolFormat/PoolExportTests.swift
+file not in index: Tests/PoolFormat/PoolFileBytesTests.swift
+file not in index: Tests/PoolFormat/PoolFormatRoundTripTests.swift
+file not in index: Tests/PoolFormat/PoolImportRefusalMessageTests.swift
+file not in index: Tests/PoolFormat/PoolSamples.swift
+file not in index: Tests/PoolFormat/PoolTextFormatTests.swift
+file not in index: Tests/PoolFormat/PoolValidationReportTests.swift
+file not in index: Tests/PoolFormat/VersePoolResolverTests.swift
+file not in index: Tests/Pools/VersePoolStoreNewerDataTests.swift
+file not in index: Tests/Pools/VersePoolStoreSalvageTests.swift
+file not in index: Tests/Pools/VersePoolStoreSharedIDTests.swift
+file not in index: Tests/Pools/VersePoolStoreStoredShapeTests.swift
+file not in index: Tests/Pools/VersePoolStoreTests.swift
+file not in index: Tests/Popover/PopoverActionsTests.swift
+file not in index: Tests/Popover/StatusItemAppearanceTests.swift
+file not in index: Tests/Refresh/AppStateTests.swift
+file not in index: Tests/Refresh/RefreshSchedulerTests.swift
+file not in index: Tests/Refresh/SettingsChangeObserverTests.swift
+file not in index: Tests/Refresh/TestClock.swift
+file not in index: Tests/Settings/DefaultsSuite.swift
+file not in index: Tests/Settings/NumericInputTests.swift
+file not in index: Tests/Settings/SettingsSharingTests.swift
+file not in index: Tests/Settings/SettingsSharingUnreadableTests.swift
+file not in index: Tests/Settings/SettingsStoreFieldSalvageTests.swift
+file not in index: Tests/Settings/SettingsStoreNewerDataTests.swift
+file not in index: Tests/Settings/SettingsStoreTests.swift
+file not in index: Tests/Settings/SharedDefaultsDoubles.swift
+file not in index: Tests/Settings/SharedDefaultsTests.swift
+file not in index: Tests/Settings/StoredSettingsTests.swift
+file not in index: Tests/Translations/BundledResourceShapeTests.swift
+file not in index: Tests/Translations/TranslationCatalogTests.swift
+file not in index: Tests/Verses/BibleCanonTests.swift
+file not in index: Tests/Verses/ReferenceParserTests.swift
+file not in index: Tests/Verses/ReferenceParserUkrainianTests.swift
+file not in index: Tests/Verses/RefreshTimingTests.swift
+file not in index: Tests/Verses/ShuffleBagFixtures.swift
+file not in index: Tests/Verses/ShuffleBagRoundTests.swift
+file not in index: Tests/Verses/ShuffleBagStateTests.swift
+file not in index: Tests/Verses/ShuffleBagStoreKeptCopyTests.swift
+file not in index: Tests/Verses/ShuffleBagStoreTests.swift
+file not in index: Tests/Verses/ShuffleBagTests.swift
+file not in index: Tests/Verses/VerseCacheKeptCopyTests.swift
+file not in index: Tests/Verses/VerseCacheSharingTests.swift
+file not in index: Tests/Verses/VerseCacheTests.swift
+file not in index: Tests/Verses/VerseProviderFixtures.swift
+file not in index: Tests/Verses/VerseProviderSharingTests.swift
+file not in index: Tests/Verses/VerseProviderSourceTests.swift
+file not in index: Tests/Verses/VerseProviderTests.swift
+file not in index: Tests/Verses/VerseProviderUnreadableTests.swift
+file not in index: Tests/Verses/VerseReferenceTests.swift
+file not in index: Tests/Verses/VerseSearchTests.swift
+file not in index: Tests/Verses/WidgetStoreReaderTests.swift
+file not in index: Tests/Widget/WidgetTimelineTests.swift
+file not in index: scripts/smoke/pool-smoke.swift
+rule matched nothing: swift.filemanager.app_group
+rule matched nothing: swift.filemanager.copy
+rule matched nothing: swift.filemanager.create
+rule matched nothing: swift.filemanager.move
+rule matched nothing: swift.filemanager.read
+rule matched nothing: swift.filemanager.remove
+rule matched nothing: swift.filemanager.replace
+rule matched nothing: swift.notification.post
+rule matched nothing: swift.nsworkspace.open
+rule matched nothing: swift.pasteboard.clear
+rule matched nothing: swift.pasteboard.write
+rule matched nothing: swift.process.run
+rule matched nothing: swift.urlsession.request
+rule matched nothing: swift.userdefaults.remove_domain
+unresolved target: App/Overlay/OverlayFrameTracker.swift#OverlayFrameTracker.init(panel:frameSaver:screen:storedFrame:screenChanges:) context runtime_value
+unresolved target: App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.init(service:activations:) context runtime_value
+unresolved target: App/Settings/Verses/ImportExport/PoolImportExport.swift#PoolFileAccess.write(_:to:) writes runtime_value
+unresolved target: App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.write(_:to:) writes runtime_value
+unresolved target: Shared/Platform/JSONIngest.swift#JSONIngest.bundledResource(_:named:in:as:) reads runtime_value
+unresolved target: Shared/Platform/KeptCopy.swift#KeptCopy.discard(in:key:backupKey:read:replace:) deletes runtime_value
+unresolved target: Shared/Platform/KeptCopy.swift#KeptCopy.find(in:key:backupKey:read:) reads runtime_value
+unresolved target: Shared/Platform/KeptCopy.swift#KeptCopy.find(in:key:backupKey:read:) reads runtime_value
+unresolved target: Shared/Platform/KeptCopy.swift#KeptCopy.discard(in:key:backupKey:read:replace:) reads runtime_value
+unresolved target: Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:) writes runtime_value
+unresolved target: Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:) deletes runtime_value
+unresolved target: Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:) reads runtime_value
+unresolved target: Shared/Platform/SharedDefaults.swift#SharedDefaults.init(suiteName:probeKey:processID:probeToken:makeDefaults:) calls runtime_value
+unresolved call: App/Launch/LaunchSequence.swift:18:1  stored_closure
+unresolved call: App/Launch/LaunchSequence.swift:19:1  stored_closure
+unresolved call: App/Launch/LaunchSequence.swift:20:1  stored_closure
+unresolved call: App/Launch/SettingsOpener.swift:30:1  stored_closure
+unresolved call: App/Menu/MainMenu.swift:22:1  stored_closure
+unresolved call: App/Menu/MenuLanguageFollower.swift:42:1  stored_closure
+unresolved call: App/Overlay/MissionControlObserver.swift:30:1  runtime_value
+unresolved call: App/Overlay/MissionControlObserver.swift:42:1  runtime_value
+unresolved call: App/Overlay/OverlayCardView.swift:24:1  stored_closure
+unresolved call: App/Overlay/OverlayFrameSaver.swift:40:1  stored_closure
+unresolved call: App/Overlay/OverlayFrameSaver.swift:58:1  stored_closure
+unresolved call: App/Overlay/OverlayFrameTracker.swift:53:2  stored_closure
+unresolved call: App/Overlay/OverlayHost.swift:25:1  stored_closure
+unresolved call: App/Overlay/OverlayHost.swift:28:1  stored_closure
+unresolved call: App/Overlay/OverlayHost.swift:30:1  dynamic_dispatch
+unresolved call: App/Overlay/OverlayHost.swift:32:1  dynamic_dispatch
+unresolved call: App/Overlay/OverlayHost.swift:37:1  dynamic_dispatch
+unresolved call: App/Overlay/OverlayHost.swift:41:1  dynamic_dispatch
+unresolved call: App/Overlay/OverlayHost.swift:45:1  dynamic_dispatch
+unresolved call: App/Overlay/OverlaySettingsApplier.swift:19:2  stored_closure
+unresolved call: App/Overlay/OverlayWindowController.swift:38:1  runtime_value
+unresolved call: App/Popover/MenuBarContentView.swift:17:1  stored_closure
+unresolved call: App/Popover/MenuBarContentView.swift:55:1  stored_closure
+unresolved call: App/Popover/MenuBarContentView.swift:60:1  stored_closure
+unresolved call: App/Popover/MenuBarController.swift:36:1  runtime_value
+unresolved call: App/Popover/PopoverActions.swift:35:1  stored_closure
+unresolved call: App/Refresh/AppState.swift:64:1  stored_closure
+unresolved call: App/Refresh/AppState.swift:83:1  stored_closure
+unresolved call: App/Refresh/AppState.swift:84:1  stored_closure
+unresolved call: App/Refresh/AppState.swift:107:1  runtime_value
+unresolved call: App/Refresh/AppState.swift:111:1  runtime_value
+unresolved call: App/Refresh/AppState.swift:111:2  runtime_value
+unresolved call: App/Refresh/AppState.swift:162:1  stored_closure
+unresolved call: App/Refresh/AppState.swift:162:2  stored_closure
+unresolved call: App/Refresh/AppState.swift:164:1  stored_closure
+unresolved call: App/Refresh/RefreshScheduler.swift:63:2  stored_closure
+unresolved call: App/Refresh/RefreshScheduler.swift:63:3  stored_closure
+unresolved call: App/Refresh/RefreshScheduler.swift:63:4  stored_closure
+unresolved call: App/Refresh/RefreshScheduler.swift:86:1  stored_closure
+unresolved call: App/Refresh/RefreshScheduler.swift:98:1  stored_closure
+unresolved call: App/Refresh/RefreshScheduler.swift:103:1  stored_closure
+unresolved call: App/Refresh/SettingsChangeObserver.swift:32:1  stored_closure
+unresolved call: App/Refresh/SettingsChangeObserver.swift:35:1  stored_closure
+unresolved call: App/Refresh/SettingsChangeObserver.swift:37:1  stored_closure
+unresolved call: App/Refresh/SettingsChangeObserver.swift:44:1  stored_closure
+unresolved call: App/Refresh/WidgetReloader.swift:14:1  stored_closure
+unresolved call: App/Settings/Verses/ImportExport/PoolInterchange.swift:31:1  stored_closure
+unresolved call: App/Settings/Verses/ImportExport/PoolInterchange.swift:43:1  stored_closure
+unresolved call: App/Settings/Verses/ImportExport/PoolInterchange.swift:107:1  stored_closure
+unresolved call: App/Settings/Verses/ImportExport/PoolInterchange.swift:165:2  stored_closure
+unresolved call: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:67:1  runtime_value
+unresolved call: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:156:1  stored_closure
+unresolved call: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:162:1  stored_closure
+unresolved call: App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift:56:1  stored_closure
+unresolved call: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:107:1  stored_closure
+unresolved call: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:112:1  stored_closure
+unresolved call: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:81:1  stored_closure
+unresolved call: App/Shared/KeptCopies/KeptCopies.swift:139:1  stored_closure
+unresolved call: App/Shared/KeptCopies/KeptCopies.swift:164:1  stored_closure
+unresolved call: App/Shared/KeptCopies/KeptCopies.swift:169:1  stored_closure
+unresolved call: App/Shared/KeptCopies/KeptCopies.swift:171:1  stored_closure
+unresolved call: App/Shared/KeptCopies/KeptCopies.swift:195:1  runtime_value
+unresolved call: App/Shared/KeptCopies/KeptCopies.swift:205:1  stored_closure
+unresolved call: App/Shared/Windows/AppWindows.swift:49:1  stored_closure
+unresolved call: App/Shared/Windows/AppWindows.swift:56:1  stored_closure
+unresolved call: Shared/Platform/JSONIngest.swift:56:1  stored_closure
+unresolved call: Shared/Platform/JSONIngest.swift:101:1  runtime_value
+unresolved call: Shared/Platform/KeptCopy.swift:51:2  runtime_value
+unresolved call: Shared/Platform/KeptCopy.swift:54:1  runtime_value
+unresolved call: Shared/Platform/KeptCopy.swift:64:2  runtime_value
+unresolved call: Shared/Platform/KeptCopy.swift:65:1  runtime_value
+unresolved call: Shared/Platform/SharedDefaults.swift:55:1  stored_closure
+unresolved call: Shared/Platform/SharedDefaults.swift:72:1  stored_closure
+unresolved call: Shared/Platform/SharedDefaults.swift:107:1  runtime_value
+unresolved call: Shared/Verses/Pools/PoolExport.swift:44:1  runtime_value
+unresolved call: Shared/Verses/Pools/PoolFileBytes.swift:71:1  runtime_value
+unresolved call: Shared/Verses/ShuffleBag+Storage.swift:82:1  stored_closure
+unresolved call: Shared/Verses/ShuffleBag+Storage.swift:97:1  stored_closure
+unresolved call: Shared/Verses/ShuffleBag+Storage.swift:108:3  stored_closure
+unresolved call: Shared/Verses/ShuffleBag+Storage.swift:113:3  stored_closure
+unresolved call: Shared/Verses/ShuffleBag+Storage.swift:118:1  stored_closure
+unresolved call: Shared/Verses/ShuffleBag+Storage.swift:129:1  stored_closure
+unresolved call: Shared/Verses/ShuffleBag.swift:221:2  runtime_value
+unresolved call: Shared/Verses/VerseCache.swift:66:1  stored_closure
+unresolved call: Shared/Verses/VerseCache.swift:72:2  stored_closure
+unresolved call: Shared/Verses/VerseCache.swift:77:1  stored_closure
+unresolved call: Shared/Verses/VerseCache.swift:85:3  stored_closure
+unresolved call: Shared/Verses/VerseCache.swift:90:2  stored_closure
+unresolved call: Shared/Verses/VerseCache.swift:92:1  stored_closure
+unresolved call: Shared/Verses/VerseProvider.swift:49:1  stored_closure
+unresolved call: Shared/Verses/VerseSearch.swift:34:3  stored_closure
+unresolved call: Widget/VerseTimelineProvider.swift:50:2  stored_closure
+unresolved call: Widget/VerseTimelineProvider.swift:55:2  runtime_value
+unresolved call: Widget/VerseTimelineProvider.swift:60:2  runtime_value
+unresolved call: Widget/VerseTimelineProvider.swift:66:1  stored_closure
+unresolved call: Widget/VerseTimelineProvider.swift:68:2  stored_closure
+unresolved call: Widget/VerseTimelineProvider.swift:79:1  stored_closure
+unresolved call: Widget/VerseTimelineProvider.swift:80:1  stored_closure
+unresolved call: Widget/VerseTimelineProvider.swift:81:1  stored_closure
+unresolved call: Widget/VerseTimelineProvider.swift:91:2  stored_closure
+unresolved call: Widget/WidgetTimeline.swift:59:1  runtime_value
+unresolved call: Widget/WidgetTimeline.swift:62:3  runtime_value
+unmodelled: .derived/Build/Intermediates.noindex/Bibliada.build/Debug/Bibliada.build/DerivedSources/GeneratedAssetSymbols.swift:10:1 external:Foundation.Bundle.init
+unmodelled: .derived/Build/Intermediates.noindex/Bibliada.build/Debug/Bibliada.build/DerivedSources/GeneratedAssetSymbols.swift:19:1 external:DeveloperToolsSupport.ColorResource.init
+unmodelled: App/Launch/AppDelegate.swift:108:2 external:AppKit.NSStatusBar.statusItem
+unmodelled: App/Launch/AppDelegate.swift:129:1 external:Dispatch.DispatchQueue.asyncAfter
+unmodelled: App/Launch/AppDelegate.swift:129:2 external:Dispatch.+
+unmodelled: App/Launch/AppDelegate.swift:129:3 external:Dispatch.DispatchTime.now
+unmodelled: App/Launch/AppDelegate.swift:133:1 external:AppKit.NSEvent.addLocalMonitorForEvents
+unmodelled: App/Launch/AppDelegate.swift:57:1 external:AppKit.NSStatusBar.statusItem
+unmodelled: App/Launch/AppDelegate.swift:90:1 external:Foundation.Date.init
+unmodelled: App/Launch/FirstLaunchFlag.swift:18:1 external:Foundation.UserDefaults.bool
+unmodelled: App/Launch/main.swift:6:1 external:AppKit.NSApplication.run
+unmodelled: App/Menu/MainMenu.swift:40:1 external:ObjectiveC.NSMenu.init
+unmodelled: App/Menu/MainMenu.swift:43:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:44:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:44:2 external:AppKit.NSMenuItem.separator
+unmodelled: App/Menu/MainMenu.swift:45:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:47:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:47:2 external:AppKit.NSMenuItem.separator
+unmodelled: App/Menu/MainMenu.swift:48:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:49:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:51:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:52:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:52:2 external:AppKit.NSMenuItem.separator
+unmodelled: App/Menu/MainMenu.swift:53:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:56:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:56:3 external:ObjectiveC.Selector.init
+unmodelled: App/Menu/MainMenu.swift:57:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:57:3 external:ObjectiveC.Selector.init
+unmodelled: App/Menu/MainMenu.swift:59:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:59:2 external:AppKit.NSMenuItem.separator
+unmodelled: App/Menu/MainMenu.swift:60:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:61:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:62:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:63:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:66:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:67:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:68:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:69:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:69:2 external:AppKit.NSMenuItem.separator
+unmodelled: App/Menu/MainMenu.swift:70:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:77:1 external:AppKit.NSMenu.addItem
+unmodelled: App/Menu/MainMenu.swift:78:1 external:AppKit.NSMenu.init
+unmodelled: App/Menu/MenuLanguageFollower.swift:29:1 external:Observation.withObservationTracking
+unmodelled: App/Overlay/MissionControlObserver.swift:49:1 external:Foundation.NotificationCenter.removeObserver
+unmodelled: App/Overlay/OverlayCardRenderer.swift:27:1 external:SwiftUI.NSHostingView.init
+unmodelled: App/Overlay/OverlayCardView.swift:21:1 external:SwiftUI.VerseCardView.contextMenu
+unmodelled: App/Overlay/OverlayCardView.swift:22:1 external:SwiftUI.Toggle.init
+unmodelled: App/Overlay/OverlayCardView.swift:23:1 external:SwiftUI.Button.init
+unmodelled: App/Overlay/OverlayCardView.swift:27:1 external:SwiftUI.Divider.init
+unmodelled: App/Overlay/OverlayCardView.swift:30:1 external:SwiftUI.Button.init
+unmodelled: App/Overlay/OverlayCardView.swift:33:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Overlay/OverlayCardView.swift:41:1 external:SwiftUI.Menu.init
+unmodelled: App/Overlay/OverlayCardView.swift:43:1 external:SwiftUICore.Text.init
+unmodelled: App/Overlay/OverlayCardView.swift:45:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Overlay/OverlayCardView.swift:46:1 external:SwiftUI.Button.init
+unmodelled: App/Overlay/OverlayCardView.swift:66:1 external:SwiftUICore.Binding.init
+unmodelled: App/Overlay/OverlayFrameGeometry.swift:20:3 external:CoreFoundation.-
+unmodelled: App/Overlay/OverlayFrameGeometry.swift:21:3 external:CoreFoundation.-
+unmodelled: App/Overlay/OverlayFrameGeometry.swift:23:1 external:CoreFoundation.CGRect.init
+unmodelled: App/Overlay/OverlayFrameSaver.swift:26:1 external:Dispatch.DispatchQueue.asyncAfter
+unmodelled: App/Overlay/OverlayFrameSaver.swift:26:2 external:Dispatch.+
+unmodelled: App/Overlay/OverlayFrameSaver.swift:26:3 external:Dispatch.DispatchTime.now
+unmodelled: App/Overlay/OverlayFrameSaver.swift:35:1 external:Dispatch.DispatchWorkItem.cancel
+unmodelled: App/Overlay/OverlayFrameSaver.swift:36:1 external:Dispatch.DispatchWorkItem.init
+unmodelled: App/Overlay/OverlayFrameSaver.swift:45:1 external:Dispatch.DispatchWorkItem.cancel
+unmodelled: App/Overlay/OverlayFrameTracker.swift:111:1 external:AppKit.OverlayPanel.setFrame
+unmodelled: App/Overlay/OverlayFrameTracker.swift:45:1 external:ObjectiveC.init
+unmodelled: App/Overlay/OverlayFrameTracker.swift:60:1 external:Foundation.NotificationCenter.removeObserver
+unmodelled: App/Overlay/OverlayFrameTracker.swift:70:1 external:AppKit.OverlayPanel.setFrame
+unmodelled: App/Overlay/OverlayPanel.swift:28:2 external:AppKit.NSResponder.mouseDown
+unmodelled: App/Overlay/OverlayPanel.swift:51:3 external:CoreGraphics.CGWindowLevelForKey
+unmodelled: App/Overlay/OverlayPanel.swift:52:1 external:AppKit.Level.init
+unmodelled: App/Overlay/OverlayScreen.swift:50:1 external:CoreGraphics.CGRect.intersection
+unmodelled: App/Overlay/OverlayScreen.swift:52:1 external:CoreFoundation.*
+unmodelled: App/Overlay/OverlayScreen.swift:63:1 external:CoreFoundation.CGRect.init
+unmodelled: App/Overlay/OverlayScreen.swift:65:1 external:CoreFoundation.CGSize.init
+unmodelled: App/Overlay/OverlayVisibility.swift:32:1 external:AppKit.NSPanel.orderBack
+unmodelled: App/Overlay/OverlayVisibility.swift:39:1 external:AppKit.NSPanel.orderOut
+unmodelled: App/Overlay/OverlayVisibility.swift:48:1 external:AppKit.NSAnimationContext.runAnimationGroup
+unmodelled: App/Overlay/OverlayVisibility.swift:50:1 external:AppKit.NSPanel.animator
+unmodelled: App/Overlay/OverlayWindowController.swift:76:1 external:AppKit.OverlayPanel.setFrame
+unmodelled: App/Popover/MenuBarContentView.swift:12:1 external:SwiftUICore.VStack.init
+unmodelled: App/Popover/MenuBarContentView.swift:14:1 external:SwiftUICore.VerseCardView.frame
+unmodelled: App/Popover/MenuBarContentView.swift:16:1 external:SwiftUI.Button.init
+unmodelled: App/Popover/MenuBarContentView.swift:19:1 external:SwiftUI.Button.keyboardShortcut
+unmodelled: App/Popover/MenuBarContentView.swift:21:1 external:SwiftUI.Toggle.init
+unmodelled: App/Popover/MenuBarContentView.swift:21:3 external:SwiftUICore.Binding.init
+unmodelled: App/Popover/MenuBarContentView.swift:27:1 external:SwiftUI.Toggle.init
+unmodelled: App/Popover/MenuBarContentView.swift:27:3 external:SwiftUICore.Binding.init
+unmodelled: App/Popover/MenuBarContentView.swift:31:1 external:SwiftUICore.Toggle.disabled
+unmodelled: App/Popover/MenuBarContentView.swift:33:1 external:SwiftUI.Divider.init
+unmodelled: App/Popover/MenuBarContentView.swift:35:1 external:SwiftUI.Menu.init
+unmodelled: App/Popover/MenuBarContentView.swift:37:1 external:SwiftUICore.Text.init
+unmodelled: App/Popover/MenuBarContentView.swift:39:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Popover/MenuBarContentView.swift:40:1 external:SwiftUI.Button.init
+unmodelled: App/Popover/MenuBarContentView.swift:46:1 external:SwiftUICore.Menu.disabled
+unmodelled: App/Popover/MenuBarContentView.swift:47:1 external:SwiftUI.Button.init
+unmodelled: App/Popover/MenuBarContentView.swift:50:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Popover/MenuBarContentView.swift:52:1 external:SwiftUI.Divider.init
+unmodelled: App/Popover/MenuBarContentView.swift:54:1 external:SwiftUI.Button.init
+unmodelled: App/Popover/MenuBarContentView.swift:57:1 external:SwiftUI.Button.keyboardShortcut
+unmodelled: App/Popover/MenuBarContentView.swift:59:1 external:SwiftUI.Button.init
+unmodelled: App/Popover/MenuBarContentView.swift:63:1 external:SwiftUICore.VStack.padding
+unmodelled: App/Popover/MenuBarContentView.swift:64:1 external:SwiftUICore.View.frame
+unmodelled: App/Popover/MenuBarController.swift:102:1 external:AppKit.NSPopover.performClose
+unmodelled: App/Popover/MenuBarController.swift:32:1 external:AppKit.NSPopover.init
+unmodelled: App/Popover/MenuBarController.swift:33:1 external:SwiftUI.NSHostingController.init
+unmodelled: App/Popover/MenuBarController.swift:37:1 external:ObjectiveC.init
+unmodelled: App/Popover/MenuBarController.swift:43:1 external:AppKit.NSStatusBarButton.sendAction
+unmodelled: App/Popover/MenuBarController.swift:60:1 external:Dispatch.DispatchQueue.asyncAfter
+unmodelled: App/Popover/MenuBarController.swift:60:2 external:Dispatch.+
+unmodelled: App/Popover/MenuBarController.swift:60:3 external:Dispatch.DispatchTime.now
+unmodelled: App/Popover/MenuBarController.swift:67:1 external:AppKit.NSPopover.performClose
+unmodelled: App/Popover/MenuBarController.swift:73:1 external:AppKit.NSApplication.activate
+unmodelled: App/Popover/MenuBarController.swift:76:1 external:SwiftUI.NSHostingController.sizeThatFits
+unmodelled: App/Popover/MenuBarController.swift:77:1 external:CoreFoundation.CGSize.init
+unmodelled: App/Popover/MenuBarController.swift:79:1 external:AppKit.NSPopover.show
+unmodelled: App/Popover/MenuBarController.swift:80:1 external:AppKit.NSWindow.makeKey
+unmodelled: App/Popover/MenuBarController.swift:96:1 external:AppKit.NSApplication.terminate
+unmodelled: App/Popover/StatusItemAppearance.swift:13:1 external:AppKit.NSImage.init
+unmodelled: App/Refresh/RefreshScheduler.swift:51:1 external:ObjectiveC.init
+unmodelled: App/Refresh/RefreshScheduler.swift:53:1 external:Foundation.NotificationCenter.addObserver
+unmodelled: App/Refresh/WidgetReloader.swift:10:1 external:WidgetKit.WidgetCenter.reloadTimelines
+unmodelled: App/Settings/About/AboutSettingsTab.swift:10:1 external:SwiftUI.Form.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:11:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:12:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:13:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:14:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/About/AboutSettingsTab.swift:14:2 external:SwiftUICore.Font.weight
+unmodelled: App/Settings/About/AboutSettingsTab.swift:15:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:16:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/About/AboutSettingsTab.swift:17:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/About/AboutSettingsTab.swift:19:1 external:SwiftUICore.VStack.padding
+unmodelled: App/Settings/About/AboutSettingsTab.swift:22:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:23:1 external:SwiftUI.Link.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:23:3 external:Foundation.URL.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:24:1 external:SwiftUI.Link.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:24:3 external:Foundation.URL.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:25:1 external:SwiftUI.Link.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:25:3 external:Foundation.URL.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:28:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:29:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:30:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/About/AboutSettingsTab.swift:31:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/About/AboutSettingsTab.swift:32:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:33:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/About/AboutSettingsTab.swift:34:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/About/AboutSettingsTab.swift:36:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:39:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:40:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/About/AboutSettingsTab.swift:41:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/About/AboutSettingsTab.swift:41:2 external:SwiftUICore.Font.weight
+unmodelled: App/Settings/About/AboutSettingsTab.swift:44:1 external:SwiftUI.Form.formStyle
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:102:1 external:SwiftUI.Form.formStyle
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:104:1 external:SwiftUICore.VStack.onChange
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:111:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:112:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:113:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:113:2 external:SwiftUICore.Font.weight
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:114:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:116:1 external:SwiftUICore.VerseCardView.frame
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:118:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:119:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:120:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:121:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:17:1 external:SwiftUICore.State.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:27:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:29:1 external:SwiftUI.Divider.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:30:1 external:SwiftUI.Form.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:31:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:32:1 external:SwiftUI.ScrollView.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:33:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:34:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:44:1 external:SwiftUICore.HStack.padding
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:48:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:49:1 external:SwiftUI.ColorPicker.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:51:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:57:1 external:SwiftUI.ColorPicker.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:59:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:67:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:69:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:70:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:71:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:74:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:76:1 external:SwiftUI.ColorPicker.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:78:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:86:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/Appearance/AppearanceSettingsTab.swift:91:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:22:1 external:SwiftUI.Picker.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:22:3 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:26:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:27:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:28:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/Appearance/FontPicker.swift:31:1 external:SwiftUI.Divider.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:33:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:34:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Appearance/FontPicker.swift:35:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Appearance/FontPicker.swift:35:2 external:SwiftUICore.Font.custom
+unmodelled: App/Settings/Appearance/FontPicker.swift:36:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:16:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:17:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:18:1 external:SwiftUICore.RoundedRectangle.init
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:19:1 external:SwiftUICore.RoundedRectangle.fill
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:20:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:21:1 external:SwiftUICore.View.overlay
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:22:1 external:SwiftUICore.RoundedRectangle.init
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:23:1 external:SwiftUICore.RoundedRectangle.strokeBorder
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:25:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:26:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:27:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:28:1 external:SwiftUICore.Text.lineLimit
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:31:1 external:SwiftUI.Button.buttonStyle
+unmodelled: App/Settings/Appearance/ThemeSwatchButton.swift:32:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:101:1 external:SwiftUI.Form.formStyle
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:102:1 external:SwiftUICore.View.safeAreaInset
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:103:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:104:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:105:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:106:1 external:AppKit.NSApplication.terminate
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:108:1 external:SwiftUICore.Button.controlSize
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:109:1 external:SwiftUICore.View.tint
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:111:1 external:SwiftUICore.HStack.padding
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:112:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:113:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:114:1 external:SwiftUICore.View.overlay
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:114:2 external:SwiftUI.Divider.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:116:1 external:SwiftUICore.View.onAppear
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:117:1 external:SwiftUI.confirmationDialog
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:119:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:125:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:129:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:133:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:26:1 external:SwiftUI.Form.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:29:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:30:1 external:SwiftUI.Picker.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:31:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:32:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:32:2 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:35:1 external:SwiftUICore.Picker.onChange
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:39:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:42:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:43:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:43:3 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:48:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:49:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:50:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:51:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:56:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:57:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:58:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:62:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:63:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:65:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:66:1 external:SwiftUICore.Toggle.disabled
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:68:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:69:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:70:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:72:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:73:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:74:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:77:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:80:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:83:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:85:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:86:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:87:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:91:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:92:1 external:SwiftUI.Label.init
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:96:1 external:SwiftUICore.Label.font
+unmodelled: App/Settings/General/GeneralSettingsTab.swift:97:1 external:SwiftUICore.View.foregroundStyle
+unmodelled: App/Settings/General/LaunchAtLogin.swift:74:1 external:Foundation.NotificationCenter.removeObserver
+unmodelled: App/Settings/General/TranslationPickerView.swift:100:1 external:SwiftUICore.RoundedRectangle.fill
+unmodelled: App/Settings/General/TranslationPickerView.swift:100:2 external:SwiftUICore.Color.opacity
+unmodelled: App/Settings/General/TranslationPickerView.swift:107:1 external:SwiftUICore.TranslationPickerPreviewContainer.padding
+unmodelled: App/Settings/General/TranslationPickerView.swift:108:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/General/TranslationPickerView.swift:117:1 external:SwiftUI.Form.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:118:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:122:1 external:SwiftUI.Form.formStyle
+unmodelled: App/Settings/General/TranslationPickerView.swift:35:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:43:1 external:SwiftUI.Picker.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:44:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/General/TranslationPickerView.swift:44:2 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:45:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:46:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/General/TranslationPickerView.swift:46:2 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:49:1 external:SwiftUI.Picker.labelsHidden
+unmodelled: App/Settings/General/TranslationPickerView.swift:50:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/General/TranslationPickerView.swift:55:1 external:SwiftUI.ScrollView.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:56:1 external:SwiftUICore.LazyVStack.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:57:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:59:1 external:SwiftUICore.TranslationRow.contentShape
+unmodelled: App/Settings/General/TranslationPickerView.swift:59:2 external:SwiftUICore.Rectangle.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:60:1 external:SwiftUICore.View.onTapGesture
+unmodelled: App/Settings/General/TranslationPickerView.swift:63:1 external:SwiftUICore.LazyVStack.padding
+unmodelled: App/Settings/General/TranslationPickerView.swift:65:1 external:SwiftUICore.ScrollView.frame
+unmodelled: App/Settings/General/TranslationPickerView.swift:66:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/General/TranslationPickerView.swift:66:2 external:SwiftUICore.RoundedRectangle.fill
+unmodelled: App/Settings/General/TranslationPickerView.swift:66:3 external:SwiftUICore.RoundedRectangle.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:66:4 external:SwiftUICore.HierarchicalShapeStyle.opacity
+unmodelled: App/Settings/General/TranslationPickerView.swift:82:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:83:1 external:SwiftUICore.Image.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:84:1 external:SwiftUICore.Image.foregroundStyle
+unmodelled: App/Settings/General/TranslationPickerView.swift:84:2 external:SwiftUICore.AnyShapeStyle.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:84:3 external:SwiftUICore.AnyShapeStyle.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:85:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:86:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:87:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/General/TranslationPickerView.swift:89:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:90:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/General/TranslationPickerView.swift:91:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/General/TranslationPickerView.swift:92:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/General/TranslationPickerView.swift:94:1 external:SwiftUI.HStack.accessibilityElement
+unmodelled: App/Settings/General/TranslationPickerView.swift:95:1 external:SwiftUI.View.accessibilityAddTraits
+unmodelled: App/Settings/General/TranslationPickerView.swift:96:1 external:SwiftUICore.ModifiedContent.padding
+unmodelled: App/Settings/General/TranslationPickerView.swift:97:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/General/TranslationPickerView.swift:98:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/General/TranslationPickerView.swift:99:1 external:SwiftUICore.RoundedRectangle.init
+unmodelled: App/Settings/SettingsView.swift:35:1 external:SwiftUICore.State.init
+unmodelled: App/Settings/SettingsView.swift:42:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/SettingsView.swift:44:1 external:SwiftUI.Divider.init
+unmodelled: App/Settings/SettingsView.swift:48:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/SettingsView.swift:71:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/SettingsWindowController.swift:100:1 external:AppKit.NSWindow.orderFrontRegardless
+unmodelled: App/Settings/SettingsWindowController.swift:105:1 external:AppKit.NSWindow.performClose
+unmodelled: App/Settings/SettingsWindowController.swift:16:1 external:CoreGraphics.NSSize.init
+unmodelled: App/Settings/SettingsWindowController.swift:34:1 external:SwiftUI.NSHostingController.init
+unmodelled: App/Settings/SettingsWindowController.swift:44:1 external:AppKit.NSWindow.init
+unmodelled: App/Settings/SettingsWindowController.swift:50:1 external:AppKit.NSWindow.setContentSize
+unmodelled: App/Settings/SettingsWindowController.swift:50:2 external:CoreGraphics.NSSize.init
+unmodelled: App/Settings/SettingsWindowController.swift:53:1 external:AppKit.NSWindow.setFrameUsingName
+unmodelled: App/Settings/SettingsWindowController.swift:55:1 external:AppKit.NSWindow.setContentSize
+unmodelled: App/Settings/SettingsWindowController.swift:55:2 external:CoreGraphics.NSSize.init
+unmodelled: App/Settings/SettingsWindowController.swift:56:1 external:AppKit.NSWindow.center
+unmodelled: App/Settings/SettingsWindowController.swift:58:1 external:AppKit.NSWindow.setFrameAutosaveName
+unmodelled: App/Settings/SettingsWindowController.swift:62:1 external:AppKit.init
+unmodelled: App/Settings/SettingsWindowController.swift:73:1 external:Foundation.NSSize.init
+unmodelled: App/Settings/SettingsWindowController.swift:97:1 external:AppKit.NSApplication.activate
+unmodelled: App/Settings/SettingsWindowController.swift:98:1 external:AppKit.NSRunningApplication.activate
+unmodelled: App/Settings/SettingsWindowController.swift:99:1 external:AppKit.NSWindow.makeKeyAndOrderFront
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:25:1 external:SwiftUI.LabeledContent.init
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:26:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:28:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:29:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:30:1 external:SwiftUICore.Text.monospacedDigit
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:31:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:42:1 external:SwiftUICore.HStack.frame
+unmodelled: App/Settings/SizePosition/NumericSettingRow.swift:44:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:102:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:111:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:119:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:121:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:122:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:123:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:126:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:127:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:128:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:129:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:133:1 external:SwiftUI.Form.formStyle
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:134:1 external:SwiftUI.View.onReceive
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:134:2 external:Foundation.NotificationCenter.publisher
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:28:2 external:CoreGraphics.CGRect.intersects
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:35:2 external:CoreGraphics.CGSize.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:55:1 external:SwiftUI.Form.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:57:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:60:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:62:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:63:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:64:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:67:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:68:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:69:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:70:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:74:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:77:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:85:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:92:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:94:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:95:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:96:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/SizePosition/SizePositionSettingsTab.swift:99:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:100:1 external:CoreFoundation./
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:101:2 external:CoreFoundation.CGPoint.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:101:3 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:101:4 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:102:2 external:CoreFoundation.CGPoint.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:102:3 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:102:4 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:33:1 external:CoreGraphics.CGSize.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:42:1 external:CoreFoundation.-
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:43:1 external:CoreGraphics.CGPoint.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:43:3 external:CoreFoundation.-
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:57:1 external:CoreGraphics.CGRect.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:68:1 external:CoreGraphics.CGRect.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:79:1 external:CoreGraphics.CGRect.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:80:1 external:CoreFoundation.-
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:81:1 external:CoreFoundation.-
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:90:2 external:_DarwinFoundation1.floor
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:90:4 external:CoreFoundation.-
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:91:2 external:_DarwinFoundation1.floor
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGrid.swift:91:4 external:CoreFoundation.-
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:22:1 external:SwiftUICore.Canvas.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:23:1 external:SwiftUICore.Canvas.aspectRatio
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:23:2 external:CoreFoundation./
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:24:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:25:1 external:SwiftUICore.View.overlay
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:26:1 external:SwiftUICore.GeometryReader.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:27:1 external:SwiftUICore.Rectangle.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:28:1 external:SwiftUICore.Rectangle.fill
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:29:1 external:SwiftUICore.View.contentShape
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:29:2 external:SwiftUICore.Rectangle.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:30:1 external:SwiftUICore.View.gesture
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:33:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:34:1 external:SwiftUI.View.accessibilityLabel
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:35:1 external:SwiftUI.ModifiedContent<>.accessibilityHint
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:40:1 external:CoreFoundation./
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:42:1 external:SwiftUICore.GraphicsContext.fill
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:43:1 external:SwiftUICore.Path.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:43:2 external:CoreFoundation.CGRect.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:44:1 external:SwiftUICore.GraphicsContext.Shading.color
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:44:2 external:SwiftUI.Color.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:50:1 external:SwiftUICore.GraphicsContext.fill
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:51:1 external:SwiftUICore.Path.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:52:1 external:SwiftUICore.GraphicsContext.Shading.color
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:52:2 external:SwiftUICore.Color.opacity
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:58:1 external:SwiftUICore.Path.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:59:1 external:SwiftUICore.GraphicsContext.fill
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:59:2 external:SwiftUICore.GraphicsContext.Shading.color
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:59:3 external:SwiftUICore.Color.opacity
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:60:1 external:SwiftUICore.GraphicsContext.stroke
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:60:2 external:SwiftUICore.GraphicsContext.Shading.color
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:65:1 external:CoreGraphics.CGRect.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:65:2 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:65:3 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:65:4 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:65:5 external:CoreFoundation.*
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:70:1 external:SwiftUI.DragGesture.init
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:71:1 external:SwiftUICore.DragGesture.onChanged
+unmodelled: App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:72:1 external:SwiftUICore.Gesture.onEnded
+unmodelled: App/Settings/TabBar.swift:14:1 external:SwiftUI.ViewThatFits.init
+unmodelled: App/Settings/TabBar.swift:18:1 external:SwiftUICore.ViewThatFits.padding
+unmodelled: App/Settings/TabBar.swift:19:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/TabBar.swift:20:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/TabBar.swift:21:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/TabBar.swift:26:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/TabBar.swift:27:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/TabBar.swift:57:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/TabBar.swift:58:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/TabBar.swift:59:1 external:SwiftUICore.Image.init
+unmodelled: App/Settings/TabBar.swift:60:1 external:SwiftUICore.Image.font
+unmodelled: App/Settings/TabBar.swift:60:2 external:SwiftUICore.Font.system
+unmodelled: App/Settings/TabBar.swift:62:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/TabBar.swift:63:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/TabBar.swift:66:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/TabBar.swift:67:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/TabBar.swift:68:1 external:SwiftUICore.View.foregroundStyle
+unmodelled: App/Settings/TabBar.swift:69:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/TabBar.swift:70:1 external:SwiftUICore.RoundedRectangle.init
+unmodelled: App/Settings/TabBar.swift:71:1 external:SwiftUICore.RoundedRectangle.fill
+unmodelled: App/Settings/TabBar.swift:71:2 external:SwiftUICore.Color.opacity
+unmodelled: App/Settings/TabBar.swift:74:1 external:SwiftUICore.View.contentShape
+unmodelled: App/Settings/TabBar.swift:74:2 external:SwiftUICore.Rectangle.init
+unmodelled: App/Settings/TabBar.swift:76:1 external:SwiftUI.Button.help
+unmodelled: App/Settings/TabBar.swift:77:1 external:SwiftUI.View.accessibilityLabel
+unmodelled: App/Settings/TabBar.swift:78:1 external:SwiftUI.ModifiedContent.buttonStyle
+unmodelled: App/Settings/VerseChanges/IntField.swift:32:1 external:SwiftUI.LabeledContent.init
+unmodelled: App/Settings/VerseChanges/IntField.swift:33:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/VerseChanges/IntField.swift:34:1 external:SwiftUI.TextField.init
+unmodelled: App/Settings/VerseChanges/IntField.swift:35:1 external:SwiftUICore.TextField.frame
+unmodelled: App/Settings/VerseChanges/IntField.swift:36:1 external:SwiftUI.View.textFieldStyle
+unmodelled: App/Settings/VerseChanges/IntField.swift:37:1 external:SwiftUICore.View.multilineTextAlignment
+unmodelled: App/Settings/VerseChanges/IntField.swift:38:1 external:SwiftUICore.View.monospacedDigit
+unmodelled: App/Settings/VerseChanges/IntField.swift:39:1 external:SwiftUI.View.focused
+unmodelled: App/Settings/VerseChanges/IntField.swift:40:1 external:SwiftUI.View.onSubmit
+unmodelled: App/Settings/VerseChanges/IntField.swift:41:1 external:SwiftUICore.View.onChange
+unmodelled: App/Settings/VerseChanges/IntField.swift:44:1 external:SwiftUICore.View.onAppear
+unmodelled: App/Settings/VerseChanges/IntField.swift:45:1 external:SwiftUICore.View.onChange
+unmodelled: App/Settings/VerseChanges/IntField.swift:49:1 external:SwiftUI.Stepper.init
+unmodelled: App/Settings/VerseChanges/IntField.swift:54:1 external:SwiftUI.Stepper.labelsHidden
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:14:1 external:SwiftUI.Form.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:15:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:21:2 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:27:2 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:31:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:33:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:34:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:35:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:38:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:39:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:40:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:41:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/VerseChanges/VerseChangesSettingsTab.swift:48:1 external:SwiftUI.Form.formStyle
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:31:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:32:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:35:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:38:1 external:SwiftUI.Menu.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:39:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:42:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:47:1 external:SwiftUI.Menu.menuStyle
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:48:1 external:SwiftUICore.View.fixedSize
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:50:1 external:SwiftUI.HStack.alert
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:52:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:55:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/ImportExport/InterchangeControls.swift:57:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/ImportExport/PoolIOPanels.swift:18:1 external:UniformTypeIdentifiers.UTType.init
+unmodelled: App/Settings/Verses/ImportExport/PoolIOPanels.swift:28:2 external:AppKit.NSOpenPanel.runModal
+unmodelled: App/Settings/Verses/ImportExport/PoolIOPanels.swift:42:2 external:AppKit.NSSavePanel.runModal
+unmodelled: App/Settings/Verses/ImportExport/PoolIOPanels.swift:53:1 external:ObjectiveC.NSAlert.init
+unmodelled: App/Settings/Verses/ImportExport/PoolIOPanels.swift:56:1 external:AppKit.NSAlert.addButton
+unmodelled: App/Settings/Verses/ImportExport/PoolIOPanels.swift:57:1 external:AppKit.NSAlert.runModal
+unmodelled: App/Settings/Verses/ImportExport/PoolIOPanels.swift:9:1 external:UniformTypeIdentifiers.UTType.init
+unmodelled: App/Settings/Verses/ImportExport/PoolImportExport.swift:43:1 external:Foundation.URL.startAccessingSecurityScopedResource
+unmodelled: App/Settings/Verses/ImportExport/PoolImportExport.swift:44:1 external:Foundation.URL.stopAccessingSecurityScopedResource
+unmodelled: App/Settings/Verses/ImportExport/PoolInterchange.swift:46:1 external:Foundation.URL.deletingPathExtension
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:102:1 external:SwiftUI.List.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:106:1 external:SwiftUICore.List.background
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:107:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:108:1 external:SwiftUI.Button.keyboardShortcut
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:109:1 external:SwiftUICore.View.opacity
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:110:1 external:SwiftUICore.View.allowsHitTesting
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:111:1 external:SwiftUI.View.accessibilityHidden
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:123:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:124:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:125:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:126:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:127:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:128:1 external:SwiftUICore.Text.multilineTextAlignment
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:129:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:130:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:132:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:141:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:142:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:143:1 external:SwiftUICore.Text.monospacedDigit
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:144:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:145:1 external:SwiftUICore.Text.frame
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:146:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:147:1 external:SwiftUICore.Text.lineLimit
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:148:1 external:SwiftUICore.View.truncationMode
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:149:1 external:SwiftUICore.View.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:30:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:31:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:32:1 external:SwiftUI.Toggle.toggleStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:34:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:36:1 external:SwiftUI.Divider.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:38:1 external:SwiftUI.Divider.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:41:1 external:SwiftUICore.HStack.frame
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:43:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:44:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:45:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:46:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:47:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:48:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:51:1 external:SwiftUICore.VStack.onChange
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:55:1 external:SwiftUICore.View.onChange
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:63:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:64:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:65:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:66:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:70:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:72:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:78:1 external:SwiftUI.List.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:79:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:85:1 external:SwiftUICore.Group.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:87:1 external:SwiftUI.List.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:88:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:98:1 external:SwiftUICore.Group.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:27:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:28:1 external:SwiftUI.Picker.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:29:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:29:2 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:30:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:30:2 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:32:1 external:SwiftUI.Picker.pickerStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:33:1 external:SwiftUI.View.labelsHidden
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:34:1 external:SwiftUI.View.accessibilityLabel
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolDiscoverySection.swift:35:1 external:SwiftUICore.ModifiedContent.fixedSize
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift:30:1 external:Foundation.String.trimmingCharacters
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift:46:1 external:Foundation.String.trimmingCharacters
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:100:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:28:1 external:SwiftUICore.State.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:32:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:33:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:34:1 external:SwiftUI.TextField.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:35:1 external:SwiftUI.TextField.textFieldStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:37:1 external:SwiftUI.ProgressView.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:38:1 external:SwiftUICore.ProgressView.controlSize
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:41:1 external:SwiftUICore.HStack.onChange
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:43:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:44:1 external:SwiftUI.Toggle.toggleStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:47:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:49:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:50:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:51:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:52:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:53:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:54:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:57:1 external:SwiftUICore.VStack.onDisappear
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:68:1 external:SwiftUI.List.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:69:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:70:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:71:1 external:SwiftUI.Toggle.labelsHidden
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:72:1 external:SwiftUI.View.accessibilityLabel
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:73:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:74:1 external:SwiftUICore.Text.fontWeight
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:75:1 external:SwiftUICore.Text.fixedSize
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:76:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:77:1 external:SwiftUICore.Text.lineLimit
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:78:1 external:SwiftUICore.View.truncationMode
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:79:1 external:SwiftUICore.View.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:86:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:87:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:88:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:89:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:90:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:91:1 external:SwiftUICore.Text.multilineTextAlignment
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:92:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:93:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:95:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/Verses/PoolEditor/OmnibarText.swift:16:2 external:Foundation.String.trimmingCharacters
+unmodelled: App/Settings/Verses/PoolEditor/OmnibarText.swift:18:1 external:Foundation.Substring.trimmingCharacters
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorModel.swift:87:2 external:Foundation.==
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorModel.swift:89:2 external:Foundation.==
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:106:1 external:SwiftUICore.PoolRuleTable.frame
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:111:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:112:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:113:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:114:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:114:2 external:SwiftUICore.Font.weight
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:115:1 external:SwiftUICore.Text.monospacedDigit
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:116:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:117:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:118:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:123:1 external:SwiftUI.Label.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:124:1 external:SwiftUICore.Label.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:125:1 external:SwiftUICore.View.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:127:1 external:SwiftUI.Label.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:128:1 external:SwiftUICore.Label.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:129:1 external:SwiftUICore.View.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:131:1 external:SwiftUICore.EmptyView.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:136:1 external:SwiftUICore.VStack.padding
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:143:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:144:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:145:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:146:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:147:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:148:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:150:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:151:1 external:SwiftUICore.View.padding
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:152:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:153:1 external:SwiftUICore.RoundedRectangle.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:154:1 external:SwiftUICore.RoundedRectangle.fill
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:154:2 external:SwiftUICore.HierarchicalShapeStyle.opacity
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:157:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:158:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:159:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:33:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:35:1 external:SwiftUI.Divider.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:36:1 external:SwiftUI.ScrollView.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:37:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:44:1 external:SwiftUICore.VStack.padding
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:46:1 external:SwiftUI.Divider.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:49:1 external:SwiftUICore.VStack.frame
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:54:1 external:SwiftUICore.View.background
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:55:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:56:1 external:SwiftUI.Button.keyboardShortcut
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:57:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:58:1 external:SwiftUICore.View.opacity
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:59:1 external:SwiftUI.View.accessibilityHidden
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:65:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:66:1 external:SwiftUI.TextField.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:68:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:70:1 external:SwiftUI.TextField.textFieldStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:71:1 external:SwiftUICore.View.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:71:2 external:SwiftUICore.Font.weight
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:72:1 external:SwiftUICore.View.disabled
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:75:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:76:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:77:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:80:1 external:SwiftUICore.VStack.padding
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:85:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:93:1 external:SwiftUICore.ReferenceOmnibar.disabled
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:95:1 external:SwiftUI.Toggle.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:96:1 external:SwiftUI.Toggle.toggleStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:97:1 external:SwiftUICore.View.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:98:1 external:SwiftUICore.View.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorView.swift:99:1 external:SwiftUICore.View.disabled
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:12:1 external:CoreGraphics.NSSize.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:14:1 external:CoreGraphics.NSSize.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:29:1 external:SwiftUI.NSHostingController.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:35:1 external:AppKit.NSWindow.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:42:1 external:AppKit.NSWindow.setContentSize
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:43:1 external:AppKit.NSWindow.center
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:45:1 external:AppKit.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:67:1 external:AppKit.NSApplication.activate
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:68:1 external:AppKit.NSRunningApplication.activate
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:69:1 external:AppKit.NSWindow.makeKeyAndOrderFront
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:70:1 external:AppKit.NSWindow.orderFrontRegardless
+unmodelled: App/Settings/Verses/PoolEditor/PoolEditorWindowController.swift:75:1 external:AppKit.NSWindow.performClose
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:22:1 external:SwiftUICore.Group.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:33:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:34:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:35:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:36:1 external:SwiftUICore.Text.frame
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:37:1 external:SwiftUICore.View.multilineTextAlignment
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:42:1 external:SwiftUI.Table.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:43:1 external:SwiftUI.TableColumn.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:44:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:46:1 external:SwiftUI.TableColumn.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:47:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:48:1 external:SwiftUICore.Text.monospacedDigit
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:49:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:51:1 external:SwiftUI.TableColumn.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:56:1 external:SwiftUI.Table.onDeleteCommand
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:66:1 external:SwiftUI.Picker.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:67:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:67:2 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:68:1 external:SwiftUICore.Text.tag
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:68:2 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:70:1 external:SwiftUI.Picker.labelsHidden
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:71:1 external:SwiftUI.View.accessibilityLabel
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:72:1 external:SwiftUI.ModifiedContent.pickerStyle
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:73:1 external:SwiftUICore.View.controlSize
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:74:1 external:SwiftUICore.View.frame
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:75:1 external:SwiftUICore.View.disabled
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:81:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Verses/PoolEditor/PoolRuleTable.swift:82:3 external:Foundation.==
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:28:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:29:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:30:1 external:SwiftUI.TextField.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:31:1 external:SwiftUI.TextField.textFieldStyle
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:32:1 external:SwiftUI.View.focused
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:33:1 external:SwiftUI.View.onSubmit
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:34:1 external:SwiftUICore.View.onChange
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:35:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:36:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:36:2 external:Foundation.String.trimmingCharacters
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:47:1 external:SwiftUICore.VStack.onChange
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:52:1 external:SwiftUI.ScrollView.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:53:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:54:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:55:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:58:1 external:SwiftUI.Button.buttonStyle
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:59:1 external:SwiftUICore.View.controlSize
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:67:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:68:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:69:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:70:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:71:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:78:1 external:Foundation.String.trimmingCharacters
+unmodelled: App/Settings/Verses/PoolList.swift:25:1 external:Foundation.==
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:100:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:106:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:107:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:110:1 external:SwiftUICore.Image.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:111:1 external:SwiftUICore.Image.foregroundStyle
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:113:1 external:SwiftUI.Button.buttonStyle
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:114:1 external:SwiftUI.View.accessibilityLabel
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:115:1 external:SwiftUI.ModifiedContent<>.accessibilityHint
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:116:1 external:SwiftUI.ModifiedContent<>.accessibilityAddTraits
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:118:1 external:SwiftUICore.VStack.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:119:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:120:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:121:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:122:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:124:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:126:1 external:SwiftUICore.HStack.contentShape
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:126:2 external:SwiftUICore.Rectangle.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:127:1 external:SwiftUICore.View.tag
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:51:1 external:SwiftUI.Form.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:54:1 external:SwiftUI.Section.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:55:1 external:SwiftUI.List.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:58:1 external:SwiftUICore.List.frame
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:59:1 external:SwiftUI.View.listStyle
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:61:1 external:SwiftUICore.HStack.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:62:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:63:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:64:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:65:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:68:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:69:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:71:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:72:1 external:SwiftUICore.Button.disabled
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:75:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:77:1 external:SwiftUICore.Text.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:78:1 external:SwiftUICore.Text.font
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:79:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:82:1 external:SwiftUI.Form.formStyle
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:83:1 external:SwiftUICore.View.onAppear
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:88:1 external:SwiftUI.confirmationDialog
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:90:1 external:SwiftUICore.Binding.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:92:1 external:SwiftUI.Button.init
+unmodelled: App/Settings/Verses/VersesSettingsTab.swift:96:1 external:SwiftUI.Button.init
+unmodelled: App/Shared/Controls/InlineNumericField.swift:41:1 external:SwiftUICore.HStack.init
+unmodelled: App/Shared/Controls/InlineNumericField.swift:43:1 external:SwiftUI.TextField.init
+unmodelled: App/Shared/Controls/InlineNumericField.swift:44:1 external:SwiftUI.TextField.textFieldStyle
+unmodelled: App/Shared/Controls/InlineNumericField.swift:45:1 external:SwiftUICore.View.font
+unmodelled: App/Shared/Controls/InlineNumericField.swift:46:1 external:SwiftUICore.View.monospacedDigit
+unmodelled: App/Shared/Controls/InlineNumericField.swift:47:1 external:SwiftUICore.View.multilineTextAlignment
+unmodelled: App/Shared/Controls/InlineNumericField.swift:48:1 external:SwiftUICore.View.frame
+unmodelled: App/Shared/Controls/InlineNumericField.swift:49:1 external:SwiftUI.View.focused
+unmodelled: App/Shared/Controls/InlineNumericField.swift:50:1 external:SwiftUI.View.onSubmit
+unmodelled: App/Shared/Controls/InlineNumericField.swift:51:1 external:SwiftUICore.View.onChange
+unmodelled: App/Shared/Controls/InlineNumericField.swift:54:1 external:SwiftUICore.View.onAppear
+unmodelled: App/Shared/Controls/InlineNumericField.swift:55:1 external:SwiftUICore.View.onChange
+unmodelled: App/Shared/Controls/InlineNumericField.swift:59:1 external:SwiftUICore.Text.init
+unmodelled: App/Shared/Controls/InlineNumericField.swift:60:1 external:SwiftUICore.Text.font
+unmodelled: App/Shared/Controls/InlineNumericField.swift:61:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Shared/Controls/InlineNumericField.swift:62:1 external:SwiftUICore.Text.frame
+unmodelled: App/Shared/Controls/InlineNumericField.swift:63:1 external:SwiftUICore.View.opacity
+unmodelled: App/Shared/Controls/InlineNumericField.swift:66:1 external:SwiftUICore.HStack.fixedSize
+unmodelled: App/Shared/Controls/InlineNumericField.swift:71:1 external:SwiftUI.Stepper.init
+unmodelled: App/Shared/Controls/InlineNumericField.swift:76:1 external:SwiftUI.Stepper.labelsHidden
+unmodelled: App/Shared/Controls/InlineNumericField.swift:77:1 external:SwiftUICore.View.controlSize
+unmodelled: App/Shared/Controls/NumericInput.swift:20:1 external:_DarwinFoundation1.pow
+unmodelled: App/Shared/Controls/NumericInput.swift:43:1 external:Foundation.String.init
+unmodelled: App/Shared/Controls/NumericInput.swift:8:2 external:Foundation.String.trimmingCharacters
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:30:1 external:SwiftUI.ViewThatFits.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:38:1 external:SwiftUI.LabeledContent.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:39:1 external:SwiftUICore.HStack.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:42:1 external:SwiftUICore.View.frame
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:46:1 external:SwiftUICore.HStack.frame
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:48:1 external:SwiftUICore.Text.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:54:1 external:SwiftUICore.VStack.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:55:1 external:SwiftUI.LabeledContent.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:58:1 external:SwiftUICore.Text.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:60:1 external:SwiftUICore.HStack.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:71:1 external:SwiftUI.Slider.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:72:1 external:SwiftUICore.Binding.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:78:1 external:SwiftUICore.Slider.controlSize
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:83:1 external:SwiftUICore.Text.init
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:84:1 external:SwiftUICore.Text.font
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:85:1 external:SwiftUICore.Text.monospacedDigit
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:86:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Shared/Controls/SliderSettingRow.swift:87:1 external:SwiftUICore.Text.frame
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:13:2 external:AppKit.NSSavePanel.runModal
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:27:1 external:AppKit.NSApplication.activate
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:28:1 external:AppKit.NSRunningApplication.activate
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:42:1 external:ObjectiveC.NSAlert.init
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:49:2 external:AppKit.NSAlert.runModal
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:54:1 external:ObjectiveC.NSAlert.init
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:58:1 external:AppKit.NSAlert.addButton
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:59:1 external:AppKit.NSAlert.runModal
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:64:1 external:ObjectiveC.NSAlert.init
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:70:2 external:AppKit.NSAlert.runModal
+unmodelled: App/Shared/KeptCopies/KeptCopyPanels.swift:76:1 external:AppKit.NSAlert.addButton
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:16:1 external:SwiftUI.Section.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:17:1 external:SwiftUICore.ForEach.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:40:1 external:SwiftUICore.VStack.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:41:1 external:SwiftUI.Label.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:42:1 external:SwiftUICore.Text.font
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:42:2 external:SwiftUICore.Text.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:44:1 external:SwiftUICore.Image.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:45:1 external:SwiftUICore.Image.symbolRenderingMode
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:46:1 external:SwiftUI.Image.accessibilityHidden
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:48:1 external:SwiftUICore.Text.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:49:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:50:1 external:SwiftUICore.Text.fixedSize
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:51:1 external:SwiftUICore.HStack.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:52:1 external:SwiftUICore.Spacer.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:53:1 external:SwiftUI.Button.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:56:1 external:SwiftUI.Button.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:59:1 external:SwiftUICore.VStack.padding
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:60:1 external:SwiftUI.confirmationDialog
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:61:1 external:SwiftUI.Button.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:62:1 external:SwiftUI.Button.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:64:1 external:SwiftUICore.Text.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:66:1 external:SwiftUI.alert
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:68:1 external:SwiftUICore.Binding.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:70:1 external:SwiftUI.Button.init
+unmodelled: App/Shared/KeptCopies/KeptCopySection.swift:72:1 external:SwiftUICore.Text.init
+unmodelled: App/Shared/Windows/AppWindows.swift:40:2 external:AppKit.NSApplication.setActivationPolicy
+unmodelled: Shared/Localization/Localization.swift:12:1 external:Foundation.String.init
+unmodelled: Shared/Localization/LocalizedKeySet.swift:28:1 external:Foundation.String.init
+unmodelled: Shared/Localization/Plurals.swift:54:1 external:Foundation.String.init
+unmodelled: Shared/Platform/AppGroup.swift:18:1 external:Security.SecTaskCreateFromSelf
+unmodelled: Shared/Platform/AppGroup.swift:19:1 external:Security.SecTaskCopyValueForEntitlement
+unmodelled: Shared/Platform/JSONIngest.swift:123:1 external:Foundation.Bundle.url
+unmodelled: Shared/Platform/JSONIngest.swift:135:1 external:Foundation.JSONDecoder.decode
+unmodelled: Shared/Platform/JSONIngest.swift:135:2 external:Foundation.JSONDecoder.init
+unmodelled: Shared/Platform/JSONIngest.swift:172:1 external:Foundation.JSONDecoder.decode
+unmodelled: Shared/Platform/JSONIngest.swift:172:2 external:Foundation.JSONDecoder.init
+unmodelled: Shared/Platform/JSONIngest.swift:173:1 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Platform/JSONIngest.swift:173:2 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Platform/JSONIngest.swift:174:1 external:Foundation.JSONDecoder.decode
+unmodelled: Shared/Platform/JSONIngest.swift:174:2 external:Foundation.JSONDecoder.init
+unmodelled: Shared/Platform/JSONIngest.swift:175:1 external:Foundation.JSONDecoder.decode
+unmodelled: Shared/Platform/JSONIngest.swift:175:2 external:Foundation.JSONDecoder.init
+unmodelled: Shared/Platform/JSONIngest.swift:95:1 external:Foundation.Data.init
+unmodelled: Shared/Platform/JSONIngest.swift:97:1 external:Foundation.JSONDecoder.decode
+unmodelled: Shared/Platform/JSONIngest.swift:97:2 external:Foundation.JSONDecoder.init
+unmodelled: Shared/Platform/KeptCopy.swift:39:1 external:Foundation.PropertyListSerialization.data
+unmodelled: Shared/Platform/SharedDefaults.swift:105:1 external:Foundation.NSLock.withLock
+unmodelled: Shared/Platform/SharedDefaults.swift:117:1 external:Foundation.Date.init
+unmodelled: Shared/Platform/SharedDefaults.swift:42:1 external:Foundation.UUID.init
+unmodelled: Shared/Platform/SharedDefaults.swift:99:1 external:ObjectiveC.NSLock.init
+unmodelled: Shared/Settings/AppSettings.swift:119:1 external:CoreGraphics.CGRect.init
+unmodelled: Shared/Settings/FontChoice.swift:69:3 external:unknown.FontChoice.SystemDesign.init
+unmodelled: Shared/Settings/FontChoice.swift:69:4 external:unknown.FontChoice.SystemDesign.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:11:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:12:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:13:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:14:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:23:1 external:SwiftUICore.Color.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:32:1 external:_DarwinFoundation1.cos
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:33:1 external:_DarwinFoundation1.sin
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:34:1 external:SwiftUICore.UnitPoint.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:34:2 external:CoreFoundation.-
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:34:4 external:CoreFoundation.-
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:35:1 external:SwiftUICore.UnitPoint.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:35:2 external:CoreFoundation.+
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:35:4 external:CoreFoundation.+
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:36:1 external:SwiftUICore.LinearGradient.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:8:1 external:SwiftUI.NSColor.init
+unmodelled: Shared/Settings/GradientTheme+SwiftUI.swift:9:1 external:AppKit.NSColor.usingColorSpace
+unmodelled: Shared/Settings/StoredSettings.swift:17:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/StoredSettings.swift:182:1 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Settings/StoredSettings.swift:182:2 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Settings/StoredSettings.swift:18:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/StoredSettings.swift:19:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/StoredSettings.swift:20:1 external:CoreFoundation.Double.init
+unmodelled: Shared/Settings/StoredSettings.swift:25:1 external:CoreGraphics.CGRect.init
+unmodelled: Shared/Translations/TranslationCatalog.swift:106:1 external:ObjectiveC.NSLock.init
+unmodelled: Shared/Translations/TranslationCatalog.swift:120:1 external:Foundation.NSLock.lock
+unmodelled: Shared/Translations/TranslationCatalog.swift:121:1 external:Foundation.NSLock.unlock
+unmodelled: Shared/Translations/TranslationCatalog.swift:127:1 external:Foundation.NSLock.lock
+unmodelled: Shared/Translations/TranslationCatalog.swift:128:1 external:Foundation.NSLock.unlock
+unmodelled: Shared/Translations/TranslationCatalog.swift:138:1 external:Foundation.NSLock.lock
+unmodelled: Shared/Translations/TranslationCatalog.swift:139:1 external:Foundation.NSLock.unlock
+unmodelled: Shared/Translations/TranslationCatalog.swift:149:1 external:Foundation.NSLock.lock
+unmodelled: Shared/Translations/TranslationCatalog.swift:150:1 external:Foundation.NSLock.unlock
+unmodelled: Shared/Translations/TranslationCatalog.swift:177:2 external:Foundation.Bundle.init
+unmodelled: Shared/Translations/TranslationCatalog.swift:184:1 external:Foundation.Bundle.init
+unmodelled: Shared/Verses/BibleCanon.swift:102:1 external:Foundation.NSLock.lock
+unmodelled: Shared/Verses/BibleCanon.swift:103:1 external:Foundation.NSLock.unlock
+unmodelled: Shared/Verses/BibleCanon.swift:110:1 external:Foundation.NSLock.lock
+unmodelled: Shared/Verses/BibleCanon.swift:111:1 external:Foundation.NSLock.unlock
+unmodelled: Shared/Verses/BibleCanon.swift:126:2 external:Foundation.Bundle.init
+unmodelled: Shared/Verses/BibleCanon.swift:87:1 external:ObjectiveC.NSLock.init
+unmodelled: Shared/Verses/BibleCanon.swift:95:1 external:Foundation.NSLock.lock
+unmodelled: Shared/Verses/BibleCanon.swift:96:1 external:Foundation.NSLock.unlock
+unmodelled: Shared/Verses/Pools/PoolDocument.swift:152:1 external:Foundation.String.replacingOccurrences
+unmodelled: Shared/Verses/Pools/PoolDocument.swift:179:1 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Verses/Pools/PoolDocument.swift:181:1 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Verses/Pools/PoolExport.swift:40:1 external:Foundation.Data.init
+unmodelled: Shared/Verses/Pools/PoolFileBytes.swift:19:1 external:Foundation.FileHandle.init
+unmodelled: Shared/Verses/Pools/PoolFileBytes.swift:20:1 external:Foundation.FileHandle.close
+unmodelled: Shared/Verses/Pools/PoolFileBytes.swift:21:2 external:Foundation.FileHandle.read
+unmodelled: Shared/Verses/Pools/PoolFileBytes.swift:21:4 external:Foundation.Data.init
+unmodelled: Shared/Verses/Pools/PoolFileBytes.swift:28:1 external:Foundation.String.init
+unmodelled: Shared/Verses/Pools/PoolFileBytes.swift:42:1 external:Foundation.Data.makeIterator
+unmodelled: Shared/Verses/Pools/PoolNaming.swift:25:1 external:Foundation.String.trimmingCharacters
+unmodelled: Shared/Verses/Pools/PoolNaming.swift:41:2 external:Foundation.CharacterSet.contains
+unmodelled: Shared/Verses/Pools/PoolNaming.swift:41:3 external:Foundation.CharacterSet.contains
+unmodelled: Shared/Verses/Pools/PoolNaming.swift:44:2 external:Foundation.String.trimmingCharacters
+unmodelled: Shared/Verses/Pools/PoolNaming.swift:51:1 external:Foundation.String.trimmingCharacters
+unmodelled: Shared/Verses/Pools/PoolTextFormat.swift:109:1 external:Foundation.Substring.trimmingCharacters
+unmodelled: Shared/Verses/Pools/PoolTextFormat.swift:52:2 external:Foundation.Substring.trimmingCharacters
+unmodelled: Shared/Verses/Pools/VersePool.swift:102:1 external:Foundation.UUID.init
+unmodelled: Shared/Verses/Pools/VersePool.swift:129:1 external:Foundation.UUID.init
+unmodelled: Shared/Verses/Pools/VersePool.swift:141:1 external:Foundation.UUID.init
+unmodelled: Shared/Verses/Pools/VersePool.swift:89:1 external:Foundation.UUID.init
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:102:2 external:Foundation.==
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:126:3 external:Foundation.==
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:132:2 external:Foundation.==
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:142:2 external:Foundation.==
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:148:1 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:148:2 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:220:1 external:Foundation.UUID.init
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:233:1 external:unknown.VersePool.init
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:233:2 external:unknown.VersePool.init
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:85:1 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Verses/Pools/VersePoolStore.swift:85:2 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Verses/ReferenceParser.swift:130:1 external:Foundation.String.contains
+unmodelled: Shared/Verses/ReferenceParser.swift:152:1 external:Foundation.String.trimmingCharacters
+unmodelled: Shared/Verses/ReferenceParser.swift:193:1 external:Foundation.Substring.trimmingCharacters
+unmodelled: Shared/Verses/ReferenceParser.swift:204:1 external:Foundation.String.trimmingCharacters
+unmodelled: Shared/Verses/ReferenceParser.swift:222:1 external:Foundation.String.folding
+unmodelled: Shared/Verses/ReferenceParser.swift:63:1 external:Foundation.String.trimmingCharacters
+unmodelled: Shared/Verses/RefreshTiming.swift:18:1 external:Foundation.Date.timeIntervalSince
+unmodelled: Shared/Verses/RefreshTiming.swift:48:1 external:Foundation.Date.addingTimeInterval
+unmodelled: Shared/Verses/RefreshTiming.swift:49:5 external:Foundation.Date.addingTimeInterval
+unmodelled: Shared/Verses/ShuffleBag+Storage.swift:101:3 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Verses/ShuffleBag+Storage.swift:101:4 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Verses/ShuffleBag+Storage.swift:128:1 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Verses/ShuffleBag+Storage.swift:128:2 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Verses/ShuffleBag.swift:111:1 external:Foundation.Data.base64EncodedString
+unmodelled: Shared/Verses/ShuffleBag.swift:111:2 external:Foundation.Data.init
+unmodelled: Shared/Verses/ShuffleBag.swift:116:1 external:Foundation.Data.init
+unmodelled: Shared/Verses/ShuffleBag.swift:123:1 external:Foundation.withUnsafeBytes
+unmodelled: Shared/Verses/VerseCache.swift:91:1 external:Foundation.JSONEncoder.encode
+unmodelled: Shared/Verses/VerseCache.swift:91:2 external:Foundation.JSONEncoder.init
+unmodelled: Shared/Verses/VerseCardView.swift:111:1 external:SwiftUICore.VerseCardView.frame
+unmodelled: Shared/Verses/VerseCardView.swift:123:1 external:SwiftUICore.VerseCardView.frame
+unmodelled: Shared/Verses/VerseCardView.swift:135:1 external:SwiftUICore.VerseCardView.frame
+unmodelled: Shared/Verses/VerseCardView.swift:150:1 external:CoreGraphics.CGRect.init
+unmodelled: Shared/Verses/VerseCardView.swift:161:1 external:SwiftUICore.VerseCardView.frame
+unmodelled: Shared/Verses/VerseCardView.swift:18:1 external:SwiftUICore.GeometryReader.init
+unmodelled: Shared/Verses/VerseCardView.swift:21:2 external:CoreFoundation.*
+unmodelled: Shared/Verses/VerseCardView.swift:25:1 external:SwiftUICore.ZStack.init
+unmodelled: Shared/Verses/VerseCardView.swift:28:1 external:SwiftUICore.VStack.init
+unmodelled: Shared/Verses/VerseCardView.swift:28:2 external:CoreFoundation.*
+unmodelled: Shared/Verses/VerseCardView.swift:29:1 external:SwiftUICore.Spacer.init
+unmodelled: Shared/Verses/VerseCardView.swift:31:1 external:SwiftUICore.Text.init
+unmodelled: Shared/Verses/VerseCardView.swift:32:1 external:SwiftUICore.Text.font
+unmodelled: Shared/Verses/VerseCardView.swift:33:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: Shared/Verses/VerseCardView.swift:34:1 external:SwiftUICore.Text.multilineTextAlignment
+unmodelled: Shared/Verses/VerseCardView.swift:35:1 external:SwiftUICore.View.minimumScaleFactor
+unmodelled: Shared/Verses/VerseCardView.swift:36:1 external:SwiftUICore.View.lineLimit
+unmodelled: Shared/Verses/VerseCardView.swift:37:1 external:SwiftUICore.View.shadow
+unmodelled: Shared/Verses/VerseCardView.swift:37:2 external:SwiftUICore.Color.opacity
+unmodelled: Shared/Verses/VerseCardView.swift:40:1 external:SwiftUICore.Text.init
+unmodelled: Shared/Verses/VerseCardView.swift:41:1 external:SwiftUICore.Text.font
+unmodelled: Shared/Verses/VerseCardView.swift:42:1 external:SwiftUICore.Text.tracking
+unmodelled: Shared/Verses/VerseCardView.swift:43:1 external:SwiftUICore.Text.foregroundStyle
+unmodelled: Shared/Verses/VerseCardView.swift:43:2 external:SwiftUICore.Color.opacity
+unmodelled: Shared/Verses/VerseCardView.swift:44:1 external:SwiftUICore.Text.multilineTextAlignment
+unmodelled: Shared/Verses/VerseCardView.swift:45:1 external:SwiftUICore.View.minimumScaleFactor
+unmodelled: Shared/Verses/VerseCardView.swift:46:1 external:SwiftUICore.View.lineLimit
+unmodelled: Shared/Verses/VerseCardView.swift:47:1 external:SwiftUICore.View.shadow
+unmodelled: Shared/Verses/VerseCardView.swift:47:2 external:SwiftUICore.Color.opacity
+unmodelled: Shared/Verses/VerseCardView.swift:50:1 external:SwiftUICore.Spacer.init
+unmodelled: Shared/Verses/VerseCardView.swift:52:1 external:SwiftUICore.VStack.padding
+unmodelled: Shared/Verses/VerseCardView.swift:53:1 external:SwiftUICore.View.frame
+unmodelled: Shared/Verses/VerseCardView.swift:55:1 external:SwiftUICore.ZStack.frame
+unmodelled: Shared/Verses/VerseCardView.swift:56:1 external:SwiftUICore.View.clipShape
+unmodelled: Shared/Verses/VerseCardView.swift:56:2 external:SwiftUICore.RoundedRectangle.init
+unmodelled: Shared/Verses/VerseCardView.swift:57:1 external:SwiftUICore.View.opacity
+unmodelled: Shared/Verses/VerseCardView.swift:65:1 external:SwiftUICore.Font.system
+unmodelled: Shared/Verses/VerseCardView.swift:68:1 external:SwiftUICore.Font.custom
+unmodelled: Shared/Verses/VerseCardView.swift:76:1 external:SwiftUICore.Font.system
+unmodelled: Shared/Verses/VerseCardView.swift:78:1 external:SwiftUICore.Font.weight
+unmodelled: Shared/Verses/VerseCardView.swift:78:2 external:SwiftUICore.Font.custom
+unmodelled: Shared/Verses/VerseCardView.swift:97:1 external:SwiftUICore.VerseCardView.frame
+unmodelled: Shared/Verses/VerseSearch.swift:38:1 external:Foundation.String.contains
+unmodelled: Shared/Verses/VerseSearch.swift:77:1 external:Foundation.String.folding
+unmodelled: Widget/BibliadaWidgetBundle.swift:22:1 external:WidgetKit.StaticConfiguration.init
+unmodelled: Widget/BibliadaWidgetBundle.swift:31:1 external:SwiftUI.VerseWidgetEntryView.containerBackground
+unmodelled: Widget/BibliadaWidgetBundle.swift:35:1 external:WidgetKit.StaticConfiguration.configurationDisplayName
+unmodelled: Widget/BibliadaWidgetBundle.swift:36:1 external:WidgetKit.WidgetConfiguration.description
+unmodelled: Widget/BibliadaWidgetBundle.swift:37:1 external:WidgetKit.WidgetConfiguration.supportedFamilies
+unmodelled: Widget/BibliadaWidgetBundle.swift:38:1 external:WidgetKit.WidgetConfiguration.containerBackgroundRemovable
+unmodelled: Widget/VerseTimelineProvider.swift:85:1 external:WidgetKit.Timeline.init
+unmodelled: Widget/VerseTimelineProvider.swift:85:2 external:WidgetKit.TimelineReloadPolicy.after
+unmodelled: Widget/VerseWidgetEntryView.swift:19:1 external:SwiftUICore.VerseCardView.overlay
+unmodelled: Widget/VerseWidgetEntryView.swift:20:1 external:SwiftUICore.GeometryReader.init
+unmodelled: Widget/VerseWidgetEntryView.swift:21:1 external:SwiftUICore.Color.onAppear
+unmodelled: Widget/VerseWidgetEntryView.swift:22:1 external:os.Logger.info
+unmodelled: Widget/VerseWidgetEntryView.swift:35:1 external:os.Logger.init

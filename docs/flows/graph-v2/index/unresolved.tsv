@@ -1,5 +1,4 @@
 kind	callsite	symbol	effect_kind	line	reason
-call	App/Launch/FirstLaunchFlag.swift:18:1				stored_closure
 call	App/Launch/LaunchSequence.swift:18:1				stored_closure
 call	App/Launch/LaunchSequence.swift:19:1				stored_closure
 call	App/Launch/LaunchSequence.swift:20:1				stored_closure
@@ -46,12 +45,6 @@ call	App/Refresh/SettingsChangeObserver.swift:35:1				stored_closure
 call	App/Refresh/SettingsChangeObserver.swift:37:1				stored_closure
 call	App/Refresh/SettingsChangeObserver.swift:44:1				stored_closure
 call	App/Refresh/WidgetReloader.swift:14:1				stored_closure
-call	App/Settings/About/AboutSettingsTab.swift:14:2				stored_closure
-call	App/Settings/About/AboutSettingsTab.swift:41:2				stored_closure
-call	App/Settings/Appearance/AppearanceSettingsTab.swift:113:2				stored_closure
-call	App/Settings/General/TranslationPickerView.swift:66:4				stored_closure
-call	App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:52:2				stored_closure
-call	App/Settings/SizePosition/WidgetGrid/WidgetGridPicker.swift:59:3				stored_closure
 call	App/Settings/Verses/ImportExport/PoolInterchange.swift:107:1				stored_closure
 call	App/Settings/Verses/ImportExport/PoolInterchange.swift:165:2				stored_closure
 call	App/Settings/Verses/ImportExport/PoolInterchange.swift:31:1				stored_closure
@@ -59,53 +52,44 @@ call	App/Settings/Verses/ImportExport/PoolInterchange.swift:43:1				stored_closu
 call	App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:156:1				stored_closure
 call	App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:162:1				stored_closure
 call	App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift:67:1				runtime_value
-call	App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift:30:1				stored_closure
 call	App/Settings/Verses/PoolEditor/Discovery/PoolSearchModel.swift:56:1				stored_closure
 call	App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:107:1				stored_closure
 call	App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift:112:1				stored_closure
-call	App/Settings/Verses/PoolEditor/PoolEditorView.swift:114:2				stored_closure
-call	App/Settings/Verses/PoolEditor/PoolEditorView.swift:154:2				stored_closure
-call	App/Settings/Verses/PoolEditor/PoolEditorView.swift:71:2				stored_closure
 call	App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift:81:1				stored_closure
-call	App/Settings/Verses/VersesSettingsTab.swift:68:2				stored_closure
 call	App/Shared/KeptCopies/KeptCopies.swift:139:1				stored_closure
-call	App/Shared/KeptCopies/KeptCopies.swift:157:4				stored_closure
 call	App/Shared/KeptCopies/KeptCopies.swift:164:1				stored_closure
 call	App/Shared/KeptCopies/KeptCopies.swift:169:1				stored_closure
 call	App/Shared/KeptCopies/KeptCopies.swift:171:1				stored_closure
 call	App/Shared/KeptCopies/KeptCopies.swift:195:1				runtime_value
 call	App/Shared/KeptCopies/KeptCopies.swift:205:1				stored_closure
-call	App/Shared/Windows/AppWindows.swift:46:1				stored_closure
 call	App/Shared/Windows/AppWindows.swift:49:1				stored_closure
 call	App/Shared/Windows/AppWindows.swift:56:1				stored_closure
 call	Shared/Platform/JSONIngest.swift:101:1				runtime_value
 call	Shared/Platform/JSONIngest.swift:56:1				stored_closure
-call	Shared/Platform/KeptCopy.swift:51:3				runtime_value
+call	Shared/Platform/KeptCopy.swift:51:2				runtime_value
 call	Shared/Platform/KeptCopy.swift:54:1				runtime_value
-call	Shared/Platform/KeptCopy.swift:64:3				runtime_value
+call	Shared/Platform/KeptCopy.swift:64:2				runtime_value
 call	Shared/Platform/KeptCopy.swift:65:1				runtime_value
 call	Shared/Platform/SharedDefaults.swift:107:1				runtime_value
 call	Shared/Platform/SharedDefaults.swift:55:1				stored_closure
 call	Shared/Platform/SharedDefaults.swift:72:1				stored_closure
 call	Shared/Verses/Pools/PoolExport.swift:44:1				runtime_value
 call	Shared/Verses/Pools/PoolFileBytes.swift:71:1				runtime_value
-call	Shared/Verses/ShuffleBag+Storage.swift:108:5				stored_closure
-call	Shared/Verses/ShuffleBag+Storage.swift:113:5				stored_closure
+call	Shared/Verses/ShuffleBag+Storage.swift:108:3				stored_closure
+call	Shared/Verses/ShuffleBag+Storage.swift:113:3				stored_closure
 call	Shared/Verses/ShuffleBag+Storage.swift:118:1				stored_closure
 call	Shared/Verses/ShuffleBag+Storage.swift:129:1				stored_closure
 call	Shared/Verses/ShuffleBag+Storage.swift:82:1				stored_closure
 call	Shared/Verses/ShuffleBag+Storage.swift:97:1				stored_closure
-call	Shared/Verses/ShuffleBag.swift:221:3				runtime_value
+call	Shared/Verses/ShuffleBag.swift:221:2				runtime_value
 call	Shared/Verses/VerseCache.swift:66:1				stored_closure
-call	Shared/Verses/VerseCache.swift:72:3				stored_closure
+call	Shared/Verses/VerseCache.swift:72:2				stored_closure
 call	Shared/Verses/VerseCache.swift:77:1				stored_closure
-call	Shared/Verses/VerseCache.swift:85:5				stored_closure
-call	Shared/Verses/VerseCache.swift:90:3				stored_closure
+call	Shared/Verses/VerseCache.swift:85:3				stored_closure
+call	Shared/Verses/VerseCache.swift:90:2				stored_closure
 call	Shared/Verses/VerseCache.swift:92:1				stored_closure
-call	Shared/Verses/VerseCardView.swift:37:3				stored_closure
-call	Shared/Verses/VerseCardView.swift:47:3				stored_closure
 call	Shared/Verses/VerseProvider.swift:49:1				stored_closure
-call	Shared/Verses/VerseSearch.swift:34:5				stored_closure
+call	Shared/Verses/VerseSearch.swift:34:3				stored_closure
 call	Widget/VerseTimelineProvider.swift:50:2				stored_closure
 call	Widget/VerseTimelineProvider.swift:55:2				runtime_value
 call	Widget/VerseTimelineProvider.swift:60:2				runtime_value
@@ -119,4 +103,14 @@ call	Widget/WidgetTimeline.swift:59:1				runtime_value
 call	Widget/WidgetTimeline.swift:62:3				runtime_value
 target		App/Overlay/OverlayFrameTracker.swift#OverlayFrameTracker.init(panel:frameSaver:screen:storedFrame:screenChanges:)	context	46	runtime_value
 target		App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.init(service:activations:)	context	61	runtime_value
+target		App/Settings/Verses/ImportExport/PoolImportExport.swift#PoolFileAccess.write(_:to:)	writes	55	runtime_value
+target		App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.write(_:to:)	writes	19	runtime_value
+target		Shared/Platform/JSONIngest.swift#JSONIngest.bundledResource(_:named:in:as:)	reads	123	runtime_value
+target		Shared/Platform/KeptCopy.swift#KeptCopy.discard(in:key:backupKey:read:replace:)	deletes	63	runtime_value
+target		Shared/Platform/KeptCopy.swift#KeptCopy.discard(in:key:backupKey:read:replace:)	reads	64	runtime_value
+target		Shared/Platform/KeptCopy.swift#KeptCopy.find(in:key:backupKey:read:)	reads	50	runtime_value
+target		Shared/Platform/KeptCopy.swift#KeptCopy.find(in:key:backupKey:read:)	reads	53	runtime_value
+target		Shared/Platform/SharedDefaults.swift#SharedDefaults.init(suiteName:probeKey:processID:probeToken:makeDefaults:)	calls	43	runtime_value
+target		Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:)	deletes	75	runtime_value
+target		Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:)	reads	74	runtime_value
 target		Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:)	writes	73	runtime_value
