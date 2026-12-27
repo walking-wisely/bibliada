@@ -23,3 +23,19 @@ struct FirstLaunchFlag: EffectWrapper {
         store.set(StoredValue(true), forKey: Self.key)
     }
 }
+
+extension FirstLaunchFlag {
+    /// How long Settings waits on a first launch, so activation does not silently no-op that early.
+    static let settingsOpenDelay: TimeInterval = 0.3
+
+    /// Decides once whether this is the first launch; when it is, records that at once and schedules
+    /// `openSettings` after `settingsOpenDelay`. Returns whether it was the first launch.
+    @MainActor
+    func begin(on scheduler: any Scheduler, openSettings: @escaping @MainActor @Sendable () -> Void) -> Bool {
+        guard isFirstLaunch else { return false }
+        markLaunched()
+        _ = scheduler.schedule(after: Self.settingsOpenDelay, openSettings)
+        return true
+    }
+}
+

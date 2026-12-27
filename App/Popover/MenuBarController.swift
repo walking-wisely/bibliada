@@ -54,12 +54,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         popover.delegate = self
         popover.contentViewController = hostingController
 
-        // Activation silently no-ops this early in `applicationDidFinishLaunching`,
-        // leaving the window behind other apps, so opening is delayed.
-        if isFirstLaunch {
-            firstLaunchFlag.markLaunched()
-            _ = scheduler.schedule(after: 0.3) { [weak self] in self?.openSettings() }
-        }
+        _ = firstLaunchFlag.begin(on: scheduler) { [weak self] in self?.openSettings() }
     }
 
     /// Closes the popover if shown, otherwise activates the app, sizes the popover and shows it.

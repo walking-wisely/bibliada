@@ -49,6 +49,7 @@ struct MenuLanguageFollowerTests {
         defer { suite.drop() }
         let store = SettingsStore(defaults: suite.defaults, isShared: true)
         store.settings.language = .en
+        await store.flush()
         var applied: [AppLanguage] = []
         let follower = MenuLanguageFollower(settingsStore: store) { applied.append($0) }
         let other = SettingsStore(defaults: suite.defaults, isShared: true)
