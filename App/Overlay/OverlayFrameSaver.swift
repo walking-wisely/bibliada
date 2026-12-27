@@ -15,29 +15,30 @@ final class OverlayFrameSaver {
     /// Reads the panel's current frame in screen coordinates.
     private let currentFrame: () -> CGRect
     /// Runs a pending save once the quiet period has passed, unless it is cancelled first.
-    private let schedule: (DispatchWorkItem) -> Void
+    private let scheduler: any Scheduler
     /// Save due after the last move or resize; nil when none is pending.
-    private var pendingSave: DispatchWorkItem?
+    private var pendingSave: ScheduledTask?
 
-    /// Saves to `settingsStore`; `schedule` runs a pending save, by default 0.4 s later on the main queue.
+    /// The quiet period before a scheduled save runs, in seconds.
+    static let quietPeriod: TimeInterval = 0.4
+
+    /// Saves to `settingsStore`; `scheduler` runs a pending save `quietPeriod` seconds later.
     init(
         settingsStore: SettingsStore,
         currentFrame: @escaping () -> CGRect,
-        schedule: @escaping (DispatchWorkItem) -> Void = { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: $0) }
+        scheduler: any Scheduler = LiveScheduler()
     ) {
         self.settingsStore = settingsStore
         self.currentFrame = currentFrame
-        self.schedule = schedule
+        self.scheduler = scheduler
     }
 
     /// Saves the frame after a short quiet period, replacing any pending save.
     func scheduleSave() {
         pendingSave?.cancel()
-        let work = DispatchWorkItem { [weak self] in
+        pendingSave = scheduler.schedule(after: Self.quietPeriod) { [weak self] in
             self?.saveNow()
         }
-        pendingSave = work
-        schedule(work)
     }
 
     /// Drops a scheduled save without writing.

@@ -30,6 +30,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settingsOpener = SettingsOpener()
     /// The kept copies of data the stores could not read; nil until launch finishes.
     private var keptCopies: KeptCopies?
+    /// The stores launch builds from; nil until the defaults are resolved.
+    private var launchInputs: LaunchInputs?
+    /// The workspace, panels and widget reload the launch calls.
+    private let services: any SystemServices
+    /// The timers launch waits on.
+    private let scheduler: any Scheduler
+
+    /// Launches over `services` and `scheduler`, the real ones unless a test hands in others.
+    init(services: any SystemServices = LiveSystemServices(), scheduler: any Scheduler = LiveScheduler()) {
+        self.services = services
+        self.scheduler = scheduler
+        super.init()
+    }
+
+    /// The stores and cache launch builds everything else from.
+    private struct LaunchInputs {
+        /// The settings store.
+        let settingsStore: SettingsStore
+        /// The pool store.
+        let poolStore: VersePoolStore
+        /// The verse cache.
+        let cache: VerseCache
+    }
 
     /// Shows the menu-bar item loading, resolves the shared defaults off the main actor, then launches.
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -68,76 +91,113 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.toolTip = phase.toolTip(in: language)
     }
 
-    /// Wires up and starts the main menu and its language, app state, menu-bar controller, Settings opener and ⌘Q monitor, then imports held pool files.
+    /// Keeps the stores, then runs the launch steps after the defaults in `LaunchStep` order.
     private func launch(settingsStore: SettingsStore, poolStore: VersePoolStore, cache: VerseCache) {
-        self.settingsStore = settingsStore
-        self.poolStore = poolStore
-        let openSettings: () -> Void = { [weak self] in self?.menuBarController?.openSettings() }
-        MainMenu.install(language: settingsStore.settings.language, openSettings: openSettings)
-        menuLanguageFollower = MenuLanguageFollower(settingsStore: settingsStore) {
-            MainMenu.install(language: $0, openSettings: openSettings)
+        launchInputs = LaunchInputs(settingsStore: settingsStore, poolStore: poolStore, cache: cache)
+        LaunchStep.run(on: scheduler) { [weak self] in self?.perform($0) }
+    }
+
+    /// Does the work of one step after the defaults are resolved.
+    private func perform(_ step: LaunchStep) {
+        guard let inputs = launchInputs else { return }
+        let settingsStore = inputs.settingsStore
+        let poolStore = inputs.poolStore
+        let cache = inputs.cache
+        switch step {
+        case .showLoadingItem, .resolveDefaults:
+            break
+        case .keepStores:
+            self.settingsStore = settingsStore
+            self.poolStore = poolStore
+        case .installMainMenu:
+            MainMenu.install(language: settingsStore.settings.language, openSettings: openSettings)
+        case .followMenuLanguage:
+            let openSettings = openSettings
+            menuLanguageFollower = MenuLanguageFollower(settingsStore: settingsStore) {
+                MainMenu.install(language: $0, openSettings: openSettings)
+            }
+        case .buildAppState:
+            appState = makeAppState(settingsStore: settingsStore, poolStore: poolStore, cache: cache)
+        case .buildKeptCopies:
+            keptCopies = Self.makeKeptCopies(settingsStore: settingsStore, poolStore: poolStore, verseCache: cache)
+        case .startAppState:
+            appState?.start()
+        case .buildMenuBarController:
+            guard let appState, let keptCopies else { return }
+            let statusItem = statusItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+            self.statusItem = statusItem
+            menuBarController = MenuBarController(
+                statusItem: statusItem,
+                appState: appState,
+                settingsStore: settingsStore,
+                poolStore: poolStore,
+                makeSettingsWindow: { [windows] initialTab in
+                    SettingsWindowController(
+                        settingsStore: settingsStore,
+                        poolStore: poolStore,
+                        keptCopies: keptCopies,
+                        windows: windows,
+                        search: { await VerseSearch.shared.search($0, translationID: $1) },
+                        initialTab: initialTab
+                    )
+                },
+                firstLaunchFlag: FirstLaunchFlag(),
+                scheduler: scheduler
+            )
+        case .markItemReady:
+            if let statusItem { Self.apply(.ready, to: statusItem, language: settingsStore.settings.language) }
+        case .showKeptCopyAlerts:
+            if let keptCopies {
+                KeptCopyPanels.presentLaunchAlerts(of: keptCopies, language: settingsStore.settings.language)
+            }
+        case .attachSettingsOpener:
+            settingsOpener.attach { [weak self] in self?.menuBarController?.openSettings() }
+        case .installQuitShortcut:
+            quitShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [windows] event in
+                windows.handleKeyDown(event)
+            }
+        case .importHeldPoolFiles:
+            let held = pendingPoolFiles
+            pendingPoolFiles = []
+            if !held.isEmpty {
+                PoolImportExport.handleOpen(urls: held, store: poolStore, settings: settingsStore)
+            }
         }
+    }
+
+    /// Opens Settings through the menu-bar controller once it exists.
+    private var openSettings: () -> Void {
+        { [weak self] in self?.menuBarController?.openSettings() }
+    }
+
+    /// Builds the verse state over the stores, with its overlay factory.
+    private func makeAppState(settingsStore: SettingsStore, poolStore: VersePoolStore, cache: VerseCache) -> AppState {
         let provider = VerseProvider(
             activePool: { @MainActor in poolStore.activePool(settings: settingsStore.settings) },
             verseCache: VerseCache(),
             shuffleBag: ShuffleBagStore()
         )
-        let appState = AppState(
+        let scheduler = scheduler
+        let workspaceCenter = services.workspaceNotificationCenter()
+        return AppState(
             settings: { settingsStore.settings },
             cachedVerse: { cache.load() },
             bundledVerse: { VerseProvider.bundledRandom(enabledTranslations: $0) },
             nextVerse: { await provider.nextVerse(enabledTranslations: $0) },
             now: { Date() },
-            sleep: { try await Task.sleep(for: $0) },
-            notificationCenter: NSWorkspace.shared.notificationCenter,
-            widgetReloader: WidgetReloader(),
+            sleep: { try await scheduler.sleep(for: $0) },
+            notificationCenter: workspaceCenter,
+            widgetReloader: WidgetReloader(services: services),
             makeOverlayController: { appState in
                 OverlayWindowController(
                     settingsStore: settingsStore,
                     poolStore: poolStore,
-                    workspaceNotificationCenter: NSWorkspace.shared.notificationCenter,
+                    workspaceNotificationCenter: workspaceCenter,
                     currentVerse: { [unowned appState] in appState.verse },
                     refreshNow: { [unowned appState] in appState.refreshNow() }
                 )
             }
         )
-        self.appState = appState
-        let keptCopies = Self.makeKeptCopies(settingsStore: settingsStore, poolStore: poolStore, verseCache: cache)
-        self.keptCopies = keptCopies
-        appState.start()
-        let statusItem = statusItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        self.statusItem = statusItem
-        menuBarController = MenuBarController(
-            statusItem: statusItem,
-            appState: appState,
-            settingsStore: settingsStore,
-            poolStore: poolStore,
-            makeSettingsWindow: { [windows] initialTab in
-                SettingsWindowController(
-                    settingsStore: settingsStore,
-                    poolStore: poolStore,
-                    keptCopies: keptCopies,
-                    windows: windows,
-                    search: { await VerseSearch.shared.search($0, translationID: $1) },
-                    initialTab: initialTab
-                )
-            },
-            firstLaunchFlag: FirstLaunchFlag()
-        )
-        Self.apply(.ready, to: statusItem, language: settingsStore.settings.language)
-        // Activation silently no-ops this early in launch, so the alerts wait as the first-launch window does.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            KeptCopyPanels.presentLaunchAlerts(of: keptCopies, language: settingsStore.settings.language)
-        }
-        settingsOpener.attach { [weak self] in self?.menuBarController?.openSettings() }
-        quitShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [windows] event in
-            windows.handleKeyDown(event)
-        }
-        let held = pendingPoolFiles
-        pendingPoolFiles = []
-        if !held.isEmpty {
-            PoolImportExport.handleOpen(urls: held, store: poolStore, settings: settingsStore)
-        }
     }
 
     /// The kept copies of the four stores, saved through the save panel and marked in standard defaults.

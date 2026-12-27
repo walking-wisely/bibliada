@@ -16,8 +16,8 @@ struct OverlayFrameSaverTests {
         let store: SettingsStore
         /// The frame the saver reads as the panel's.
         var frame = CGRect(x: 10, y: 20, width: 300, height: 200)
-        /// Saves handed to the scheduler, oldest first.
-        var queued: [DispatchWorkItem] = []
+        /// Holds the saves until `runQueued()`.
+        let scheduler = ManualScheduler()
         /// The saver under test.
         private(set) var saver: OverlayFrameSaver!
 
@@ -28,14 +28,12 @@ struct OverlayFrameSaverTests {
             saver = OverlayFrameSaver(
                 settingsStore: store,
                 currentFrame: { [unowned self] in frame },
-                schedule: { [unowned self] in queued.append($0) }
+                scheduler: scheduler
             )
         }
 
-        /// Runs the queued saves that were not cancelled, as the main queue would.
-        func runQueued() {
-            for item in queued where !item.isCancelled { item.perform() }
-        }
+        /// Runs the queued saves that were not cancelled.
+        func runQueued() { scheduler.runDue() }
     }
 
     @Test func aScheduledSaveWritesNothingUntilItsQuietPeriodPasses() {
@@ -44,6 +42,7 @@ struct OverlayFrameSaverTests {
 
         rig.saver.scheduleSave()
         #expect(rig.store.settings.overlayFrame == AppSettings.default.overlayFrame)
+        #expect(rig.scheduler.pendingDelays == [0.4])
 
         rig.runQueued()
         #expect(rig.store.settings.overlayFrame == rig.frame)
@@ -56,7 +55,7 @@ struct OverlayFrameSaverTests {
         rig.saver.scheduleSave()
         rig.frame.origin.x = 400
         rig.saver.scheduleSave()
-        rig.queued.first?.perform()
+        #expect(rig.scheduler.pendingDelays == [0.4])
         #expect(rig.store.settings.overlayFrame == AppSettings.default.overlayFrame)
 
         rig.runQueued()

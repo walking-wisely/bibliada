@@ -191,7 +191,7 @@ struct AppStateTests {
         #expect(await eventually { h.reloads.kinds.count == 1 })
         await settle()
 
-        #expect(h.reloads.kinds == [WidgetReloader().kind])
+        #expect(h.reloads.kinds == [WidgetReloader(reloadTimelines: { _ in }).kind])
         #expect(h.state.verse == h.cache.load()?.verse)
         #expect(h.state.lastFetchDate == h.clock.now)
     }
