@@ -1,0 +1,36 @@
+rules:
+  - id: effects-file-manager
+    languages: [swift]
+    severity: ERROR
+    message: FileManager is named outside FileAccess
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bFileManager\b'
+  - id: effects-data-contents-of
+    languages: [swift]
+    severity: ERROR
+    message: Data(contentsOf:) outside FileAccess
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bData\(contentsOf:'
+  - id: effects-write-to
+    languages: [swift]
+    severity: ERROR
+    message: write(to:) outside FileAccess
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\.write\(to:'
+  - id: effects-url-session
+    languages: [swift]
+    severity: ERROR
+    message: URLSession is named; the app is offline
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bURLSession\b'
+  - id: effects-process
+    languages: [swift]
+    severity: ERROR
+    message: Process is named; the app runs no subprocess
+    paths:
+      exclude: ["**/Live*.swift", "Tests/**"]
+    pattern-regex: '(?m)^(?:(?!//).)*\bProcess\b'

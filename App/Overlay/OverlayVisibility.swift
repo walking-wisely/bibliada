@@ -1,8 +1,11 @@
 import AppKit
 
-/// Decides whether the overlay panel is shown: it is visible only when the user
-/// has it switched on and Mission Control is not covering the desktop. Owns the
-/// panel's ordering and alpha.
+/// Decides whether the overlay panel is shown, and owns the panel's ordering and alpha.
+///
+/// After `show()` the panel is ordered in, and opaque unless Mission Control covers the desktop;
+/// while it does, the panel stays ordered in but fades to transparent, and fades back when it
+/// ends. After `hide()` the panel is ordered out whatever the suppression, and ending a
+/// suppression does not bring it back.
 @MainActor
 final class OverlayVisibility {
     /// Panel whose ordering and alpha this owns.

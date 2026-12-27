@@ -20,7 +20,7 @@ covers:
 ## Open the Verses tab
 
 - Comes after: the person opens Settings and picks the Verses tab.
-- Does: lists `allPools` (Curated, rebuilt from `curated-references.json`, then the stored pools), each with its resolved verse count; a filled circle marks `activePool(settings:)`. On appear, highlights the active pool's row.
+- Does: lists `allPools` (Curated, rebuilt from `curated-references.json`, then the stored pools), each with its resolved verse count; a filled circle marks `activePool(settings:)`. On appear, highlights the active pool's row when that pool is stored, else Curated (`PoolList.initialSelection`). A pool with a blank name is listed as "Untitled Pool" (`PoolNaming`).
 - Runs as: app process, main actor, the person's user.
 - Reads / writes: reads `versePools.v1` (loaded once at `VersePoolStore` init) and `activePoolID` from the settings blob; resolves every pool's rules against `canon.json` on each render.
 - State move: none.
@@ -44,7 +44,7 @@ covers:
 ## Delete a pool
 
 - Comes after: a user pool is highlighted; button disabled for Curated.
-- Does: asks for confirmation, removes the pool, clears `activePoolID` if it was active, clears the highlight. Editor windows already open on it stay open.
+- Does: asks for confirmation, removes the pool, clears `activePoolID` if it was active, clears the highlight. Editor windows already open on it stay open and say it was deleted.
 - Runs as: app process, main actor.
 - Reads / writes: writes `versePools.v1`, and the settings blob when it was active.
 - State move: stored pools: n → n−1; active: that pool → Curated.

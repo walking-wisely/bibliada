@@ -30,7 +30,18 @@ struct CodableRect: Codable {
 ///
 /// Released versions wrote this format, so decoding must accept every older shape: keys added
 /// later are optional, and the legacy `frequency` and `enabledTranslationIDs` keys still migrate.
-struct StoredSettings: Codable {
+/// Keys it does not know are ignored. Data that is not a JSON object decodes to `nil`.
+///
+/// Settings are the person's own choices, so an object is read field by field: a field that cannot
+/// be read, because its value has the wrong type or one the decoding rejects, or because a required
+/// key is absent, falls back and every other field keeps its stored value. A field that falls back
+/// takes the value it gets when its key is absent, or for a required key the value in
+/// `AppSettings.default`; a legacy key that cannot be read, when it is read, counts for the field it
+/// migrates to. `decodeReportingFallbacks(_:)` says whether any field fell back. A value the codec
+/// maps on purpose, such as an unknown font design to the default font, is not a fallback.
+///
+/// Encoding writes the current keys only, and decoding its output gives back the same `AppSettings`.
+struct StoredSettings: SalvagingCodable {
     /// Stored as `theme`; required.
     var theme: GradientTheme
     /// Stored as `refreshMinutes`; when absent it comes from the legacy `frequency` key, else the default.
@@ -60,45 +71,42 @@ struct StoredSettings: Codable {
     /// Stored as `clickThrough`; required, so it is still written.
     var clickThrough: Bool
 
-    /// Decodes any released settings shape, filling or migrating keys older versions lack.
+    /// Whether a field could not be read and fell back when this value was decoded; false when
+    /// built from `AppSettings`. Not stored.
+    let fellBack: Bool
+
+    /// The same as `fellBack`.
+    var leftSomethingOut: Bool { fellBack }
+
+    /// Decodes any released settings shape field by field, filling or migrating keys older versions lack.
     init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        theme = try container.decode(GradientTheme.self, forKey: .theme)
+        let fields = FieldReader(try decoder.container(keyedBy: CodingKeys.self))
+        let defaults = AppSettings.default
+        theme = fields.required(.theme, else: defaults.theme)
         // Absent before font choice shipped.
-        font = try container.decodeIfPresent(FontChoice.self, forKey: .font) ?? .default
-        overlayEnabled = try container.decode(Bool.self, forKey: .overlayEnabled)
-        overlayFrame = try container.decode(CodableRect.self, forKey: .overlayFrame)
-        fontScale = try container.decode(Double.self, forKey: .fontScale)
-        showReference = try container.decode(Bool.self, forKey: .showReference)
+        font = fields.optional(FontChoice.self, .font) ?? .default
+        overlayEnabled = fields.required(.overlayEnabled, else: defaults.overlayEnabled)
+        overlayFrame = fields.required(.overlayFrame, else: CodableRect(defaults.overlayFrame))
+        fontScale = fields.required(.fontScale, else: defaults.fontScale)
+        showReference = fields.required(.showReference, else: defaults.showReference)
         // Older blobs hold a set `enabledTranslationIDs`; take its first id.
-        if let single = try container.decodeIfPresent(String.self, forKey: .translationID) {
-            translationID = single
-        } else if let legacySet = try container.decodeIfPresent(Set<String>.self, forKey: .enabledTranslationIDs), let first = legacySet.sorted().first {
-            translationID = first
-        } else {
-            translationID = BundledTranslations.defaultID
-        }
+        translationID = fields.optional(String.self, .translationID)
+            ?? fields.optional(Set<String>.self, .enabledTranslationIDs)?.sorted().first
+            ?? BundledTranslations.defaultID
         // Absent before the language switch shipped.
-        language = try container.decodeIfPresent(AppLanguage.self, forKey: .language) ?? .systemDefault
+        language = fields.optional(AppLanguage.self, .language) ?? .systemDefault
         // Absent before verse pools shipped; nil means the curated pool.
-        activePoolID = try container.decodeIfPresent(UUID.self, forKey: .activePoolID)
-        cornerRadius = try container.decode(Double.self, forKey: .cornerRadius)
-        opacity = try container.decode(Double.self, forKey: .opacity)
+        activePoolID = fields.optional(UUID.self, .activePoolID)
+        cornerRadius = fields.required(.cornerRadius, else: defaults.cornerRadius)
+        opacity = fields.required(.opacity, else: defaults.opacity)
         // `positionLocked` is absent in older blobs; it inherits `clickThrough`, which
         // locked the card the same way.
-        let legacyClickThrough = try container.decode(Bool.self, forKey: .clickThrough)
-        clickThrough = legacyClickThrough
-        positionLocked = try container.decodeIfPresent(Bool.self, forKey: .positionLocked) ?? legacyClickThrough
-
-        if let minutes = try container.decodeIfPresent(Int.self, forKey: .refreshMinutes) {
-            refreshMinutes = minutes
-        } else if let legacy = try container.decodeIfPresent(
-            UpdateFrequency.self, forKey: .frequency
-        ) {
-            refreshMinutes = Int(legacy.interval / 60)
-        } else {
-            refreshMinutes = AppSettings.default.refreshMinutes
-        }
+        clickThrough = fields.required(.clickThrough, else: defaults.clickThrough)
+        positionLocked = fields.optional(Bool.self, .positionLocked) ?? clickThrough
+        refreshMinutes = fields.optional(Int.self, .refreshMinutes)
+            ?? fields.optional(UpdateFrequency.self, .frequency).map { Int($0.interval / 60) }
+            ?? defaults.refreshMinutes
+        fellBack = fields.fellBack
     }
 
     /// Encodes the current keys only; the legacy coding keys block the synthesized encoder.
@@ -120,7 +128,10 @@ struct StoredSettings: Codable {
         try container.encode(clickThrough, forKey: .clickThrough)
     }
 
-    private enum CodingKeys: String, CodingKey {
+    /// The legacy keys decoding migrates and encoding drops on purpose.
+    static let migratedKeys: Set<String> = [CodingKeys.frequency.stringValue, CodingKeys.enabledTranslationIDs.stringValue]
+
+    fileprivate enum CodingKeys: String, CodingKey {
         case theme, refreshMinutes, font, overlayEnabled, overlayFrame
         case fontScale, showReference, translationID, language, activePoolID, cornerRadius, opacity, positionLocked, clickThrough
         // Legacy keys, decoded but never written.
@@ -143,6 +154,7 @@ struct StoredSettings: Codable {
         opacity = settings.opacity
         positionLocked = settings.positionLocked
         clickThrough = settings.clickThrough
+        fellBack = false
     }
 
     /// The stored values as `AppSettings`.
@@ -170,8 +182,53 @@ struct StoredSettings: Codable {
         try? JSONEncoder().encode(StoredSettings(settings))
     }
 
-    /// Decodes stored JSON, or `nil` if it is unreadable.
+    /// Decodes stored JSON, or `nil` if it is not a JSON object.
     static func decode(_ data: Data) -> AppSettings? {
-        try? JSONDecoder().decode(StoredSettings.self, from: data).settings
+        decodeReportingFallbacks(data)?.settings
+    }
+
+    /// Decodes stored JSON and whether a field fell back, or `nil` if it is not a JSON object.
+    static func decodeReportingFallbacks(_ data: Data) -> (settings: AppSettings, fellBack: Bool)? {
+        guard let stored = read(data).value else { return nil }
+        return (stored.settings, stored.fellBack)
+    }
+
+    /// Reads a stored value through `JSONIngest` as the settings it is.
+    static func read(_ stored: Any?) -> JSONIngest.Read<StoredSettings> {
+        JSONIngest.personAuthored(.settings, stored, as: StoredSettings.self)
+    }
+}
+
+/// Reads one settings field at a time from a keyed container, giving a field that cannot be read
+/// its fallback and remembering that one did. Used only while one `StoredSettings` decodes.
+private final class FieldReader {
+    /// The stored settings object.
+    private let container: KeyedDecodingContainer<StoredSettings.CodingKeys>
+    /// Whether a field read so far could not be read.
+    private(set) var fellBack = false
+
+    /// Reads from `container`.
+    init(_ container: KeyedDecodingContainer<StoredSettings.CodingKeys>) {
+        self.container = container
+    }
+
+    /// The value under `key`, or `fallback` when it is absent or cannot be read.
+    func required<T: Decodable>(_ key: StoredSettings.CodingKeys, else fallback: T) -> T {
+        do {
+            return try container.decode(T.self, forKey: key)
+        } catch {
+            fellBack = true
+            return fallback
+        }
+    }
+
+    /// The value under `key`, or `nil` when it is absent, null or cannot be read.
+    func optional<T: Decodable>(_ type: T.Type, _ key: StoredSettings.CodingKeys) -> T? {
+        do {
+            return try container.decodeIfPresent(type, forKey: key)
+        } catch {
+            fellBack = true
+            return nil
+        }
     }
 }

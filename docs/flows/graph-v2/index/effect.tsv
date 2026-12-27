@@ -1,0 +1,512 @@
+symbol	kind	target	source	rule_id	line	direct
+App/Launch/AppDelegate.swift#AppDelegate.application(_:open:)	reads			swift.data.read	176	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	calls	NSSavePanel		swift.nssavepanel.show	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	context			swift.notification.observe.queue	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	context	main		swift.notification.observe.queue	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	deletes			swift.userdefaults.remove	39	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	deletes			swift.userdefaults.remove	40	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	deletes			swift.userdefaults.remove	41	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	deletes			swift.userdefaults.remove	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	deletes	cachedVerse		swift.userdefaults.remove	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	deletes	keptCopiesSaved		swift.userdefaults.remove	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	deletes	versePoolShuffleBag.v2		swift.userdefaults.remove	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads			swift.data.read	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads			swift.userdefaults.read	39	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads			swift.userdefaults.read	40	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads			swift.userdefaults.read	41	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads			swift.userdefaults.read	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	appSettings		swift.userdefaults.read	46	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	appSettingsUnreadable		swift.userdefaults.read	46	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	cachedVerse		swift.userdefaults.read	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	keptCopiesSaved		swift.userdefaults.read	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	versePools.v1		swift.userdefaults.read	47	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	reads	versePoolsUnreadable		swift.userdefaults.read	47	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	registers	App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)		swift.selector.action	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes			swift.data.write	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes			swift.userdefaults.set	39	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes			swift.userdefaults.set	40	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes			swift.userdefaults.set	41	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes			swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	appSettings		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	cachedVerse		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	hasLaunchedBefore		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	keptCopiesSaved		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	verseCacheUnreadable		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.applicationDidFinishLaunching(_:)	writes	versePools.v1		swift.userdefaults.set	45	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	calls	NSSavePanel		swift.nssavepanel.show	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	context			swift.notification.observe.queue	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	context	main		swift.notification.observe.queue	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes			swift.userdefaults.remove	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes			swift.userdefaults.remove	82	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes			swift.userdefaults.remove	83	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes	cachedVerse		swift.userdefaults.remove	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes	keptCopiesSaved		swift.userdefaults.remove	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes	keptCopiesSaved		swift.userdefaults.remove	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes	keptCopiesSaved		swift.userdefaults.remove	130	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes	keptCopiesSaved		swift.userdefaults.remove	132	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes	keptCopiesSaved		swift.userdefaults.remove	75	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	deletes	versePoolShuffleBag.v2		swift.userdefaults.remove	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	95	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads			swift.data.read	121	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads			swift.data.read	139	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads			swift.data.read	88	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads			swift.data.read	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads			swift.userdefaults.read	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads			swift.userdefaults.read	82	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads			swift.userdefaults.read	83	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	cachedVerse		swift.userdefaults.read	87	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	cachedVerse		swift.userdefaults.read	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	keptCopiesSaved		swift.userdefaults.read	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	keptCopiesSaved		swift.userdefaults.read	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	keptCopiesSaved		swift.userdefaults.read	130	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	keptCopiesSaved		swift.userdefaults.read	132	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	keptCopiesSaved		swift.userdefaults.read	75	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	registers	App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)		swift.selector.action	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes			swift.data.write	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes			swift.userdefaults.set	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes			swift.userdefaults.set	82	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes			swift.userdefaults.set	83	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	appSettings		swift.userdefaults.set	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	cachedVerse		swift.userdefaults.set	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	hasLaunchedBefore		swift.userdefaults.set	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	keptCopiesSaved		swift.userdefaults.set	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	keptCopiesSaved		swift.userdefaults.set	110	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	keptCopiesSaved		swift.userdefaults.set	130	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	keptCopiesSaved		swift.userdefaults.set	132	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	keptCopiesSaved		swift.userdefaults.set	75	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	verseCacheUnreadable		swift.userdefaults.set	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	105	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	89	0
+App/Launch/AppDelegate.swift#AppDelegate.launch(settingsStore:poolStore:cache:)	writes	versePools.v1		swift.userdefaults.set	105	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	calls	NSSavePanel		swift.nssavepanel.show	154	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes			swift.userdefaults.remove	145	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes			swift.userdefaults.remove	148	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes			swift.userdefaults.remove	149	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes			swift.userdefaults.remove	150	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes			swift.userdefaults.remove	151	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes	cachedVerse		swift.userdefaults.remove	150	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes	keptCopiesSaved		swift.userdefaults.remove	146	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	deletes	versePoolShuffleBag.v2		swift.userdefaults.remove	151	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads			swift.userdefaults.read	145	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads			swift.userdefaults.read	148	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads			swift.userdefaults.read	149	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads			swift.userdefaults.read	150	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads			swift.userdefaults.read	151	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads	keptCopiesSaved		swift.userdefaults.read	146	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	151	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	151	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes			swift.data.write	155	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes			swift.userdefaults.set	145	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes	appSettings		swift.userdefaults.set	148	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes	keptCopiesSaved		swift.userdefaults.set	146	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	151	0
+App/Launch/AppDelegate.swift#AppDelegate.makeKeptCopies(settingsStore:poolStore:verseCache:)	writes	versePools.v1		swift.userdefaults.set	149	0
+App/Launch/FirstLaunchFlag.swift#FirstLaunchFlag.markLaunched()	writes	hasLaunchedBefore		swift.userdefaults.set	23	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	context	main		swift.notification.observe.queue	21	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	context	main		swift.notification.observe.queue	36	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	36	1
+App/Overlay/MissionControlObserver.swift#MissionControlObserver.init(center:onSuppressionChange:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	21	1
+App/Overlay/OverlayCardView.swift#OverlayCardView.addToPoolMenu.get	reads			swift.data.read	47	0
+App/Overlay/OverlayCardView.swift#OverlayCardView.body.get	reads			swift.data.read	31	0
+App/Overlay/OverlayCardView.swift#OverlayCardView.excludeCurrentVerse()	reads			swift.data.read	61	0
+App/Overlay/OverlayFrameTracker.swift#OverlayFrameTracker.init(panel:frameSaver:screen:storedFrame:screenChanges:)	context			swift.notification.observe.queue	46	1
+App/Overlay/OverlayFrameTracker.swift#OverlayFrameTracker.init(panel:frameSaver:screen:storedFrame:screenChanges:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	46	1
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	context			swift.notification.observe.queue	58	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	context	main		swift.notification.observe.queue	79	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	observes	NSApplication.didChangeScreenParametersNotification		swift.notification.observe	58	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	observes	NSWorkspace.activeSpaceDidChangeNotification		swift.notification.observe	79	0
+App/Overlay/OverlayWindowController.swift#OverlayWindowController.init(settingsStore:poolStore:workspaceNotificationCenter:currentVerse:refreshNow:displays:screenChanges:)	observes	NSWorkspace.didActivateApplicationNotification		swift.notification.observe	79	0
+App/Popover/MenuBarContentView.swift#MenuBarContentView.body.get	reads			swift.data.read	41	0
+App/Popover/MenuBarContentView.swift#MenuBarContentView.body.get	reads			swift.data.read	48	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	deletes	keptCopiesSaved		swift.userdefaults.remove	49	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	deletes	keptCopiesSaved		swift.userdefaults.remove	60	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	reads	keptCopiesSaved		swift.userdefaults.read	49	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	reads	keptCopiesSaved		swift.userdefaults.read	60	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	registers	App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)		swift.selector.action	42	1
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	writes	hasLaunchedBefore		swift.userdefaults.set	59	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	writes	keptCopiesSaved		swift.userdefaults.set	49	0
+App/Popover/MenuBarController.swift#MenuBarController.init(statusItem:appState:settingsStore:poolStore:makeSettingsWindow:firstLaunchFlag:)	writes	keptCopiesSaved		swift.userdefaults.set	60	0
+App/Popover/MenuBarController.swift#MenuBarController.openSettings()	deletes	keptCopiesSaved		swift.userdefaults.remove	103	0
+App/Popover/MenuBarController.swift#MenuBarController.openSettings()	reads	keptCopiesSaved		swift.userdefaults.read	103	0
+App/Popover/MenuBarController.swift#MenuBarController.openSettings()	writes	keptCopiesSaved		swift.userdefaults.set	103	0
+App/Popover/MenuBarController.swift#MenuBarController.togglePopover(_:)	entry	target-action		swift.selector.action	42	1
+App/Popover/PopoverActions.swift#PopoverActions.addCurrentVerse(toPoolWithID:)	reads			swift.data.read	84	0
+App/Popover/PopoverActions.swift#PopoverActions.currentRange.get	reads			swift.data.read	79	0
+App/Popover/PopoverActions.swift#PopoverActions.excludeCurrentVerse()	reads			swift.data.read	89	0
+App/Settings/Appearance/AppearanceSettingsTab.swift#AppearanceSettingsTab.body.get	reads			swift.data.read	105	0
+App/Settings/Appearance/AppearanceSettingsTab.swift#AppearanceSettingsTab.init(settings:)	reads			swift.data.read	17	0
+App/Settings/General/GeneralSettingsTab.swift#GeneralSettingsTab.body.get	calls	SMAppService.mainApp		swift.smappservice.call	45	0
+App/Settings/General/GeneralSettingsTab.swift#GeneralSettingsTab.body.get	calls	SMAppService.openSystemSettingsLoginItems		swift.smappservice.settings	52	0
+App/Settings/General/GeneralSettingsTab.swift#GeneralSettingsTab.launchAtLogin	context			swift.notification.observe.queue	20	0
+App/Settings/General/GeneralSettingsTab.swift#GeneralSettingsTab.launchAtLogin	observes	NSApplication.didBecomeActiveNotification		swift.notification.observe	20	0
+App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.init(service:activations:)	context			swift.notification.observe.queue	61	1
+App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.init(service:activations:)	observes	NSApplication.didBecomeActiveNotification		swift.notification.observe	61	1
+App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.openLoginItems()	calls	SMAppService.openSystemSettingsLoginItems		swift.smappservice.settings	109	0
+App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.setEnabled(_:)	calls	SMAppService.mainApp		swift.smappservice.call	97	0
+App/Settings/General/LaunchAtLogin.swift#LaunchAtLogin.setEnabled(_:)	calls	SMAppService.mainApp		swift.smappservice.call	99	0
+App/Settings/General/SystemLoginItem.swift#SystemLoginItem.openLoginItemsSettings()	calls	SMAppService.openSystemSettingsLoginItems		swift.smappservice.settings	30	1
+App/Settings/General/SystemLoginItem.swift#SystemLoginItem.register()	calls	SMAppService.mainApp		swift.smappservice.call	20	1
+App/Settings/General/SystemLoginItem.swift#SystemLoginItem.status.get	calls	SMAppService.mainApp		swift.smappservice.status	9	1
+App/Settings/General/SystemLoginItem.swift#SystemLoginItem.unregister()	calls	SMAppService.mainApp		swift.smappservice.call	25	1
+App/Settings/SettingsView.swift#SettingsView.selectedTabView.get	reads			swift.data.read	58	0
+App/Settings/SettingsWindowController.swift#SettingsWindowController.show()	deletes	keptCopiesSaved		swift.userdefaults.remove	88	0
+App/Settings/SettingsWindowController.swift#SettingsWindowController.show()	reads	keptCopiesSaved		swift.userdefaults.read	88	0
+App/Settings/SettingsWindowController.swift#SettingsWindowController.show()	writes	keptCopiesSaved		swift.userdefaults.set	88	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	calls	NSOpenPanel		swift.nsopenpanel.show	33	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	calls	NSSavePanel		swift.nssavepanel.show	40	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	calls	NSSavePanel		swift.nssavepanel.show	43	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	reads			swift.data.read	33	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	reads			swift.data.read	36	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	reads			swift.data.read	40	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	reads			swift.data.read	43	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.body.get	reads	NSPasteboard.general		swift.pasteboard.read	36	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.exportPool(_:as:)	calls	NSSavePanel		swift.nssavepanel.show	89	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.exportPool(_:as:)	reads			swift.data.read	90	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.importFromClipboard()	reads			swift.data.read	75	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.importFromClipboard()	reads	NSPasteboard.general		swift.pasteboard.read	74	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.importFromFile()	calls	NSOpenPanel		swift.nsopenpanel.show	68	0
+App/Settings/Verses/ImportExport/InterchangeControls.swift#InterchangeControls.importFromFile()	reads			swift.data.read	69	0
+App/Settings/Verses/ImportExport/PoolIOPanels.swift#PoolIOPanels.chooseExportDestination(for:as:language:)	calls	NSSavePanel		swift.nssavepanel.show	34	1
+App/Settings/Verses/ImportExport/PoolIOPanels.swift#PoolIOPanels.chooseImportFile()	calls	NSOpenPanel		swift.nsopenpanel.show	24	1
+App/Settings/Verses/ImportExport/PoolIOPanels.swift#PoolIOPanels.clipboardText()	reads	NSPasteboard.general		swift.pasteboard.read	48	1
+App/Settings/Verses/ImportExport/PoolImportExport.swift#PoolFileAccess.write(_:to:)	writes			swift.data.write	55	1
+App/Settings/Verses/ImportExport/PoolImportExport.swift#PoolImportExport.handleOpen(urls:store:settings:)	reads			swift.data.read	19	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.export(_:as:to:)	reads			swift.data.read	165	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.finishImport(pool:lineFailures:)	reads			swift.data.read	114	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.finishImport(pool:lineFailures:)	reads			swift.data.read	97	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importAccessibleFile(at:)	reads			swift.data.read	48	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importAccessibleFile(at:)	reads			swift.data.read	52	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importAccessibleFile(at:)	reads			swift.data.read	56	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importDocument(data:fallbackName:)	reads			swift.data.read	92	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importFile(at:then:)	reads			swift.data.read	31	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importFiles(at:then:)	reads			swift.data.read	37	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importPlainText(_:defaultName:)	reads			swift.data.read	70	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.importReadResult(_:defaultName:)	reads			swift.data.read	77	0
+App/Settings/Verses/ImportExport/PoolInterchange.swift#PoolInterchange.ruleText(_:)	reads			swift.data.read	148	0
+App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift#PoolBrowserView.verseList.get	reads			swift.data.read	103	0
+App/Settings/Verses/PoolEditor/Discovery/PoolBrowserView.swift#PoolBrowserView.verseRow(book:chapter:verse:)	reads			swift.data.read	137	0
+App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift#PoolSearchView.resultsList.get	reads			swift.data.read	72	0
+App/Settings/Verses/PoolEditor/Discovery/PoolSearchView.swift#PoolSearchView.resultsList.get	reads			swift.data.read	73	0
+App/Settings/Verses/PoolEditor/PoolEditorView.swift#PoolEditorView.rollPreview()	reads			swift.data.read	175	0
+App/Settings/Verses/PoolEditor/PoolPreview.swift#PoolPreview.randomVerse(rules:translationID:)	reads			swift.data.read	8	0
+App/Settings/Verses/PoolEditor/PoolPreview.swift#PoolPreview.randomVerse(rules:translationID:using:)	reads			swift.data.read	22	0
+App/Settings/Verses/PoolEditor/PoolRuleTable.swift#PoolRuleTable.includeExcludeControl(for:)	reads			swift.data.read	71	0
+App/Settings/Verses/PoolEditor/PoolRuleTable.swift#PoolRuleTable.table.get	reads			swift.data.read	44	0
+App/Settings/Verses/PoolEditor/PoolRuleTable.swift#PoolRuleTable.table.get	reads			swift.data.read	47	0
+App/Settings/Verses/PoolEditor/PoolRuleTable.swift#PoolRuleTable.table.get	reads			swift.data.read	52	0
+App/Settings/Verses/PoolEditor/ReferenceOmnibar.swift#ReferenceOmnibar.commit()	reads			swift.data.read	80	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.discard(_:)	deletes	keptCopiesSaved		swift.userdefaults.remove	206	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.discard(_:)	reads	keptCopiesSaved		swift.userdefaults.read	206	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.discard(_:)	writes	keptCopiesSaved		swift.userdefaults.set	206	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.init(sources:marks:chooseDestination:write:)	deletes	keptCopiesSaved		swift.userdefaults.remove	131	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.init(sources:marks:chooseDestination:write:)	reads	keptCopiesSaved		swift.userdefaults.read	131	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.init(sources:marks:chooseDestination:write:)	writes	keptCopiesSaved		swift.userdefaults.set	131	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.refresh()	deletes	keptCopiesSaved		swift.userdefaults.remove	146	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.refresh()	reads	keptCopiesSaved		swift.userdefaults.read	136	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.refresh()	reads	keptCopiesSaved		swift.userdefaults.read	146	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.refresh()	writes	keptCopiesSaved		swift.userdefaults.set	146	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	deletes	keptCopiesSaved		swift.userdefaults.remove	189	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	deletes	keptCopiesSaved		swift.userdefaults.remove	196	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	reads	keptCopiesSaved		swift.userdefaults.read	189	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	reads	keptCopiesSaved		swift.userdefaults.read	196	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	writes	keptCopiesSaved		swift.userdefaults.set	189	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.respond(to:for:language:confirmDiscard:)	writes	keptCopiesSaved		swift.userdefaults.set	196	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	deletes	keptCopiesSaved		swift.userdefaults.remove	165	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	deletes	keptCopiesSaved		swift.userdefaults.remove	177	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	deletes	keptCopiesSaved		swift.userdefaults.remove	178	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	reads	keptCopiesSaved		swift.userdefaults.read	165	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	reads	keptCopiesSaved		swift.userdefaults.read	175	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	reads	keptCopiesSaved		swift.userdefaults.read	177	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	reads	keptCopiesSaved		swift.userdefaults.read	178	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	writes	keptCopiesSaved		swift.userdefaults.set	165	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	writes	keptCopiesSaved		swift.userdefaults.set	177	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.save(_:language:)	writes	keptCopiesSaved		swift.userdefaults.set	178	0
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.savedMarks()	reads	keptCopiesSaved		swift.userdefaults.read	222	1
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.storeMarks(_:)	deletes	keptCopiesSaved		swift.userdefaults.remove	231	1
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.storeMarks(_:)	reads	keptCopiesSaved		swift.userdefaults.read	228	1
+App/Shared/KeptCopies/KeptCopies.swift#KeptCopies.storeMarks(_:)	writes	keptCopiesSaved		swift.userdefaults.set	233	1
+App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.chooseDestination(suggestedName:)	calls	NSSavePanel		swift.nssavepanel.show	9	1
+App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.presentLaunchAlerts(of:language:)	deletes	keptCopiesSaved		swift.userdefaults.remove	33	0
+App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.presentLaunchAlerts(of:language:)	reads	keptCopiesSaved		swift.userdefaults.read	33	0
+App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.presentLaunchAlerts(of:language:)	writes	keptCopiesSaved		swift.userdefaults.set	33	0
+App/Shared/KeptCopies/KeptCopyPanels.swift#KeptCopyPanels.write(_:to:)	writes			swift.data.write	19	1
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	deletes	keptCopiesSaved		swift.userdefaults.remove	54	0
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	deletes	keptCopiesSaved		swift.userdefaults.remove	61	0
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	reads	keptCopiesSaved		swift.userdefaults.read	54	0
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	reads	keptCopiesSaved		swift.userdefaults.read	61	0
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	writes	keptCopiesSaved		swift.userdefaults.set	54	0
+App/Shared/KeptCopies/KeptCopySection.swift#KeptCopyRow.body.get	writes	keptCopiesSaved		swift.userdefaults.set	61	0
+Shared/Platform/JSONIngest.swift#JSONIngest.bundledResource(_:named:in:as:)	reads			swift.data.read	123	1
+Shared/Platform/KeptCopy.swift#KeptCopy.discard(in:key:backupKey:read:replace:)	deletes			swift.userdefaults.remove	63	1
+Shared/Platform/KeptCopy.swift#KeptCopy.discard(in:key:backupKey:read:replace:)	reads			swift.userdefaults.read	64	1
+Shared/Platform/KeptCopy.swift#KeptCopy.find(in:key:backupKey:read:)	reads			swift.userdefaults.read	50	1
+Shared/Platform/KeptCopy.swift#KeptCopy.find(in:key:backupKey:read:)	reads			swift.userdefaults.read	53	1
+Shared/Platform/SharedDefaults.swift#SharedDefaults.init(suiteName:probeKey:processID:probeToken:makeDefaults:)	calls			swift.userdefaults.suite	43	1
+Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:)	deletes			swift.userdefaults.remove	75	1
+Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:)	reads			swift.userdefaults.read	74	1
+Shared/Platform/SharedDefaults.swift#SharedDefaults.isUsable(_:)	writes			swift.userdefaults.set	73	1
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolve()	deletes			swift.userdefaults.remove	55	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolve()	reads			swift.userdefaults.read	55	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolve()	writes			swift.userdefaults.set	55	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolveDetached()	deletes			swift.userdefaults.remove	64	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolveDetached()	reads			swift.userdefaults.read	64	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.resolveDetached()	writes			swift.userdefaults.set	64	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.settings	calls			swift.userdefaults.suite	115	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.shuffleBag	calls			swift.userdefaults.suite	122	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.verseCache	calls			swift.userdefaults.suite	120	0
+Shared/Platform/SharedDefaults.swift#SharedDefaults.versePools	calls			swift.userdefaults.suite	124	0
+Shared/Settings/SettingsStore.swift#SettingsStore.discardUnreadableSettings()	deletes			swift.userdefaults.remove	69	0
+Shared/Settings/SettingsStore.swift#SettingsStore.discardUnreadableSettings()	reads			swift.userdefaults.read	69	0
+Shared/Settings/SettingsStore.swift#SettingsStore.discardUnreadableSettings()	writes	appSettings		swift.userdefaults.set	70	1
+Shared/Settings/SettingsStore.swift#SettingsStore.init(defaults:isShared:)	reads	appSettings		swift.userdefaults.read	57	0
+Shared/Settings/SettingsStore.swift#SettingsStore.init(defaults:isShared:)	reads	appSettingsUnreadable		swift.userdefaults.read	57	0
+Shared/Settings/SettingsStore.swift#SettingsStore.keptUnreadableSettings.get	reads			swift.userdefaults.read	64	0
+Shared/Settings/SettingsStore.swift#SettingsStore.persist()	reads	appSettings		swift.userdefaults.read	87	1
+Shared/Settings/SettingsStore.swift#SettingsStore.persist()	writes	appSettings		swift.userdefaults.set	91	1
+Shared/Settings/SettingsStore.swift#SettingsStore.persist()	writes	appSettingsUnreadable		swift.userdefaults.set	88	1
+Shared/Settings/SettingsStore.swift#SettingsStore.read(from:)	reads	appSettings		swift.userdefaults.read	96	1
+Shared/Settings/SettingsStore.swift#SettingsStore.read(from:)	reads	appSettingsUnreadable		swift.userdefaults.read	97	1
+Shared/Settings/SettingsStore.swift#SettingsStore.reload()	reads	appSettings		swift.userdefaults.read	77	0
+Shared/Settings/SettingsStore.swift#SettingsStore.reload()	reads	appSettingsUnreadable		swift.userdefaults.read	77	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.CatalogStorage.curatedReferences.get	reads			swift.data.read	152	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.CatalogStorage.document(id:)	reads			swift.data.read	122	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.CatalogStorage.documentLocked(id:)	reads			swift.data.read	160	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.CatalogStorage.load(id:)	reads			swift.data.read	176	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.CatalogStorage.loadCuratedReferences()	reads			swift.data.read	183	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.CatalogStorage.referenceKeys(translationID:)	reads			swift.data.read	141	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.CatalogStorage.verse(reference:translationID:)	reads			swift.data.read	129	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.curatedReference(of:)	reads			swift.data.read	54	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.curatedVerses(translationID:)	reads			swift.data.read	69	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.document(id:)	reads			swift.data.read	19	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.pick(translations:references:using:)	reads			swift.data.read	90	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.pick(translations:references:using:)	reads			swift.data.read	93	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.randomVerse(enabledTranslations:avoiding:)	reads			swift.data.read	30	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.randomVerse(enabledTranslations:avoiding:using:)	reads			swift.data.read	44	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.randomVerse(enabledTranslations:avoiding:using:)	reads			swift.data.read	46	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.referenceKeys(translationID:)	reads			swift.data.read	64	0
+Shared/Translations/TranslationCatalog.swift#TranslationCatalog.verse(reference:translationID:)	reads			swift.data.read	59	0
+Shared/Verses/BibleCanon.swift#BibleCanon.CanonStorage.book(id:)	reads			swift.data.read	104	0
+Shared/Verses/BibleCanon.swift#BibleCanon.CanonStorage.books.get	reads			swift.data.read	97	0
+Shared/Verses/BibleCanon.swift#BibleCanon.CanonStorage.load()	reads			swift.data.read	126	0
+Shared/Verses/BibleCanon.swift#BibleCanon.CanonStorage.loadLocked()	reads			swift.data.read	118	0
+Shared/Verses/BibleCanon.swift#BibleCanon.CanonStorage.totalVerseCount.get	reads			swift.data.read	112	0
+Shared/Verses/BibleCanon.swift#BibleCanon.book(id:)	reads			swift.data.read	60	0
+Shared/Verses/BibleCanon.swift#BibleCanon.chapterCount(book:)	reads			swift.data.read	64	0
+Shared/Verses/BibleCanon.swift#BibleCanon.contains(_:)	reads			swift.data.read	74	0
+Shared/Verses/BibleCanon.swift#BibleCanon.verseCount(book:chapter:)	reads			swift.data.read	69	0
+Shared/Verses/Pools/PoolExport.swift#PoolExport.export(_:as:translationID:write:)	reads			swift.data.read	39	0
+Shared/Verses/Pools/PoolTextFormat.swift#PoolTextFormat.export(rules:translationID:)	reads			swift.data.read	73	0
+Shared/Verses/Pools/PoolTextFormat.swift#PoolTextFormat.ranges(covering:)	reads			swift.data.read	92	0
+Shared/Verses/Pools/PoolTextFormat.swift#PoolTextFormat.ranges(covering:)	reads			swift.data.read	94	0
+Shared/Verses/Pools/PoolTextFormat.swift#PoolTextFormat.read(_:)	reads			swift.data.read	44	0
+Shared/Verses/Pools/PoolTextFormat.swift#PoolTextFormat.read(_:)~2	reads			swift.data.read	54	0
+Shared/Verses/Pools/PoolTextFormat.swift#PoolTextFormat.write(_:translationID:)	reads			swift.data.read	66	0
+Shared/Verses/Pools/PoolValidationReport.swift#PoolValidationReport.validate(rules:translationID:)	reads			swift.data.read	44	0
+Shared/Verses/Pools/PoolValidationReport.swift#PoolValidationReport.validate(rules:translationID:)	reads			swift.data.read	49	0
+Shared/Verses/Pools/PoolValidationReport.swift#PoolValidationReport.validate(rules:translationID:)	reads			swift.data.read	62	0
+Shared/Verses/Pools/ShownVerseRules.swift#ShownVerseRules.add(_:toPoolWithID:in:)	reads			swift.data.read	29	0
+Shared/Verses/Pools/ShownVerseRules.swift#ShownVerseRules.append(_:isExclusion:toPoolWithID:in:)	reads			swift.data.read	47	0
+Shared/Verses/Pools/ShownVerseRules.swift#ShownVerseRules.exclude(_:in:settings:)	reads			swift.data.read	36	0
+Shared/Verses/Pools/ShownVerseRules.swift#ShownVerseRules.range(of:)	reads			swift.data.read	41	0
+Shared/Verses/Pools/VersePoolResolver.swift#VersePoolResolver.canonicalOrder(_:_:)	reads			swift.data.read	50	0
+Shared/Verses/Pools/VersePoolResolver.swift#VersePoolResolver.canonicalOrder(_:_:)	reads			swift.data.read	51	0
+Shared/Verses/Pools/VersePoolResolver.swift#VersePoolResolver.expand(_:)	reads			swift.data.read	26	0
+Shared/Verses/Pools/VersePoolResolver.swift#VersePoolResolver.missingReferences(in:rules:)	reads			swift.data.read	45	0
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.discardUnreadablePools()	deletes			swift.userdefaults.remove	84	0
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.discardUnreadablePools()	reads			swift.userdefaults.read	84	0
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.discardUnreadablePools()	writes	versePools.v1		swift.userdefaults.set	85	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.init(defaults:)	reads	versePools.v1		swift.userdefaults.read	72	0
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.init(defaults:)	reads	versePoolsUnreadable		swift.userdefaults.read	72	0
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.keptUnreadablePools.get	reads			swift.userdefaults.read	79	0
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.persist()	reads	versePools.v1		swift.userdefaults.read	149	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.persist()	writes	versePools.v1		swift.userdefaults.set	153	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.persist()	writes	versePoolsUnreadable		swift.userdefaults.set	150	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.read(from:)	reads	versePools.v1		swift.userdefaults.read	158	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.read(from:)	reads	versePoolsUnreadable		swift.userdefaults.read	159	1
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.reload()	reads	versePools.v1		swift.userdefaults.read	92	0
+Shared/Verses/Pools/VersePoolStore.swift#VersePoolStore.reload()	reads	versePoolsUnreadable		swift.userdefaults.read	92	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.displayString(for:translationID:)	reads			swift.data.read	104	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parse(_:)	reads			swift.data.read	65	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseFragment(_:carryingBook:chapter:)	reads			swift.data.read	131	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseFragment(_:carryingBook:chapter:)	reads			swift.data.read	132	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseFragment(_:carryingBook:chapter:)	reads			swift.data.read	154	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseFragment(_:carryingBook:chapter:)	reads			swift.data.read	160	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseFragment(_:carryingBook:chapter:)	reads			swift.data.read	164	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseFragment(_:carryingBook:chapter:)	reads			swift.data.read	166	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseFragment(_:carryingBook:chapter:)	reads			swift.data.read	171	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.parseOne(_:)	reads			swift.data.read	79	0
+Shared/Verses/ReferenceParser.swift#ReferenceParser.validate(_:)	reads			swift.data.read	211	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.current(in:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	122	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.current(in:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	119	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.discardUnreadableBag()	deletes			swift.userdefaults.remove	98	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.discardUnreadableBag()	deletes	versePoolShuffleBag.v2		swift.userdefaults.remove	99	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.discardUnreadableBag()	reads			swift.userdefaults.read	98	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.discardUnreadableBag()	reads	versePoolShuffleBag.v1		swift.userdefaults.read	101	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.discardUnreadableBag()	reads	versePoolShuffleBag.v2		swift.userdefaults.read	101	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.discardUnreadableBag()	writes	versePoolShuffleBag.v2		swift.userdefaults.set	102	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	68	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	71	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	68	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	71	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	71	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(deck:avoiding:using:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	71	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	50	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	50	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	50	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	50	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:using:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	59	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:using:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	59	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:using:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	59	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.draw(pool:resolved:using:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	59	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.init(sharedDefaults:)	deletes			swift.userdefaults.remove	44	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.init(sharedDefaults:)	reads			swift.userdefaults.read	44	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.init(sharedDefaults:)	writes			swift.userdefaults.set	44	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.keptUnreadableBag.get	reads			swift.userdefaults.read	88	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.keptUnreadableBag.get	reads	versePoolShuffleBag.v1		swift.userdefaults.read	91	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.keptUnreadableBag.get	reads	versePoolShuffleBag.v2		swift.userdefaults.read	91	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.keptUnreadableBag.get	reads	versePoolShuffleBagUnreadable		swift.userdefaults.read	84	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.load()	reads	versePoolShuffleBag.v2		swift.userdefaults.read	108	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.loadReleased()	reads	versePoolShuffleBag.v1		swift.userdefaults.read	113	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.releasedKeptWhileNoRound(in:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	140	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.releasedKeptWhileNoRound(in:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	140	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	132	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	130	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	132	0
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	135	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	131	1
+Shared/Verses/ShuffleBag+Storage.swift#ShuffleBagStore.save(_:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	133	1
+Shared/Verses/VerseCache.swift#VerseCache.discardUnreadableVerse()	deletes			swift.userdefaults.remove	78	0
+Shared/Verses/VerseCache.swift#VerseCache.discardUnreadableVerse()	deletes	cachedVerse		swift.userdefaults.remove	79	1
+Shared/Verses/VerseCache.swift#VerseCache.discardUnreadableVerse()	reads			swift.userdefaults.read	78	0
+Shared/Verses/VerseCache.swift#VerseCache.init(sharedDefaults:now:)	deletes			swift.userdefaults.remove	49	0
+Shared/Verses/VerseCache.swift#VerseCache.init(sharedDefaults:now:)	reads			swift.userdefaults.read	49	0
+Shared/Verses/VerseCache.swift#VerseCache.init(sharedDefaults:now:)	writes			swift.userdefaults.set	49	0
+Shared/Verses/VerseCache.swift#VerseCache.keepsUnreadableVerse.get	reads	cachedVerse		swift.userdefaults.read	67	1
+Shared/Verses/VerseCache.swift#VerseCache.keepsUnreadableVerse.get	reads	verseCacheUnreadable		swift.userdefaults.read	67	1
+Shared/Verses/VerseCache.swift#VerseCache.keptUnreadableVerse.get	reads			swift.userdefaults.read	72	0
+Shared/Verses/VerseCache.swift#VerseCache.load()	deletes			swift.userdefaults.remove	55	0
+Shared/Verses/VerseCache.swift#VerseCache.load()	reads			swift.userdefaults.read	55	0
+Shared/Verses/VerseCache.swift#VerseCache.load()	reads	cachedVerse		swift.userdefaults.read	55	0
+Shared/Verses/VerseCache.swift#VerseCache.load()	writes			swift.userdefaults.set	55	0
+Shared/Verses/VerseCache.swift#VerseCache.load()~2	reads	cachedVerse		swift.userdefaults.read	85	1
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	deletes			swift.userdefaults.remove	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	reads			swift.userdefaults.read	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	reads	cachedVerse		swift.userdefaults.read	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	writes			swift.userdefaults.set	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	writes	cachedVerse		swift.userdefaults.set	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)	writes	verseCacheUnreadable		swift.userdefaults.set	60	0
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)~2	reads	cachedVerse		swift.userdefaults.read	93	1
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)~2	writes	cachedVerse		swift.userdefaults.set	96	1
+Shared/Verses/VerseCache.swift#VerseCache.save(_:)~2	writes	verseCacheUnreadable		swift.userdefaults.set	94	1
+Shared/Verses/VerseProvider.swift#DrawSource.init(identity:pool:)	reads			swift.data.read	153	0
+Shared/Verses/VerseProvider.swift#VerseProvider.bundled(_:)	reads			swift.data.read	68	0
+Shared/Verses/VerseProvider.swift#VerseProvider.bundledRandom(enabledTranslations:)	reads			swift.data.read	58	0
+Shared/Verses/VerseProvider.swift#VerseProvider.curatedVerses(translationID:)	reads			swift.data.read	63	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	reads			swift.data.read	50	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	reads			swift.data.read	51	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	reads	cachedVerse		swift.userdefaults.read	48	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	reads	cachedVerse		swift.userdefaults.read	52	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	51	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	51	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	cachedVerse		swift.userdefaults.set	52	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	verseCacheUnreadable		swift.userdefaults.set	52	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	51	0
+Shared/Verses/VerseProvider.swift#VerseProvider.nextVerse(enabledTranslations:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	51	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	reads			swift.data.read	102	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	reads			swift.data.read	106	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	reads			swift.data.read	91	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	reads			swift.data.read	94	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	reads	versePoolShuffleBag.v1		swift.userdefaults.read	96	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	reads	versePoolShuffleBag.v2		swift.userdefaults.read	96	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	writes	versePoolShuffleBag.v2		swift.userdefaults.set	96	0
+Shared/Verses/VerseProvider.swift#VerseProvider.pick(from:avoiding:shuffleBag:using:)	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	96	0
+Shared/Verses/VerseProvider.swift#VerseProvider.source(pool:translations:)	reads			swift.data.read	76	0
+Shared/Verses/VerseSearch.swift#VerseSearch.prepared(for:document:)	reads			swift.data.read	67	0
+Shared/Verses/VerseSearch.swift#VerseSearch.search(_:translationID:limit:)	reads			swift.data.read	35	0
+Shared/Verses/VerseSearch.swift#VerseSearch.shared	reads			swift.data.read	14	0
+Shared/Verses/WidgetStoreReader.swift#WidgetStoreReader.settings(for:)	reads	appSettings		swift.userdefaults.read	34	0
+Shared/Verses/WidgetStoreReader.swift#WidgetStoreReader.settings(for:)	reads	appSettingsUnreadable		swift.userdefaults.read	34	0
+Shared/Verses/WidgetStoreReader.swift#WidgetStoreReader.settings(for:)	reads	versePools.v1		swift.userdefaults.read	35	0
+Shared/Verses/WidgetStoreReader.swift#WidgetStoreReader.settings(for:)	reads	versePoolsUnreadable		swift.userdefaults.read	35	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	deletes			swift.userdefaults.remove	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	deletes			swift.userdefaults.remove	26	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads			swift.data.read	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads			swift.userdefaults.read	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads			swift.userdefaults.read	26	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	appSettings		swift.userdefaults.read	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	appSettingsUnreadable		swift.userdefaults.read	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	cachedVerse		swift.userdefaults.read	26	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	cachedVerse		swift.userdefaults.read	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	versePoolShuffleBag.v1		swift.userdefaults.read	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	versePoolShuffleBag.v2		swift.userdefaults.read	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	versePools.v1		swift.userdefaults.read	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	reads	versePoolsUnreadable		swift.userdefaults.read	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes			swift.userdefaults.set	25	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes			swift.userdefaults.set	26	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes	cachedVerse		swift.userdefaults.set	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes	verseCacheUnreadable		swift.userdefaults.set	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes	versePoolShuffleBag.v2		swift.userdefaults.set	27	0
+Widget/BibliadaWidgetBundle.swift#VerseWidget.body.get	writes	versePoolShuffleBagUnreadable		swift.userdefaults.set	27	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.appSettings(request:)	reads	appSettings		swift.userdefaults.read	91	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.appSettings(request:)	reads	appSettingsUnreadable		swift.userdefaults.read	91	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.appSettings(request:)	reads	versePools.v1		swift.userdefaults.read	91	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.appSettings(request:)	reads	versePoolsUnreadable		swift.userdefaults.read	91	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getSnapshot(in:completion:)	reads			swift.data.read	55	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getSnapshot(in:completion:)	reads	appSettings		swift.userdefaults.read	55	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getSnapshot(in:completion:)	reads	appSettingsUnreadable		swift.userdefaults.read	55	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getSnapshot(in:completion:)	reads	versePools.v1		swift.userdefaults.read	55	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getSnapshot(in:completion:)	reads	versePoolsUnreadable		swift.userdefaults.read	55	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getTimeline(in:completion:)	reads			swift.data.read	60	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getTimeline(in:completion:)	reads	appSettings		swift.userdefaults.read	60	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getTimeline(in:completion:)	reads	appSettingsUnreadable		swift.userdefaults.read	60	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getTimeline(in:completion:)	reads	versePools.v1		swift.userdefaults.read	60	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.getTimeline(in:completion:)	reads	versePoolsUnreadable		swift.userdefaults.read	60	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.placeholder(in:)	reads			swift.data.read	50	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.snapshotEntry()	reads			swift.data.read	67	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.snapshotEntry()	reads	appSettings		swift.userdefaults.read	65	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.snapshotEntry()	reads	appSettingsUnreadable		swift.userdefaults.read	65	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.snapshotEntry()	reads	versePools.v1		swift.userdefaults.read	65	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.snapshotEntry()	reads	versePoolsUnreadable		swift.userdefaults.read	65	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.timelineEntries()	reads			swift.data.read	76	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.timelineEntries()	reads	appSettings		swift.userdefaults.read	73	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.timelineEntries()	reads	appSettingsUnreadable		swift.userdefaults.read	73	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.timelineEntries()	reads	versePools.v1		swift.userdefaults.read	73	0
+Widget/VerseTimelineProvider.swift#VerseTimelineProvider.timelineEntries()	reads	versePoolsUnreadable		swift.userdefaults.read	73	0
+Widget/WidgetStores.swift#WidgetStores.reader()	deletes			swift.userdefaults.remove	26	0
+Widget/WidgetStores.swift#WidgetStores.reader()	deletes			swift.userdefaults.remove	27	0
+Widget/WidgetStores.swift#WidgetStores.reader()	reads			swift.userdefaults.read	26	0
+Widget/WidgetStores.swift#WidgetStores.reader()	reads			swift.userdefaults.read	27	0
+Widget/WidgetStores.swift#WidgetStores.reader()	reads	appSettings		swift.userdefaults.read	29	0
+Widget/WidgetStores.swift#WidgetStores.reader()	reads	appSettingsUnreadable		swift.userdefaults.read	29	0
+Widget/WidgetStores.swift#WidgetStores.reader()	reads	versePools.v1		swift.userdefaults.read	30	0
+Widget/WidgetStores.swift#WidgetStores.reader()	reads	versePoolsUnreadable		swift.userdefaults.read	30	0
+Widget/WidgetStores.swift#WidgetStores.reader()	writes			swift.userdefaults.set	26	0
+Widget/WidgetStores.swift#WidgetStores.reader()	writes			swift.userdefaults.set	27	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	deletes			swift.userdefaults.remove	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	deletes			swift.userdefaults.remove	15	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	deletes			swift.userdefaults.remove	16	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	reads			swift.userdefaults.read	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	reads			swift.userdefaults.read	15	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	reads			swift.userdefaults.read	16	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	reads	appSettings		swift.userdefaults.read	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	reads	appSettingsUnreadable		swift.userdefaults.read	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	reads	versePools.v1		swift.userdefaults.read	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	reads	versePoolsUnreadable		swift.userdefaults.read	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	writes			swift.userdefaults.set	14	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	writes			swift.userdefaults.set	15	0
+Widget/WidgetStores.swift#WidgetStores.verseProvider	writes			swift.userdefaults.set	16	0
+Widget/WidgetTimeline.swift#WidgetTimeline.build(translationID:interval:cached:now:draw:curated:using:)	reads			swift.data.read	55	0

@@ -21,7 +21,7 @@ settings blob: activePoolID ──▶ next draw (app) ◀───────�
 3. [In context](03-in-context.md): Add the shown verse to a pool, Exclude the shown verse.
 4. [Take effect](04-take-effect.md): Resolve the active pool at the next draw, Widget reads the pools.
 
-Also [states](states.md) and [hops](hops.md).
+Also [states](states.md), [hops](hops.md) and [failure modes](failures.md), which also covers pool exchange.
 
 ## Out of scope
 

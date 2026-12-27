@@ -1,2 +1,3 @@
 id	card	text	status	created_round	closed_round	by
 todo:1	card:7e1c20	Test first whether macOS really asks for permission to use the shared data when the app starts, and whether the docs' assumption holds	open	1		assistant
+todo:2	card:cc04ec	PR would get reviewed by me, only after review by me, we can merge. Also, i think useful invariant is that CI jobs have tags pinned by SHA.	open	4		owner

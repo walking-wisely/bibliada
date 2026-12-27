@@ -37,11 +37,21 @@ struct CanonBook: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
+/// The bundled `canon.json` as decoded: every book in file order.
+struct CanonDocument: Codable, Sendable {
+    /// Every book as stored in `canon.json`, in file order.
+    let books: [CanonBook]
+}
+
 /// The book, chapter and verse skeleton shared by every bundled translation, loaded lazily
 /// from the small `canon.json` so enumerating scripture needs no full corpus.
 ///
-/// Verse counts are the union across translations, so a verse in the canon may still be
-/// missing from one translation; `TranslationCatalog.verse` can return `nil` for it.
+/// Verse counts are the union across translations: every verse of every bundled translation is in
+/// the canon and every canon verse is in at least one, so a verse in the canon may still be missing
+/// from one translation and `TranslationCatalog.verse` can return `nil` for it. The bundled canon
+/// has each book once, ordered 1 to 66, each chapter with at least one verse, and each book named
+/// in every bundled translation. Every lookup answers 0, `nil` or `false` for a book, chapter or
+/// verse it lacks.
 enum BibleCanon {
     /// Every book in canonical order; empty if `canon.json` is missing or unreadable.
     static var books: [CanonBook] { storage.books }
@@ -111,21 +121,10 @@ enum BibleCanon {
             return books
         }
 
-        /// On-disk shape of `canon.json`.
-        private struct Document: Codable {
-            /// Every book as stored in `canon.json`, in file order.
-            let books: [CanonBook]
-        }
-
         /// Decodes `canon.json` from the bundle, sorted by order.
         private static func load() -> [CanonBook]? {
-            let bundle = Bundle(for: BundleToken.self)
-            guard let url = bundle.url(forResource: "canon", withExtension: "json"),
-                  let data = try? Data(contentsOf: url),
-                  let document = try? JSONDecoder().decode(Document.self, from: data) else {
-                return nil
-            }
-            return document.books.sorted { $0.order < $1.order }
+            JSONIngest.bundledResource(.canon, named: "canon", in: Bundle(for: BundleToken.self), as: CanonDocument.self)?
+                .books.sorted { $0.order < $1.order }
         }
     }
 

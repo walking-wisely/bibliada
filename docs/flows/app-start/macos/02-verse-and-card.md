@@ -23,15 +23,15 @@ covers:
 ## Launch refresh replaces the verse
 
 - Comes after: First verse is loaded (`AppState.start`).
-- Does: starts an async refresh on every launch, regardless of how fresh the cache is. It draws from the active pool through the shuffle bag, saves the result to the verse cache, updates the card and asks WidgetKit to reload the verse widget's timelines.
+- Does: starts an async refresh only when nothing is cached or the cached verse is at least one interval old; a cached verse that is younger, or dated after now, stays. The refresh draws from the active pool through the shuffle bag, saves the result to the verse cache, updates the card and asks WidgetKit to reload the verse widget's timelines.
 - Runs as: main-actor task; `VerseProvider` actor for the draw.
 - Reads / writes: verse cache (read, write), pools and shuffle-bag state, settings (read); WidgetKit reload request.
 - State move: verse cache: new verse, `fetchedAt` = now.
 
 ## Refresh timer is armed
 
-- Comes after: Launch refresh replaces the verse.
-- Does: sleeps a full refresh interval (clamped `refreshMinutes`) from now, then refreshes and re-arms. The launch does not shorten it by the time since the cached fetch.
+- Comes after: Launch refresh replaces the verse, or the cached verse is kept.
+- Does: sleeps for what is left of the refresh interval (clamped `refreshMinutes`) since the last fetch, one interval when the clock is behind it, then refreshes and schedules again from the last fetch. Every later fetch re-arms it the same way.
 - Runs as: main-actor task.
 - Reads / writes: settings (read).
 - State move: none persisted.

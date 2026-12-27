@@ -3,22 +3,24 @@ import SwiftUI
 /// Table for editing a pool's rules directly: toggle include or exclude and
 /// delete selected rows. Rows stay in array order because later rules win in
 /// `VersePoolResolver.resolve`, so sorting would change what the pool selects.
+/// Every edit goes through `PoolEditorModel` by rule id.
 struct PoolRuleTable: View {
-    /// The pool whose rules are listed and edited, in array order.
-    @Binding var pool: VersePool
+    /// The pool's rules, read and edited through the editor's model.
+    let model: PoolEditorModel
     /// The translation id used for displayed references.
     let translationID: String
     /// The language of the table's labels.
     let language: AppLanguage
+
     /// Whether editing and deleting are disabled.
-    var isReadOnly: Bool = false
+    private var isReadOnly: Bool { model.isReadOnly }
 
     /// The ids of the selected rows.
     @State private var selection = Set<PoolRule.ID>()
 
     var body: some View {
         Group {
-            if pool.rules.isEmpty {
+            if model.rules.isEmpty {
                 emptyState
             } else {
                 table
@@ -37,7 +39,7 @@ struct PoolRuleTable: View {
 
     /// The rules with reference, verse count and include or exclude columns.
     private var table: some View {
-        Table(pool.rules, selection: $selection) {
+        Table(model.rules, selection: $selection) {
             TableColumn(language.t(PoolLoc.ruleTableReferenceColumn)) { rule in
                 Text(ReferenceParser.displayString(for: rule.range, translationID: translationID))
             }
@@ -66,27 +68,26 @@ struct PoolRuleTable: View {
             Text(language.t(PoolLoc.ruleTableExclude)).tag(true)
         }
         .labelsHidden()
+        .accessibilityLabel(ReferenceParser.displayString(for: rule.range, translationID: translationID))
         .pickerStyle(.segmented)
         .controlSize(.small)
         .frame(width: 140)
         .disabled(isReadOnly)
     }
 
-    /// Binding to the rule's `isExclusion`, found by id because `Table` rows are value copies.
+    /// Binding to the rule's `isExclusion`, found by id at each read and write because the rules may change underneath.
     private func binding(for rule: PoolRule) -> Binding<Bool> {
-        guard let index = pool.rules.firstIndex(where: { $0.id == rule.id }) else {
-            return .constant(rule.isExclusion)
-        }
+        let id = rule.id
         return Binding(
-            get: { pool.rules[index].isExclusion },
-            set: { pool.rules[index].isExclusion = $0 }
+            get: { model.rules.first { $0.id == id }?.isExclusion ?? rule.isExclusion },
+            set: { model.setExclusion($0, forRuleWithID: id) }
         )
     }
 
     /// Removes the selected rules unless the table is read-only.
     private func deleteSelected() {
         guard !isReadOnly, !selection.isEmpty else { return }
-        pool.rules.removeAll { selection.contains($0.id) }
+        model.remove(ruleIDs: selection)
         selection.removeAll()
     }
 }

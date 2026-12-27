@@ -14,6 +14,7 @@ SYSTEM_BASE = {"Foundation", "CoreGraphics", "Observation"}
 UI = {"SwiftUI", "AppKit"}
 
 IMPORT_RULES = [
+    (r"^Shared/Platform/Live[A-Za-z]*\.swift$", SYSTEM_BASE | UI | {"ServiceManagement", "UniformTypeIdentifiers", "WidgetKit"}),
     (r"^Shared/Platform/", SYSTEM_BASE | {"Security"}),
     (r"^Shared/.*(\+SwiftUI|View)\.swift$", SYSTEM_BASE | UI),
     (r"^Shared/", SYSTEM_BASE),

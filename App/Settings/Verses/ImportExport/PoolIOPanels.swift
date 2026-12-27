@@ -20,34 +20,25 @@ enum PoolIOPanels {
     }
 
     /// The file the user picks to import, or nil if cancelled.
-    static func chooseImportFile() -> URL? {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = importableTypes
-        panel.allowsMultipleSelection = false
-        panel.canChooseDirectories = false
-        guard panel.runModal() == .OK else { return nil }
-        return panel.url
+    static func chooseImportFile(services: any SystemServices = LiveSystemServices()) -> URL? {
+        services.chooseFileToOpen(OpenPanelRequest(allowedTypeIdentifiers: importableTypes.map(\.identifier)))
     }
 
     /// The destination the user picks for exporting `pool`, or nil if cancelled.
-    static func chooseExportDestination(for pool: VersePool, as format: PoolExportFormat) -> URL? {
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = pool.name
-        switch format {
-        case .bibliadaPoolDocument:
-            panel.allowedContentTypes = [.bibliadaPool]
-            panel.nameFieldStringValue += ".bibliadapool"
-        case .plainText:
-            panel.allowedContentTypes = [.plainText]
-            panel.nameFieldStringValue += ".txt"
+    static func chooseExportDestination(for pool: VersePool, as format: PoolExportFormat, language: AppLanguage, services: any SystemServices = LiveSystemServices()) -> URL? {
+        let type: UTType = switch format {
+        case .bibliadaPoolDocument: .bibliadaPool
+        case .plainText: .plainText
         }
-        guard panel.runModal() == .OK else { return nil }
-        return panel.url
+        return services.chooseFileToSave(SavePanelRequest(
+            suggestedName: PoolNaming.suggestedFileName(for: pool, as: format, in: language),
+            allowedTypeIdentifiers: [type.identifier]
+        ))
     }
 
     /// The clipboard's text, or an empty string.
-    static func clipboardText() -> String {
-        NSPasteboard.general.string(forType: .string) ?? ""
+    static func clipboardText(services: any SystemServices = LiveSystemServices()) -> String {
+        services.pasteboardText()
     }
 
     /// Shows `alert` as a modal `NSAlert`.

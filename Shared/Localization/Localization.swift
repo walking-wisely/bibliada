@@ -15,7 +15,7 @@ extension AppLanguage {
 
 /// The app-wide UI strings in English and Ukrainian. Widget configuration strings are not here:
 /// the system draws that UI in the system language.
-enum Loc: String {
+enum Loc: String, CaseIterable, LocalizedKeySet {
     case newVerseNow
     case showVerseOnDesktop
     case lockPosition
@@ -72,10 +72,10 @@ enum Loc: String {
     case enableOverlayHint
     case lockedHint
     case showReferenceToggle
-    case perWidgetReferenceHint
     case launchAtLogin
     case launchAtLoginApprovalHint
     case launchAtLoginFailedHint
+    case openLoginItems
     case translationsSectionHeader
     case translationsFooter
     case widgetsNotSharedWarning
@@ -87,6 +87,22 @@ enum Loc: String {
     case switchTranslationKeep
 
     case allLanguages
+    case languageNameEnglish
+    case languageNameUkrainian
+
+    case themeIndigoDusk
+    case themeDawnPeach
+    case themeForest
+    case themeSlate
+    case themeSand
+    case themeMidnight
+    case themeOcean
+    case themePlum
+
+    case fontSerif
+    case fontSans
+    case fontRounded
+    case fontMono
 
     case aboutTagline
     case aboutPrivacyPolicy
@@ -195,11 +211,8 @@ enum Loc: String {
             .en: "Couldn't change the login item: %@",
             .uk: "Не вдалося змінити елемент входу: %@",
         ],
-        .showReferenceToggle: [.en: "Show verse reference on the desktop card", .uk: "Показувати посилання на вірш на картці робочого столу"],
-        .perWidgetReferenceHint: [
-            .en: "Each widget has its own setting for the reference, in the widget's own options.",
-            .uk: "Кожен віджет має власне налаштування для посилання, у своїх власних параметрах.",
-        ],
+        .openLoginItems: [.en: "Open Login Items…", .uk: "Відкрити «Елементи входу»…"],
+        .showReferenceToggle: [.en: "Show verse reference on the desktop card and widgets", .uk: "Показувати посилання на вірш на картці робочого столу та у віджетах"],
         .translationsSectionHeader: [.en: "Translations", .uk: "Переклади"],
         .translationsFooter: [
             .en: "Verses come from whichever translation is selected below. Everything is bundled into the app — no network connection needed.",
@@ -220,6 +233,22 @@ enum Loc: String {
         .switchTranslationKeep: [.en: "Keep current translation", .uk: "Залишити поточний переклад"],
 
         .allLanguages: [.en: "All languages", .uk: "Усі мови"],
+        .languageNameEnglish: [.en: "English", .uk: "Англійська"],
+        .languageNameUkrainian: [.en: "Ukrainian", .uk: "Українська"],
+
+        .themeIndigoDusk: [.en: "Indigo Dusk", .uk: "Індиго у присмерку"],
+        .themeDawnPeach: [.en: "Dawn Peach", .uk: "Персик світанку"],
+        .themeForest: [.en: "Forest", .uk: "Ліс"],
+        .themeSlate: [.en: "Slate", .uk: "Сланець"],
+        .themeSand: [.en: "Sand", .uk: "Пісок"],
+        .themeMidnight: [.en: "Midnight", .uk: "Північ"],
+        .themeOcean: [.en: "Ocean", .uk: "Океан"],
+        .themePlum: [.en: "Plum", .uk: "Слива"],
+
+        .fontSerif: [.en: "System Serif", .uk: "Системний із засічками"],
+        .fontSans: [.en: "System Sans", .uk: "Системний без засічок"],
+        .fontRounded: [.en: "System Rounded", .uk: "Системний округлий"],
+        .fontMono: [.en: "System Mono", .uk: "Системний моноширинний"],
 
         .tabAbout: [.en: "About", .uk: "Про застосунок"],
         .aboutTagline: [
@@ -241,4 +270,45 @@ enum Loc: String {
         // The LICENSE requires this exact English sentence in every language.
         .aboutAcknowledgement: [.en: "Jesus is King.", .uk: "Jesus is King."],
     ]
+}
+
+extension ThemePreset {
+    /// The preset's name in `language`; `name` stays its id.
+    func displayName(in language: AppLanguage) -> String {
+        let key: Loc? = switch name {
+        case "Indigo Dusk": .themeIndigoDusk
+        case "Dawn Peach": .themeDawnPeach
+        case "Forest": .themeForest
+        case "Slate": .themeSlate
+        case "Sand": .themeSand
+        case "Midnight": .themeMidnight
+        case "Ocean": .themeOcean
+        case "Plum": .themePlum
+        default: nil
+        }
+        return key.map { language.t($0) } ?? name
+    }
+}
+
+extension FontChoice.SystemDesign {
+    /// The design's name in `language`.
+    func displayName(in language: AppLanguage) -> String {
+        switch self {
+        case .serif: language.t(Loc.fontSerif)
+        case .standard: language.t(Loc.fontSans)
+        case .rounded: language.t(Loc.fontRounded)
+        case .monospaced: language.t(Loc.fontMono)
+        }
+    }
+}
+
+extension TranslationMeta {
+    /// The name of the translation's language in `language`.
+    func languageName(in language: AppLanguage) -> String {
+        switch self.language {
+        case "en": language.t(Loc.languageNameEnglish)
+        case "uk": language.t(Loc.languageNameUkrainian)
+        default: languageName
+        }
+    }
 }

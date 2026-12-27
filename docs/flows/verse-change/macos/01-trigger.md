@@ -27,23 +27,23 @@ covers:
 ## Launch refresh
 
 - Comes after: Launch shows the cached verse.
-- Does: `AppState.start` calls `refreshNow`, so every launch draws a new verse whatever the time since the last one, then arms the timer, applies the overlay and starts the settings poller.
+- Does: `AppState.start` calls `RefreshScheduler.schedule`. A draw is queued only when nothing is cached or the cached verse is at least one interval old; otherwise the cached verse stays and the timer is armed for what is left of the interval since its fetch. With the clock behind the cached fetch nothing is drawn and the timer is armed one interval. Then it applies the overlay and starts the settings poller.
 - Runs as: app process, main actor; the draw runs on the `VerseProvider` actor.
-- Reads / writes: as in the draw phase.
-- State move: cached verse and bag advance.
+- Reads / writes: as in the draw phase, when a draw is due.
+- State move: cached verse and bag advance only when a draw is due.
 
 ## Scheduled timer fires
 
 - Comes after: Timer is re-armed.
-- Does: a `Task.sleep` of `refreshInterval` (1 to 1440 minutes, clamped) ends; if not cancelled, the task awaits a draw and then re-arms itself.
+- Does: a `Task.sleep` ends that was armed for what was left of `refreshInterval` (1 to 1440 minutes, clamped) since the last fetch; if not replaced meanwhile, the task queues a draw behind any fetch in flight. When its turn comes the draw runs only if an interval has passed since the last fetch or the clock is behind it, so a timer behind a "New verse now" draws nothing. Then the task schedules again from the last fetch.
 - Runs as: app process, main actor.
-- Reads / writes: reads `refreshMinutes` from settings at arm time.
-- State move: cached verse and bag advance.
+- Reads / writes: reads `refreshMinutes` from settings and the in-memory `lastFetchDate`.
+- State move: cached verse and bag advance when the draw runs.
 
 ## Wake catch-up
 
 - Comes after: the Mac wakes and the system posts `didWakeNotification`.
-- Does: if the time since the in-memory `lastFetchDate` is at least the interval, calls `refreshNow`; in all cases re-arms the timer a full interval from now.
+- Does: `RefreshScheduler.schedule`. If the time since the in-memory `lastFetchDate` is at least the interval, queues a catch-up that draws only if still due when its turn comes, and arms one interval; otherwise arms for what is left of the interval since the last fetch. A clock behind the last fetch draws nothing and arms one interval.
 - Runs as: app process, main actor.
 - Reads / writes: reads settings and in-memory `lastFetchDate`.
 - State move: cached verse and bag advance when overdue.
@@ -51,7 +51,7 @@ covers:
 ## New verse now is clicked
 
 - Comes after: the person clicks the button (or Cmd-N) in the menu bar popover, or the button on the desktop card.
-- Does: `refreshNow` cancels any in-flight manual draw and starts a new one. It does not touch the scheduled timer.
+- Does: `refreshNow` queues a draw behind any fetch in flight. Clicked again while an earlier "New verse now" still waits or draws, it joins that one: one verse, one widget reload, no bag entry spent for nothing. After a scheduled, wake or translation fetch it still queues a draw of its own. The draw stamps a new last fetch date, and the timer is re-armed one interval from it.
 - Runs as: app process, main actor.
 - Reads / writes: as in the draw phase.
 - State move: cached verse and bag advance.
@@ -59,7 +59,7 @@ covers:
 ## Translation switch is noticed
 
 - Comes after: `translationID` is written by the translation picker or by the "switch translation" confirmation when the interface language changes.
-- Does: the settings poller, every 500 ms, compares the whole settings value with the last seen one; a changed `translationID` calls `refreshNow`, a changed `refreshMinutes` re-arms the timer. A changed `activePoolID` triggers nothing here.
+- Does: the settings poller, every 500 ms, compares the whole settings value with the last seen one; a changed `translationID` queues a draw, which re-arms the timer from its own fetch; a changed `refreshMinutes` arms the timer for what is left of the new interval since the last fetch, or queues a catch-up when nothing is left. A changed `activePoolID` triggers nothing here.
 - Runs as: app process, main actor.
 - Reads / writes: reads `SettingsStore.shared.settings` in memory.
 - State move: cached verse and bag advance on a translation change.

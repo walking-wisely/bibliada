@@ -1,6 +1,8 @@
 src	rel	dst	cond
+actor:os	starts	step:kept.find	the app has launched and the stores exist
 actor:os	starts	step:quit.terminate	log out, restart or shutdown
 actor:os	starts	step:start.process	the login item fires at login
+actor:person	starts	step:kept.find	the Settings window is shown
 actor:person	starts	step:login.choose	'Open Bibliada at login' button in the first-launch window (planned)
 actor:person	starts	step:login.choose	Settings toggle
 actor:person	starts	step:quit.choose	chooses Quit from the menu bar item
@@ -8,6 +10,18 @@ actor:person	starts	step:reopen.request	opens Bibliada while it is running
 actor:person	starts	step:start.process	opens a .bibliadapool file while the app is not running
 actor:person	starts	step:start.process	opens the app by hand while it is not running
 actor:person	starts	step:window.close_request	close button, Command-W, or Command-Q (planned)
+step:kept.choose_file	on_fail	step:kept.launch_alert	the panel was cancelled, from the launch alert
+step:kept.choose_file	then	step:kept.write_file	a file was picked
+step:kept.confirm_discard	on_fail	step:kept.launch_alert	Cancel, from the launch alert
+step:kept.confirm_discard	then	step:kept.discard	Discard
+step:kept.find	then	step:kept.launch_alert	at launch, a copy of settings or pools is told of
+step:kept.find	then	step:kept.settings_line	the Settings window is shown and a copy is told of
+step:kept.launch_alert	then	step:kept.choose_file	Save a Copy...
+step:kept.launch_alert	then	step:kept.confirm_discard	Discard...
+step:kept.settings_line	then	step:kept.choose_file	Save a Copy...
+step:kept.settings_line	then	step:kept.confirm_discard	Discard...
+step:kept.write_file	on_fail	step:kept.launch_alert	the write failed, from the launch alert, after the reason
+step:kept.write_file	then	step:kept.mark_saved	the file was written
 step:login.choose	then	step:login.register	
 step:login.read_status	then	step:login.show_result	
 step:login.register	on_fail	step:login.show_result	register or remove fails
@@ -34,3 +48,72 @@ step:start.widget_reload	then	step:start.schedule
 step:window.close	then	step:window.last_check	
 step:window.close_request	then	step:window.close	one of the app's own windows is in front
 step:window.last_check	then	step:window.dock_hidden	no own window is still open
+actor:person	starts	step:settings.open_window	Settings... in the popover or the app menu, or Command-comma
+actor:person	starts	step:settings.other_surface	a popover toggle, the card's lock, a drag or resize of the card, or deleting the active pool
+actor:os	starts	step:settings.widget_open	WidgetKit asks for a timeline: on request, at the end of the last timeline, or on its own budget
+step:settings.open_window	then	step:settings.edit	the person changes a control
+step:settings.open_window	then	step:settings.commit_number	the person types into a number field
+step:settings.open_window	then	step:settings.shared_warning	the General tab is shown
+step:settings.edit	then	step:settings.persist	
+step:settings.commit_number	then	step:settings.persist	the typed text parses
+step:settings.other_surface	then	step:settings.persist	
+step:settings.persist	then	step:settings.views_redraw	
+step:settings.views_redraw	then	step:settings.poll	
+step:settings.poll	then	step:settings.rearm	the refresh interval changed
+step:settings.poll	then	step:settings.overlay_apply	any field changed
+step:settings.poll	then	step:settings.translation_fetch	the translation changed
+step:settings.translation_fetch	then	step:settings.widget_reload	
+step:settings.widget_reload	then	step:settings.widget_open	macOS runs the reload, when its budget allows
+step:settings.widget_open	then	step:settings.widget_read	
+step:settings.widget_timeline	then	step:settings.widget_render	
+actor:owner	starts	step:rel.tag_push	pushes a v* tag
+actor:repo_writer	starts	step:rel.tag_push	pushes a v* tag on any commit
+actor:owner	starts	step:rel.dispatch	runs the workflow from the Actions tab
+actor:repo_writer	starts	step:rel.dispatch	runs the workflow on any ref with any inputs
+actor:owner	starts	step:rel.by_hand	runs scripts/release.sh on their Mac
+step:rel.tag_push	then	step:rel.checkout	
+step:rel.dispatch	then	step:rel.checkout	
+step:rel.by_hand	then	step:rel.preflight	
+step:rel.checkout	then	step:rel.install_xcodegen	
+step:rel.install_xcodegen	then	step:rel.import_cert	
+step:rel.import_cert	then	step:rel.write_api_key	the three signing secrets are set
+step:rel.import_cert	on_fail	step:rel.upload_artifact	a signing secret is empty or the import fails
+step:rel.write_api_key	then	step:rel.derive_version	the key secret is set
+step:rel.write_api_key	on_fail	step:rel.upload_artifact	the key secret is empty
+step:rel.derive_version	then	step:rel.preflight	the team ID secret is set
+step:rel.derive_version	on_fail	step:rel.upload_artifact	the team ID secret is empty
+step:rel.preflight	then	step:rel.prepare_dir	every check passes
+step:rel.preflight	on_fail	step:rel.upload_artifact	a check fails in a CI run
+step:rel.prepare_dir	then	step:rel.generate_project	
+step:rel.generate_project	then	step:rel.archive	
+step:rel.archive	then	step:rel.export	archive produced
+step:rel.archive	on_fail	step:rel.upload_artifact	xcodebuild fails in a CI run
+step:rel.export	then	step:rel.verify_signature	
+step:rel.verify_signature	then	step:rel.notarize_app	checks pass and notarization is not skipped
+step:rel.verify_signature	then	step:rel.zip	checks pass and --skip-notarize is set
+step:rel.verify_signature	on_fail	step:rel.upload_artifact	a check fails in a CI run
+step:rel.notarize_app	then	step:rel.staple_app	status Accepted
+step:rel.notarize_app	on_fail	step:rel.upload_artifact	any other status, or the wait times out, in a CI run
+step:rel.staple_app	then	step:rel.zip	stapled and spctl accepts
+step:rel.zip	then	step:rel.make_dmg	
+step:rel.make_dmg	then	step:rel.notarize_dmg	notarization is not skipped
+step:rel.make_dmg	then	step:rel.manifest	--skip-notarize is set
+step:rel.notarize_dmg	then	step:rel.manifest	status Accepted and stapled
+step:rel.notarize_dmg	on_fail	step:rel.upload_artifact	any other status in a CI run
+step:rel.manifest	then	step:rel.locate	CI run
+step:rel.locate	then	step:rel.upload_artifact	
+step:rel.upload_artifact	then	step:rel.publish	tag ref and every earlier step succeeded
+step:rel.upload_artifact	then	step:rel.cleanup	branch ref, or an earlier step failed
+step:rel.publish	then	step:rel.cleanup	
+actor:owner	starts	step:as.by_hand	runs scripts/release.sh --variant app-store or both
+step:as.by_hand	then	step:as.preflight	
+step:as.preflight	then	step:as.archive_export	an Apple Distribution identity exists
+step:as.archive_export	then	step:as.keep_pkg	without --upload
+step:as.keep_pkg	then	step:as.manifest	
+actor:owner	starts	step:ci.pr_opened	opens or updates a pull request into main or dev
+actor:repo_writer	starts	step:ci.pr_opened	opens a pull request from a branch of the repository
+step:ci.pr_opened	then	step:ci.checks	
+step:ci.checks	then	step:ci.build	the jobs run in parallel; drawn in order
+step:ci.build	then	step:ci.test	the jobs run in parallel; drawn in order
+actor:owner	starts	step:gen.regenerate	runs a generator script by hand
+step:settings.widget_read	then	step:settings.widget_timeline	

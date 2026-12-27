@@ -53,7 +53,7 @@ struct AppSettings: Codable, Sendable, Equatable {
     /// Allowed `refreshMinutes`, in minutes: one minute to one day.
     static let refreshMinutesRange = 1...(24 * 60)
 
-    /// The card's gradient and text color; a widget may override it with its own theme.
+    /// The card's gradient and text color.
     var theme: GradientTheme
     /// Minutes between verse changes, set within `refreshMinutesRange`; the widget rounds it down to an `UpdateFrequency`.
     var refreshMinutes: Int
@@ -65,7 +65,7 @@ struct AppSettings: Codable, Sendable, Equatable {
     var overlayFrame: CGRect
     /// Multiplier on the card's text sizes, 0.6...2.0.
     var fontScale: Double
-    /// Whether the card shows the verse reference; a widget overrides it with its own choice.
+    /// Whether the desktop card and every widget show the verse reference.
     var showReference: Bool
     /// Id of the verse translation, such as "WEB". May name a translation that is not bundled; readers fall back to the default.
     var translationID: String

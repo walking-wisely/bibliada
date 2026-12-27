@@ -101,7 +101,10 @@ Owns:
 Owns:
 
 - `Shared/Pools/PoolDocument.swift` *(new)* — the `.bibliadapool` file format,
-  encode/decode, validation report
+  encode/decode, validation report. The report lists the verses the target
+  translation lacks and, without blocking the import, rules that name nothing in
+  the canon, duplicate rules, inclusions adding verses already selected, and rules
+  out of canonical order; none of them is dropped silently
 - `Shared/Pools/PoolTextFormat.swift` *(new)* — plain-text read/write over
   `ReferenceParser`
 - `App/PoolImportExport.swift` *(new)* — save/open panels, error presentation
