@@ -677,3 +677,5 @@ card:bc5d04	5	inv:settings.usable
 card:bc5d04	5	state:settings_app
 card:bc5d04	5	state:settings_group
 card:bc5d04	5	step:settings.shared_warning
+card:bf22b8	7	inv:gen.indexes_match
+card:b80a04	7	step:rel.by_hand

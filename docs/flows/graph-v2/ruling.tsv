@@ -204,3 +204,5 @@ card:faab65	4	('gap', 'step:settings.widget_timeline', 'gap:settings.10')	rule	k
 card:4f0340	5	('gap', 'state:kept_backup', 'gap:2b.kc03')	rule	keep	A	A	b9b0452987f23977	owner
 card:830d49	5	('uncovered_ref', 'inv:settings.usable', 'step:settings.open_window')	waive	keep	A	A	20c69384f1dacc31	owner
 card:bc5d04	5	('uncovered_ref', 'inv:settings.usable', 'step:settings.shared_warning')	waive	keep	A	A	186f00b8750bd398	owner
+card:bf22b8	7	('gap', 'inv:gen.indexes_match', 'gap:2a.rel11')	rule	keep	A	A	84f4b95a7216a5a1	owner
+card:b80a04	7	('gap', 'step:rel.by_hand', 'gap:2a.rel15')	rule	keep	A	A	07d7906355020961	owner
