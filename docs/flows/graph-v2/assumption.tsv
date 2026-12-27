@@ -368,3 +368,4 @@ as:rel.clean_means_built	target	flow	flow:release	A clean git status means every
 as:rel.texts_distributable	target	flow	flow:release	Every bundled text may be distributed in every territory a GitHub Release reaches	unbounded			0	draft-default
 as:accepted.clock_forward	fact	system		Owner ruling: a refresh is due when the time since the last fetch is at least one interval, so a clock moved forward draws a new verse; it looks the same as time passing			any	0	owner
 as:accepted.settings_not_object	fact	system		Settings are read field by field, so only a value that is not a JSON object loads nothing; that value is kept unchanged, and the person is told at launch and in General that it was not in the expected form, with Save a Copy and Discard.			any	0	owner
+as:accepted.command_q	fact	system		Owner ruling: Command-Q closes the front window and leaves the app running; quitting is from the menu bar item, the General tab or the main menu			any	0	owner
