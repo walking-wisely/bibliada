@@ -79,7 +79,7 @@ struct VersePoolStoreSharedIDTests {
         #expect(store.activePool(settings: settings).name == "First")
     }
 
-    @Test func eachPoolThatSharedAnIDIsFoundUpdatedAndDeletedOnItsOwn() throws {
+    @Test func eachPoolThatSharedAnIDIsFoundUpdatedAndDeletedOnItsOwn() async throws {
         let (suite, _) = try Self.seededSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -92,6 +92,7 @@ struct VersePoolStoreSharedIDTests {
         store.update(third)
         store.delete(id: second.id)
 
+        await VersePoolStore.flushAll()
         let reader = VersePoolStore(defaults: suite.defaults)
         #expect(reader.pools.map(\.name) == ["First", "Other", "Third renamed"])
         #expect(reader.pools.map(\.id) == [Self.sharedID, Self.otherID, third.id])
@@ -111,31 +112,35 @@ struct VersePoolStoreSharedIDTests {
         #expect(store.pool(id: VersePool.curatedID)?.isBuiltIn == true)
     }
 
-    @Test func theNewIDsAreTheSameInEveryStoreAndEveryReadUntilAChangeIsSaved() throws {
+    @Test func theNewIDsAreTheSameInEveryStoreAndEveryReadUntilAChangeIsSaved() async throws {
         let (suite, _) = try Self.seededSuite()
         defer { suite.drop() }
 
         let app = VersePoolStore(defaults: suite.defaults)
+        await VersePoolStore.flushAll()
         let widget = VersePoolStore(defaults: suite.defaults)
         let before = app.pools.map(\.id)
-        app.reload()
+        await VersePoolStore.flushAll()
+        await app.reload()
 
         #expect(app.pools.map(\.id) == before)
         #expect(widget.pools.map(\.id) == before)
     }
 
-    @Test func readingPoolsThatShareAnIDWritesNothing() throws {
+    @Test func readingPoolsThatShareAnIDWritesNothing() async throws {
         let (suite, _) = try Self.seededSuite()
         defer { suite.drop() }
         let before = Self.domain(suite)
 
         let store = VersePoolStore(defaults: suite.defaults)
-        store.reload()
+        await VersePoolStore.flushAll()
+        await store.reload()
 
+        await VersePoolStore.flushAll()
         #expect(Self.domain(suite) == before)
     }
 
-    @Test func theNextChangeKeepsTheStoredListUnchangedAndStoresEveryPoolUnderItsOwnID() throws {
+    @Test func theNextChangeKeepsTheStoredListUnchangedAndStoresEveryPoolUnderItsOwnID() async throws {
         let (suite, original) = try Self.seededSuite()
         defer { suite.drop() }
 
@@ -144,11 +149,12 @@ struct VersePoolStoreSharedIDTests {
         store.add(VersePoolStoreTests.pool("Newer", "PSA.2"))
 
         #expect(Self.storedValues(suite).contains { ($0 as? Data) == original })
+        await VersePoolStore.flushAll()
         let reader = VersePoolStore(defaults: suite.defaults)
         #expect(VersePoolStoreTests.summary(reader.pools) == VersePoolStoreTests.summary(store.pools))
     }
 
-    @Test func poolsThatShareAnIDAreReportedKeptOnceTheNextChangeKeepsThem() throws {
+    @Test func poolsThatShareAnIDAreReportedKeptOnceTheNextChangeKeepsThem() async throws {
         let (suite, _) = try Self.seededSuite()
         defer { suite.drop() }
 
@@ -158,6 +164,7 @@ struct VersePoolStoreSharedIDTests {
 
         #expect(!keptAtRead)
         #expect(store.keepsUnreadablePools)
+        await VersePoolStore.flushAll()
         #expect(VersePoolStore(defaults: suite.defaults).keepsUnreadablePools)
     }
 }

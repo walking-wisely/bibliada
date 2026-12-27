@@ -29,7 +29,7 @@ struct ShownVerseRulesTests {
         }
     }
 
-    @Test func addingAppendsOneIncludeRuleForTheShownVerseToThePoolPicked() {
+    @Test func addingAppendsOneIncludeRuleForTheShownVerseToThePoolPicked() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -39,11 +39,11 @@ struct ShownVerseRulesTests {
 
         #expect(ShownVerseRules.add(verse, toPoolWithID: picked.id, in: store))
 
-        #expect(F.storedSummary(picked.id, in: suite) == ["+PSA.23", "+JHN.3.16"])
-        #expect(F.storedSummary(other.id, in: suite) == ["+ROM.8"])
+        #expect(await F.storedSummary(picked.id, in: suite) == ["+PSA.23", "+JHN.3.16"])
+        #expect(await F.storedSummary(other.id, in: suite) == ["+ROM.8"])
     }
 
-    @Test func addingTheSameVerseTwiceAppendsTwoRules() {
+    @Test func addingTheSameVerseTwiceAppendsTwoRules() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -53,7 +53,7 @@ struct ShownVerseRulesTests {
         ShownVerseRules.add(verse, toPoolWithID: pool.id, in: store)
         ShownVerseRules.add(verse, toPoolWithID: pool.id, in: store)
 
-        #expect(F.storedSummary(pool.id, in: suite) == ["+JHN.3.16", "+JHN.3.16"])
+        #expect(await F.storedSummary(pool.id, in: suite) == ["+JHN.3.16", "+JHN.3.16"])
     }
 
     @Test func onlyUserPoolsAreOfferedForAddingInStoredOrder() {
@@ -67,7 +67,7 @@ struct ShownVerseRulesTests {
         #expect(ShownVerseRules.addTargets(in: store).map(\.id) == [first.id, second.id])
     }
 
-    @Test func excludingAppendsOneExcludeRuleToTheActivePool() {
+    @Test func excludingAppendsOneExcludeRuleToTheActivePool() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -78,10 +78,10 @@ struct ShownVerseRulesTests {
         #expect(ShownVerseRules.excludeTarget(in: store, settings: settings)?.id == active.id)
         #expect(ShownVerseRules.exclude(Verse(reference: "Psalm 23:4", text: "", translation: "WEB"), in: store, settings: settings))
 
-        #expect(F.storedSummary(active.id, in: suite) == ["+PSA.23", "-PSA.23.4"])
+        #expect(await F.storedSummary(active.id, in: suite) == ["+PSA.23", "-PSA.23.4"])
     }
 
-    @Test func excludingIsUnavailableWhileCuratedIsActiveAndChangesNothing() {
+    @Test func excludingIsUnavailableWhileCuratedIsActiveAndChangesNothing() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -92,11 +92,11 @@ struct ShownVerseRulesTests {
             #expect(ShownVerseRules.excludeTarget(in: store, settings: settings) == nil)
             #expect(!ShownVerseRules.exclude(Verse(reference: "John 3:16", text: "", translation: "WEB"), in: store, settings: settings))
         }
-        #expect(F.storedSummary(empty.id, in: suite) == [])
+        #expect(await F.storedSummary(empty.id, in: suite) == [])
     }
 
     @Test(arguments: ["", "Psalm 23", "Romans 8:28-39", "Nowhere 1:1", "John 3:16; John 3:17", "John 99:1"])
-    func aReferenceThatDoesNotNameExactlyOneVerseAddsNothing(reference: String) {
+    func aReferenceThatDoesNotNameExactlyOneVerseAddsNothing(reference: String) async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -107,10 +107,10 @@ struct ShownVerseRulesTests {
 
         #expect(!ShownVerseRules.add(verse, toPoolWithID: pool.id, in: store))
         #expect(!ShownVerseRules.exclude(verse, in: store, settings: settings))
-        #expect(F.storedSummary(pool.id, in: suite) == ["+PSA.23"])
+        #expect(await F.storedSummary(pool.id, in: suite) == ["+PSA.23"])
     }
 
-    @Test func addingToAPoolDeletedSinceTheMenuOpenedOrToCuratedChangesNothing() {
+    @Test func addingToAPoolDeletedSinceTheMenuOpenedOrToCuratedChangesNothing() async {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -122,6 +122,7 @@ struct ShownVerseRulesTests {
         #expect(!ShownVerseRules.add(verse, toPoolWithID: gone.id, in: store))
         #expect(!ShownVerseRules.add(verse, toPoolWithID: VersePool.curatedID, in: store))
 
+        await VersePoolStore.flushAll()
         let stored = VersePoolStore(defaults: suite.defaults).pools
         #expect(stored.map(\.id) == [kept.id])
         #expect(F.summary(stored[0].rules) == ["+PSA.23"])

@@ -79,13 +79,17 @@ struct KeptCopyTests {
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
         store.add(VersePool(name: "New", rules: []))
+        await VersePoolStore.flushAll()
         #expect(suite.defaults.object(forKey: Self.poolsBackupKey) == nil)
+        await VersePoolStore.flushAll()
         suite.defaults.set(Data("x".utf8), forKey: Self.poolsBackupKey)
+        await VersePoolStore.flushAll()
         await store.reload()
         #expect(store.keepsUnreadablePools)
 
         store.discardUnreadablePools()
 
+        await VersePoolStore.flushAll()
         #expect(suite.defaults.object(forKey: Self.poolsBackupKey) == nil)
         #expect(!store.keepsUnreadablePools)
         #expect(store.pools.map(\.name) == ["New"])

@@ -23,7 +23,7 @@ struct VersePoolStoreStoredShapeTests {
         #expect(store.pools.allSatisfy { !$0.isBuiltIn })
     }
 
-    @Test func aChangeAfterReadingTheReleasedListKeepsEveryPool() throws {
+    @Test func aChangeAfterReadingTheReleasedListKeepsEveryPool() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         suite.defaults.set(try StoredSettingsTests.sample("pool-list-v1"), forKey: VersePoolStoreTests.releasedKey)
@@ -33,11 +33,12 @@ struct VersePoolStoreStoredShapeTests {
         let added = VersePoolStoreTests.pool("New", "PSA.23")
         store.add(added)
 
+        await VersePoolStore.flushAll()
         #expect(VersePoolStoreTests.summary(VersePoolStore(defaults: suite.defaults).pools)
             == before + VersePoolStoreTests.summary([added]))
     }
 
-    @Test func theStoreWritesTheJSONShapeReleasedVersionsRead() throws {
+    @Test func theStoreWritesTheJSONShapeReleasedVersionsRead() async throws {
         let suite = DefaultsSuite()
         defer { suite.drop() }
         let store = VersePoolStore(defaults: suite.defaults)
@@ -49,6 +50,7 @@ struct VersePoolStoreStoredShapeTests {
             ])
         store.add(pool)
 
+        await VersePoolStore.flushAll()
         let data = try #require(suite.defaults.data(forKey: VersePoolStoreTests.releasedKey))
         let list = try #require(try JSONSerialization.jsonObject(with: data) as? [[String: Any]])
         let object = try #require(list.first)

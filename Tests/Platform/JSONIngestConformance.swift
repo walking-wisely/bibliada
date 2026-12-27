@@ -201,17 +201,24 @@ struct StoreSubject {
         feeds: [:],
         load: { defaults in
             let store = VersePoolStore(defaults: defaults)
-            store.reload()
+            await store.reload()
             _ = store.keepsUnreadablePools
             return JSONValue(encoding: store.pools)
         },
         keepsCopy: { VersePoolStore(defaults: $0).keepsUnreadablePools },
         rewrite: { defaults in
+            await VersePoolStore.flushAll()
             let store = VersePoolStore(defaults: defaults)
             store.pools = store.pools
+            await store.flush()
         },
         keptCopy: { VersePoolStore(defaults: $0).keptUnreadablePools },
-        discard: { VersePoolStore(defaults: $0).discardUnreadablePools() }
+        discard: { defaults in
+            await VersePoolStore.flushAll()
+            let store = VersePoolStore(defaults: defaults)
+            store.discardUnreadablePools()
+            await store.flush()
+        }
     )
 }
 

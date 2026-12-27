@@ -20,9 +20,11 @@ struct WidgetStoreReaderTests {
         /// Runs `seed` on the app's stores, then builds the widget's reader over the same suite.
         init(seed: (SettingsStore, VersePoolStore) -> Void = { _, _ in }) async {
             appSettings = SettingsStore(defaults: suite.defaults, isShared: true)
+            await VersePoolStore.flushAll()
             appPools = VersePoolStore(defaults: suite.defaults)
             seed(appSettings, appPools)
             await appSettings.flush()
+            await VersePoolStore.flushAll()
             widget = WidgetStoreReader(
                 settingsStore: SettingsStore(defaults: suite.defaults, isShared: true),
                 poolStore: VersePoolStore(defaults: suite.defaults)
@@ -108,11 +110,13 @@ struct WidgetStoreReaderTests {
         }
         defer { p.suite.drop() }
         p.suite.defaults.set(Data("not a pool list".utf8), forKey: "versePools.v1")
+        await VersePoolStore.flushAll()
         let before = p.suite.defaults.persistentDomain(forName: p.suite.name) as NSDictionary?
 
         _ = await p.widget.settings(for: .timeline)
         _ = p.widget.activePool()
 
+        await VersePoolStore.flushAll()
         #expect(p.suite.defaults.persistentDomain(forName: p.suite.name) as NSDictionary? == before)
         #expect(p.widget.activePool().id == VersePool.curatedID)
     }

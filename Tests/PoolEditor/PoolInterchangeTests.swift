@@ -61,7 +61,7 @@ struct PoolInterchangeTests {
         return "{\"name\": \"\(name)\", \"rules\": [\(rules)]}"
     }
 
-    @Test func severalOpenedFilesAreEachImportedAndReportedInsideTheirOwnAccessInOrder() throws {
+    @Test func severalOpenedFilesAreEachImportedAndReportedInsideTheirOwnAccessInOrder() async throws {
         let directory = try Self.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let suite = DefaultsSuite()
@@ -86,6 +86,7 @@ struct PoolInterchangeTests {
         #expect(handled.allSatisfy { $0.0 == $0.2 })
         let imported = handled.map { $0.1.importedPoolID != nil }
         #expect(imported == [true, false, false, false, true])
+        await VersePoolStore.flushAll()
         let stored = VersePoolStore(defaults: suite.defaults).pools
         #expect(stored.map(\.name) == ["Comfort", "Hope"])
         #expect(stored.map(\.id) == handled.compactMap(\.1.importedPoolID))
@@ -93,7 +94,7 @@ struct PoolInterchangeTests {
     }
 
     @Test(arguments: ["Comfort.bibliadapool", "Comfort.BIBLIADAPOOL", "Comfort.BibliadaPool"])
-    func aFileWithThePoolExtensionInAnyCaseIsReadAsAPoolDocument(name: String) throws {
+    func aFileWithThePoolExtensionInAnyCaseIsReadAsAPoolDocument(name: String) async throws {
         let directory = try Self.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let suite = DefaultsSuite()
@@ -105,6 +106,7 @@ struct PoolInterchangeTests {
         Self.interchange(store: store, recorder: InterchangeRecorder()).importFile(at: url) { outcome = $0 }
 
         let id = try #require(outcome?.importedPoolID)
+        await VersePoolStore.flushAll()
         let pool = try #require(VersePoolStore(defaults: suite.defaults).pool(id: id))
         #expect(pool.name == "Named inside")
         #expect(F.summary(pool.rules) == ["+PSA.23", "+ROM.8.28-39"])
@@ -128,7 +130,7 @@ struct PoolInterchangeTests {
         #expect(F.summary(pool.rules) == ["+PSA.23", "+JHN.3.16"])
     }
 
-    @Test func aFileThatCannotBeReadOrIsRefusedAddsNothingAndIsReported() throws {
+    @Test func aFileThatCannotBeReadOrIsRefusedAddsNothingAndIsReported() async throws {
         let directory = try Self.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let suite = DefaultsSuite()
@@ -148,6 +150,7 @@ struct PoolInterchangeTests {
         #expect(outcomes.allSatisfy { $0.importedPoolID == nil && !$0.alert.title.isEmpty })
         #expect(outcomes[0].alert.title == AppLanguage.en.t(PoolIOLoc.importFailedTitle))
         #expect(recorder.added.isEmpty)
+        await VersePoolStore.flushAll()
         #expect(suite.defaults.object(forKey: "versePools.v1") == nil)
     }
 

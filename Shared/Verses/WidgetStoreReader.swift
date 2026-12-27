@@ -32,7 +32,7 @@ final class WidgetStoreReader {
     func settings(for request: WidgetRequest) async -> AppSettings {
         if request.rereadsStores {
             await settingsStore.reload()
-            poolStore.reload()
+            await poolStore.reload()
         }
         return settingsStore.settings
     }

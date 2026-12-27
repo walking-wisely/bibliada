@@ -57,8 +57,9 @@ final class PopoverHarness {
     }
 
     /// The stored rules of the pool with `id`, read by a fresh store, as `+key` for an include and `-key` for an exclude.
-    func storedRules(of id: UUID) -> [String] {
-        VersePoolStore(defaults: suite.defaults).pool(id: id)?.rules.map { ($0.isExclusion ? "-" : "+") + $0.range.key } ?? []
+    func storedRules(of id: UUID) async -> [String] {
+        await VersePoolStore.flushAll()
+        return VersePoolStore(defaults: suite.defaults).pool(id: id)?.rules.map { ($0.isExclusion ? "-" : "+") + $0.range.key } ?? []
     }
 
     /// Deletes everything the suite stored.
@@ -90,7 +91,7 @@ struct PopoverActionsTests {
         #expect(harness.settingsOpened == 1)
         #expect(harness.quits == 1)
         #expect(await harness.storedSettings == settingsBefore)
-        #expect(harness.storedRules(of: pool.id) == ["+PSA.23"])
+        #expect(await harness.storedRules(of: pool.id) == ["+PSA.23"])
     }
 
     @Test func theOverlaySwitchShowsAndSavesTheStoredValue() async {
@@ -141,15 +142,15 @@ struct PopoverActionsTests {
         #expect(harness.actions.poolsToAddTo.map(\.id) == [first.id, second.id])
     }
 
-    @Test func addAppendsAnIncludeRuleForTheShownVerseToThePoolPicked() {
+    @Test func addAppendsAnIncludeRuleForTheShownVerseToThePoolPicked() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let picked = harness.addPool("Picked", "PSA.23")
         let other = harness.addPool("Other", "ROM.8")
         harness.verse = Verse(reference: "Romans 8:28", text: "All things work together.", translation: "WEB")
         harness.actions.addCurrentVerse(toPoolWithID: picked.id)
-        #expect(harness.storedRules(of: picked.id) == ["+PSA.23", "+ROM.8.28"])
-        #expect(harness.storedRules(of: other.id) == ["+ROM.8"])
+        #expect(await harness.storedRules(of: picked.id) == ["+PSA.23", "+ROM.8.28"])
+        #expect(await harness.storedRules(of: other.id) == ["+ROM.8"])
     }
 
     @Test func addSelectsTheShownVerseEvenWhenThePoolExcludedItBefore() {
@@ -165,14 +166,14 @@ struct PopoverActionsTests {
         #expect(VersePoolResolver.resolve(rules: rules).contains(VerseReference(book: "PSA", chapter: 23, verse: 1)))
     }
 
-    @Test func addReadsAUkrainianReferenceBackToItsVerse() {
+    @Test func addReadsAUkrainianReferenceBackToItsVerse() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let pool = harness.addPool("Mine", "PSA.23")
         let reference = VerseReference(book: "JHN", chapter: 3, verse: 16)
         harness.verse = TranslationCatalog.verse(reference: reference, translationID: "KULISH")!
         harness.actions.addCurrentVerse(toPoolWithID: pool.id)
-        #expect(harness.storedRules(of: pool.id) == ["+PSA.23", "+JHN.3.16"])
+        #expect(await harness.storedRules(of: pool.id) == ["+PSA.23", "+JHN.3.16"])
     }
 
     @Test(arguments: BundledTranslations.all.map(\.id))
@@ -219,7 +220,7 @@ struct PopoverActionsTests {
         #expect(!harness.actions.canExcludeCurrentVerse)
     }
 
-    @Test func excludeAppendsAnExcludeRuleForTheShownVerseToTheActivePoolOnly() {
+    @Test func excludeAppendsAnExcludeRuleForTheShownVerseToTheActivePoolOnly() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let active = harness.addPool("Active", "PSA.23")
@@ -227,18 +228,18 @@ struct PopoverActionsTests {
         harness.activate(active.id)
         harness.verse = Verse(reference: "Psalms 23:4", text: "Though I walk.", translation: "WEB")
         harness.actions.excludeCurrentVerse()
-        #expect(harness.storedRules(of: active.id) == ["+PSA.23", "-PSA.23.4"])
-        #expect(harness.storedRules(of: other.id) == ["+PSA.23"])
+        #expect(await harness.storedRules(of: active.id) == ["+PSA.23", "-PSA.23.4"])
+        #expect(await harness.storedRules(of: other.id) == ["+PSA.23"])
     }
 
-    @Test func excludeChangesNothingWhileTheActivePoolIsCurated() {
+    @Test func excludeChangesNothingWhileTheActivePoolIsCurated() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let pool = harness.addPool("Mine", "PSA.23")
         harness.activate(nil)
         harness.verse = Verse(reference: "Psalms 23:4", text: "Though I walk.", translation: "WEB")
         harness.actions.excludeCurrentVerse()
-        #expect(harness.storedRules(of: pool.id) == ["+PSA.23"])
+        #expect(await harness.storedRules(of: pool.id) == ["+PSA.23"])
     }
 
     @Test func addAndExcludeAreOfferedForAReferenceNamingOneVerse() {
@@ -261,7 +262,7 @@ struct PopoverActionsTests {
     }
 
     @Test(arguments: ["Psalms 23", "Psalms", "Psalms 23:1–6"])
-    func aReferenceNamingMoreThanOneVerseChangesNoPool(reference: String) {
+    func aReferenceNamingMoreThanOneVerseChangesNoPool(reference: String) async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let pool = harness.addPool("Mine", "ROM.8")
@@ -269,10 +270,10 @@ struct PopoverActionsTests {
         harness.verse = Verse(reference: reference, text: "", translation: "WEB")
         harness.actions.addCurrentVerse(toPoolWithID: pool.id)
         harness.actions.excludeCurrentVerse()
-        #expect(harness.storedRules(of: pool.id) == ["+ROM.8"])
+        #expect(await harness.storedRules(of: pool.id) == ["+ROM.8"])
     }
 
-    @Test func aReferenceThatDoesNotParseChangesNoPool() {
+    @Test func aReferenceThatDoesNotParseChangesNoPool() async {
         let harness = PopoverHarness()
         defer { harness.drop() }
         let pool = harness.addPool("Mine", "PSA.23")
@@ -280,6 +281,6 @@ struct PopoverActionsTests {
         harness.verse = Verse(reference: "Not a book 99:99", text: "", translation: "WEB")
         harness.actions.addCurrentVerse(toPoolWithID: pool.id)
         harness.actions.excludeCurrentVerse()
-        #expect(harness.storedRules(of: pool.id) == ["+PSA.23"])
+        #expect(await harness.storedRules(of: pool.id) == ["+PSA.23"])
     }
 }
