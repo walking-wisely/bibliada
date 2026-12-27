@@ -92,8 +92,8 @@ New files: `state_home.tsv` (11), `state_value.tsv` (45), `invariant_ref.tsv` (2
 | party (9) | `launchd`, `login_item_service`, `system_settings_login_items`, `app_group`, `widgetkit`, `menu_bar`, `dock`, `screen_layout`, `network` |
 | resource (2) | `curated_verses`, `translations` |
 
-Settings, pools, verse cache and shuffle bag are each two nodes, one in the App Group and one in the
-app's own copy, because the widget reads only the group copy (end `ok_on_app_copy`) and the two copies
+Settings, pools, verse cache and shuffle bag are each two nodes, one `_shared` (the App Group copy, used by app and widget)
+and one `_app_private` (the app's own fallback), because the widget reads only the shared copy (end `ok_on_app_copy`) and the two copies
 can differ (gap 16). The first-launch flag is one node: it is always in the app's own preferences. The
 widget stays `actor:other_process` as the reader in `outside_use`; `party:widgetkit` is the macOS
 service the reload request goes to, so there is no second widget node.
