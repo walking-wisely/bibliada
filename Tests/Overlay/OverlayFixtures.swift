@@ -48,10 +48,15 @@ final class OverlayHarness {
     let screenChanges = NotificationCenter()
 
     /// Builds the overlay parts over `stored` settings bytes, or over defaults when nil, with the panel at `frame`.
-    init(stored: Data? = nil, displays: FixedDisplays = FixedDisplays(), frame: CGRect = CGRect(x: 100, y: 100, width: 360, height: 360)) {
+    init(
+        stored: Data? = nil, displays: FixedDisplays = FixedDisplays(), frame: CGRect = CGRect(x: 100, y: 100, width: 360, height: 360),
+        recordingWritesIn recording: InMemorySharedKeyValueStore? = nil
+    ) {
         if let stored { suite.defaults.set(stored, forKey: Self.settingsKey) }
         self.displays = displays
-        let store = SettingsStore(defaults: suite.defaults, isShared: true)
+        let store = recording.map {
+            SettingsStore(store: .shared($0), isShared: true, snapshot: .init(value: nil, backup: nil))
+        } ?? SettingsStore(defaults: suite.defaults, isShared: true)
         settingsStore = store
         let panel = OverlayPanel(
             contentRect: frame,

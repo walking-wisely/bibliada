@@ -20,7 +20,8 @@ struct OverlayFrameTrackerTests {
     }
 
     @Test func aLongDragOrResizeIsSavedAfterEachQuietPeriodWhileItRuns() async {
-        let h = OverlayHarness()
+        let recording = InMemorySharedKeyValueStore()
+        let h = OverlayHarness(recordingWritesIn: recording)
         defer { h.drop() }
         let moved = CGRect(x: 300, y: 250, width: 360, height: 360)
         let resized = CGRect(x: 300, y: 250, width: 500, height: 400)
@@ -38,7 +39,10 @@ struct OverlayFrameTrackerTests {
         }
 
         #expect(savedMidDrag == [moved, resized])
-        #expect(await h.storedSettings.overlayFrame == resized)
+        await h.settingsStore.flush()
+        let writes = recording.backing.calls.filter { if case .write = $0 { true } else { false } }
+        #expect(writes.count == 2)
+        #expect(await SettingsStore(store: .shared(recording), isShared: true).settings.overlayFrame == resized)
     }
 
     @Test func aMoveStillWaitingToBeSavedIsWrittenAtQuit() async {
