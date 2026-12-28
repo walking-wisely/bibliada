@@ -33,10 +33,10 @@ Out of scope: administrator or root, physical access, a modified app bundle (cod
 
 ## Open questions
 
-- Every launch draws a new verse at once, even if the interval has not passed. Intended?
-- "New verse now" does not reset the timer, so a scheduled change can follow seconds later. Intended?
+- Settled: a launch draws only when the cached verse is at least one interval old.
+- Settled: "New verse now" re-arms the timer one interval after its fetch, as every fetch does; a second click while one is pending joins it.
 - Choosing another pool, or editing or excluding from the active one, does not change the shown verse until the next trigger. Intended?
-- The widget reload makes the widget draw its own verse from the shared bag, so the widget and the menu bar show different verses and each app change uses two bag entries. Which surface is meant to lead?
+- Settled: the widget shows the cached verse until it is due or in another translation, so after an app change the widget shows the app's verse and draws nothing.
 - When the pool's verses are missing in the translation, or the bag fails, the fallback shows a curated verse outside the chosen pool. Should it say so?
 - The last resort is John 3:16 in WEB, even when Kulish is chosen. Acceptable?
 - A reshuffle can deal the verse just shown first, so it repeats across a cycle boundary. Intended?

@@ -108,6 +108,7 @@ struct PoolBrowserView: View {
                             .keyboardShortcut("a", modifiers: .command)
                             .opacity(0)
                             .allowsHitTesting(false)
+                            .accessibilityHidden(true)
                     )
                 } else {
                     promptList(.browserSelectChapterPrompt)

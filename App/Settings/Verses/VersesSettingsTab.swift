@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The Verses settings tab: lists the pools with the active one checked,
+/// The Verses settings tab: kept copies of pools, the current verse or the shuffle order that could
+/// not be read, then lists the pools with the active one checked,
 /// creates, duplicates and deletes them, and opens the pool editor. Holds the
 /// editor window controllers it opens so they stay alive.
 struct VersesSettingsTab: View {
@@ -10,6 +11,10 @@ struct VersesSettingsTab: View {
     private let store: VersePoolStore
     /// The settings store passed to the import and export controls.
     private let settingsStore: SettingsStore
+    /// The kept copies; this tab tells of the pools, current verse and shuffle order ones.
+    private let keptCopies: KeptCopies
+    /// The app's own windows, handed to opened editors.
+    private let windows: AppWindows
     /// The full-text search function handed to opened editors.
     private let search: PoolSearchModel.Search
 
@@ -17,11 +22,15 @@ struct VersesSettingsTab: View {
         settings: Binding<AppSettings>,
         store: VersePoolStore,
         settingsStore: SettingsStore,
+        keptCopies: KeptCopies,
+        windows: AppWindows,
         search: @escaping PoolSearchModel.Search
     ) {
         _settings = settings
         self.store = store
         self.settingsStore = settingsStore
+        self.keptCopies = keptCopies
+        self.windows = windows
         self.search = search
     }
 
@@ -35,8 +44,13 @@ struct VersesSettingsTab: View {
     /// The language the tab's text is shown in, from `settings`.
     private var language: AppLanguage { settings.language }
 
+    /// The list's actions over `store`.
+    private var list: PoolList { PoolList(store: store) }
+
     var body: some View {
         Form {
+            KeptCopySection(model: keptCopies, kinds: [.pools, .verse, .shuffleOrder], language: language)
+
             Section {
                 List(store.allPools, selection: $selectedPoolID) { pool in
                     row(for: pool)
@@ -47,15 +61,15 @@ struct VersesSettingsTab: View {
                 HStack(spacing: 8) {
                     Button(language.t(PoolLoc.newPool), action: createPool)
                     Button(language.t(PoolLoc.duplicatePool), action: duplicateSelected)
-                        .disabled(selectedPoolID == nil)
+                        .disabled(store.pool(id: selectedPoolID) == nil)
                     Button(language.t(PoolLoc.deletePool)) {
                         pendingDeleteID = selectedPoolID
                     }
-                    .disabled(selectedPoolID == nil || isBuiltIn(selectedPoolID))
+                    .disabled(!list.canDelete(selectedPoolID))
                     Spacer()
                     Self.interchangeControls(store: store, settingsStore: settingsStore, selection: $selectedPoolID)
                     Button(language.t(PoolLoc.editPoolEllipsis), action: editSelected)
-                        .disabled(selectedPoolID == nil)
+                        .disabled(store.pool(id: selectedPoolID) == nil)
                 }
             } header: {
                 Text(language.t(PoolLoc.versesTabHeader))
@@ -68,7 +82,7 @@ struct VersesSettingsTab: View {
         .formStyle(.grouped)
         .onAppear {
             if selectedPoolID == nil {
-                selectedPoolID = settings.activePoolID ?? VersePool.curatedID
+                selectedPoolID = list.initialSelection(settings: settings)
             }
         }
         .confirmationDialog(
@@ -91,17 +105,19 @@ struct VersesSettingsTab: View {
     private func row(for pool: VersePool) -> some View {
         HStack(spacing: 10) {
             Button {
-                // `nil` means the curated pool.
-                settings.activePoolID = pool.isBuiltIn ? nil : pool.id
+                list.choose(pool, settings: &settings)
             } label: {
                 Image(systemName: isActive(pool) ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(isActive(pool) ? Color.accentColor : Color.secondary)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(PoolNaming.displayName(of: pool, in: language))
+            .accessibilityHint(language.t(PoolLoc.activatePoolHint))
+            .accessibilityAddTraits(isActive(pool) ? .isSelected : [])
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(pool.isBuiltIn ? language.t(PoolLoc.curatedPoolName) : pool.name)
-                Text(language.t(PoolLoc.poolVerseCount, VersePoolResolver.count(rules: pool.rules)))
+                Text(PoolNaming.displayName(of: pool, in: language))
+                Text(language.t(PoolLoc.verseCount, count: VersePoolResolver.count(rules: pool.rules)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -113,42 +129,31 @@ struct VersesSettingsTab: View {
 
     /// Whether `pool` is the one verse selection draws from.
     private func isActive(_ pool: VersePool) -> Bool {
-        store.activePool(settings: settings).id == pool.id
-    }
-
-    /// Whether `id` names the built-in curated pool.
-    private func isBuiltIn(_ id: UUID?) -> Bool {
-        guard let id else { return false }
-        return store.pool(id: id)?.isBuiltIn ?? false
+        list.isActive(pool, settings: settings)
     }
 
     /// Adds an empty pool and selects it.
     private func createPool() {
-        let pool = VersePool(name: language.t(PoolLoc.newPoolDefaultName), rules: [])
-        store.add(pool)
-        selectedPoolID = pool.id
+        selectedPoolID = list.create(named: language.t(PoolLoc.newPoolDefaultName))
     }
 
     /// Copies the selected pool and selects the copy.
     private func duplicateSelected() {
-        guard let id = selectedPoolID, let pool = store.pool(id: id) else { return }
-        let copy = store.duplicate(pool)
-        selectedPoolID = copy.id
+        guard let copy = list.duplicate(selectedPoolID) else { return }
+        selectedPoolID = copy
     }
 
     /// Deletes a user pool, falling back to curated if it was active.
     private func deletePool(id: UUID) {
-        guard !isBuiltIn(id) else { return }
-        store.delete(id: id)
-        if settings.activePoolID == id { settings.activePoolID = nil }
+        guard list.delete(id, settings: &settings) else { return }
         if selectedPoolID == id { selectedPoolID = nil }
     }
 
     /// Opens the selected pool in its own editor window.
     private func editSelected() {
-        guard let id = selectedPoolID else { return }
+        guard let id = selectedPoolID, store.pool(id: id) != nil else { return }
         let controller = PoolEditorWindowController(
-            poolID: id, store: store, translationID: settings.translationID, language: language, search: search
+            poolID: id, store: store, translationID: settings.translationID, language: language, windows: windows, search: search
         )
         openEditors.append(controller)
         controller.show()

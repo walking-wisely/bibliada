@@ -27,14 +27,17 @@ final class OverlayWindowController {
         poolStore: VersePoolStore,
         workspaceNotificationCenter: NotificationCenter,
         currentVerse: @escaping () -> Verse,
-        refreshNow: @escaping () -> Void
+        refreshNow: @escaping () -> Void,
+        displays: any OverlayDisplays = ScreenDisplays(),
+        screenChanges: NotificationCenter = .default
     ) {
         self.settingsStore = settingsStore
+        let screen = OverlayScreen(displays: displays)
 
         let settings = settingsStore.settings
         let verse = currentVerse()
 
-        let initialFrame = OverlayScreen.clampedFrame(settings.overlayFrame, forFrameOf: nil)
+        let initialFrame = screen.placed(settings.overlayFrame, near: nil)
 
         card = OverlayCardRenderer(
             verse: verse,
@@ -54,7 +57,10 @@ final class OverlayWindowController {
         panel = newPanel
         frameTracker = OverlayFrameTracker(
             panel: newPanel,
-            frameSaver: OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame })
+            frameSaver: OverlayFrameSaver(settingsStore: settingsStore, currentFrame: { newPanel.frame }),
+            screen: screen,
+            storedFrame: { settingsStore.settings.overlayFrame },
+            screenChanges: screenChanges
         )
         let visibility = OverlayVisibility(panel: newPanel)
         self.visibility = visibility
@@ -75,7 +81,7 @@ final class OverlayWindowController {
         ) { [weak visibility] isSuppressed in
             visibility?.isSuppressedByExpose = isSuppressed
         }
-        newPanel.overlayController = self
+        newPanel.frameTracker = frameTracker
     }
 
     /// Applies the position lock and shows the panel.
@@ -97,7 +103,8 @@ final class OverlayWindowController {
         card.render(verse: verse, settings: settingsStore.settings)
     }
 
-    func persistFrameNow() {
-        frameTracker.persistFrameNow()
+    /// Writes a frame save still waiting out its debounce.
+    func savePendingFrame() {
+        frameTracker.savePendingFrame()
     }
 }

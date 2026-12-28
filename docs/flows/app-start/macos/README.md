@@ -10,14 +10,16 @@ launchd → main.swift → willFinishLaunching: SettingsStore, main menu
                             → MenuBarController (first-launch flag, status item, Settings window)
                             → Command-Q monitor
         → +0.3 s, first launch only: Settings on About, Dock icon while open
+reopen → Settings (held until launch built it)   quit → card frame save written
 ```
 
 ## Steps
 
-1. Boot: Process starts, Settings store opens, Main menu is built, Command-Q is swallowed.
+1. Boot: Process starts, Settings store opens, Main menu is built, Command-Q closes the front window.
 2. Verse and card: First verse is loaded, Launch refresh replaces the verse, Refresh timer is armed, Desktop card appears, Settings polling starts.
 3. Menu bar and first launch: First launch is detected, Menu bar item appears, Settings window is prepared, First launch is recorded, About opens on first launch.
 4. Launch at login: Login item status is read, Login item is registered or removed, App starts at login.
+5. Quit, reopen and window close: Quit chosen, App terminates, Reopen received, Settings opened on reopen, Window close asked, Window closes, last window decided, Dock icon removed. Its manual checks are listed there.
 
 ## Out of scope
 

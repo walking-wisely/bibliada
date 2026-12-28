@@ -5,7 +5,6 @@ covers:
 - App/AppState.swift
 - Widget/BibliadaWidgetBundle.swift
 - Widget/VerseTimelineProvider.swift
-- Widget/VerseWidgetConfiguration.swift
 - Shared/SettingsStore.swift
 - Shared/VerseCardView.swift
 
@@ -29,18 +28,10 @@ covers:
 - Reads / writes: reads, then rewrites, the settings blob in its own chosen domain
 - State move: widget's in-memory settings = disk, or `AppSettings.default` if it cannot decode; that default is then written to disk
 
-## Per-widget options are laid over
-
-- Comes after: The widget re-reads the store
-- Does: theme: "Match the app" or a preset (an unknown preset name falls back to the app theme); reference: always the widget's own option, the app's toggle never reaches it; frequency: the widget's own option or, on "Match the app", refresh minutes rounded down to hourly, 3, 6, 12 h or daily. Font, text size, opacity, corner radius, translation and active pool come from the app
-- Runs as: widget extension process
-- Reads / writes: the instance's intent configuration, held by WidgetKit
-- State move: per-entry settings fixed
-
 ## The timeline is built
 
-- Comes after: Per-widget options are laid over
-- Does: draws the first verse from the active pool in the chosen translation (writing the verse cache and shuffle bag), then up to 23 more from the curated list in the same translation, spaced at the widget interval; reload policy is after the last entry. The placeholder uses `AppSettings.default`
+- Comes after: The widget re-reads the store
+- Does: takes theme, reference and frequency straight from the app's settings (refresh minutes rounded down to hourly, 3, 6, 12 h or daily), with no option of the widget's own, and draws the first verse from the active pool in the chosen translation (writing the verse cache and shuffle bag), then up to 23 more from the curated list in the same translation, spaced at the widget interval; reload policy is after the last entry. The placeholder uses `AppSettings.default`
 - Runs as: widget extension process
 - Reads / writes: verse cache and shuffle bag in the shared domain
 - State move: every entry carries the settings of this moment until the next reload
@@ -48,7 +39,7 @@ covers:
 ## The entry is rendered
 
 - Comes after: The timeline is built
-- Does: `VerseCardView` draws theme gradient, text colour, font (system design or family by name), text size, reference, corner radius and opacity; WidgetKit sets size and shape, `overlayFrame` is not used. The widget's gallery and option labels are English literals and do not follow the app's language
+- Does: `VerseCardView` draws theme gradient, text colour, font (system design or family by name), text size, reference, corner radius and opacity; WidgetKit sets size and shape, `overlayFrame` is not used. The widget's gallery name and description are the system's to draw, in the system language
 - Runs as: system widget host
 - Reads / writes: none
 - State move: what the person sees on the desktop widget

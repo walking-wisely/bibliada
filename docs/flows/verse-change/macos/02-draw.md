@@ -22,7 +22,7 @@ covers:
 ## Previous reference is read
 
 - Comes after: any trigger calls `VerseProvider.nextVerse` with one translation id.
-- Does: loads the cached verse's display reference ("John 3:16") to avoid repeating it. Only the curated fallback pick uses it.
+- Does: loads the cached verse to avoid repeating its reference. The bag draw and the curated fallback pick both use it.
 - Runs as: `VerseProvider` actor, in whichever process called (app or widget).
 - Reads / writes: reads the cached verse.
 - State move: none.
@@ -38,10 +38,10 @@ covers:
 ## Reference is drawn from the shuffle bag
 
 - Comes after: Active pool is looked up.
-- Does: resolves the pool again, loads the persisted bag, reshuffles all resolved references when the fingerprint (pool id plus resolved keys) differs or the bag is empty, pops one key, and saves the rest.
+- Does: takes the deck, the pool references the enabled translations have, from the last draw when the pool id, its rules and the translations are unchanged, and otherwise resolves the pool and builds it again. Loads the stored round (`versePoolShuffleBag.v2`), or, when none is stored, continues the bag a released version left (`versePoolShuffleBag.v1`) in its order. Starts a new round, a fresh shuffle of the deck, when the fingerprint (pool id plus deck keys) or the length differs or the round is used up. Passes over the cached verse's reference when another is left, deals the next entry and saves the round.
 - Runs as: `VerseProvider` actor.
-- Reads / writes: reads and writes the bag in App Group defaults, else standard defaults; the domain is probed by a write-read round trip on every access.
-- State move: bag `remaining` shrinks by one, or is replaced by a fresh shuffle.
+- Reads / writes: reads and writes the round under `v2` in App Group defaults, else standard defaults; reads `v1` only while `v2` is absent and never writes it. The round is the deal order packed in base64 plus how many are dealt, about 83 KB for a whole-Bible pool.
+- State move: the round's dealt count goes up by one, or a new round replaces it.
 
 ## Reference is resolved in the translation
 
@@ -54,7 +54,7 @@ covers:
 ## Curated fallback pick
 
 - Comes after: the active pool resolves to nothing, or six draws missed in the translation, or the bag returned nothing.
-- Does: `TranslationCatalog.randomVerse` picks uniformly from the curated list, retrying up to ten times to avoid the previous reference and up to five times per pick on a translation miss. If the curated list or the translation file is unavailable, returns a hardcoded John 3:16 in WEB.
+- Does: `TranslationCatalog.randomVerse` picks uniformly from the curated list, retrying up to ten times to avoid the cached verse's reference in any translation (found as the curated reference whose text in the cached verse's translation is that verse) and up to five times per pick on a translation miss. If the curated list or the translation file is unavailable, returns a hardcoded John 3:16 in WEB.
 - Runs as: `VerseProvider` actor.
 - Reads / writes: reads bundled curated list and translation file. Does not touch the bag.
 - State move: none.

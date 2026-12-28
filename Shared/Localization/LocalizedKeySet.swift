@@ -4,13 +4,17 @@ import Foundation
 ///
 /// Lets each feature keep its strings in its own enum and file. Lookups fall back to English,
 /// then to the raw key.
-protocol LocalizedKeySet: RawRepresentable, Hashable where RawValue == String {
+protocol LocalizedKeySet: RawRepresentable, Hashable, CaseIterable, Sendable where RawValue == String {
     /// Every key's text by language; a missing language falls back to English, a missing key to its raw value.
     static var table: [Self: [AppLanguage: String]] { get }
+    /// The counted phrases of the set, each worded by a group of four keys.
+    static var pluralGroups: [PluralKeys<Self>] { get }
 }
 
-/// The app-wide string set.
-extension Loc: LocalizedKeySet {}
+extension LocalizedKeySet {
+    /// No counted phrases unless a set declares some.
+    static var pluralGroups: [PluralKeys<Self>] { [] }
+}
 
 /// String lookup for any `LocalizedKeySet`.
 extension AppLanguage {

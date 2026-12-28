@@ -19,14 +19,10 @@ struct TranslationPickerView: View {
     /// Fixed height of the scrolling list, in points.
     private let listHeight: CGFloat = 160
 
-    /// Distinct translation language names in bundle order.
-    private var languages: [String] {
+    /// Distinct translations, one per language, in bundle order; the filter keys on `languageName`.
+    private var languages: [TranslationMeta] {
         var seen: Set<String> = []
-        var result: [String] = []
-        for meta in BundledTranslations.all where seen.insert(meta.languageName).inserted {
-            result.append(meta.languageName)
-        }
-        return result
+        return BundledTranslations.all.filter { seen.insert($0.languageName).inserted }
     }
 
     /// Translations matching the language filter.
@@ -46,8 +42,8 @@ struct TranslationPickerView: View {
     private var controls: some View {
         Picker(language.t(.allLanguages), selection: $languageFilter) {
             Text(language.t(.allLanguages)).tag(String?.none)
-            ForEach(languages, id: \.self) { name in
-                Text(name).tag(String?.some(name))
+            ForEach(languages) { meta in
+                Text(meta.languageName(in: language)).tag(String?.some(meta.languageName))
             }
         }
         .labelsHidden()
@@ -59,7 +55,7 @@ struct TranslationPickerView: View {
         ScrollView {
             LazyVStack(spacing: 2) {
                 ForEach(filtered) { meta in
-                    TranslationRow(meta: meta, isSelected: selectedID == meta.id, height: rowHeight)
+                    TranslationRow(meta: meta, isSelected: selectedID == meta.id, height: rowHeight, language: language)
                         .contentShape(Rectangle())
                         .onTapGesture { selectedID = meta.id }
                 }
@@ -79,6 +75,8 @@ private struct TranslationRow: View {
     let isSelected: Bool
     /// Row height, in points.
     let height: CGFloat
+    /// The interface language the language name is shown in.
+    let language: AppLanguage
 
     var body: some View {
         HStack(spacing: 8) {
@@ -89,10 +87,12 @@ private struct TranslationRow: View {
                     .font(.callout)
             }
             Spacer()
-            Text(meta.languageName)
+            Text(meta.languageName(in: language))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .padding(.horizontal, 8)
         .frame(height: height)
         .background(
